@@ -456,9 +456,9 @@ export default function ExtractionDemo({ cta }) {
     const ctrl = new AbortController();
     request.current = ctrl;
     setFailure(null);
-    const fail = (message) => {
+    const fail = (text, retry = true) => {
       if (stateRef.current.runId !== run) return;
-      setFailure(message);
+      setFailure({ text, retry });
       setState((s) => (s.runId === run ? { ...s, phase: 'failed' } : s));
     };
     try {
@@ -474,6 +474,11 @@ export default function ExtractionDemo({ cta }) {
       if (out?.field === 'email') {
         setEmailError(out.error);
         setState((s) => (s.runId === run ? { ...s, phase: 'gate' } : s));
+        return;
+      }
+      if (res.status === 503 || (res.status === 404 && !out)) {
+        // No reader on this server (not set up, or no /api route at all).
+        fail('Live reading isn’t available here right now. Try a sample, or bring your MTRs to a proof review.', false);
         return;
       }
       if (!res.ok || !out?.ok) throw new UserError(out?.error || 'We couldn’t read that file just now. Try again in a minute.');
@@ -875,7 +880,13 @@ export default function ExtractionDemo({ cta }) {
                   ) : (
                     <Lock size={12} aria-hidden="true" />
                   )}
-                  {phase === 'reading' ? 'Star is reading your MTR' : real ? `Read by Star${sample.seconds ? ` in ${sample.seconds}s` : ''}` : 'Not sent yet'}
+                  {phase === 'reading'
+                    ? 'Star is reading your MTR'
+                    : real
+                      ? `Read by Star${sample.seconds ? ` in ${sample.seconds}s` : ''}`
+                      : phase === 'failed'
+                        ? 'Not read'
+                        : 'Not sent yet'}
                 </span>
               </div>
             ) : (
@@ -1061,13 +1072,15 @@ export default function ExtractionDemo({ cta }) {
                   <TriangleAlert size={22} />
                 </span>
                 <p className="xd-own-title">That one didn’t go through</p>
-                <p className="xd-own-text">{failure}</p>
+                <p className="xd-own-text">{failure?.text}</p>
                 <div className="xd-own-actions">
-                  <button type="button" className="mt-btn mt-btn--primary xd-btn-sm" onClick={retryOwn}>
-                    <RotateCcw size={15} aria-hidden="true" />
-                    Try again
-                  </button>
-                  <a className="xd-next" href={cta.href}>
+                  {failure?.retry !== false && (
+                    <button type="button" className="mt-btn mt-btn--primary xd-btn-sm" onClick={retryOwn}>
+                      <RotateCcw size={15} aria-hidden="true" />
+                      Try again
+                    </button>
+                  )}
+                  <a className={failure?.retry === false ? 'mt-btn mt-btn--primary xd-btn-sm' : 'xd-next'} href={cta.href}>
                     Book a proof review
                     <ArrowRight size={14} aria-hidden="true" />
                   </a>
