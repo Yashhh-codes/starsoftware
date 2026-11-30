@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -77,8 +77,41 @@ function videoServerPlugin() {
   };
 }
 
-export default defineConfig({
-  plugins: [react(), videoServerPlugin()],
+// POST /api/mtr-extract in dev and preview, the same handler the Vercel
+// function in api/ runs; credentials from .env.local (server-side only).
+function mtrExtractPlugin(env) {
+  const route = (server) => {
+    server.middlewares.use('/api/mtr-extract', async (req, res) => {
+      const send = (status, body) => {
+        res.statusCode = status;
+        res.setHeader('Content-Type', 'application/json');
+        res.setHeader('Cache-Control', 'no-store');
+        res.end(JSON.stringify(body));
+      };
+      if (req.method !== 'POST') return send(405, { ok: false, error: 'POST only.' });
+      const chunks = [];
+      let size = 0;
+      for await (const c of req) {
+        size += c.length;
+        if (size > 5 * 1024 * 1024) return send(413, { ok: false, error: 'That file is over 3 MB.' });
+        chunks.push(c);
+      }
+      let body;
+      try {
+        body = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+      } catch {
+        return send(400, { ok: false, error: 'Bad request.' });
+      }
+      const { handleMtrExtract } = await import('./server/mtrExtract.js');
+      const out = await handleMtrExtract({ body, ip: req.socket?.remoteAddress, env });
+      send(out.status, out.body);
+    });
+  };
+  return { name: 'mtr-extract-api', configureServer: route, configurePreviewServer: route };
+}
+
+export default defineConfig(({ mode }) => ({
+  plugins: [react(), videoServerPlugin(), mtrExtractPlugin(loadEnv(mode, process.cwd(), 'MTR_'))],
   server: {
     port: 3000,
     open: false,
@@ -89,4 +122,4 @@ export default defineConfig({
     open: false,
     host: true,
   },
-});
+}));

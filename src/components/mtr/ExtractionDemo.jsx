@@ -11,11 +11,13 @@ import {
   Gauge,
   ListChecks,
   Lock,
-  ShieldCheck,
+  Mail,
+  RotateCcw,
   TriangleAlert,
 } from 'lucide-react';
 import { usePrefersReducedMotion } from '../../hooks/useMotion';
 import { fly } from '../landing/fly';
+import { MAX_FILE_BYTES, checkWorkEmail } from '../../../server/mtrExtract.js';
 
 // The extraction demo after the workflow, as a small app: documents down
 // the left (a drop for the visitor's own MTR, and two samples), the page in
@@ -23,17 +25,22 @@ import { fly } from '../landing/fly';
 // fields on the right, each with its confidence, filling as the values fly
 // across from the page; or the record as JSON.
 //
-// Demo mode: only the samples are read, and their values are made up for
-// the illustration. A visitor's own file stays in the browser and isn't
-// read, which the demo says, pointing them to a proof review instead. To
-// read real files, send the file to the extraction API in pickFile and show
-// what comes back the way a sample's fields are shown.
+// The samples are illustrations: their values are made up and they never
+// leave the browser. A visitor's own MTR is read for real: after a work
+// email (personal addresses aren't accepted), the file goes to
+// /api/mtr-extract (server/mtrExtract.js), which sends it to Star's
+// extraction service and answers with the fields, shown the way a sample's
+// are, beside the visitor's own page.
 
 const OPEN_MS = 650;
 const READ_MS = 1900;
 const STRUCT_MS = 600; // scoring and structuring, after the read
 const REVIEW_BELOW = 80; // confidence (%) under which a value goes to review
-const MAX_BYTES = 10 * 1024 * 1024;
+const MAX_BYTES = 10 * 1024 * 1024; // what can be dropped; images are shrunk to fit MAX_FILE_BYTES
+const API_URL = '/api/mtr-extract';
+const EMAIL_KEY = 'star-mtr-work-email';
+const IMG_EDGE = 2400; // longest side an image is sent at
+const SLOW_S = 45; // a read usually takes 30 to 60 seconds
 const KINDS = { 'application/pdf': 'pdf', 'image/jpeg': 'image', 'image/png': 'image' };
 
 // Each sample's fields in the order they're shown: the value, the
@@ -117,7 +124,7 @@ const SAMPLES = [
 ];
 
 const fieldsOf = (sample) => sample.groups.flatMap((g) => g.fields);
-const toReview = (f) => f.conf < REVIEW_BELOW;
+const toReview = (f) => f.conf != null && f.conf < REVIEW_BELOW;
 
 // The record the fields make, as the JSON an ERP or document system would
 // take in.
@@ -129,8 +136,9 @@ function recordOf(sample) {
       if (!at[key]) at[key] = {};
       at = at[key];
     }
-    at[f.path[f.path.length - 1]] = f.num ?? f.value;
+    at[f.path[f.path.length - 1]] = f.list ?? f.num ?? f.value;
   }
+  if (sample.pages) record.pages = sample.pages;
   record.for_review = fieldsOf(sample).filter(toReview).map((f) => f.label);
   return JSON.stringify(record, null, 2);
 }
@@ -170,6 +178,45 @@ function sizeOf(bytes) {
 function kindOf(file) {
   return KINDS[file.type] || (/\.pdf$/i.test(file.name) ? 'pdf' : /\.(jpe?g|png)$/i.test(file.name) ? 'image' : null);
 }
+
+const readStored = () => {
+  try {
+    return localStorage.getItem(EMAIL_KEY) || '';
+  } catch {
+    return '';
+  }
+};
+
+// The file as base64 for the request. A large image is redrawn smaller (as
+// a JPEG) so it fits; a PDF goes as it is.
+async function encode(file, kind) {
+  let blob = file;
+  let name = file.name;
+  if (kind === 'image' && file.size > 1.2 * 1024 * 1024) {
+    try {
+      const bmp = await createImageBitmap(file);
+      const k = Math.min(1, IMG_EDGE / Math.max(bmp.width, bmp.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(bmp.width * k);
+      canvas.height = Math.round(bmp.height * k);
+      canvas.getContext('2d').drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      blob = await new Promise((done) => canvas.toBlob(done, 'image/jpeg', 0.86));
+      name = name.replace(/\.(png|jpe?g)$/i, '') + '.jpg';
+    } catch {
+      blob = file;
+    }
+  }
+  if (!blob || blob.size > MAX_FILE_BYTES) throw new UserError(kind === 'pdf' ? 'That PDF is over 3 MB.' : 'That image is too large to send.');
+  const base64 = await new Promise((done, fail) => {
+    const r = new FileReader();
+    r.onload = () => done(String(r.result).split(',')[1] || '');
+    r.onerror = () => fail(new UserError('That file couldn’t be opened.'));
+    r.readAsDataURL(blob);
+  });
+  return { base64, filename: name };
+}
+
+class UserError extends Error {}
 
 const KindIcon = ({ kind, size = 18 }) => (kind === 'image' ? <FileImage size={size} /> : <FileText size={size} />);
 
@@ -272,9 +319,16 @@ export default function ExtractionDemo({ cta }) {
   const paperRef = useRef(null);
   const copiedTimer = useRef(0);
   const flown = useRef(new Set());
-  // phase: idle, run (opening then reading a sample), done, own (a
-  // visitor's file, not read).
-  const [state, setState] = useState({ phase: 'idle', sample: SAMPLES[0], runId: 0, file: null });
+  // phase: idle, run (opening then reading a sample), done; and for a
+  // visitor's file: gate (asking for a work email), reading, failed. `real`
+  // is set while a visitor's result is shown; `result` keeps it.
+  const [state, setState] = useState({ phase: 'idle', sample: SAMPLES[0], runId: 0, file: null, real: false, result: null });
+  const [email, setEmail] = useState(readStored);
+  const [emailError, setEmailError] = useState(null);
+  const [failure, setFailure] = useState(null);
+  const [waited, setWaited] = useState(0);
+  const rawFile = useRef(null);
+  const request = useRef(null);
   const [elapsed, setElapsed] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState(null);
@@ -312,6 +366,17 @@ export default function ExtractionDemo({ cta }) {
     return () => cancelAnimationFrame(frame);
   }, [phase, runId]);
 
+  // Seconds since a visitor's file was sent.
+  useEffect(() => {
+    if (phase !== 'reading') return undefined;
+    setWaited(0);
+    const start = Date.now();
+    const id = setInterval(() => setWaited(Math.round((Date.now() - start) / 1000)), 1000);
+    return () => clearInterval(id);
+  }, [phase, runId]);
+
+  useEffect(() => () => request.current?.abort(), []);
+
   useLayoutEffect(() => {
     const paper = paperRef.current;
     if (!paper) return;
@@ -343,6 +408,7 @@ export default function ExtractionDemo({ cta }) {
     });
 
   const runSample = (next) => {
+    request.current?.abort();
     setError(null);
     setView('fields');
     setFocus(null);
@@ -350,7 +416,7 @@ export default function ExtractionDemo({ cta }) {
     flown.current = new Set();
     setLanded(new Set());
     const flying = !reduced && (rootRef.current?.offsetWidth ?? 0) >= 760;
-    setState((s) => ({ ...s, phase: reduced ? 'done' : 'run', sample: next, runId: s.runId + 1, flying }));
+    setState((s) => ({ ...s, phase: reduced ? 'done' : 'run', sample: next, runId: s.runId + 1, flying, real: false }));
     showViewer();
   };
 
@@ -361,19 +427,111 @@ export default function ExtractionDemo({ cta }) {
       setError('Use a PDF, JPG or PNG file.');
       return;
     }
-    if (picked.size > MAX_BYTES) {
-      setError('That file is over 10 MB.');
+    if (picked.size > MAX_BYTES || (kind === 'pdf' && picked.size > MAX_FILE_BYTES)) {
+      setError(kind === 'pdf' ? 'That PDF is over 3 MB.' : 'That file is over 10 MB.');
       return;
     }
+    request.current?.abort();
     setError(null);
     setFocus(null);
+    setFailure(null);
+    rawFile.current = picked;
+    const run = stateRef.current.runId + 1;
+    const known = checkWorkEmail(email).ok;
     setState((s) => ({
       ...s,
-      phase: 'own',
-      runId: s.runId + 1,
-      file: { name: picked.name, size: sizeOf(picked.size), kind, url: kind === 'image' ? URL.createObjectURL(picked) : null },
+      phase: known ? 'reading' : 'gate',
+      runId: run,
+      real: false,
+      result: null,
+      file: { name: picked.name, size: sizeOf(picked.size), kind, url: URL.createObjectURL(picked) },
     }));
+    if (known) readOwn(picked, kind, email, run);
     showViewer();
+  };
+
+  // Sends the visitor's file to be read and shows what comes back.
+  const readOwn = async (picked, kind, mail, run) => {
+    request.current?.abort();
+    const ctrl = new AbortController();
+    request.current = ctrl;
+    setFailure(null);
+    const fail = (message) => {
+      if (stateRef.current.runId !== run) return;
+      setFailure(message);
+      setState((s) => (s.runId === run ? { ...s, phase: 'failed' } : s));
+    };
+    try {
+      const { base64, filename } = await encode(picked, kind);
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: mail, filename, base64 }),
+        signal: ctrl.signal,
+      });
+      const out = await res.json().catch(() => null);
+      if (stateRef.current.runId !== run) return;
+      if (out?.field === 'email') {
+        setEmailError(out.error);
+        setState((s) => (s.runId === run ? { ...s, phase: 'gate' } : s));
+        return;
+      }
+      if (!res.ok || !out?.ok) throw new UserError(out?.error || 'We couldn’t read that file just now. Try again in a minute.');
+      const result = {
+        id: 'own',
+        name: picked.name,
+        kind,
+        size: sizeOf(picked.size),
+        pages: out.pages,
+        seconds: out.seconds,
+        groups: out.groups,
+      };
+      setView('fields');
+      setFocus(null);
+      setLanded(new Set());
+      setState((s) => (s.runId === run ? { ...s, phase: 'done', sample: result, real: true, result } : s));
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+      fail(err instanceof UserError ? err.message : 'We couldn’t reach the reader. Check your connection and try again.');
+    }
+  };
+
+  const submitEmail = (e) => {
+    e.preventDefault();
+    const who = checkWorkEmail(email);
+    if (!who.ok) {
+      setEmailError(who.error);
+      return;
+    }
+    setEmailError(null);
+    setEmail(who.email);
+    try {
+      localStorage.setItem(EMAIL_KEY, who.email);
+    } catch {
+      // No storage: they'll be asked again next time.
+    }
+    setState((s) => ({ ...s, phase: 'reading' }));
+    if (rawFile.current && file) readOwn(rawFile.current, file.kind, who.email, runId);
+  };
+
+  const retryOwn = () => {
+    if (!rawFile.current || !file) return;
+    setState((s) => ({ ...s, phase: 'reading' }));
+    readOwn(rawFile.current, file.kind, email, runId);
+  };
+
+  const openOwn = () => {
+    if (state.result) {
+      request.current?.abort();
+      setView('fields');
+      setFocus(null);
+      setState((s) => ({ ...s, phase: 'done', sample: s.result, real: true }));
+    } else if (phase === 'failed' || phase === 'gate' || phase === 'reading') {
+      showViewer();
+    } else if (rawFile.current) {
+      setState((s) => ({ ...s, phase: checkWorkEmail(email).ok ? 'reading' : 'gate' }));
+      if (checkWorkEmail(email).ok) readOwn(rawFile.current, file.kind, email, runId);
+    }
   };
 
   const opening = phase === 'run' && elapsed < OPEN_MS;
@@ -382,7 +540,19 @@ export default function ExtractionDemo({ cta }) {
   const readT = phase === 'done' || structuring ? 1 : reading ? (elapsed - OPEN_MS) / READ_MS : 0;
   // The pipeline step under way: none before a run, all four after.
   const step =
-    phase === 'done' ? PIPELINE.length : opening ? 0 : reading ? 1 : structuring ? (elapsed < OPEN_MS + READ_MS + STRUCT_MS / 2 ? 2 : 3) : -1;
+    phase === 'done'
+      ? PIPELINE.length
+      : phase === 'reading'
+        ? waited < 3
+          ? 0
+          : 1
+        : opening
+          ? 0
+          : reading
+            ? 1
+            : structuring
+              ? (elapsed < OPEN_MS + READ_MS + STRUCT_MS / 2 ? 2 : 3)
+              : -1;
   const readAt = (f) => OPEN_MS + (depth[f.k] ?? 1) * READ_MS;
   const isRead = (f) => (phase === 'run' || phase === 'done') && (depth[f.k] ?? 1) <= readT;
   const isFresh = (f) => phase === 'run' && isRead(f) && elapsed - readAt(f) < FRESH_MS;
@@ -392,9 +562,14 @@ export default function ExtractionDemo({ cta }) {
   const shown = fields.filter(isShown);
   const review = fields.filter(toReview);
   const reviewShown = shown.filter(toReview).length;
-  const avg = shown.length ? Math.round(shown.reduce((n, f) => n + f.conf, 0) / shown.length) : null;
+  const scored = shown.filter((f) => f.conf != null);
+  const avg = scored.length ? Math.round(scored.reduce((n, f) => n + f.conf, 0) / scored.length) : null;
   const done = phase === 'done';
-  const own = phase === 'own';
+  // own: the visitor's file is in hand but there are no fields to show yet.
+  const own = phase === 'gate' || phase === 'reading' || phase === 'failed';
+  const real = state.real && done;
+  const showFile = own || real;
+  const live = own || real;
   const idle = phase === 'idle';
   const other = SAMPLES.find((s) => s.id !== sample.id);
 
@@ -460,9 +635,14 @@ export default function ExtractionDemo({ cta }) {
     }
   };
 
-  const status = own
-    ? { tone: 'own', text: 'Not read · demo mode' }
-    : idle
+  const status =
+    phase === 'gate'
+      ? { tone: 'own', text: 'Waiting for your email' }
+      : phase === 'reading'
+        ? { tone: 'run', text: `Reading · ${waited}s` }
+        : phase === 'failed'
+          ? { tone: 'warn', text: 'Not read' }
+          : idle
       ? { tone: 'idle', text: 'Waiting' }
       : opening
         ? { tone: 'run', text: `Opening ${Math.round((elapsed / OPEN_MS) * 100)}%` }
@@ -501,7 +681,7 @@ export default function ExtractionDemo({ cta }) {
   };
 
   return (
-    <div ref={rootRef} className={`xd xd--${phase}${dragging ? ' is-dragging' : ''}`} {...onDrag}>
+    <div ref={rootRef} className={`xd xd--${phase}${dragging ? ' is-dragging' : ''}${showFile ? ' is-own' : ''}`} {...onDrag}>
       <div className="xd-window">
         <span className="xd-dots" aria-hidden="true">
           <i />
@@ -509,10 +689,10 @@ export default function ExtractionDemo({ cta }) {
           <i />
         </span>
         <p className="xd-window-title">MTR extraction</p>
-        <span className="xd-illus">Illustrative</span>
-        <span className="xd-mode">
+        {!live && <span className="xd-illus">Illustrative</span>}
+        <span className={`xd-mode${live ? ' is-live' : ''}`}>
           <span className="xd-mode-dot" aria-hidden="true" />
-          Demo mode
+          {live ? 'Live extraction' : 'Demo mode'}
         </span>
       </div>
 
@@ -563,13 +743,30 @@ export default function ExtractionDemo({ cta }) {
                 <p className="xd-rail-label">Your file</p>
                 <ul className="xd-docs">
                   <li>
-                    <button type="button" className={`xd-doc${own ? ' is-on' : ''}`} onClick={() => setState((s) => ({ ...s, phase: 'own' }))}>
+                    <button type="button" className={`xd-doc${showFile ? ' is-on' : ''}`} onClick={openOwn}>
                       <Thumb kind={file.kind} />
                       <span className="xd-doc-text">
                         <span className="xd-doc-name">{file.name}</span>
-                        <span className="xd-doc-meta">{file.size} · stays on this device</span>
+                        <span className="xd-doc-meta">
+                          {file.size} ·{' '}
+                          {phase === 'reading' ? 'reading…' : state.result ? 'read by Star' : phase === 'failed' ? 'not read' : 'ready to read'}
+                        </span>
                       </span>
-                      <Lock size={13} className="xd-doc-lock" aria-hidden="true" />
+                      <span className="xd-doc-state">
+                        {phase === 'reading' ? (
+                          <span className="xd-spin" aria-label="Reading" />
+                        ) : state.result ? (
+                          fieldsOf(state.result).filter(toReview).length ? (
+                            <span className="xd-doc-flag" aria-label="For review">
+                              {fieldsOf(state.result).filter(toReview).length}
+                            </span>
+                          ) : (
+                            <Check size={14} strokeWidth={2.8} className="xd-doc-ok" aria-label="Read" />
+                          )
+                        ) : (
+                          <ArrowRight size={14} className="xd-doc-go" aria-hidden="true" />
+                        )}
+                      </span>
                     </button>
                   </li>
                 </ul>
@@ -580,7 +777,7 @@ export default function ExtractionDemo({ cta }) {
               <p className="xd-rail-label">Samples</p>
               <ul className="xd-docs">
                 {SAMPLES.map((s) => {
-                  const on = !own && !idle && sample.id === s.id;
+                  const on = !showFile && !idle && sample.id === s.id;
                   return (
                     <li key={s.id}>
                       <button type="button" className={`xd-doc${on ? ' is-on' : ''}`} onClick={() => runSample(s)} aria-pressed={on}>
@@ -603,7 +800,13 @@ export default function ExtractionDemo({ cta }) {
                 {PIPELINE.map((label, i) => {
                   const st = i < step ? 'done' : i === step ? 'on' : 'off';
                   const detail =
-                    i === 1 && step >= 1
+                    phase === 'reading'
+                      ? i === 0
+                        ? file.size
+                        : i === 1 && step === 1
+                          ? `${waited}s · usually 30–60s`
+                          : null
+                      : i === 1 && step >= 1
                       ? `${read.length} of ${fields.length} values`
                       : i === 2 && step >= 2
                         ? `Avg. ${avg}% · ${review.length} for review`
@@ -629,24 +832,24 @@ export default function ExtractionDemo({ cta }) {
           </div>
           <p className="xd-privacy">
             <Lock size={12} aria-hidden="true" />
-            Nothing leaves your browser in demo mode.
+            Samples stay in your browser. Your own MTR is sent securely to Star to be read.
           </p>
         </aside>
 
         {/* The page being read. */}
-        <figure ref={viewerRef} className="xd-viewer" aria-label={own ? 'Your file' : 'The certificate'}>
+        <figure ref={viewerRef} className="xd-viewer" aria-label={showFile ? 'Your file' : 'The certificate'}>
           <div className="xd-col-head">
             <p className="xd-viewer-title">
               <span className="xd-viewer-ic" aria-hidden="true">
-                <KindIcon kind={own ? file.kind : sample.kind} size={14} />
+                <KindIcon kind={showFile ? file.kind : sample.kind} size={14} />
               </span>
-              <span className="xd-viewer-name">{own ? file.name : idle ? 'No document open' : sample.name}</span>
+              <span className="xd-viewer-name">{showFile ? file.name : idle ? 'No document open' : sample.name}</span>
             </p>
             <span className={`xd-status xd-status--${status.tone}`} aria-live="polite">
               {status.tone === 'run' && <span className="xd-status-pulse" aria-hidden="true" />}
               {status.tone === 'ok' && <Check size={12} strokeWidth={3} aria-hidden="true" />}
               {status.tone === 'warn' && <TriangleAlert size={12} aria-hidden="true" />}
-              {status.tone === 'own' && <Lock size={11} aria-hidden="true" />}
+              {status.tone === 'own' && <Mail size={11} aria-hidden="true" />}
               {status.text}
             </span>
             {phase === 'run' && (
@@ -654,19 +857,25 @@ export default function ExtractionDemo({ cta }) {
             )}
           </div>
           <div className="xd-canvas">
-            {own ? (
-              <div className="xd-own-doc">
-                {file.url ? (
-                  <img src={file.url} alt="" />
-                ) : (
-                  <span className="xd-own-pdf" aria-hidden="true">
-                    <FileText size={34} strokeWidth={1.5} />
-                    PDF
-                  </span>
-                )}
-                <span className="xd-own-tag">
-                  <Lock size={12} aria-hidden="true" />
-                  Kept on this device
+            {showFile ? (
+              <div className={`xd-own-doc xd-own-doc--${file.kind}${phase === 'reading' ? ' is-reading' : ''}`}>
+                <div className="xd-own-page">
+                  {file.kind === 'image' ? (
+                    <img src={file.url} alt="" />
+                  ) : (
+                    <iframe src={`${file.url}#toolbar=0&navpanes=0&view=FitH`} title={file.name} tabIndex={-1} />
+                  )}
+                  {phase === 'reading' && <span className="xd-own-scan" aria-hidden="true" />}
+                </div>
+                <span className={`xd-own-tag is-${phase === 'reading' ? 'run' : real ? 'ok' : 'idle'}`}>
+                  {phase === 'reading' ? (
+                    <span className="xd-status-pulse" aria-hidden="true" />
+                  ) : real ? (
+                    <Check size={12} strokeWidth={3} aria-hidden="true" />
+                  ) : (
+                    <Lock size={12} aria-hidden="true" />
+                  )}
+                  {phase === 'reading' ? 'Star is reading your MTR' : real ? `Read by Star${sample.seconds ? ` in ${sample.seconds}s` : ''}` : 'Not sent yet'}
                 </span>
               </div>
             ) : (
@@ -712,7 +921,7 @@ export default function ExtractionDemo({ cta }) {
                     {shown.length}
                     <small>/{fields.length}</small>
                   </span>
-                  <span className="xd-kpi-bar" style={{ '--p': shown.length / fields.length }} aria-hidden="true" />
+                  <span className="xd-kpi-bar" style={{ '--p': fields.length ? shown.length / fields.length : 0 }} aria-hidden="true" />
                 </div>
                 <div className="xd-kpi">
                   <span className="xd-kpi-label">Avg. confidence</span>
@@ -728,7 +937,7 @@ export default function ExtractionDemo({ cta }) {
               </div>
 
               {sample.groups.map((g, gi) => {
-                const Icon = GROUP_ICONS[gi];
+                const Icon = GROUP_ICONS[gi] || FileText;
                 return (
                   <div key={g.title} className="xd-group">
                     <p className="xd-group-title">
@@ -763,6 +972,10 @@ export default function ExtractionDemo({ cta }) {
                                     <TriangleAlert size={11} aria-hidden="true" />
                                     Review
                                   </span>
+                                ) : f.conf == null ? (
+                                  <span className="xd-conf-na" title="Read from the table; no separate score">
+                                    Read
+                                  </span>
                                 ) : (
                                   <span className="xd-meter" style={{ '--c': f.conf / 100 }}>
                                     <span className="xd-meter-track" aria-hidden="true">
@@ -781,20 +994,84 @@ export default function ExtractionDemo({ cta }) {
               })}
             </div>
 
-            {own && (
-              <div className="xd-own">
-                <span className="xd-own-ic" aria-hidden="true">
-                  <ShieldCheck size={22} />
+            {phase === 'gate' && (
+              <form className="xd-own xd-gate" onSubmit={submitEmail} noValidate>
+                <span className="xd-own-ic xd-own-ic--v" aria-hidden="true">
+                  <Mail size={22} />
                 </span>
-                <p className="xd-own-title">Your file stays on your device</p>
+                <p className="xd-own-title">Read your MTR, live</p>
                 <p className="xd-own-text">
-                  Demo mode reads the sample certificates only, so <b>{file.name}</b> wasn’t read. To see Star read your own MTRs, bring a few to a
-                  proof review.
+                  Enter your work email and Star will read <b>{file.name}</b>: heat number, specs, chemistry and mechanicals. It takes about a minute.
                 </p>
-                <a className="mt-btn mt-btn--primary xd-btn-sm" href={cta.href}>
-                  {cta.label}
+                <label className="xd-gate-field">
+                  <span>Work email</span>
+                  <input
+                    type="email"
+                    name="email"
+                    autoComplete="email"
+                    inputMode="email"
+                    placeholder="you@company.com"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (emailError) setEmailError(null);
+                    }}
+                    aria-invalid={emailError ? 'true' : undefined}
+                    aria-describedby={emailError ? 'xd-gate-err' : undefined}
+                    required
+                  />
+                </label>
+                {emailError && (
+                  <p id="xd-gate-err" className="xd-gate-error" role="alert">
+                    <TriangleAlert size={13} aria-hidden="true" />
+                    {emailError}
+                  </p>
+                )}
+                <button type="submit" className="mt-btn mt-btn--primary xd-btn-sm xd-gate-btn">
+                  Read my MTR
                   <ArrowRight size={16} aria-hidden="true" />
-                </a>
+                </button>
+                <p className="xd-gate-note">
+                  Business email only. See our <a href="/privacy-policy">privacy policy</a>.
+                </p>
+              </form>
+            )}
+
+            {phase === 'reading' && (
+              <div className="xd-own" aria-live="polite">
+                <span className="xd-own-ic xd-own-ic--v" aria-hidden="true">
+                  <span className="xd-spin" />
+                </span>
+                <p className="xd-own-title">Reading your MTR</p>
+                <p className="xd-own-text">
+                  Star is finding each value on <b>{file.name}</b> and scoring how sure it is. This usually takes 30 to 60 seconds.
+                </p>
+                <span className="xd-read-bar" aria-hidden="true">
+                  <span style={{ '--p': Math.min(0.94, waited / (SLOW_S * 1.15)) }} />
+                </span>
+                <p className="xd-read-time">
+                  {waited}s{waited > SLOW_S ? ' · nearly there' : ''}
+                </p>
+              </div>
+            )}
+
+            {phase === 'failed' && (
+              <div className="xd-own" role="alert">
+                <span className="xd-own-ic xd-own-ic--warn" aria-hidden="true">
+                  <TriangleAlert size={22} />
+                </span>
+                <p className="xd-own-title">That one didn’t go through</p>
+                <p className="xd-own-text">{failure}</p>
+                <div className="xd-own-actions">
+                  <button type="button" className="mt-btn mt-btn--primary xd-btn-sm" onClick={retryOwn}>
+                    <RotateCcw size={15} aria-hidden="true" />
+                    Try again
+                  </button>
+                  <a className="xd-next" href={cta.href}>
+                    Book a proof review
+                    <ArrowRight size={14} aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             )}
 
@@ -834,9 +1111,11 @@ export default function ExtractionDemo({ cta }) {
               )}
               {phase === 'run' && 'Each value lands here as it’s found.'}
               {idle && 'Fields fill in as the page is read.'}
-              {own && 'Demo mode reads the sample certificates only.'}
+              {phase === 'gate' && 'Your file is sent only after you confirm.'}
+              {phase === 'reading' && 'Values land here once the page is read.'}
+              {phase === 'failed' && 'Or run one of the samples.'}
             </p>
-            {phase !== 'run' && (
+            {phase !== 'run' && phase !== 'reading' && phase !== 'gate' && (
               <button type="button" className="xd-next" onClick={() => runSample(done ? other : SAMPLES[0])}>
                 {done ? `Try the ${other.id === 'scan' ? 'scanned' : 'plate'} MTR` : 'Run a sample'}
                 <ArrowRight size={14} aria-hidden="true" />
