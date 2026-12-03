@@ -208,15 +208,17 @@
   color: #0a101d;
 }
 
-:where(.rh-article-html) a {
-  color: var(--rh-primary);
+/* Links written in the article text (no class of their own). Not wrapped in
+   :where(), so the site's own link reset doesn't turn them back to body grey. */
+.rh-article-html a:not([class]) {
+  color: var(--rh-primary, #493ee5);
   font-weight: 600;
   text-decoration: underline;
   text-decoration-color: #493ee559;
   text-underline-offset: 3px;
 }
 
-:where(.rh-article-html) a:hover {
+.rh-article-html a:not([class]):hover {
   text-decoration-color: currentColor;
 }
 

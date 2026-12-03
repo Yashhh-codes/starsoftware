@@ -850,6 +850,15 @@ function enhanceArticle(t, e = null, {
       c = Oe(a.doc, r.slice(0, j), i ? null : e.caption);
     !i || s.length > 1 || a.title ? a.doc.body.append(c) : (r[0].block.closest("body > *") || a.doc.body.lastElementChild).after(c);
   }
+  // Links in the article text open in a new tab, so the reader keeps their
+  // place; links to a heading on the same page stay in the tab.
+  for (const {
+    doc: u
+  } of s) for (const a of u.body.querySelectorAll("a[href]")) {
+    if (a.getAttribute("href").startsWith("#")) continue;
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener noreferrer");
+  }
   return s.map(({
     id: a,
     title: c,
