@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Disallow: /preview/
+Disallow: /old/
+Disallow: /app-shell.html
+Disallow: /ap-automation/redesign
+Disallow: /ar-automation/redesign
+Disallow: /procurement-automation/redesign
+Disallow: /supplier-onboarding-automation/redesign
+Disallow: /rfq-to-quote/redesign
+Disallow: /mtr-campaign
+Disallow: /book-a-demo/thank-you
+Disallow: /*-old/
+Disallow: /*-v2/
+
+Sitemap: https://starsoftware.co/sitemap.xml
