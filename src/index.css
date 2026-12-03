@@ -1059,40 +1059,77 @@ button {
   gap: 1.5rem;
 }
 
+/* The navbar's two actions, a matched pair: "Talk to us" a quiet neutral
+   button, "Get a Demo" solid indigo, both softly rounded and the same height. */
+.navbar-actions {
+  gap: .625rem;
+}
+
 .action-talk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 1rem;
+  border: 1px solid #dfe2ea;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #0a101d;
   font-size: .9375rem;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  transition: color .15s ease;
+  font-weight: 600;
+  letter-spacing: -.005em;
+  box-shadow: 0 1px 2px #1018280d;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease;
 }
 
 .action-talk:hover {
-  color: var(--color-text-primary);
+  background-color: #f7f8fb;
+  border-color: #c9cdd8;
+  color: #0a101d;
+}
+
+.action-talk:focus-visible {
+  outline: 2px solid #493ee5;
+  outline-offset: 3px;
 }
 
 .action-cta-demo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-brand-blue);
+  height: 40px;
+  padding: 0 1.125rem;
+  border: 1px solid #493ee5;
+  border-radius: 10px;
+  background-color: #493ee5;
   color: #fff;
   font-size: .9375rem;
   font-weight: 600;
-  padding: .5625rem 1.1875rem;
-  border-radius: 6px;
-  letter-spacing: -.01em;
-  transition: background-color .15s ease,transform .1s ease,box-shadow .15s ease;
-  box-shadow: 0 1px 3px #0055ff29;
+  letter-spacing: -.005em;
+  transition: background-color .2s ease, border-color .2s ease;
 }
 
 .action-cta-demo:hover {
-  background-color: var(--color-brand-blue-hover);
-  box-shadow: 0 2px 8px var(--color-brand-blue-glow);
+  background-color: #3a30c9;
+  border-color: #3a30c9;
+  color: #fff;
 }
 
 .action-cta-demo:active {
-  background-color: var(--color-brand-blue-active);
-  transform: translateY(1px);
+  background-color: #3328c2;
+  border-color: #3328c2;
+}
+
+.action-cta-demo:focus-visible {
+  outline: 2px solid #493ee5;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action-talk,
+  .action-cta-demo {
+    transition: none;
+  }
 }
 
 .mobile-menu-btn {
@@ -1164,12 +1201,13 @@ html.nav-menu-open body {
   align-items: center;
   justify-content: center;
   width: 100%;
-  background-color: var(--color-brand-blue);
+  min-height: 48px;
+  background-color: #493ee5;
   color: #fff;
   font-size: 1rem;
   font-weight: 600;
   padding: .75rem 1.25rem;
-  border-radius: 6px;
+  border-radius: 10px;
   text-align: center;
 }
 

@@ -854,15 +854,19 @@ function enhanceArticle(t, e = null, {
   // the article's call to action: shown as a button, opened in the same tab.
   // Other links in the article text open in a new tab, so the reader keeps
   // their place; links to a heading on the same page stay in the tab.
-  const CTA = /^(?:https?:\/\/(?:www\.)?starsoftware\.co)?(\/(?:contact|book-a-demo)\/?|\/#(?:demo|contact))$/i;
+  // Applies to every article and story as it loads from WordPress, so new
+  // posts get it automatically: the link may point at the site
+  // (starsoftware.co, www.) or the CMS (cms.starsoftware.co), with or
+  // without a trailing slash, query or #fragment.
+  const CTA = /^(?:https?:\/\/(?:www\.|cms\.)?starsoftware\.co)?(?:(\/)(?:contact(?:-us)?|book-a-demo|demo)\/?(?:[?#].*)?|\/?#(?:demo|contact))$/i;
+  const ctaPath = (href) => (/#demo$/i.test(href) ? "/#demo" : /#contact$/i.test(href) && !/\/contact/i.test(href) ? "/#contact" : /book-a-demo|\/demo\b/i.test(href) ? "/book-a-demo/" : "/contact/");
   for (const {
     doc: u
   } of s) for (const a of u.body.querySelectorAll("a[href]")) {
     const href = a.getAttribute("href").trim();
     if (href.startsWith("#")) continue;
-    const cta = href.match(CTA);
-    if (cta) {
-      a.setAttribute("href", cta[1]);
+    if (CTA.test(href) && !(href.startsWith("#") && !/^#(demo|contact)$/i.test(href))) {
+      a.setAttribute("href", ctaPath(href));
       a.removeAttribute("target");
       a.className = "rh-article-cta";
       const row = a.parentElement;

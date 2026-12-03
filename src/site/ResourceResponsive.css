@@ -1750,6 +1750,11 @@
   color: #fff;
 }
 
+.resource-hub-page .action-talk,
+.resource-hub-page .action-talk:hover {
+  color: #0a101d;
+}
+
 .rh-btn-secondary {
   display: inline-flex;
   align-items: center;
