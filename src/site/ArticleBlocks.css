@@ -222,6 +222,48 @@
   text-decoration-color: currentColor;
 }
 
+/* The article's call to action (a link to the contact or demo page). */
+.rh-article-html .rh-article-cta-row > strong {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.rh-article-html a.rh-article-cta {
+  display: flex;
+  width: fit-content;
+  margin: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--rh-primary, #493ee5);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
+  box-shadow: 0 8px 20px -10px #493ee5b3;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.rh-article-html a.rh-article-cta::after {
+  content: "→";
+  transition: transform .2s ease;
+}
+
+.rh-article-html a.rh-article-cta:hover {
+  background: #3a30c9;
+}
+
+.rh-article-html a.rh-article-cta:hover::after {
+  transform: translateX(3px);
+}
+
+.rh-article-html a.rh-article-cta:focus-visible {
+  outline: 2px solid var(--rh-primary, #493ee5);
+  outline-offset: 3px;
+}
+
 :where(.rh-article-html) img {
   display: block;
   max-width: 100%;

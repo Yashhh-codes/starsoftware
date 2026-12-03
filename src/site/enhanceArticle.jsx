@@ -850,12 +850,30 @@ function enhanceArticle(t, e = null, {
       c = Oe(a.doc, r.slice(0, j), i ? null : e.caption);
     !i || s.length > 1 || a.title ? a.doc.body.append(c) : (r[0].block.closest("body > *") || a.doc.body.lastElementChild).after(c);
   }
-  // Links in the article text open in a new tab, so the reader keeps their
-  // place; links to a heading on the same page stay in the tab.
+  // Links to our contact or demo page ("Want to see it in action? ...") are
+  // the article's call to action: shown as a button, opened in the same tab.
+  // Other links in the article text open in a new tab, so the reader keeps
+  // their place; links to a heading on the same page stay in the tab.
+  const CTA = /^(?:https?:\/\/(?:www\.)?starsoftware\.co)?(\/(?:contact|book-a-demo)\/?|\/#(?:demo|contact))$/i;
   for (const {
     doc: u
   } of s) for (const a of u.body.querySelectorAll("a[href]")) {
-    if (a.getAttribute("href").startsWith("#")) continue;
+    const href = a.getAttribute("href").trim();
+    if (href.startsWith("#")) continue;
+    const cta = href.match(CTA);
+    if (cta) {
+      a.setAttribute("href", cta[1]);
+      a.removeAttribute("target");
+      a.className = "rh-article-cta";
+      const row = a.parentElement;
+      if (row && row.tagName === "P") {
+        row.classList.add("rh-article-cta-row");
+        // A lone full stop after the button reads oddly.
+        const next = a.nextSibling;
+        if (next && next.nodeType === 3 && /^\s*\.\s*$/.test(next.textContent)) next.remove();
+      }
+      continue;
+    }
     a.setAttribute("target", "_blank");
     a.setAttribute("rel", "noopener noreferrer");
   }
