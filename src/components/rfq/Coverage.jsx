@@ -80,7 +80,7 @@ export default function Coverage({ coverage }) {
 
         <div className={`rq-cl-panel is-${groupId}`} id={`${base}-panel`} role="tabpanel" aria-labelledby={`${base}-tab-${groupId}`}>
           <ol className="rq-cl-list" onKeyDown={onListKey}>
-            {group.items.map(([itemTitle, itemText], i) => (
+            {group.items.map(([itemTitle, itemText, itemLink], i) => (
               <li key={itemTitle} className={i === active ? 'is-on' : ''}>
                 <button id={`${base}-item-${i}`} type="button" aria-expanded={i === active} onClick={() => onItem(i)}>
                   <span className="rq-cl-n">{pad(i + 1)}</span>
@@ -89,7 +89,10 @@ export default function Coverage({ coverage }) {
                 </button>
                 {/* Shown only on a phone, where the list is an accordion. */}
                 <div className="rq-cl-inline">
-                  <p>{itemText}</p>
+                  <p>
+                    {itemText}
+                    {itemLink && <a className="rq-cl-link" href={itemLink[1]} tabIndex={i === active ? 0 : -1}>{itemLink[0]}<Icon name="right" /></a>}
+                  </p>
                 </div>
               </li>
             ))}
@@ -102,13 +105,16 @@ export default function Coverage({ coverage }) {
               {pad(shown + 1)}
             </span>
             <div className="rq-cl-copies" aria-live="polite">
-              {group.items.map(([itemTitle, itemText], i) => (
+              {group.items.map(([itemTitle, itemText, itemLink], i) => (
                 <div key={itemTitle} className={`rq-cl-copy${i === shown ? ' is-on' : ''}`} aria-hidden={i !== shown}>
                   <span className="rq-cl-of">
                     {pad(i + 1)} / {pad(total)} · {group.unit}
                   </span>
                   <h3>{itemTitle}</h3>
                   <p>{itemText}</p>
+                  {itemLink && (
+                    <a className="rq-cl-link" href={itemLink[1]} tabIndex={i === shown ? 0 : -1}>{itemLink[0]}<Icon name="right" /></a>
+                  )}
                 </div>
               ))}
             </div>

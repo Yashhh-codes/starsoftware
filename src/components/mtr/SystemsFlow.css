@@ -1,0 +1,50 @@
+/* The MTR page's integrations: a validated record flowing into the systems. */
+.cert-page .sf { display: grid; grid-template-columns: minmax(0, 0.9fr) 96px minmax(0, 1.1fr); align-items: center; margin-top: 44px; }
+
+.cert-page .sf-record { padding: 20px; background: #ffffff; border: 1px solid var(--rh-card-border); border-radius: var(--rh-radius-xl); box-shadow: var(--rh-shadow-md); }
+.cert-page .sf-record-h { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 6px; border-bottom: 1px solid var(--rh-line); font-size: 15px; font-weight: 700; color: var(--rh-on-surface); }
+.cert-page .sf-record ul { list-style: none; }
+.cert-page .sf-record li { display: grid; grid-template-columns: 120px 1fr 24px; align-items: center; gap: 10px; padding: 11px 0; border-bottom: 1px dashed var(--rh-line); }
+.cert-page .sf-record li:last-child { border-bottom: 0; }
+.cert-page .sf-record small { font-size: 13px; color: var(--rh-secondary); }
+.cert-page .sf-record b { font-family: var(--rh-font-mono); font-size: 13.5px; font-weight: 600; color: var(--rh-on-surface); }
+.cert-page .sf-sync { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: transparent; background: #eef1f7; transition: background 0.3s, color 0.3s, transform 0.4s cubic-bezier(0.2, 1.5, 0.35, 1); }
+.cert-page .sf-sync svg { width: 12px; height: 12px; }
+.cert-page .sf-record li.is-in .sf-sync { color: #ffffff; background: var(--hp-ok); transform: scale(1.08); }
+
+.cert-page .sf-pipe { position: relative; display: grid; gap: 14px; padding: 0 12px; }
+.cert-page .sf-pipe i { position: relative; height: 2px; border-radius: 2px; background: rgba(73, 62, 229, 0.15); overflow: hidden; }
+.cert-page .sf-pipe i::after { content: ""; position: absolute; left: -35%; top: 0; width: 35%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, transparent, var(--rh-primary)); }
+.cert-page .sf-pipe.is-on i::after { animation: sf-flow 1.3s linear infinite; }
+.cert-page .sf-pipe.is-on i:nth-child(2)::after { animation-delay: 0.35s; }
+.cert-page .sf-pipe.is-on i:nth-child(3)::after { animation-delay: 0.7s; }
+@keyframes sf-flow { to { left: 100%; } }
+
+.cert-page .sf-systems { padding: 22px; border-radius: var(--rh-radius-xl); background: #f6f8fd; border: 1px solid var(--rh-card-border); }
+.cert-page .sf-logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.cert-page .sf-logo { display: grid; place-items: center; height: 64px; padding: 0 14px; border-radius: 14px; background: #ffffff; box-shadow: var(--rh-shadow-sm); }
+.cert-page .sf-logo img { max-width: 100%; max-height: 28px; object-fit: contain; }
+.cert-page .sf-more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; }
+.cert-page .sf-more span { margin-right: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--rh-secondary); }
+.cert-page .sf-more em { padding: 5px 11px; border-radius: var(--rh-radius-full); font-style: normal; font-size: 13px; font-weight: 600; color: var(--rh-on-surface); background: #ffffff; border: 1px solid var(--rh-card-border); }
+
+.cert-page .sf-proof { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 8px 28px; margin-top: 28px; padding: 22px 26px; border-radius: var(--rh-radius-xl); background: var(--rh-on-surface); color: #c3cfdf; }
+.cert-page .sf-proof-k { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #9fb0c8; }
+.cert-page .sf-proof-big { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; }
+.cert-page .sf-proof-big s { color: #7d8ea8; text-decoration-thickness: 2px; }
+.cert-page .sf-proof-big svg { width: 20px; height: 20px; color: #7ee0b8; }
+.cert-page .sf-proof-big b { color: #7ee0b8; }
+.cert-page .sf-proof-sub { font-size: 14.5px; }
+.cert-page .sf-proof .link { color: #ffffff; }
+
+@media (max-width: 1000px) {
+  .cert-page .sf { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .cert-page .sf-pipe { transform: rotate(90deg); width: 60px; height: 40px; margin: 0 auto; }
+  .cert-page .sf-proof { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .cert-page .sf-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cert-page .sf-record li { grid-template-columns: 1fr auto; }
+  .cert-page .sf-record li small { grid-column: 1 / -1; }
+  .cert-page .sf-proof-big { font-size: 24px; }
+}

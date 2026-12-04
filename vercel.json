@@ -3,34 +3,368 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "trailingSlash": true,
   "functions": {
     "api/mtr-extract.js": {
       "maxDuration": 120
     }
   },
+  "redirects": [
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/([a-z_]+)-sitemap(\\d*)\\.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/wp-content/:path*",
+      "destination": "https://cms.starsoftware.co/wp-content/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/wp-admin/",
+      "destination": "https://cms.starsoftware.co/wp-admin/",
+      "permanent": false
+    },
+    {
+      "source": "/wp-admin/:path*/",
+      "destination": "https://cms.starsoftware.co/wp-admin/:path*/",
+      "permanent": false
+    },
+    {
+      "source": "/wp-admin/:path*",
+      "destination": "https://cms.starsoftware.co/wp-admin/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/wp-login.php",
+      "destination": "https://cms.starsoftware.co/wp-login.php",
+      "permanent": false
+    },
+    {
+      "source": "/kyc-verification-automation/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/transcript-processing/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/insurance-automation/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/commercial-lending-automation/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/mtr-automation/",
+      "destination": "/mtr-automation-material-test-certificate-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/mtr-coa-processing/",
+      "destination": "/mtr-automation-material-test-certificate-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/ap-automation2/",
+      "destination": "/ap-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/ap-automation/intelligent-document-processing/",
+      "destination": "/ap-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/invoice-processing/",
+      "destination": "/ap-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/invoice-processing-india/",
+      "destination": "/ap-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/invoice-automation/",
+      "destination": "/ap-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/ap-automation-metal-invoice/",
+      "destination": "/ap-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/metal-invoice/",
+      "destination": "/ap-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/coa-processing-pharma-chemical/",
+      "destination": "/coa-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/coa-processing-food-beverages/",
+      "destination": "/coa-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/quality-assurance-automation/",
+      "destination": "/quality-compliance-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/how-we-work/",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/careers/",
+      "destination": "/career/",
+      "permanent": true
+    },
+    {
+      "source": "/supplier-onboarding/",
+      "destination": "/supplier-onboarding-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/free-pilot-project/",
+      "destination": "/book-a-demo/",
+      "permanent": true
+    },
+    {
+      "source": "/faqs-frequently-asked-questions/",
+      "destination": "/resources/#faqs",
+      "permanent": true
+    },
+    {
+      "source": "/faq-type/invoice-automation-faq/",
+      "destination": "/resources/?faq=invoice#faqs",
+      "permanent": true
+    },
+    {
+      "source": "/faq-type/mtr-automation-faq/",
+      "destination": "/resources/?faq=mtr#faqs",
+      "permanent": true
+    },
+    {
+      "source": "/faq-type/:path*/",
+      "destination": "/resources/#faqs",
+      "permanent": true
+    },
+    {
+      "source": "/automation-blogs-articles-news/",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/linkedin-carousel/",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/qa-engineering-resource-center/",
+      "destination": "/resources/?category=qa",
+      "permanent": true
+    },
+    {
+      "source": "/mtr-automaton-insights/",
+      "destination": "/resources/?category=mtr",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/",
+      "destination": "/resources/#stories",
+      "permanent": true
+    },
+    {
+      "source": "/success-story/",
+      "destination": "/resources/#stories",
+      "permanent": true
+    },
+    {
+      "source": "/our-story/",
+      "destination": "/resources/#stories",
+      "permanent": true
+    },
+    {
+      "source": "/our-casestudies/",
+      "destination": "/resources/#stories",
+      "permanent": true
+    },
+    {
+      "source": "/success-story/:slug/",
+      "destination": "/our-story/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/category/ap-automation/",
+      "destination": "/resources/?category=ap",
+      "permanent": true
+    },
+    {
+      "source": "/category/ar-automation/",
+      "destination": "/resources/?category=ar",
+      "permanent": true
+    },
+    {
+      "source": "/category/coa/",
+      "destination": "/resources/?category=coa",
+      "permanent": true
+    },
+    {
+      "source": "/category/mtr/",
+      "destination": "/resources/?category=mtr",
+      "permanent": true
+    },
+    {
+      "source": "/category/others/qa-automation/",
+      "destination": "/resources/?category=qa",
+      "permanent": true
+    },
+    {
+      "source": "/category/transcript-automation/",
+      "destination": "/resources/?category=transcript",
+      "permanent": true
+    },
+    {
+      "source": "/category/others/",
+      "destination": "/resources/?category=others",
+      "permanent": true
+    },
+    {
+      "source": "/category/:path*/",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/author/:path*/",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/testimonials/:path*/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/:path*/",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/stories/upm-case-study/",
+      "destination": "/our-casestudies/upm-case-study/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/stories/basic-metals-case-study/",
+      "destination": "/our-casestudies/basic-metals-case-study/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/stories/:slug/",
+      "destination": "/our-story/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/:slug((?!qa$)[^/.]+)/",
+      "destination": "/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/preview/mtr-automation/",
+      "destination": "/mtr-automation-material-test-certificate-automation/",
+      "permanent": false
+    },
+    {
+      "source": "/preview/ap-automation/",
+      "destination": "/ap-automation/redesign/",
+      "permanent": false
+    },
+    {
+      "source": "/preview/procurement-automation/",
+      "destination": "/procurement-automation/redesign/",
+      "permanent": false
+    },
+    {
+      "source": "/preview/ar-automation/",
+      "destination": "/ar-automation/redesign/",
+      "permanent": false
+    },
+    {
+      "source": "/preview/supplier-onboarding-automation/",
+      "destination": "/supplier-onboarding-automation/redesign/",
+      "permanent": false
+    },
+    {
+      "source": "/preview/rfq-to-quote/",
+      "destination": "/rfq-to-quote/redesign/",
+      "permanent": false
+    },
+    {
+      "source": "/preview/industries/:slug/",
+      "destination": "/industries/:slug/",
+      "permanent": false
+    },
+    {
+      "source": "/preview/:slug/",
+      "destination": "/:slug/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
-      "source": "/landing-page/campaign/coa",
-      "destination": "/landing-page/campaign/coa/index.html"
+      "source": "/landing-page/:path*/",
+      "destination": "https://cms.starsoftware.co/landing-page/:path*/"
     },
     {
-      "source": "/landing-page/campaign/coa/(.*)",
-      "destination": "/landing-page/campaign/coa/index.html"
+      "source": "/landing-page/:path*",
+      "destination": "https://cms.starsoftware.co/landing-page/:path*"
     },
     {
-      "source": "/landing-page/campaign/mtr2",
-      "destination": "/landing-page/campaign/mtr2/index.html"
+      "source": "/:slug([^/.]+)/",
+      "destination": "/api/page?slug=:slug"
     },
     {
-      "source": "/landing-page/campaign/mtr2/(.*)",
-      "destination": "/landing-page/campaign/mtr2/index.html"
-    },
-    {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
+      "source": "/(.*)",
+      "destination": "/app-shell.html"
     }
   ],
   "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?<sub>.*)\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
     {
       "source": "/mtr-campaign",
       "headers": [
@@ -46,24 +380,6 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/landing-page/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/landing-page/campaign/(coa|mtr2)/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
         }
       ]
     },
@@ -90,6 +406,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(home|mtr|mtr-campaign|ap|ar|cashapp|onboarding|procurement|rfq|team|resources|og|fonts)/(.*)\\.(webp|png|jpe?g|svg|gif|ico|mp4|webm|pdf|woff2)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
         }
       ]
     },

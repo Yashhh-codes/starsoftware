@@ -3,6 +3,7 @@ import { AlertTriangle, ArrowRight, Braces, Check, FileText, ListChecks, Lock, P
 import { useInView, usePrefersReducedMotion } from '../../hooks/useMotion';
 import SecHead from '../mtrx/SecHead';
 import { C_TRY } from '../../data/coaX';
+import { OWN_FILE_EVENT } from './Contact';
 
 const OPEN_MS = 650;
 const STEP_MS = 230;
@@ -166,6 +167,9 @@ export default function Try() {
     setDrag(false);
     if (!file) return;
     setOwn({ name: file.name, big: file.size > MAX_BYTES });
+    // The send-a-sample form further down starts with this file
+    // (src/components/coax/Contact.jsx), so "Send it to us" is one step.
+    if (file.size <= MAX_BYTES) window.dispatchEvent(new CustomEvent(OWN_FILE_EVENT, { detail: file }));
     setPick(null);
     setPhase('idle');
     setN(0);

@@ -37,7 +37,9 @@ const READ_MS = 1900;
 const STRUCT_MS = 600; // scoring and structuring, after the read
 const REVIEW_BELOW = 80; // confidence (%) under which a value goes to review
 const MAX_BYTES = 10 * 1024 * 1024; // what can be dropped; images are shrunk to fit MAX_FILE_BYTES
-const API_URL = '/api/mtr-extract';
+// With the trailing slash: the site adds one to every address (vercel.json
+// trailingSlash), so without it each request would take a redirect first.
+const API_URL = '/api/mtr-extract/';
 const EMAIL_KEY = 'star-mtr-work-email';
 const IMG_EDGE = 2400; // longest side an image is sent at
 const SLOW_S = 45; // a read usually takes 30 to 60 seconds

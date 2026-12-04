@@ -1,0 +1,266 @@
+{
+  "title": "Sales & Estimating Automation: RFQ to Quote, Takeoff & Order Entry | Star Software",
+  "hero": {
+    "crumb": ["Home", "Teams", "Sales & Estimating"],
+    "eyebrow": "For Sales & Estimating teams",
+    "title": "Quote in minutes, price with confidence, and answer every RFQ first",
+    "text": "Star AI Bots read the RFQs, drawings and purchase orders your team gets every day, match each line to your catalogue, apply your pricing and margin rules, and hand your reps a ready-to-send quote. When the PO arrives, it becomes a sales order without anyone re-typing it.",
+    "ctas": [["Run a free pilot on your own RFQs →", "#pilot"], ["See 14 use cases", "#use-cases"]],
+    "rolesLabel": "Built for",
+    "roles": ["Inside sales", "Outside sales", "Estimators", "Order desk", "Sales managers"],
+    "trust": "Works with INVEX, STRATIX, eSTELPLAN, SAP, Infor, NetSuite, Dynamics, Sage, Salesforce and HubSpot. Ten years building automation for metals service centres and distributors.",
+    "console": {
+      "label": "Animated example: an RFQ email is read, each line is matched to a catalogue item and priced, and a quote is sent in under two minutes",
+      "top": "Sales inbox → Quote",
+      "live": "Bot working",
+      "from": "From: buyer@fabshop-example.com",
+      "subject": "Subject: RFQ – need by Friday, job #4471",
+      "body": "Pls quote:\n10 pcs 1/2 x 48 x 96 A36 PL\n40' 4\" sch 40 A106B smls, cut to 4 x 10'\n6 ea 2x2x1/4 angle 20' galv\nNeed MTRs + domestic melt",
+      "lines": [
+        { "raw": "1/2 x 48 x 96 A36 PL", "item": "PL-A36-0500-4896", "sub": "Plate A36, 0.500\" × 48\" × 96\"", "tag": "98% match", "tone": "ok", "price": "$1,842.60" },
+        { "raw": "4\" sch40 A106B, cut 4×10'", "item": "PIPE-A106B-4-S40", "sub": "+ saw cut × 3, processing added", "tag": "Processing priced", "tone": "acc", "price": "$1,126.40" },
+        { "raw": "2x2x1/4 angle galv", "item": "ANG-2X2X025-G", "sub": "Low stock: 4 of 6 at Branch 2", "tag": "Check availability", "tone": "warn", "price": "$389.70" },
+        { "raw": "MTRs + domestic melt", "item": "Spec captured", "sub": "Cert required · Melted & manufactured in USA", "tag": "Added to quote terms", "tone": "ok", "price": "—" }
+      ],
+      "margin": "Margin 22.4% ✓",
+      "total": "$3,358.70",
+      "created": "Quote Q-10482 created in ERP · CRM updated",
+      "sent": "Sent to customer ✓"
+    }
+  },
+  "stats": [
+    { "value": "95%", "label": "of document lines processed with no manual entry", "source": "Star automation rate, INVEX deployments" },
+    { "value": "3×", "label": "faster processing than manual entry", "source": "Star INVEX automation results" },
+    { "value": "50%", "label": "lower processing cost", "source": "Star INVEX automation results" },
+    { "value": "<15 min", "label": "from RFQ email to draft quote on routine requests", "source": "Target for pilot" },
+    { "value": "24/7", "label": "support with a night-shift team", "source": "Star Software" },
+    { "value": "10 yrs", "label": "building automation for metals ERPs", "source": "Invera partner since 2015" }
+  ],
+  "answer": {
+    "heading": "What is sales and estimating automation?",
+    "html": "<strong>Sales and estimating automation</strong> uses AI agents to do the repetitive part of quoting and order entry: reading RFQs, drawings and customer purchase orders, matching each requested item to the seller's catalogue, applying price books, surcharges, processing costs and margin rules, and creating the quote or sales order in the ERP. People still own the decision and the customer relationship. The bot removes the re-typing, looking up and chasing, so a quote that took 45 minutes to build takes a few minutes to review.",
+    "takeaways": [
+      "Answer RFQs the same day, often within the hour",
+      "Stop margin leaks from stale prices and missed surcharges",
+      "Catch spec, cert and melt requirements before you quote",
+      "Turn won quotes into sales orders with no re-keying",
+      "Keep your ERP and CRM as the system of record",
+      "Use your own quote history to price and prioritise"
+    ]
+  },
+  "roles": {
+    "kicker": "Find your role",
+    "heading": "Your day today, and your day with Star",
+    "lede": "Sales and estimating is not one job. Pick yours and see what changes.",
+    "todayLabel": "Today",
+    "withLabel": "With Star",
+    "items": [
+      {
+        "id": "inside", "tab": "Inside sales",
+        "today": { "title": "Forty RFQs before lunch, most of them shorthand", "items": ["Copying lines from emails and PDFs into the quote screen one by one", "Translating \"1/2 PL A36 4x8\" and customer part numbers into item codes", "Checking stock in one screen and price in another", "The big RFQ sits until the small ones are cleared, and the customer buys elsewhere"] },
+        "with": { "title": "Every RFQ arrives as a priced draft", "items": ["Lines are read, matched and priced before you open the email", "Only uncertain lines are flagged, with the bot's best guesses", "Stock, branch and lead time shown beside each line", "RFQs ranked by value and due date so the right one is answered first"] },
+        "metrics": [["30–45 → 5 min", "per routine quote"], ["2–3×", "quotes per rep per day"]]
+      },
+      {
+        "id": "est", "tab": "Estimators",
+        "today": { "title": "Bid packages that take days to read", "items": ["Paging through drawings, specs and addenda to build a material list", "Manual takeoff into spreadsheets, then re-keying into the ERP", "Chasing the latest mill and vendor prices before you can cost the job", "Processing, freight and margin worked out by hand on every bid"] },
+        "with": { "title": "A BOM and cost build-up ready to check", "items": ["Documents auto-classified: drawings, specs, terms, schedules", "Drawing analysis extracts parts, sizes and quantities into a BOM linked to the page it came from", "Material cost pulled from your price book and vendor quotes; processing and labour added by rule", "Price-for-margin calculator and a clean quote PDF at the end"] },
+        "metrics": [["Days → hours", "for multi-drawing bids"], ["Every line", "traceable to its source page"]]
+      },
+      {
+        "id": "order", "tab": "Order desk / CSR",
+        "today": { "title": "The PO arrives and the typing starts again", "items": ["Re-entering the customer PO even though you quoted it last week", "Finding that the PO price, quantity or spec does not match the quote", "Revised POs and change orders that overwrite each other", "Writing order acknowledgements by hand, specs missing"] },
+        "with": { "title": "PO to sales order, checked against the quote", "items": ["PO read, matched to the open quote and converted to a sales order", "Price, quantity, spec and ship-date differences flagged before release", "Revisions compared line by line, only the changes applied", "Acknowledgement generated with specs and terms printed, and emailed"] },
+        "metrics": [["Minutes", "from PO email to order in ERP"], ["Zero", "re-keyed lines on clean POs"]]
+      },
+      {
+        "id": "outside", "tab": "Outside sales",
+        "today": { "title": "Selling from the truck, quoting from memory", "items": ["Customers text or email you directly; requests sit in your inbox", "No quick way to see what this customer paid last time", "Quotes go out and nobody follows up", "CRM is always a week behind"] },
+        "with": { "title": "Forward it and keep driving", "items": ["Forward any request to the bot; a draft quote comes back for approval", "Last price, last quote and win/loss shown for each item and customer", "Automatic follow-ups on open quotes at the intervals you set", "Every quote and order logged in Salesforce or HubSpot"] },
+        "metrics": [["Same day", "response from the field"], ["100%", "of quotes followed up"]]
+      },
+      {
+        "id": "mgr", "tab": "Sales managers",
+        "today": { "title": "You find out about lost deals after they are lost", "items": ["No count of how many RFQs came in, or how many never got a quote", "Discounts and margin vary by rep with no visibility", "Price changes in the price book do not reach open orders", "Hiring is the only way to handle more volume"] },
+        "with": { "title": "A live view of the whole funnel", "items": ["RFQ volume, response time, quote value and hit rate by rep, customer and product", "Margin floors enforced, exceptions routed to you for approval", "Price book changes pushed to open sales orders by rule", "Handle seasonal spikes without adding headcount"] },
+        "metrics": [["Every RFQ", "counted and tracked"], ["Margin floor", "enforced on every quote"]]
+      }
+    ],
+    "note": "Time figures are typical ranges from manual quoting workflows and pilot targets; your baseline is measured during the pilot."
+  },
+  "pains": {
+    "kicker": "Sound familiar?",
+    "heading": "Six problems every sales & estimating team knows",
+    "fixLabel": "Fix:",
+    "items": [
+      { "n": "01", "title": "Slow quotes lose orders", "text": "Buyers send the same RFQ to three or four suppliers. The first credible price usually wins, and a manual quote can take hours to come back.", "fix": "RFQs become priced drafts as they arrive, ranked by value and due date." },
+      { "n": "02", "title": "Customer language ≠ your item master", "text": "\"4 in sch 40 smls\", \"1/2 PL\", a customer part number, a description from a ten-year-old drawing. Someone has to translate every line.", "fix": "Fuzzy matching against your catalogue, customer cross-references and past quotes." },
+      { "n": "03", "title": "Margin leaks you never see", "text": "Old prices, forgotten surcharges, processing quoted at zero, freight left off. Small misses on many quotes add up.", "fix": "Price book, surcharge and processing rules applied every time, with margin floors." },
+      { "n": "04", "title": "Specs buried in the fine print", "text": "Certs required, domestic melt, DFARS, special tolerances or packaging. Miss one and you get a rejection, a return or an NCR.", "fix": "Requirements pulled out of the RFQ and printed on the quote and acknowledgement." },
+      { "n": "05", "title": "Typing the same order twice", "text": "You quoted it, they sent a PO, and now the order desk enters it again, sometimes with differences no one spots.", "fix": "PO matched to the quote, differences flagged, sales order created automatically." },
+      { "n": "06", "title": "No idea what is in the pipeline", "text": "RFQs live in personal inboxes. Nobody can say how many came in, how many were quoted, or why deals were lost.", "fix": "Every RFQ, quote and order tracked, with response time and hit rate dashboards." }
+    ]
+  },
+  "compare": {
+    "kicker": "Before and after",
+    "heading": "Manual quoting vs. Star AI Bots",
+    "cols": ["Step", "Manual today", "With Star"],
+    "rows": [
+      ["Pick up the RFQ", "Whoever sees the email first", "Captured from inbox, portal or folder; logged and assigned"],
+      ["Read lines and attachments", "Copy-paste from PDF, Excel, email body", "Extracted automatically, including shorthand and tables"],
+      ["Find the item", "Search by memory and item lookups", "Fuzzy-matched to item master and customer part numbers, with confidence score"],
+      ["Price it", "Price book, spreadsheets, calls to purchasing", "Price book, contract price, surcharge, processing and freight rules applied"],
+      ["Check stock and lead time", "Separate ERP screens per branch", "Shown beside each line; alternates suggested"],
+      ["Capture specs and terms", "Easy to miss", "Extracted, printed on quote, carried to the order"],
+      ["Send and follow up", "Manual email; follow-up if someone remembers", "Quote PDF emailed; follow-ups scheduled; CRM updated"],
+      ["PO to sales order", "Re-keyed by the order desk", "Matched to the quote, checked, created in the ERP"]
+    ],
+    "time": ["Typical time per routine quote", "30–45 minutes", "About 5 minutes of review"]
+  },
+  "how": {
+    "kicker": "How it works",
+    "heading": "From RFQ to sent quote in five steps",
+    "lede": "The bot works inside the tools you already use. Your ERP stays the system of record; nothing is sent to a customer without the approval rules you set.",
+    "steps": [
+      { "title": "Capture", "text": "Watches the sales inbox, web forms, portals and shared folders. Picks up emails, PDFs, Excel files, scans and drawings." },
+      { "title": "Understand", "text": "Reads every line, even shorthand and tables, and pulls grade, size, quantity, finish, processing, due date and spec requirements." },
+      { "title": "Match", "text": "Matches lines to your item master and customer part numbers using fuzzy search and your quote history. Uncertain lines are flagged." },
+      { "title": "Price", "text": "Applies price books, contract pricing, surcharges, processing, freight and margin floors. Checks stock and lead time in the ERP." },
+      { "title": "Review & send", "text": "The rep approves the draft. The quote is created in the ERP, emailed, logged in the CRM and followed up. Won quotes convert to orders." }
+    ]
+  },
+  "useCases": {
+    "kicker": "Use cases",
+    "heading": "From the everyday RFQ to the bid package nobody wants to open",
+    "lede": "Start with the simple wins in week one. Add the complex ones as the bot learns your catalogue, customers and pricing.",
+    "groups": [
+      {
+        "id": "simple", "tab": "Simple: quick wins (7)", "level": "Simple",
+        "items": [
+          { "role": "Inside sales", "title": "Email RFQ to draft quote", "text": "A buyer pastes five lines into an email. The bot reads them, matches items, prices them and builds the quote in your ERP.", "io": ["IN: \"Qty 25 – 3/8 x 4 FB A36 20'\"", "OUT: FB-A36-0375-4 · 25 pcs · $612.50 · in stock"], "result": "30 min → 3 min" },
+          { "role": "Inside sales", "title": "Shorthand and customer part numbers to your items", "text": "Fuzzy search over your item master, customer cross-references and past quotes turns customer wording into the right SKU, with a confidence score.", "io": ["\"4 sch40 smls A106\" → PIPE-A106B-4-S40 (97%)", "\"CUST# 88-1043\" → TUBE-A513-2X2X120 (from history)"], "result": "No more item-code hunting" },
+          { "role": "Order desk", "title": "Customer PO to sales order", "text": "The PO arrives by email. The bot reads it, links it to the open quote and creates the sales order, ready for release.", "io": ["PO 7781 (PDF, 12 lines) → SO 220914 created", "Linked to Q-10482 · 0 lines re-keyed"], "result": "Order entry in minutes" },
+          { "role": "Outside sales", "title": "Automatic quote follow-up", "text": "Open quotes get a polite reminder at day 2 and day 5, written in your tone. Replies are routed back to the rep and the CRM is updated.", "io": ["Q-10466 · $18,400 · no reply 48h → follow-up sent", "Reply \"PO coming Monday\" → rep notified"], "result": "Every quote followed up" },
+          { "role": "Order desk", "title": "Quote and order acknowledgement with specs", "text": "Quotes and acknowledgements are generated from your template with the customer's spec, cert and packaging requirements printed, so nothing is lost on the way to the plant.", "io": ["Ack SO 220914 · Specs: ASTM A36, MTR req'd", "Emailed to buyer + filed in ERP"], "result": "Specs always on the paperwork" },
+          { "role": "Sales managers", "title": "Price book change to open orders", "text": "When a price book is updated, open sales orders that should follow it are repriced by rule, with a change log and approval for exceptions.", "io": ["Price book HR coil +$40/cwt → 37 open SOs", "34 repriced · 3 sent for approval (fixed-price)"], "result": "No stale prices shipping" },
+          { "role": "Inside sales", "title": "Bulk orders from spreadsheets", "text": "Customers send releases or order lists in Excel. The bot maps the columns once and creates the sales orders every time after that.", "io": ["release_wk46.xlsx · 64 rows → 9 SOs by ship-to", "Mapping remembered for this customer"], "result": "Hours of keying removed weekly" }
+        ]
+      },
+      {
+        "id": "complex", "tab": "Complex: where the margin is (7)", "level": "Complex",
+        "items": [
+          { "role": "Estimators", "title": "Drawing package to BOM and takeoff", "text": "A 40-page bid set with drawings, specs and addenda. Documents are classified, parts and quantities are pulled from the drawings into a BOM, and each line links back to the page and callout it came from.", "io": ["Bid set 41 pp → 6 drawings, 2 specs, 1 terms", "BOM 118 lines · 9 flagged for estimator review"], "result": "Days of takeoff → hours of review" },
+          { "role": "Estimators", "title": "Processed parts: cut, burn, saw, slit, bend", "text": "RFQs for processed parts need material plus processing. The bot calculates yield and drop, adds cutting, burning or sawing time from your rate tables, and prices the finished piece.", "io": ["12 burned rings OD 30\" ID 18\" from 1\" A572-50", "Plate 1x96x240 · nest yield 71% · burn 14.2 min/pc"], "result": "Consistent processing cost on every quote" },
+          { "role": "Inside sales", "title": "Weight-based pricing and metal surcharges", "text": "Prices per cwt, per lb or per foot; alloy and scrap surcharges; \"price in effect at time of shipment\" terms. The bot converts units, applies the current surcharge and prints the right clause.", "io": ["304 SS sheet 16ga · $/lb base + alloy surcharge Nov", "Weight 1,284 lb · surcharge line added · terms clause printed"], "result": "No missed surcharge, no unit errors" },
+          { "role": "Estimators", "title": "Spec, certification and melt requirements", "text": "DFARS, domestic melt, ASTM/ASME editions, PMI, NACE, special tolerances, packaging. Requirements hidden in RFQ text or terms are extracted, checked against what you can supply, and carried to the order and the plant.", "io": ["RFQ terms p.7: \"DFARS 252.225-7009, MTR EN 10204 3.1\"", "→ flagged · stock filter: domestic heats only"], "result": "Fewer rejections, returns and NCRs" },
+          { "role": "Order desk", "title": "Quote-to-PO mismatch and change orders", "text": "The PO says 1,200 ft, the quote said 1,000. The price is last month's. A revised PO arrives two days later. The bot compares every version and shows only what changed.", "io": ["PO 7781 rev B vs rev A vs Q-10482", "Line 4 qty 1000→1200 · line 7 price below quote · hold"], "result": "Errors caught before release" },
+          { "role": "Sales managers", "title": "Pricing from your own history", "text": "For each line the bot shows what this customer paid, what you quoted competitors' accounts, and what won or lost. Suggested price respects your margin floor and recent market moves.", "io": ["Customer A · HR plate · last 6 quotes: won 4 @ 19–21%", "Suggested 20.5% · floor 17% · approval if below"], "result": "Higher hit rate without giving margin away" },
+          { "role": "Order desk", "title": "Multi-branch fulfilment and alternates", "text": "When the quoted item is short at one branch, the bot checks other branches, suggests a substitute grade or size that meets the spec, and splits the order if the customer allows.", "io": ["ANG-2X2X025-G short 2 pcs at Br 2", "→ 2 from Br 5 (transfer) · or sub ANG-2X2X025 + galv"], "result": "Fewer lost lines, faster promise dates" }
+        ]
+      }
+    ]
+  },
+  "industries": {
+    "kicker": "By industry",
+    "heading": "Built for how your industry quotes",
+    "hardLabel": "What makes it hard",
+    "doesLabel": "What Star does",
+    "items": [
+      { "id": "ssc", "tab": "Metals service centres", "hard": "Shorthand descriptions, weight-based pricing, surcharges, processing (slitting, cut-to-length, burning, sawing), heat and cert requirements, and multiple branches.", "does": "Reads shorthand into grade/size/finish, prices by cwt or lb with surcharges, adds processing from rate tables, filters stock by spec, and works natively with INVEX, STRATIX and eSTELPLAN." },
+      { "id": "pvf", "tab": "Pipe, valves & fittings", "hard": "Long RFQs from contractors and EPCs with hundreds of lines, schedule/class/end-type variations, ASME/ASTM editions, NACE and PMI requirements, and frequent revisions.", "does": "Normalises size, schedule, class and end connection, matches to your catalogue, flags requirements per line, and compares revised RFQs so you re-quote only what changed." },
+      { "id": "fab", "tab": "Fabrication & construction", "hard": "Bid packages with drawings, specs, schedules and contract terms; quantities live in drawings, and bid deadlines are tight.", "does": "Classifies the package, extracts members and quantities into a BOM, links every line to its drawing, costs material and labour, and produces the bid summary for the estimator to finalise." },
+      { "id": "mfg", "tab": "General manufacturing", "hard": "Engineered-to-order and configured products, customer drawings, BOM roll-ups, routing and labour estimates, and blanket POs with releases.", "does": "Matches customer parts to your parts or nearest prior job, rolls up material and routing cost, applies margin, and converts blanket releases to sales orders automatically." },
+      { "id": "dist", "tab": "Wholesale distribution", "hard": "High volume of small orders, thousands of SKUs, customer-specific pricing, substitutions and drop-ship.", "does": "Maps descriptions and customer part numbers to SKUs, applies contract pricing, suggests substitutes, creates drop-ship POs and sends acknowledgements, at any volume." }
+    ]
+  },
+  "roi": {
+    "kicker": "Calculate your benefit",
+    "heading": "What would faster quoting be worth to your team?",
+    "lede": "Move the sliders to your numbers. The model assumes Star removes about 85% of the manual effort on each quote and that faster responses lift your hit rate modestly.",
+    "fields": [
+      { "id": "q", "label": "RFQs received per month", "min": 50, "max": 5000, "step": 50, "value": 600 },
+      { "id": "m", "label": "Minutes to build one quote today", "min": 5, "max": 180, "step": 5, "value": 35 },
+      { "id": "c", "label": "Loaded cost per hour (USD)", "min": 20, "max": 120, "step": 5, "value": 45 },
+      { "id": "v", "label": "Average quote value (USD)", "min": 500, "max": 50000, "step": 500, "value": 4000 },
+      { "id": "w", "label": "Current hit rate (%)", "min": 5, "max": 60, "step": 1, "value": 25 },
+      { "id": "u", "label": "Hit-rate lift from faster response (points)", "min": 0, "max": 10, "step": 1, "value": 2 }
+    ],
+    "out": {
+      "hours": "Hours returned to your team each year",
+      "labour": "Labour value of time saved / year",
+      "fte": "Full-time equivalents freed",
+      "orders": "Extra orders won / year",
+      "revenue": "Extra revenue / year",
+      "response": ["Median response time", "hours → minutes"]
+    },
+    "note": "Estimate for planning only. 1 FTE = 1,880 hours. Your real baseline and results are measured in the free pilot on your own RFQs."
+  },
+  "proof": {
+    "kicker": "From the field",
+    "heading": "What sales teams are asking us to solve",
+    "lede": "These come from recent projects and conversations with metals and distribution companies. Names are withheld until customers approve publication.",
+    "items": [
+      { "who": "Large metals service-centre group · RFQ to quote", "quote": "\"Quote automation is a priority. Show us how it handles our unstructured RFQ emails.\"", "text": "Star scoped a proof of concept and shared an RFQ-to-quote architecture that uses fuzzy search to match unstructured RFQ text to the item master, validated against the group's real RFQ emails and API." },
+      { "who": "Same group, carbon general line · processed parts", "quote": "\"We heard you're working on a sales automation tool for processed parts. Can we see a demo?\"", "text": "Processed-parts quoting (material plus cutting, burning and sawing) is where reps lose the most time, and where pricing rules matter most." },
+      { "who": "Pipe and tube distributor · quote entry", "quote": "\"Here is our list of musts for quote entry. Get as close to 100% as possible.\"", "text": "The sales team documented every action they rely on when entering a quote. Star mapped each one into the ERP's native quote screen so reps keep their speed after a system change." },
+      { "who": "Flat-rolled steel processor · open-order pricing", "quote": "\"We need open sales orders to update automatically when pricing changes in the metal price book.\"", "text": "Star delivered a solution proposal for rule-based repricing of open orders from the price book, with exceptions for fixed-price contracts." },
+      { "who": "Specialty steel group · quotes and acknowledgements", "quote": "\"Specs must print on every quote and sales acknowledgement.\"", "text": "Star maintains the quote and acknowledgement documents so customer specs are always carried through. When a change dropped them, they were restored the same day." },
+      { "who": "Steel service centre · SO automation", "quote": "\"Let us create sales orders from Excel instead of typing them.\"", "text": "Star built sales-order creation from spreadsheets and a custom entry screen, plus mass SO cost updates and a sales dashboard, integrated with the ERP." }
+    ]
+  },
+  "docs": {
+    "kicker": "Supporting documents",
+    "heading": "See the detail before you talk to us",
+    "lede": "Ask for any of these during your pilot call.",
+    "items": [
+      { "type": "PDF", "title": "RFQ-to-Quote architecture", "text": "How RFQs are captured, parsed and fuzzy-matched to your item master, and where people review." },
+      { "type": "DOC", "title": "Estimating platform scope", "text": "Document intelligence, drawing analysis, BOM preview, cost estimation and RFQ hub screens." },
+      { "type": "PPT", "title": "INVEX automation overview", "text": "Results across Star deployments: 95% automation rate, 3× faster processing, 50% lower cost." },
+      { "type": "PDF", "title": "ERP interfaces and SO automation", "text": "Sales order creation from Excel, mass SO cost updates, price book and sales dashboards." },
+      { "type": "PDF", "title": "Pilot plan and success metrics", "text": "How we baseline your quote time, hit rate and accuracy, and what \"done\" looks like." },
+      { "type": "PDF", "title": "Security and data handling", "text": "Where documents are processed and stored, access control and audit trail." }
+    ]
+  },
+  "integrations": {
+    "kicker": "Integrations",
+    "heading": "Works with your ERP and CRM",
+    "lede": "Quotes and orders are created in your system of record. Star reads item masters, price books, stock and customer data from it.",
+    "erp": ["INVEX", "STRATIX", "eSTELPLAN", "SAP", "Infor", "NetSuite", "Microsoft Dynamics", "Sage", "Acumatica"],
+    "crm": ["Salesforce", "HubSpot"],
+    "inputs": ["Outlook / Microsoft 365", "Gmail", "Excel / CSV", "REST API"]
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "heading": "Questions sales and estimating teams ask",
+    "items": [
+      { "id": "f1", "question": "What is RFQ-to-quote automation?", "html": "<p>RFQ-to-quote automation uses AI to read a request for quote (from email, PDF, Excel or a portal), extract each requested item, match it to the seller's catalogue, apply pricing rules and create a draft quote in the ERP for a person to approve and send.</p>" },
+      { "id": "f2", "question": "How does AI read shorthand like \"1/2 x 48 x 96 A36 PL\"?", "html": "<p>The model is trained on metals and industrial product language. It splits a line into product form, grade, dimensions, finish and quantity, then uses fuzzy search over your item master, customer cross-references and past quotes to find the closest match and gives a confidence score. Low-confidence lines are flagged for review.</p>" },
+      { "id": "f3", "question": "Can it read drawings for estimating?", "html": "<p>Yes. Bid packages are classified into drawings, specs and terms. The drawing analysis extracts parts, sizes and quantities into a BOM, and each line links to the drawing and callout it came from so the estimator can verify it quickly.</p>" },
+      { "id": "f4", "question": "Does it replace our estimators or sales reps?", "html": "<p>No. It removes reading, re-typing, lookups and chasing. Reps and estimators review, adjust and approve. Most teams use the time to answer more RFQs and spend more time with customers.</p>" },
+      { "id": "f5", "question": "How fast can we quote with Star?", "html": "<p>Routine RFQs typically become a priced draft within minutes of arriving, and review takes a few minutes. Complex bid packages move from days of takeoff to hours of review. Your actual numbers are measured in the pilot.</p>" },
+      { "id": "f6", "question": "How does it handle metal surcharges and weight-based pricing?", "html": "<p>Star applies your price book in the unit you sell in (per cwt, lb, ft or piece), converts quantities to weight, adds the current alloy or scrap surcharge as a separate line or built into the price, and prints the terms clause you use.</p>" },
+      { "id": "f7", "question": "Can it price processing such as cutting, burning, sawing or slitting?", "html": "<p>Yes. Processing is priced from your rate tables and machine times, including yield and drop, setup charges and minimums.</p>" },
+      { "id": "f8", "question": "How does it catch spec and certification requirements?", "html": "<p>Requirements such as MTRs, EN 10204 3.1, DFARS, domestic melt, ASTM/ASME editions, PMI, NACE, tolerances and packaging are extracted from the RFQ body, attachments and terms, shown on the quote, and carried to the sales order and acknowledgement.</p>" },
+      { "id": "f9", "question": "What happens when the customer PO arrives?", "html": "<p>The PO is read and matched to the open quote. Price, quantity, spec and date differences are flagged. Clean POs become sales orders automatically; revised POs are compared line by line and only changes are applied.</p>" },
+      { "id": "f10", "question": "Which ERPs and CRMs does it work with?", "html": "<p>INVEX, STRATIX, eSTELPLAN, SAP, Infor, NetSuite, Microsoft Dynamics, Sage and Acumatica, plus Salesforce and HubSpot. Other systems connect through APIs, database integration or file exchange.</p>" },
+      { "id": "f11", "question": "Will it follow up on quotes automatically?", "html": "<p>Yes. You set the schedule and tone. The bot sends reminders on open quotes, routes replies to the rep and logs everything in the CRM.</p>" },
+      { "id": "f12", "question": "How does it protect margin?", "html": "<p>Margin floors and discount limits are enforced on every quote. Anything below the floor is routed for approval. Suggested prices use your own win/loss history for that customer and product.</p>" },
+      { "id": "f13", "question": "How long does it take to go live?", "html": "<p>A pilot on your own RFQs and POs usually starts within a couple of weeks of receiving sample documents and ERP access. Simple use cases go first; complex ones are added as the bot learns your catalogue.</p>" },
+      { "id": "f14", "question": "Is our pricing data secure?", "html": "<p>Documents and pricing are processed under access control with a full audit trail. Data handling, hosting and retention are agreed with your IT team before go-live.</p>" },
+      { "id": "f15", "question": "How is Star different from generic OCR or order-entry tools?", "html": "<p>Star is built for metals, distribution and manufacturing: it understands grades, sizes, processing, surcharges, certs and heat traceability, and has worked inside metals ERPs such as INVEX and STRATIX for ten years. It also uses your history to verify and price, not just to extract text.</p>" }
+    ]
+  },
+  "pilot": {
+    "heading": "Send us 20 of last month's RFQs",
+    "text": "We will run them through Star and show you the drafts, the match rate and the time saved, on your catalogue and your pricing rules. No cost, no commitment.",
+    "cta": ["Start a free pilot →", "/#contact"],
+    "items": ["Your own RFQs, POs and drawings", "Match rate and accuracy report", "Baseline vs. Star time per quote", "ERP and CRM integration plan", "24/7 support from day one"],
+    "relatedLabel": "Related:",
+    "related": [
+      ["Sales order automation", "/sales-order-automation"],
+      ["RFQ to quote", "/rfq-to-quote"],
+      ["Quality & compliance", "/quality-compliance-automation"],
+      ["Procurement automation", "/procurement-automation"]
+    ]
+  }
+}

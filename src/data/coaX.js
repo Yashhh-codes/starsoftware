@@ -349,8 +349,8 @@ export const C_RESOURCES = {
   items: [
     { kind: 'Buyer’s guide', title: 'MTR and COA automation buyer’s guide', text: 'What to look for, what to ask vendors and how to compare them.', cta: 'Download PDF', href: '/home/downloads/star-mtr-coa-buyers-guide.pdf', download: true, tone: 'violet', cover: 'book' },
     { kind: 'Whitepaper', title: 'The enterprise guide to intelligent document processing', text: 'From unstructured documents to trusted data in your ERP, QMS or LIMS.', cta: 'Download PDF', href: '/home/downloads/star-enterprise-guide-idp.pdf', download: true, tone: 'teal', cover: 'book2' },
-    { kind: 'Guide', title: 'Why faster COA turnaround improves customer onboarding and retention', text: 'Speeds onboarding, reduces compliance friction and builds trust and audit readiness.', cta: 'Read the guide', href: '/resources/why-faster-coa-turnaround-improves-customer-onboarding-and-retention', tone: 'navy', cover: 'clock' },
-    { kind: 'Guide', title: 'How automated QA workflows are redefining modern manufacturing', text: 'How automated QA workflows improve accuracy and strengthen compliance.', cta: 'Read the guide', href: '/resources/how-automated-qa-workflows-are-redefining-modern-manufacturing-and-compliance', tone: 'amber', cover: 'case' },
+    { kind: 'Guide', title: 'Why faster COA turnaround improves customer onboarding and retention', text: 'Speeds onboarding, reduces compliance friction and builds trust and audit readiness.', cta: 'Read the guide', href: '/why-faster-coa-turnaround-improves-customer-onboarding-and-retention/', tone: 'navy', cover: 'clock' },
+    { kind: 'Guide', title: 'How automated QA workflows are redefining modern manufacturing', text: 'How automated QA workflows improve accuracy and strengthen compliance.', cta: 'Read the guide', href: '/how-automated-qa-workflows-are-redefining-modern-manufacturing-and-compliance/', tone: 'amber', cover: 'case' },
   ],
 };
 

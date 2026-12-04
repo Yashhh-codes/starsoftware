@@ -110,8 +110,12 @@ function mtrExtractPlugin(env) {
   return { name: 'mtr-extract-api', configureServer: route, configurePreviewServer: route };
 }
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode, isSsrBuild }) => ({
   plugins: [react(), videoServerPlugin(), mtrExtractPlugin(loadEnv(mode, process.cwd(), 'MTR_'))],
+  // The browser build writes dist/.vite/manifest.json (which files each page
+  // needs); scripts/prerender.mjs reads it to link a page's own code and
+  // styles in its HTML, then deletes it.
+  build: { manifest: !isSsrBuild },
   server: {
     port: 3000,
     open: false,

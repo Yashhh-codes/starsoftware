@@ -1,0 +1,1859 @@
+{
+ "hero": {
+  "kicker": "For manufacturing, distribution and industrial procurement teams",
+  "title": "AI Procurement Automation Software",
+  "subtitle": "From supplier quotes to purchase orders and compliance. Automate procurement with AI.",
+  "text": "Extract, verify, compare and process procurement documents using AI agents. Automate supplier communications, detect discrepancies before they reach the ERP, and connect every workflow to the systems you already run.",
+  "ctas": [
+   [
+    "Book a demo",
+    "#demo"
+   ],
+   [
+    "See the six workflows",
+    "#workflows"
+   ]
+  ],
+  "tags": [
+   "Supplier quotes",
+   "Purchase orders",
+   "Supplier onboarding",
+   "Quality & compliance",
+   "Procurement emails",
+   "Invoice matching"
+  ],
+  "deepDive": [
+   "Deep dive",
+   "Supplier onboarding automation: documents, checks and workflows",
+   "/supplier-onboarding-automation"
+  ],
+  "steps": [
+   "Input",
+   "Extract",
+   "Validate",
+   "Exceptions",
+   "ERP"
+  ],
+  "graphTitle": "Context graph · VND-0192",
+  "nodes": [
+   [
+    "EM",
+    "Supplier email",
+    "5 attachments",
+    "mail"
+   ],
+   [
+    "W9",
+    "W-9 form",
+    "Name · EIN · address",
+    "doc"
+   ],
+   [
+    "BK",
+    "Bank letter",
+    "Remit-to ••4417",
+    "doc"
+   ],
+   [
+    "CI",
+    "Insurance cert.",
+    "GL $2M · to 03/27",
+    "doc"
+   ],
+   [
+    "IS",
+    "ISO 9001 cert.",
+    "QMS-44817",
+    "doc"
+   ],
+   [
+    "TM",
+    "Signed terms",
+    "Net 30 · MSA v3",
+    "doc"
+   ],
+   [
+    "TN",
+    "TIN check",
+    "IRS match",
+    "check"
+   ],
+   [
+    "SX",
+    "Sanctions",
+    "OFAC · 0 hits",
+    "check"
+   ],
+   [
+    "DP",
+    "Duplicates",
+    "0 of 1,284",
+    "check"
+   ],
+   [
+    "RN",
+    "ISO renewal",
+    "Requested",
+    "warn"
+   ],
+   [
+    "ERP",
+    "Vendor record",
+    "SAP · BP 100482",
+    "erp"
+   ]
+  ],
+  "caption": "Supplier onboarding, start to finish: five documents in, one verified vendor record out. Every field stays linked to the page it came from.",
+  "label": "Animated example: an AI agent onboards a new supplier. It reads the W-9, bank letter, insurance certificate, ISO certificate and signed terms, cross-checks them, flags an expired certificate and creates the vendor in the ERP.",
+  "frames": [
+   {
+    "stage": 0,
+    "doc": "mail",
+    "file": "Inbox · Supplier onboarding: Harbor Metals LLC",
+    "status": "New email · 5 attachments classified",
+    "time": "0.6 s · 0 touches",
+    "no": "01",
+    "title": "Collect the onboarding pack",
+    "text": "The supplier sends five attachments. Each is identified as a W-9, bank letter, insurance certificate, ISO certificate or signed terms before anyone opens it."
+   },
+   {
+    "stage": 1,
+    "doc": "w9",
+    "file": "W-9_HarborMetals.pdf",
+    "status": "Reading W-9 · 5 fields",
+    "time": "1.1 s · 0 touches",
+    "no": "02",
+    "title": "Read the W-9",
+    "text": "Legal name, tax classification, address and EIN are lifted from the form, each one linked to where it sits on the page."
+   },
+   {
+    "stage": 1,
+    "doc": "bank",
+    "file": "Bank_letter_FLB.pdf",
+    "status": "Reading bank letter · 4 fields",
+    "time": "1.5 s · 0 touches",
+    "no": "02",
+    "title": "Read the bank letter",
+    "text": "Account holder, routing and account number are captured for remit-to. Account numbers stay masked everywhere except the vendor record."
+   },
+   {
+    "stage": 1,
+    "doc": "coi",
+    "file": "COI_2026-27.pdf",
+    "status": "Reading insurance certificate",
+    "time": "1.9 s · 0 touches",
+    "no": "02",
+    "title": "Read the insurance certificate",
+    "text": "Insured name, coverage limits and policy dates are extracted so expiry can be tracked. Signed terms are read in the same pass."
+   },
+   {
+    "stage": 2,
+    "doc": "verify",
+    "file": "vendor-verification_VND-0192",
+    "status": "Cross-checking 7 rules",
+    "time": "2.4 s · 0 touches",
+    "no": "03",
+    "title": "Cross-check every document",
+    "text": "Names, tax ID and bank details are compared across documents, matched with the IRS, screened against sanctions lists and checked for duplicates in your vendor master."
+   },
+   {
+    "stage": 3,
+    "doc": "iso",
+    "file": "ISO9001_cert.jpg",
+    "status": "Exception · certificate expired",
+    "time": "2.9 s · 0 touches",
+    "no": "04",
+    "title": "Catch what is missing or expired",
+    "text": "The ISO 9001 certificate expired in August. Star asks the supplier for the renewal and keeps the quality status on hold until it arrives."
+   },
+   {
+    "stage": 4,
+    "doc": "erp",
+    "file": "Business partner 100482",
+    "status": "Vendor created in SAP",
+    "time": "3.6 s · 1 approval",
+    "no": "05",
+    "title": "Create the vendor in your ERP",
+    "text": "The vendor record is written to SAP with every field linked to its source document. One approval from procurement replaces a day of data entry."
+   }
+  ]
+ },
+ "trust": {
+  "label": "Trusted by",
+  "names": [
+   "Nucor Skyline",
+   "American Piping Products",
+   "Mitsubishi Electric",
+   "Coilplus",
+   "Invera",
+   "Willbanks"
+  ]
+ },
+ "agents": {
+  "kicker": "Where AI agents are of use",
+  "heading": "Nine places an AI agent does useful work in procurement",
+  "lede": "Each of these is a job a buyer, a QA inspector or an AP clerk does today by reading documents and looking things up. An agent does the reading and the lookups, keeps the evidence, and leaves the judgement calls to people.",
+  "items": [
+   [
+    "01",
+    "Intake",
+    "Watches mailboxes, portals and SFTP drops, splits multi-document emails and scans, and identifies what each page is before anyone opens it.",
+    "Supplier email · 3 attachments → invoice, MTR, bill of lading"
+   ],
+   [
+    "02",
+    "Extract",
+    "Reads every field on the document with its source location: header data, line items, units, terms, remit-to details.",
+    "INV-48213 · 3 lines · 2/10 Net 30 · heat 77214 attached"
+   ],
+   [
+    "03",
+    "Verify the vendor",
+    "Checks the supplier against its onboarding file: W-9, bank account, insurance validity, sanctions screening, tax status and duplicates.",
+    "Bank ••••4417 matches onboarding form · 0 duplicates in 18 months"
+   ],
+   [
+    "04",
+    "Match",
+    "Three- or four-way matches the invoice to the purchase order, goods receipt and shipping documents, converting units where they differ.",
+    "PO-7731 · GR 2258 · BOL-55102 · 40 t received, 40 t invoiced"
+   ],
+   [
+    "05",
+    "Quality",
+    "Checks test certificates, COAs and certificates of conformance against the ordered specification, traces the heat or lot from receipt to invoice, and hands failures to quality assurance.",
+    "Heat 77214 · ASTM A1011 CS-B · chemistry and mechanicals pass"
+   ],
+   [
+    "06",
+    "Contract",
+    "Reads the supply agreement for the clauses that affect this transaction: index pricing, freight lanes, rebates, payment terms.",
+    "MSA-NSS-26 §3.2 · CRU index adjustment +$12.50/t explains the $500 variance"
+   ],
+   [
+    "07",
+    "Policy",
+    "Applies your approval limits, tolerance rules, early-payment rules and segregation-of-duties controls before anything is posted.",
+    "Variance within tolerance · $4.4 index adjustment auto-approved · early pay eligible"
+   ],
+   [
+    "08",
+    "Decide",
+    "Approves, schedules or routes the transaction, writing a decision record with every reason linked to its source.",
+    "Approve and post · pay Oct 30 by ACH · $915 discount captured"
+   ],
+   [
+    "09",
+    "Score",
+    "Updates the supplier scorecard from what just happened: price accuracy, on-time delivery, material quality, document completeness, compliance.",
+    "Northline Steel Supply · 83.5 · on-time delivery flagged at 84"
+   ]
+  ],
+  "foot": [
+   "Steps 01–04 and 08 apply to every workflow on this page. Steps 05–07 switch on when the document type calls for them.",
+   "See the six procurement workflows →"
+  ]
+ },
+ "glance": {
+  "heading": "AI procurement automation at a glance",
+  "updated": "Last updated October 30, 2026",
+  "definition": "<strong>AI procurement automation</strong> uses AI agents to read procurement documents, verify them against your ERP, specifications and past history, and decide what happens next, so clean transactions flow straight into the ERP and only exceptions reach your team. Star Software provides this as a layer on top of the systems you already run.",
+  "facts": [
+   [
+    "What it is",
+    "AI agents that read, verify and act on procurement documents, then update your ERP."
+   ],
+   [
+    "Who it is for",
+    "Procurement, quality and AP teams in manufacturing, distribution and metals."
+   ],
+   [
+    "Workflows",
+    "Supplier quotes, purchase orders, supplier onboarding, quality and compliance documents, procurement emails, invoice matching."
+   ],
+   [
+    "Documents",
+    "Quotes, POs, order confirmations, W-9s, bank letters, insurance and ISO certificates, test certificates, COAs, invoices."
+   ],
+   [
+    "Systems",
+    "SAP, NetSuite, Dynamics 365, Acumatica, Coupa, Epicor, Invera, Oracle and others via API."
+   ],
+   [
+    "Results",
+    "80%+ of documents with minimal manual handling; 98% target field accuracy."
+   ],
+   [
+    "Time to go live",
+    "Two to six weeks for the first workflow."
+   ]
+  ]
+ },
+ "workflows": {
+  "kicker": "Procurement workflows",
+  "heading": "Six procurement workflows, one AI document layer",
+  "lede": "Each agent reads the documents for one procurement task, checks them against your rules and ERP records, and hands clean results to the next step. Start with one workflow and add the rest on the same workspace.",
+  "tabs": [
+   "Supplier Quotes",
+   "Purchase Orders",
+   "Supplier Onboarding",
+   "Quality & Compliance",
+   "Procurement Emails",
+   "Invoice Matching"
+  ],
+  "panels": [
+   {
+    "id": "supplier-quotes",
+    "title": "AI supplier quotation comparison",
+    "answer": "Star reads every supplier quote you receive, in PDF, spreadsheet or email form, normalizes the line items to your RFQ, and places pricing, lead times, quantities, specifications and commercial terms side by side. Mismatches are flagged before the purchasing decision, not after the PO is cut.",
+    "flow": [
+     "Quotes in",
+     "AI extraction",
+     "Normalize to RFQ",
+     "Exception review",
+     "Award & ERP PO"
+    ],
+    "benefits": [
+     "Compares price per unit, extended price, MOQ, lead time, validity, freight and payment terms on one screen.",
+     "Detects grade or spec substitutions, missing line items, quantity breaks and unit mismatches (pcs, lb, cwt, metric tons).",
+     "Keeps a quote history per supplier and part, so buyers can see price movement over time.",
+     "Pushes the awarded quote into the ERP as a draft purchase order, with the source quote attached."
+    ],
+    "links": [
+     [
+      "How AI reads RFQs, drawings and specifications →",
+      "https://starsoftware.co/how-ai-reads-rfqs-drawings-and-specifications-at-scale/"
+     ]
+    ],
+    "scene": {
+     "label": "Animated example: supplier quotes read, normalized and compared with a grade substitution flagged",
+     "labels": [
+      "Quotes arriving",
+      "Reading 3 quotes",
+      "Normalizing to RFQ",
+      "1 exception",
+      "Draft PO created"
+     ],
+     "bar": "RFQ-2291 · A36 plate, 1/2\" × 96\" × 240\" · 48 pcs",
+     "stages": [
+      "Input",
+      "Extract",
+      "Validate",
+      "Exceptions",
+      "ERP"
+     ],
+     "docs": [
+      [
+       "Ridgeline_quote.pdf",
+       "Email attachment",
+       ""
+      ],
+      [
+       "Coilplus_RFQ2291.xlsx",
+       "Email attachment",
+       ""
+      ],
+      [
+       "Re: RFQ-2291 pricing",
+       "Email body",
+       "mail"
+      ]
+     ],
+     "chips": [
+      [
+       "Grade",
+       "A36"
+      ],
+      [
+       "Qty",
+       "48 pcs"
+      ],
+      [
+       "$/cwt",
+       "48.20"
+      ],
+      [
+       "Lead",
+       "3 wks"
+      ],
+      [
+       "Valid thru",
+       "10/28"
+      ],
+      [
+       "Terms",
+       "Net 30"
+      ]
+     ],
+     "notes": [
+      "Three suppliers, three formats: PDF, spreadsheet and an email reply.",
+      "Line items, units and commercial terms are extracted from each."
+     ],
+     "table": {
+      "head": [
+       [
+        "Supplier",
+        false
+       ],
+       [
+        "Grade on quote",
+        false
+       ],
+       [
+        "$/cwt",
+        true
+       ],
+       [
+        "Ext. price",
+        true
+       ],
+       [
+        "Lead time",
+        true
+       ]
+      ],
+      "rows": [
+       [
+        [
+         "Ridgeline Steel",
+         ""
+        ],
+        [
+         "A36",
+         ""
+        ],
+        [
+         "48.20",
+         "num best"
+        ],
+        [
+         "$94,560",
+         "num best"
+        ],
+        [
+         "3 wks",
+         "num"
+        ]
+       ],
+       [
+        [
+         "Coilplus Midwest",
+         ""
+        ],
+        [
+         "A36",
+         ""
+        ],
+        [
+         "49.75",
+         "num"
+        ],
+        [
+         "$97,610",
+         "num"
+        ],
+        [
+         "2 wks",
+         "num best"
+        ]
+       ],
+       [
+        [
+         "Harbor Metals",
+         ""
+        ],
+        [
+         "A572-50 (subst.)",
+         "flag"
+        ],
+        [
+         "47.90",
+         "num"
+        ],
+        [
+         "$93,970",
+         "num"
+        ],
+        [
+         "5 wks",
+         "num"
+        ]
+       ]
+      ]
+     },
+     "list": null,
+     "callout": "Harbor Metals quoted A572-50 against an A36 request, and the quote expires before the award meeting.",
+     "erp": [
+      "Award to Ridgeline → draft PO 45118, quote attached",
+      "SAP · ME21N"
+     ]
+    }
+   },
+   {
+    "id": "purchase-orders",
+    "title": "Purchase order automation",
+    "answer": "Star turns approved requisitions and awarded quotes into purchase orders in your ERP, then reads supplier order confirmations and acknowledgements to check that price, quantity, delivery date and terms match what you ordered. Confirmations that differ from the PO are routed to the buyer with the difference highlighted.",
+    "flow": [
+     "Requisition / award",
+     "PO created in ERP",
+     "Confirmation read",
+     "PO vs. confirmation check",
+     "Update or escalate"
+    ],
+    "benefits": [
+     "Creates POs in SAP, NetSuite, Dynamics 365, Acumatica, Coupa, Epicor or Invera with vendor, item and cost-center lookups from your master data.",
+     "Reads order confirmations in any layout and compares every line to the PO, including partial shipments and split deliveries.",
+     "Updates confirmed delivery dates on the PO automatically so planning and receiving see accurate promise dates.",
+     "Keeps the PO, confirmation and all correspondence together for audit."
+    ],
+    "links": [
+     [
+      "Sales and purchase order automation on the Star platform →",
+      "https://platform.starsoftware.co/so-po-automation/"
+     ]
+    ],
+    "scene": {
+     "label": "Animated example: a supplier order confirmation checked against the purchase order",
+     "labels": [
+      "Confirmation received",
+      "Reading confirmation",
+      "Comparing to PO",
+      "1 date change",
+      "PO updated"
+     ],
+     "bar": "PO 45118 · Ridgeline Steel",
+     "stages": [
+      "Input",
+      "Extract",
+      "Validate",
+      "Exceptions",
+      "ERP"
+     ],
+     "docs": [
+      [
+       "PO_45118",
+       "ERP record",
+       "erp"
+      ],
+      [
+       "Conf_RS-88412.pdf",
+       "Email attachment",
+       ""
+      ]
+     ],
+     "chips": [
+      [
+       "PO",
+       "45118"
+      ],
+      [
+       "Line 10 qty",
+       "48"
+      ],
+      [
+       "Price",
+       "48.20"
+      ],
+      [
+       "Promise",
+       "11/21"
+      ],
+      [
+       "Line 20 promise",
+       "11/14"
+      ]
+     ],
+     "notes": [
+      "The supplier's order confirmation lands next to the PO it answers.",
+      "Quantities, prices and promise dates are read line by line."
+     ],
+     "table": {
+      "head": [
+       [
+        "Line",
+        false
+       ],
+       [
+        "Item",
+        false
+       ],
+       [
+        "PO qty",
+        true
+       ],
+       [
+        "Conf. qty",
+        true
+       ],
+       [
+        "PO $",
+        true
+       ],
+       [
+        "Conf. $",
+        true
+       ],
+       [
+        "Promise date",
+        false
+       ]
+      ],
+      "rows": [
+       [
+        [
+         "10",
+         ""
+        ],
+        [
+         "A36 PL ½×96×240",
+         ""
+        ],
+        [
+         "48",
+         "num"
+        ],
+        [
+         "48",
+         "num"
+        ],
+        [
+         "48.20",
+         "num"
+        ],
+        [
+         "48.20",
+         "num"
+        ],
+        [
+         "11/21 (was 11/14)",
+         "flag"
+        ]
+       ],
+       [
+        [
+         "20",
+         ""
+        ],
+        [
+         "A36 PL ⅜×96×240",
+         ""
+        ],
+        [
+         "24",
+         "num"
+        ],
+        [
+         "24",
+         "num"
+        ],
+        [
+         "48.20",
+         "num"
+        ],
+        [
+         "48.20",
+         "num"
+        ],
+        [
+         "11/14",
+         ""
+        ]
+       ]
+      ]
+     },
+     "list": null,
+     "callout": "Line 10 promise date moved one week later than the PO. Price and quantity match.",
+     "erp": [
+      "Promise date updated on line 10 · planner notified",
+      "NetSuite"
+     ]
+    }
+   },
+   {
+    "id": "supplier-onboarding",
+    "title": "Supplier onboarding automation",
+    "answer": "Star collects and reads the documents a new supplier sends during onboarding, including W-9 or W-8 forms, bank letters, certificates of insurance, ISO and quality certificates and signed terms, extracts the fields your vendor master needs, verifies them against each other, and creates the vendor record in the ERP once everything checks out.",
+    "flow": [
+     "Onboarding pack",
+     "AI extraction",
+     "Cross-document checks",
+     "Missing / expired items chased",
+     "Vendor created in ERP"
+    ],
+    "benefits": [
+     "Checks that the legal name, address and tax ID agree across the W-9, bank letter and insurance certificate.",
+     "Tracks certificate expiry (insurance, ISO 9001, AS9100, IATF 16949) and asks the supplier for renewals before they lapse.",
+     "Flags bank detail changes for a second approver, which is the most common vendor-fraud control auditors ask for.",
+     "Creates or updates the vendor master in the ERP with every field traced to its source document."
+    ],
+    "links": [
+     [
+      "Supplier onboarding automation: documents, checks and workflows →",
+      "/supplier-onboarding-automation"
+     ]
+    ],
+    "scene": {
+     "label": "Animated example: a supplier onboarding pack verified across documents and a vendor record created",
+     "labels": [
+      "Onboarding pack received",
+      "Reading 4 documents",
+      "Cross-checking",
+      "1 expired certificate",
+      "Vendor created"
+     ],
+     "bar": "New vendor · Harbor Metals LLC",
+     "stages": [
+      "Input",
+      "Extract",
+      "Validate",
+      "Exceptions",
+      "ERP"
+     ],
+     "docs": [
+      [
+       "W-9_Harbor.pdf",
+       "Supplier portal",
+       ""
+      ],
+      [
+       "Bank_letter.pdf",
+       "Supplier portal",
+       ""
+      ],
+      [
+       "COI_2026.pdf",
+       "Email attachment",
+       ""
+      ],
+      [
+       "ISO9001_cert.pdf",
+       "Email attachment",
+       ""
+      ]
+     ],
+     "chips": [
+      [
+       "Legal name",
+       "Harbor Metals LLC"
+      ],
+      [
+       "EIN",
+       "36-•••••12"
+      ],
+      [
+       "Routing",
+       "071000013"
+      ],
+      [
+       "GL limit",
+       "$2M"
+      ],
+      [
+       "ISO exp.",
+       "08/2026"
+      ]
+     ],
+     "notes": [
+      "The supplier uploads its onboarding pack; the rest arrives by email.",
+      "Names, tax IDs, bank details and expiry dates are extracted from each document."
+     ],
+     "table": null,
+     "list": [
+      [
+       "W-9",
+       "EIN matches bank letter",
+       "Verified",
+       "ok"
+      ],
+      [
+       "Bank letter",
+       "Routing ••••0283 · bank-signed",
+       "Verified",
+       "ok"
+      ],
+      [
+       "Certificate of insurance",
+       "GL $2M · expires 03/31/2027",
+       "Verified",
+       "ok"
+      ],
+      [
+       "ISO 9001",
+       "Expired 08/2026",
+       "Renewal requested",
+       "warn"
+      ]
+     ],
+     "callout": "ISO 9001 certificate expired in August. A renewal request was emailed to the supplier automatically.",
+     "erp": [
+      "Vendor 100482 created · status: pending ISO renewal",
+      "SAP · XK01"
+     ]
+    }
+   },
+   {
+    "id": "compliance",
+    "title": "Quality and compliance document verification",
+    "answer": "Star reads the quality documents that arrive with material: test certificates (MTRs, mill test certificates, EN 10204 3.1 and 3.2 inspection certificates), certificates of analysis (COAs), certificates of conformance and inspection reports. Each one is matched to the purchase order and received lot, and every chemical, mechanical and physical value is checked against the ordered specification (ASTM, ASME, EN, customer spec). Material that fails, or arrives without the right certificate, is held in the ERP before it is used or shipped, and your quality assurance team sees why.",
+    "flow": [
+     "Test cert / COA / CoC received",
+     "AI extraction",
+     "Spec & PO check",
+     "Hold or release",
+     "ERP lot status + cert filed"
+    ],
+    "benefits": [
+     "Verifies heat number, grade, dimensions, chemistry and mechanicals (yield, tensile, elongation, hardness, impact) against the spec limits.",
+     "Covers test certificates for steel, aluminum and alloys, COAs for chemicals, resins, pharma ingredients and food-grade materials, and certificates of conformance for purchased components.",
+     "Supports quality assurance: raises a non-conformance on a failed result, records it against the supplier, and feeds incoming-inspection and supplier quality scores.",
+     "Links each certificate to the PO line and receiving lot so traceability is complete without manual filing.",
+     "Writes the result back as lot status (released, blocked, hold) in SAP, Dynamics 365, NetSuite, Acumatica, Invera and others."
+    ],
+    "links": [
+     [
+      "Test certificate verification →",
+      "/mtr-automation-material-test-certificate-automation"
+     ],
+     [
+      "COA verification →",
+      "/coa-automation"
+     ],
+     [
+      "Quality assurance resources →",
+      "/resources#qa-center"
+     ]
+    ],
+    "scene": {
+     "label": "Animated example: a test certificate (mill test report) checked against ASTM A36 with a failing elongation value",
+     "labels": [
+      "Certificate received",
+      "Reading the test certificate",
+      "Checking against ASTM A36",
+      "1 property fails",
+      "Lot blocked in ERP"
+     ],
+     "bar": "MTR · Heat 7K2291 · A36 · PO 45118 line 10",
+     "stages": [
+      "Input",
+      "Extract",
+      "Validate",
+      "Exceptions",
+      "ERP"
+     ],
+     "docs": [
+      [
+       "MTR_heat_7K2291.pdf",
+       "Supplier portal",
+       ""
+      ],
+      [
+       "PO_45118 line 10",
+       "ERP record",
+       "erp"
+      ],
+      [
+       "ASTM A36 limits",
+       "Spec library",
+       "erp"
+      ]
+     ],
+     "chips": [
+      [
+       "Heat",
+       "7K2291"
+      ],
+      [
+       "Grade",
+       "A36"
+      ],
+      [
+       "Yield",
+       "41,300 psi"
+      ],
+      [
+       "Tensile",
+       "64,800 psi"
+      ],
+      [
+       "Elong. 8\"",
+       "18.5%"
+      ],
+      [
+       "C",
+       "0.22%"
+      ]
+     ],
+     "notes": [
+      "The mill certificate arrives with the shipment and is matched to the PO line and heat.",
+      "Chemistry and mechanicals are read from the certificate table."
+     ],
+     "table": {
+      "head": [
+       [
+        "Property",
+        false
+       ],
+       [
+        "Reported",
+        true
+       ],
+       [
+        "A36 limit",
+        true
+       ],
+       [
+        "Result",
+        false
+       ]
+      ],
+      "rows": [
+       [
+        [
+         "Yield strength",
+         ""
+        ],
+        [
+         "41,300 psi",
+         "num"
+        ],
+        [
+         "≥ 36,000",
+         "num"
+        ],
+        [
+         "Pass",
+         "best"
+        ]
+       ],
+       [
+        [
+         "Tensile strength",
+         ""
+        ],
+        [
+         "64,800 psi",
+         "num"
+        ],
+        [
+         "58,000–80,000",
+         "num"
+        ],
+        [
+         "Pass",
+         "best"
+        ]
+       ],
+       [
+        [
+         "Elongation (8\")",
+         ""
+        ],
+        [
+         "18.5%",
+         "num"
+        ],
+        [
+         "≥ 20",
+         "num"
+        ],
+        [
+         "Fail",
+         "flag"
+        ]
+       ],
+       [
+        [
+         "Carbon",
+         ""
+        ],
+        [
+         "0.22%",
+         "num"
+        ],
+        [
+         "≤ 0.26",
+         "num"
+        ],
+        [
+         "Pass",
+         "best"
+        ]
+       ],
+       [
+        [
+         "Manganese",
+         ""
+        ],
+        [
+         "0.94%",
+         "num"
+        ],
+        [
+         "0.80–1.20",
+         "num"
+        ],
+        [
+         "Pass",
+         "best"
+        ]
+       ]
+      ]
+     },
+     "list": null,
+     "callout": "Elongation 18.5% is below the A36 minimum of 20%. Material placed on hold before it reaches the floor.",
+     "erp": [
+      "Lot moved to blocked stock · certificate filed to PO · QA notified",
+      "SAP · QM"
+     ]
+    }
+   },
+   {
+    "id": "procurement-emails",
+    "title": "Procurement email and attachment automation",
+    "answer": "Most procurement documents still arrive by email. Star watches your purchasing and supplier mailboxes, identifies what each message and attachment is (quote, order confirmation, certificate, invoice, delivery notice, price change), extracts the data, and starts the right workflow. Routine replies to suppliers, such as acknowledgements, missing-document requests and reminders, are drafted and sent automatically with human review where you want it.",
+    "flow": [
+     "Mailbox",
+     "Classify email + attachments",
+     "AI extraction",
+     "Route to workflow",
+     "Reply / escalate"
+    ],
+    "benefits": [
+     "Classifies messages and attachments across quotes, confirmations, test certificates and COAs, invoices, shipping notices and price notifications.",
+     "Handles multi-document emails and multi-page scans, splitting them into the right records.",
+     "Drafts supplier replies from templates with the extracted facts filled in, for one-click send or automatic send by rule.",
+     "Keeps every thread linked to its PO or RFQ so buyers no longer search inboxes for the latest version."
+    ],
+    "links": [
+     [
+      "Capture, rules, approvals and integration in the Star workspace →",
+      "/#workflow-studio"
+     ]
+    ],
+    "scene": {
+     "label": "Animated example: procurement emails classified, routed and answered",
+     "labels": [
+      "Emails arriving",
+      "Classifying 3 emails",
+      "Routing to workflows",
+      "1 needs a buyer",
+      "Replies sent"
+     ],
+     "bar": "purchasing@ · today",
+     "stages": [
+      "Input",
+      "Extract",
+      "Validate",
+      "Exceptions",
+      "ERP"
+     ],
+     "docs": [
+      [
+       "Ridgeline: PO 45118 conf.",
+       "1 attachment",
+       "mail"
+      ],
+      [
+       "Harbor: RFQ-2291 + MTR",
+       "2 attachments",
+       "mail"
+      ],
+      [
+       "Coilplus: price update",
+       "No attachment",
+       "mail"
+      ]
+     ],
+     "chips": [
+      [
+       "Type",
+       "Order confirmation"
+      ],
+      [
+       "PO",
+       "45118"
+      ],
+      [
+       "Type",
+       "Quote + MTR"
+      ],
+      [
+       "RFQ",
+       "2291"
+      ],
+      [
+       "Type",
+       "Price change"
+      ],
+      [
+       "Effective",
+       "12/01"
+      ]
+     ],
+     "notes": [
+      "Three supplier emails in the purchasing inbox, each with a different purpose.",
+      "Each message and attachment is classified and its key references are read."
+     ],
+     "table": null,
+     "list": [
+      [
+       "09:12 · Ridgeline Steel",
+       "Order confirmation · PO 45118",
+       "Routed: PO check",
+       "ok"
+      ],
+      [
+       "09:40 · Harbor Metals",
+       "Quote + MTR sample (2 attachments)",
+       "Routed: RFQ-2291",
+       "ok"
+      ],
+      [
+       "10:05 · Coilplus",
+       "Price change notice · effective 12/01",
+       "Buyer review",
+       "warn"
+      ],
+      [
+       "10:31 · Harbor Metals",
+       "Reply drafted: request current ISO 9001",
+       "Sent by rule",
+       "info"
+      ]
+     ],
+     "callout": "A price change notice from Coilplus affects 14 open items. Routed to the buyer with the items listed.",
+     "erp": [
+      "3 emails → 3 workflow records · 1 reply sent · 1 buyer task",
+      "Workspace + ERP"
+     ]
+    }
+   },
+   {
+    "id": "invoice-matching",
+    "title": "Supplier invoice matching",
+    "answer": "Star reads supplier invoices, packing lists and delivery notes and performs two-way or three-way matching against the purchase order and goods receipt in your ERP. Invoices that match within tolerance are posted for payment; price, quantity, tax and freight differences go to the buyer or AP clerk with the variance shown line by line.",
+    "flow": [
+     "Invoice + delivery docs",
+     "AI extraction",
+     "PO / GR match",
+     "Variance routing",
+     "Post to ERP"
+    ],
+    "benefits": [
+     "Matches at line level, including unit conversions (invoiced in lb, ordered in pcs) and partial deliveries.",
+     "Applies your tolerance rules for price and quantity, and catches duplicates, wrong vendor and missing PO numbers.",
+     "Captures early-payment discounts by getting clean invoices posted in hours instead of weeks.",
+     "Shares one vendor master and PO data with the procurement workflows, so there is no second system to maintain."
+    ],
+    "links": [
+     [
+      "Accounts payable automation →",
+      "/ap-automation"
+     ],
+     [
+      "Nucor Skyline invoice automation story →",
+      "/our-story/success-story-nucor-skyline-transforms-financial-operations-with-invoice-automation/"
+     ]
+    ],
+    "scene": {
+     "label": "Animated example: a supplier invoice three-way matched with one price variance routed to the buyer",
+     "labels": [
+      "Invoice received",
+      "Reading invoice + packing list",
+      "3-way match",
+      "1 price variance",
+      "Posted for payment"
+     ],
+     "bar": "Invoice RS-30177 · Ridgeline Steel · PO 45118",
+     "stages": [
+      "Input",
+      "Extract",
+      "Validate",
+      "Exceptions",
+      "ERP"
+     ],
+     "docs": [
+      [
+       "Invoice_RS-30177.pdf",
+       "Email · AP inbox",
+       ""
+      ],
+      [
+       "Packing_list_88412.pdf",
+       "Email · AP inbox",
+       ""
+      ],
+      [
+       "GR 5001234",
+       "ERP receipt",
+       "erp"
+      ]
+     ],
+     "chips": [
+      [
+       "Invoice total",
+       "$96,340"
+      ],
+      [
+       "PO",
+       "45118"
+      ],
+      [
+       "Line 10 $/cwt",
+       "49.10"
+      ],
+      [
+       "Line 20 $/cwt",
+       "48.20"
+      ],
+      [
+       "Freight",
+       "$1,240"
+      ]
+     ],
+     "notes": [
+      "The invoice and packing list arrive by email; the goods receipt is already in the ERP.",
+      "Line items, unit prices and freight are extracted and converted to PO units."
+     ],
+     "table": {
+      "head": [
+       [
+        "Line",
+        false
+       ],
+       [
+        "PO",
+        true
+       ],
+       [
+        "Received",
+        true
+       ],
+       [
+        "Invoiced",
+        true
+       ],
+       [
+        "PO $/cwt",
+        true
+       ],
+       [
+        "Inv $/cwt",
+        true
+       ],
+       [
+        "Match",
+        false
+       ]
+      ],
+      "rows": [
+       [
+        [
+         "10",
+         ""
+        ],
+        [
+         "48",
+         "num"
+        ],
+        [
+         "48",
+         "num"
+        ],
+        [
+         "48",
+         "num"
+        ],
+        [
+         "48.20",
+         "num"
+        ],
+        [
+         "49.10",
+         "num flag"
+        ],
+        [
+         "+1.9% > 1% tol.",
+         "flag"
+        ]
+       ],
+       [
+        [
+         "20",
+         ""
+        ],
+        [
+         "24",
+         "num"
+        ],
+        [
+         "24",
+         "num"
+        ],
+        [
+         "24",
+         "num"
+        ],
+        [
+         "48.20",
+         "num"
+        ],
+        [
+         "48.20",
+         "num"
+        ],
+        [
+         "3-way",
+         "best"
+        ]
+       ],
+       [
+        [
+         "Freight",
+         ""
+        ],
+        [
+         "—",
+         "num"
+        ],
+        [
+         "—",
+         "num"
+        ],
+        [
+         "$1,240",
+         "num"
+        ],
+        [
+         "—",
+         "num"
+        ],
+        [
+         "—",
+         "num"
+        ],
+        [
+         "Within PO",
+         "best"
+        ]
+       ]
+      ]
+     },
+     "list": null,
+     "callout": "Line 10 invoiced at $49.10/cwt against $48.20 on the PO: +1.9%, over the 1% tolerance. Variance $1,765.20.",
+     "erp": [
+      "Line 20 and freight posted · line 10 sent to buyer",
+      "SAP · MIRO"
+     ]
+    }
+   }
+  ]
+ },
+ "how": {
+  "kicker": "How it works",
+  "heading": "How does AI procurement automation work?",
+  "lede": "Every workflow follows the same five steps, so the second and third workflows you add reuse the rules, approvals and integrations from the first.",
+  "steps": [
+   [
+    "Step 1",
+    "Input documents",
+    "Quotes, POs, certificates, onboarding packs and invoices arrive by email, upload, SFTP, supplier portal or API, in any layout."
+   ],
+   [
+    "Step 2",
+    "AI extraction",
+    "Agents read each document, identify the type, and extract line items, values and terms with a source location for every field."
+   ],
+   [
+    "Step 3",
+    "Validation",
+    "Extracted data is checked against your rules, specs and ERP records: PO lines, vendor master, item master, tolerances and spec limits."
+   ],
+   [
+    "Step 4",
+    "Exception handling",
+    "Anything that fails or falls below confidence goes to the right person with the difference highlighted. Everything else proceeds without a touch."
+   ],
+   [
+    "Step 5",
+    "ERP integration",
+    "Validated results are written to SAP, NetSuite, Dynamics 365, Acumatica, Coupa, Epicor or Invera as POs, vendor records, lot statuses or posted invoices."
+   ]
+  ]
+ },
+ "industries": {
+  "kicker": "Industry applications",
+  "heading": "Procurement automation for industrial supply chains",
+  "lede": "Star is built for procurement teams that buy physical materials with specifications attached, where a wrong grade or a missing certificate costs more than the paperwork.",
+  "items": [
+   {
+    "title": "Steel and metals",
+    "text": "Service centers, fabricators and mills buying plate, coil, bar, pipe and tube. Compare quotes in $/cwt or $/ton, confirm heat numbers on test certificates (MTRs, EN 10204 3.1) against the PO, and keep lots blocked until the certificate passes.",
+    "docs": [
+     "RFQ quotes",
+     "Test certs (MTR / MTC)",
+     "Mill order confirmations",
+     "Packing lists"
+    ],
+    "link": [
+     "Test certificate automation for steel service centers →",
+     "/test-certificate-automation-for-steel-service-centers-a-complete-guide/"
+    ]
+   },
+   {
+    "title": "Manufacturing and distribution",
+    "text": "Discrete and process manufacturers and industrial distributors managing hundreds of suppliers. Automate onboarding, order confirmations and three-way matching across SAP, Dynamics, Epicor and NetSuite.",
+    "docs": [
+     "Order confirmations",
+     "Supplier onboarding",
+     "Invoices",
+     "Delivery notes"
+    ],
+    "link": [
+     "IDP in manufacturing quality assurance →",
+     "https://starsoftware.co/how-intelligent-document-processing-is-redefining-quality-assurance-in-manufacturing/"
+    ]
+   },
+   {
+    "title": "Pharma and chemicals",
+    "text": "Raw-material and ingredient buyers who must verify every COA before release. Check assay, purity and impurity results against the specification and the supplier's own limits, then release or quarantine the lot in the ERP.",
+    "docs": [
+     "COA",
+     "Supplier qualification",
+     "SDS",
+     "Invoices"
+    ],
+    "link": [
+     "COA processing for pharma and chemicals →",
+     "https://starsoftware.co/coa-processing-pharma-chemical/"
+    ]
+   }
+  ]
+ },
+ "integrations": {
+  "kicker": "ERP integrations",
+  "heading": "Connects to the ERP and procurement systems you already run",
+  "lede": "Star is not a replacement for your ERP or procure-to-pay suite. It is the AI layer that reads and verifies documents, then writes clean, validated data into the system of record. Integrations work in both directions:",
+  "points": [
+   "<strong>Lookups:</strong> open POs, vendor master, item master, receipts, spec limits and tolerances.",
+   "<strong>Write-back:</strong> draft and final POs, vendor creation and updates, promise-date changes, lot and stock status, posted invoices.",
+   "<strong>Methods:</strong> native connectors, REST APIs, flat-file and SFTP exchange, and email-based workflows where no API exists."
+  ],
+  "cta": [
+   "See the platform and integrations",
+   "/#products"
+  ],
+  "systems": [
+   [
+    "SAP",
+    "S/4HANA, ECC, Business One",
+    "/mtr-campaign/systems/sap.svg"
+   ],
+   [
+    "Oracle NetSuite",
+    "Field lookups and record creation",
+    "/mtr-campaign/systems/netsuite.png"
+   ],
+   [
+    "Microsoft Dynamics 365",
+    "Finance, Business Central",
+    "/mtr-campaign/systems/dynamics365.svg"
+   ],
+   [
+    "Epicor",
+    "Kinetic, Prophet 21",
+    ""
+   ],
+   [
+    "Invera",
+    "Metals service center ERP",
+    ""
+   ],
+   [
+    "Oracle",
+    "Fusion Cloud, EBS, JD Edwards",
+    "/mtr-campaign/systems/oracle.svg"
+   ],
+   [
+    "Acumatica",
+    "Distribution, Manufacturing",
+    ""
+   ],
+   [
+    "Coupa",
+    "Suppliers, POs, invoices",
+    ""
+   ],
+   [
+    "Anything else",
+    "REST API, flat files, SFTP",
+    ""
+   ]
+  ]
+ },
+ "examples": {
+  "kicker": "Practical examples",
+  "heading": "What changes for buyers, quality teams and AP",
+  "lede": "Six roles, six systems of record. The same AI layer reads the documents, checks them against your rules and writes the result to the system each team already uses.",
+  "items": [
+   {
+    "role": [
+     "Buyer",
+     "Steel service center"
+    ],
+    "system": "Invera",
+    "tag": "Supplier quotes",
+    "title": "Grade substitutions caught before the award",
+    "before": "Re-keys four or five mill quotes per RFQ into a spreadsheet and compares $/cwt, grade and lead time by eye. A substituted grade slips through every few months and is found at receiving.",
+    "after": "Quotes are normalized to the RFQ as they arrive, with substitutions, missing lines and short validity flagged. The buyer awards from one screen and a draft PO lands in Invera with the winning quote attached.",
+    "docs": [
+     "Mill quotes (PDF, Excel, email)",
+     "RFQ",
+     "Price history"
+    ]
+   },
+   {
+    "role": [
+     "QA lead",
+     "Structural fabricator"
+    ],
+    "system": "SAP S/4HANA",
+    "tag": "Test certificates",
+    "title": "Failing heats blocked before the plate is cut",
+    "before": "Test certificates are filed by hand and pulled out when a customer asks. A heat with low elongation is discovered after the plate has already been burned and welded.",
+    "after": "Every MTR and EN 10204 3.1 certificate is checked against the ordered spec as it arrives. Failing heats are moved to blocked stock in SAP QM within the hour, a non-conformance is raised and the certificate is linked to the PO line.",
+    "docs": [
+     "MTR / EN 10204 3.1",
+     "PO line",
+     "ASTM / customer spec"
+    ]
+   },
+   {
+    "role": [
+     "Quality manager",
+     "Coatings and chemicals maker"
+    ],
+    "system": "Dynamics 365",
+    "tag": "COA",
+    "title": "Raw-material lots released on evidence, not trust",
+    "before": "Each incoming drum waits in quarantine while a technician compares the supplier COA with the internal spec sheet. Out-of-spec viscosity is caught only when a batch fails.",
+    "after": "COAs are read on receipt and assay, viscosity, moisture and impurity results are checked against your limits. Passing lots are released in Dynamics 365 Supply Chain Management; failures stay in quarantine with the reason attached.",
+    "docs": [
+     "Certificate of analysis",
+     "Material spec",
+     "Receipt / lot"
+    ]
+   },
+   {
+    "role": [
+     "Procurement operations",
+     "Industrial equipment manufacturer"
+    ],
+    "system": "Coupa",
+    "tag": "Supplier onboarding",
+    "title": "New suppliers approved in days, not weeks",
+    "before": "Onboarding packs arrive by email in pieces. Someone chases missing W-9s and insurance certificates, then types the supplier details into Coupa while finance re-checks the bank letter.",
+    "after": "Star reads the W-9, bank letter, insurance and ISO certificates, verifies them against each other and sanctions lists, and updates the supplier record in Coupa. Only exceptions, such as an expired certificate, go to a person.",
+    "docs": [
+     "W-9",
+     "Bank letter",
+     "Certificate of insurance",
+     "ISO 9001"
+    ]
+   },
+   {
+    "role": [
+     "Purchasing coordinator",
+     "Auto parts manufacturer"
+    ],
+    "system": "Oracle NetSuite",
+    "tag": "Order confirmations",
+    "title": "Late promise dates seen the day they change",
+    "before": "Order acknowledgements are skimmed and filed. A supplier pushes a delivery back two weeks, nobody notices, and the line finds out when parts do not arrive.",
+    "after": "Every acknowledgement is compared with the PO line by line. Price or quantity differences go to the buyer, and changed promise dates update the PO in NetSuite so planning sees them immediately.",
+    "docs": [
+     "Order acknowledgement",
+     "Purchase order",
+     "Change notices"
+    ]
+   },
+   {
+    "role": [
+     "AP specialist",
+     "Industrial distributor"
+    ],
+    "system": "Acumatica",
+    "tag": "Invoice matching",
+    "title": "Clean invoices posted the same day",
+    "before": "Invoices billed in pounds are matched to POs written in pieces with a calculator. Early-payment discounts are missed while small variances wait in a shared inbox.",
+    "after": "Unit conversions and price tolerances are applied automatically during the three-way match. Clean bills post in Acumatica the same day, and only true variances reach the buyer, with the difference shown line by line.",
+    "docs": [
+     "Supplier invoice",
+     "Packing list",
+     "Purchase receipt"
+    ]
+   }
+  ]
+ },
+ "roi": {
+  "kicker": "Return on investment",
+  "heading": "Where the return comes from",
+  "lede": "Procurement automation pays back in three places: hours no longer spent re-keying and chasing documents, errors caught before they become rework, claims or scrap, and cash captured through faster, cleaner invoice posting.",
+  "points": [
+   "Buyer and AP time: each quote, confirmation, certificate and invoice handled without manual entry.",
+   "Avoided cost: wrong grade, wrong price, duplicate payments and unverified material caught at the document, not on the shop floor.",
+   "Working capital: early-payment discounts taken and disputes resolved with the source document one click away.",
+   "Audit readiness: every field traced to its page, every decision logged, without a filing project."
+  ],
+  "cta": [
+   "Download the readiness assessment (PDF)",
+   "https://star-version.vercel.app/assets/downloads/star-mtr-coa-readiness-assessment.pdf"
+  ],
+  "stats": [
+   [
+    "80%+",
+    "of documents processed with minimal manual handling"
+   ],
+   [
+    "98%",
+    "target field-level extraction accuracy on supported documents"
+   ],
+   [
+    "Minutes",
+    "instead of hours per batch of quotes, certificates or invoices"
+   ]
+  ]
+ },
+ "glossary": {
+  "kicker": "Glossary",
+  "heading": "Procurement automation terms, explained",
+  "lede": "",
+  "items": [
+   [
+    "RFQ (request for quotation)",
+    "A buyer's request asking suppliers to quote price, lead time and terms for specified items."
+   ],
+   [
+    "Mill test report (MTR)",
+    "A certificate from the producing mill listing the chemical and mechanical properties of a specific heat of metal."
+   ],
+   [
+    "EN 10204 3.1 certificate",
+    "An inspection certificate, validated by the manufacturer's independent inspection department, confirming test results for the delivered product."
+   ],
+   [
+    "Certificate of analysis (COA)",
+    "A supplier document reporting test results for a batch or lot of material against its specification."
+   ],
+   [
+    "Certificate of conformance (CoC)",
+    "A supplier's statement that delivered goods meet the purchase order and specification requirements."
+   ],
+   [
+    "Order acknowledgement",
+    "A supplier's confirmation of a purchase order, including accepted quantities, prices and promise dates."
+   ],
+   [
+    "Three-way match",
+    "Checking a supplier invoice against the purchase order and the goods receipt before payment."
+   ],
+   [
+    "Vendor master",
+    "The ERP record holding a supplier's legal, tax, banking, payment and contact details."
+   ]
+  ]
+ },
+ "faq": {
+  "kicker": "FAQ",
+  "heading": "Procurement automation questions, answered",
+  "lede": "The questions procurement, quality and finance teams ask most often, including the ones they ask AI assistants.",
+  "items": [
+   {
+    "id": "pr-1",
+    "topic": "The basics",
+    "question": "What is AI procurement automation?",
+    "html": "<p>AI procurement automation uses AI agents to handle the document work in procurement: reading supplier quotes, purchase orders, order confirmations, onboarding forms, test certificates and invoices; checking them against your ERP, specifications and past history; and deciding what happens next. Clean transactions flow straight into the ERP, and only exceptions reach a buyer, quality engineer or AP clerk. It works alongside your ERP or procure-to-pay system rather than replacing it.</p>"
+   },
+   {
+    "id": "pr-2",
+    "topic": "The basics",
+    "question": "How is AI procurement automation different from OCR or RPA?",
+    "html": "<p>OCR turns a page into text, and RPA repeats fixed clicks. Neither understands what the document means. Star's AI agents read the document in context, verify every value against the PO, vendor master, specification or contract, compare it with past history such as previous prices and supplier performance, and make or recommend a decision: approve, hold, route or reject. The output is a validated business action, not just extracted text.</p>"
+   },
+   {
+    "id": "pr-3",
+    "topic": "The basics",
+    "question": "Is Star Software a procure-to-pay or ERP system?",
+    "html": "<p>No. Star Software is an AI document and workflow automation layer that sits on top of your existing ERP or procurement system. It reads, verifies and processes the documents that flow through procurement and writes the validated results into SAP, NetSuite, Microsoft Dynamics 365, Acumatica, Coupa, Epicor, Invera and other systems through integrations.</p>"
+   },
+   {
+    "id": "pr-4",
+    "topic": "The basics",
+    "question": "Which procurement tasks can be automated with AI?",
+    "html": "<p>The tasks with the most document handling benefit most: supplier quote comparison, purchase order creation and order confirmation checks, supplier onboarding, verification of quality documents such as test certificates and COAs, sorting procurement emails and attachments, and three-way invoice matching. Star covers all six on one workspace.</p>"
+   },
+   {
+    "id": "pr-5",
+    "topic": "The basics",
+    "question": "Will AI procurement automation replace buyers?",
+    "html": "<p>No. It removes the reading, re-keying and cross-checking that take up much of a buyer's day. People still own supplier relationships, negotiation, sourcing strategy and every exception the agent flags, with the evidence already gathered for them.</p>"
+   },
+   {
+    "id": "pr-6",
+    "topic": "Workflows",
+    "question": "How do I automate supplier quote comparison?",
+    "html": "<p>Send RFQ responses to a monitored mailbox or upload them. Star reads each quote, whether PDF, spreadsheet or email body, normalizes line items to your RFQ (part, grade, specification, quantity and unit), and places price, lead time, MOQ, validity, freight and payment terms side by side. Substituted grades, missing lines and short validity are flagged, and the awarded quote becomes a draft PO in your ERP.</p>"
+   },
+   {
+    "id": "pr-7",
+    "topic": "Workflows",
+    "question": "Can AI create purchase orders automatically?",
+    "html": "<p>Yes. From an approved requisition or an awarded quote, Star creates the purchase order in your ERP with vendor, item, price and cost-center lookups from your master data. Approval rules still apply, so POs above your limits wait for the right person.</p>"
+   },
+   {
+    "id": "pr-8",
+    "topic": "Workflows",
+    "question": "How does AI check supplier order confirmations against purchase orders?",
+    "html": "<p>Each order acknowledgement is read and compared with the PO line by line: item, quantity, unit price, delivery date and terms. Matching confirmations are filed automatically, changed promise dates update the PO so planning sees them, and price or quantity differences go to the buyer with the difference highlighted.</p>"
+   },
+   {
+    "id": "pr-9",
+    "topic": "Workflows",
+    "question": "How do you automate three-way matching for supplier invoices?",
+    "html": "<p>Star reads the invoice and any packing list or delivery note, then matches each line to the purchase order and goods receipt in your ERP, converting units where needed. Lines within your price and quantity tolerances are posted for payment; variances, duplicates and missing PO numbers are routed to the right person.</p>"
+   },
+   {
+    "id": "pr-10",
+    "topic": "Workflows",
+    "question": "Can AI read and verify mill test certificates and COAs?",
+    "html": "<p>Yes. Star reads test certificates (MTRs, mill test certificates, EN 10204 3.1 and 3.2 inspection certificates), certificates of analysis and certificates of conformance, matches them to the PO line and received lot, and checks each chemical, mechanical and physical value against the ordered specification. Failing material is held in the ERP and your quality team sees why.</p>"
+   },
+   {
+    "id": "pr-11",
+    "topic": "Workflows",
+    "question": "How do I automate supplier onboarding?",
+    "html": "<p>Star's onboarding agent collects the W-9 or W-8, bank letter, insurance and quality certificates, verifies tax ID, sanctions status and bank ownership, checks for duplicates, routes approvals and creates the vendor in your ERP. See the <a href=\"/supplier-onboarding-automation\">supplier onboarding automation page</a> for the full set of workflows.</p>"
+   },
+   {
+    "id": "pr-12",
+    "topic": "Workflows",
+    "question": "Can procurement emails and attachments be processed automatically?",
+    "html": "<p>Yes. Star monitors purchasing mailboxes, classifies each message and attachment (quote, confirmation, certificate, invoice, shipping notice, price change), extracts the data, starts the right workflow and can send routine supplier replies such as missing-document requests.</p>"
+   },
+   {
+    "id": "pr-13",
+    "topic": "Choosing and rolling out",
+    "question": "What is the best procurement automation software for manufacturing and metals companies?",
+    "html": "<p>The best fit depends on your documents and systems. For manufacturers, distributors and metals service centers, look for software that reads industry documents such as test certificates and COAs, understands units like $/cwt and heat numbers, writes directly to your ERP, works on exceptions rather than re-checking everything, and keeps an audit trail to the source page. Star Software is built for exactly these teams and has processed over 10 million documents.</p>"
+   },
+   {
+    "id": "pr-14",
+    "topic": "Choosing and rolling out",
+    "question": "Which ERP and procurement systems does Star Software integrate with?",
+    "html": "<p>Star integrates with ERPs including SAP, Oracle NetSuite, Microsoft Dynamics 365, Acumatica, Oracle, Epicor and Invera, with procurement platforms such as Coupa, and with other systems through REST APIs, flat-file exchange and SFTP. Integrations cover both lookups (open POs, vendor master, item master) and write-back (PO creation, vendor creation, lot or stock status changes, invoice posting).</p>"
+   },
+   {
+    "id": "pr-15",
+    "topic": "Choosing and rolling out",
+    "question": "How accurate is AI data extraction for procurement documents?",
+    "html": "<p>Star targets 98% field-level extraction accuracy on supported document types and routes anything below the confidence threshold to human review with the source page highlighted. In production, customers process 80% or more of documents with minimal manual handling.</p>"
+   },
+   {
+    "id": "pr-16",
+    "topic": "Choosing and rolling out",
+    "question": "Can it handle scanned, photographed or poor-quality documents?",
+    "html": "<p>Yes. Scans, phone photos, multi-page PDFs, spreadsheets and email bodies are all supported. Handwritten notes and stamps can often be read too; any field the agent is not confident about is sent to a reviewer instead of being guessed.</p>"
+   },
+   {
+    "id": "pr-17",
+    "topic": "Choosing and rolling out",
+    "question": "How long does it take to implement procurement automation?",
+    "html": "<p>A single workflow such as invoice matching or supplier quote comparison typically goes live in two to six weeks, depending on ERP access and the number of document variations. Most teams start with one workflow and add others on the same workspace.</p>"
+   },
+   {
+    "id": "pr-18",
+    "topic": "Choosing and rolling out",
+    "question": "How much does procurement automation software cost?",
+    "html": "<p>Pricing depends mainly on document volume and the number of workflows, so it scales with how much work is automated. Star provides a quote after a short review of your documents and systems; the return usually comes from hours no longer spent re-keying, errors caught before they reach the shop floor, and early-payment discounts captured.</p>"
+   },
+   {
+    "id": "pr-19",
+    "topic": "Choosing and rolling out",
+    "question": "What ROI can I expect from procurement automation?",
+    "html": "<p>Returns come from three places: buyer, quality and AP time no longer spent on manual entry and checking; avoided costs from wrong grades, wrong prices, duplicate payments and unverified material; and working capital from faster invoice posting. Measure your current time per document and error rate first, then compare after the first workflow is live.</p>"
+   },
+   {
+    "id": "pr-20",
+    "topic": "Choosing and rolling out",
+    "question": "Is supplier and procurement data secure?",
+    "html": "<p>Star provides role-based access, a full audit trail, source provenance for every extracted field, human review gates and configurable retention policies. Documents are processed in a tenant-isolated environment and can be deleted on a schedule you define.</p>"
+   }
+  ]
+ },
+ "demo": {
+  "kicker": "Request a demo",
+  "heading": "See your own procurement documents processed",
+  "lede": "Bring a few real supplier quotes, a PO and confirmation, a test certificate or COA, or a week of purchasing email. We will show the extraction, the checks and the ERP write-back on your documents, not a canned sample.",
+  "points": [
+   "30-minute walkthrough with a solutions engineer",
+   "Your documents, your ERP, your rules",
+   "A scoped plan for the first workflow to go live"
+  ],
+  "fields": [
+   {
+    "label": "Name",
+    "name": "name",
+    "type": "text",
+    "auto": "name",
+    "options": []
+   },
+   {
+    "label": "Work email",
+    "name": "email",
+    "type": "email",
+    "auto": "email",
+    "options": []
+   },
+   {
+    "label": "Company",
+    "name": "company",
+    "type": "text",
+    "auto": "organization",
+    "options": []
+   },
+   {
+    "label": "ERP",
+    "name": "erp",
+    "type": "select",
+    "auto": "",
+    "options": [
+     "SAP",
+     "Oracle NetSuite",
+     "Microsoft Dynamics 365",
+     "Epicor",
+     "Invera",
+     "Acumatica",
+     "Coupa",
+     "Oracle",
+     "Other / not sure"
+    ]
+   },
+   {
+    "label": "Workflow you want to see first",
+    "name": "workflow",
+    "type": "select",
+    "auto": "",
+    "options": [
+     "Supplier quote comparison",
+     "Purchase order automation",
+     "Supplier onboarding",
+     "Quality & compliance (test certs, COA)",
+     "Procurement emails",
+     "Invoice matching"
+    ]
+   }
+  ],
+  "submit": "Book a demo",
+  "fine": "Or send a sample document first at <a href=\"/#demo\">starsoftware.co</a>. We reply within one business day."
+ }
+}

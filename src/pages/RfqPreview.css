@@ -1,0 +1,202 @@
+/* The rebuilt RFQ to quote page (/rfq-to-quote): the product pages' one
+   hero (components/product-hero/) with this page's RFQ package card, and its
+   own lighter investigation, radar and ROI (rx-*), scoped to .rfq-x. Drawing-office language: blueprints, packages, estimators. */
+
+.rfq-x .navbar-root { position: fixed; background: rgba(255, 255, 255, 0.9); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); }
+.rfq-x section[id] { scroll-margin-top: calc(var(--nav-height) + 12px); }
+
+/* ---------- hero: the product pages' one hero (product-hero/); here
+   only the steps under the figures ---------- */
+.rfq-x .ph-more .rq-flow { margin-top: 0; justify-content: center; }
+
+/* ---------- investigation: one stage of the RFQ at a time ---------- */
+.rfq-x .rx-win { margin-top: 48px; border-radius: 24px; background: #ffffff; color: var(--rh-body); border: 1px solid var(--rh-card-border); box-shadow: 0 40px 90px -40px rgba(7, 28, 50, 0.3), 0 0 80px -30px rgba(99, 91, 255, 0.25); overflow: hidden; }
+.rfq-x .rx-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 14px 24px; border-bottom: 1px solid var(--rh-line); background: #f7f8fb; }
+.rfq-x .rx-bar b { font-size: 14px; color: var(--rh-on-surface); }
+.rfq-x .rx-bar em { margin-left: auto; font-style: normal; font-size: 13px; font-weight: 600; color: var(--rh-primary); }
+.rfq-x .rx-bar em.is-done { color: #0e7a55; }
+.rfq-x .rx-stages { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 20px 24px 0; }
+.rfq-x .rx-stages button { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 6px 16px; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--rh-secondary); cursor: pointer; }
+.rfq-x .rx-stages button span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 12px; font-weight: 700; color: var(--rh-secondary); background: #eef0f5; transition: background 0.3s, color 0.3s; }
+.rfq-x .rx-stages button.is-past span { color: var(--rh-primary); background: var(--rh-primary-fixed); }
+.rfq-x .rx-stages button[aria-selected="true"] { color: var(--rh-on-surface); }
+.rfq-x .rx-stages button[aria-selected="true"] span { color: #ffffff; background: var(--rh-primary); }
+.rfq-x .rx-stages button:focus-visible { outline: 2px solid var(--rh-primary); outline-offset: -2px; border-radius: 10px; }
+.rfq-x .rx-stages::after { content: ''; position: absolute; left: 24px; right: 24px; bottom: 0; height: 2px; background: #eef0f5; }
+.rfq-x .rx-progress { position: absolute; z-index: 1; left: 24px; bottom: 0; height: 2px; width: calc((100% - 48px) * (var(--at) + 1) / 5); background: linear-gradient(90deg, #493ee5, #0092b8); transition: width 0.5s var(--hp-ease); }
+.rfq-x .rx-pane { display: grid; align-items: center; min-height: 340px; padding: 48px 40px 52px; }
+.rfq-x .rx-pane[hidden] { display: none; }
+.rfq-x .rx-pane > * { animation: rx-in 0.5s var(--hp-ease) both; }
+@keyframes rx-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* stage 1: the package, drawn as four sheets */
+.rfq-x .rx-files { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 28px; }
+.rfq-x .rx-files li { display: grid; justify-items: center; gap: 2px; text-align: center; animation: rx-in 0.5s var(--hp-ease) both; animation-delay: var(--d); }
+.rfq-x .rx-sheet { position: relative; display: grid; align-content: start; gap: 7px; width: 96px; height: 120px; margin-bottom: 14px; padding: 40px 16px 0; border-radius: 6px 22px 6px 6px; background: linear-gradient(180deg, #ffffff, #f6f7fb); box-shadow: 0 0 0 1px var(--rh-line), 0 18px 30px -18px rgba(7, 28, 50, 0.35); }
+.rfq-x .rx-sheet svg { position: absolute; left: 14px; top: 12px; width: 20px; height: 20px; color: var(--c); }
+.rfq-x .rx-sheet i { display: block; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--c) 22%, #ffffff); }
+.rfq-x .rx-sheet i:nth-of-type(2) { width: 70%; }
+.rfq-x .rx-files b { font-family: var(--font-display); font-size: 26px; letter-spacing: -0.02em; color: var(--rh-on-surface); }
+.rfq-x .rx-files li > span:not(.rx-sheet) { font-size: 15px; color: var(--rh-body); }
+.rfq-x .rx-files small { font-family: var(--rh-font-mono); font-size: 11.5px; color: var(--rh-secondary); }
+
+/* stage 2: the files go into the intake agent */
+.rfq-x .rx-intake { display: grid; grid-template-columns: auto 80px minmax(0, 1fr); align-items: center; gap: 20px; width: 100%; max-width: 760px; margin: 0 auto; }
+.rfq-x .rx-mini { list-style: none; display: grid; gap: 10px; }
+.rfq-x .rx-mini li { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--c); background: color-mix(in srgb, var(--c) 10%, #ffffff); }
+.rfq-x .rx-mini svg { width: 20px; height: 20px; }
+.rfq-x .rx-arrow { position: relative; height: 2px; background: repeating-linear-gradient(90deg, var(--rh-primary) 0 6px, transparent 6px 11px); }
+.rfq-x .rx-arrow::after { content: ''; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--rh-primary); }
+.rfq-x .rx-intake-card { display: grid; gap: 6px; padding: 32px; border-radius: 20px; color: #dcdcff; background: linear-gradient(135deg, #4a3fe0, #6a5cff); box-shadow: 0 30px 60px -28px rgba(73, 62, 229, 0.8); }
+.rfq-x .rx-intake-card b { font-size: 22px; color: #ffffff; }
+.rfq-x .rx-intake-card span:not(.rx-spark) { font-size: 16px; font-weight: 600; color: #ffffff; }
+.rfq-x .rx-intake-card small { font-size: 14px; }
+.rfq-x .rx-spark { font-size: 18px; color: #ffffff; }
+
+/* stage 3: four agents, each a short checklist */
+.rfq-x .rx-agents { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.rfq-x .rx-agent { padding-top: 16px; border-top: 3px solid var(--c); animation: rx-in 0.5s var(--hp-ease) both; animation-delay: var(--d); }
+.rfq-x .rx-agent p { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: var(--rh-on-surface); }
+.rfq-x .rx-ic { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 10px; color: var(--c); background: color-mix(in srgb, var(--c) 11%, #ffffff); }
+.rfq-x .rx-ic svg { width: 17px; height: 17px; }
+.rfq-x .rx-agent ul { list-style: none; display: grid; gap: 8px; margin-top: 14px; }
+.rfq-x .rx-agent li { display: flex; gap: 8px; font-size: 14.5px; line-height: 1.45; }
+.rfq-x .rx-agent li svg { flex: none; width: 14px; height: 14px; margin-top: 3px; color: #0e7a55; }
+
+/* stage 4: the three issues */
+.rfq-x .rx-risks { width: 100%; max-width: 820px; margin: 0 auto; }
+.rfq-x .rx-risks-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 20px; font-weight: 700; color: #c0264a; }
+.rfq-x .rx-risks-h > span:last-child { font-size: 15px; font-weight: 500; color: var(--rh-secondary); }
+.rfq-x .rx-alert { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; color: #ffffff; background: #c0264a; }
+.rfq-x .rx-alert svg { width: 14px; height: 14px; }
+.rfq-x .rx-risks ol { list-style: none; margin-top: 22px; }
+.rfq-x .rx-risks li { display: grid; grid-template-columns: 200px minmax(0, 1fr) 170px; align-items: center; gap: 6px 20px; padding: 16px 0 16px 16px; border-bottom: 1px solid var(--rh-line); border-left: 3px solid var(--k); animation: rx-in 0.5s var(--hp-ease) both; animation-delay: var(--d); }
+.rfq-x .rx-risks li.is-bad { --k: #c0264a; }
+.rfq-x .rx-risks li.is-warn { --k: #b26b00; }
+.rfq-x .rx-risks li b { font-size: 16px; color: var(--k); }
+.rfq-x .rx-risks li span { font-size: 15px; }
+.rfq-x .rx-risks li em { justify-self: end; padding: 4px 12px; border-radius: 999px; font-style: normal; font-size: 13px; font-weight: 700; white-space: nowrap; color: var(--k); background: color-mix(in srgb, var(--k) 10%, #ffffff); }
+
+/* stage 5: cost model, price model, quote ready */
+.rfq-x .rx-model { position: relative; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.rfq-x .rx-model::before { content: ''; position: absolute; left: 22px; right: 33%; top: 21px; height: 2px; background: repeating-linear-gradient(90deg, #c9cdf9 0 6px, transparent 6px 11px); }
+.rfq-x .rx-model li { position: relative; display: grid; align-content: start; gap: 14px; animation: rx-in 0.5s var(--hp-ease) both; animation-delay: var(--d); }
+.rfq-x .rx-dot { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-weight: 700; color: var(--rh-primary); background: var(--rh-primary-fixed); }
+.rfq-x .rx-dot svg { width: 18px; height: 18px; }
+.rfq-x .rx-model li.is-ready .rx-dot { color: #ffffff; background: #0e7a55; box-shadow: 0 0 0 8px rgba(14, 122, 85, 0.12); }
+.rfq-x .rx-model b { display: block; font-size: 18px; color: var(--rh-on-surface); }
+.rfq-x .rx-model li.is-ready b { color: #0e7a55; }
+.rfq-x .rx-model small { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.5; color: var(--rh-body); }
+
+/* ---------- risk radar: the gauge leads, one check open ---------- */
+.rfq-x .rx-rd { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 72px; align-items: center; margin-top: 56px; }
+.rfq-x .rx-rd-gauge { display: grid; justify-items: center; gap: 28px; }
+.rfq-x .rx-ring { position: relative; width: min(340px, 100%); aspect-ratio: 1; }
+.rfq-x .rx-ring svg { width: 100%; height: 100%; overflow: visible; transform: rotate(-90deg); }
+.rfq-x .rx-track { fill: none; stroke: #eef0f5; stroke-width: 9; }
+.rfq-x .rx-fill { fill: none; stroke: #e0a106; stroke-width: 9; stroke-linecap: round; }
+.rfq-x .rx-tick { transition: r 0.25s; }
+.rfq-x .rx-tick.is-ok { fill: #0e7a55; }
+.rfq-x .rx-tick.is-bad { fill: #c0264a; }
+.rfq-x .rx-tick.is-warn { fill: #e0a106; }
+.rfq-x .rx-tick.is-on { stroke: #ffffff; stroke-width: 1.5; }
+.rfq-x .rx-ring > div { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; }
+.rfq-x .rx-ring b { font-family: var(--font-display); font-size: clamp(64px, 8vw, 92px); line-height: 1; letter-spacing: -0.04em; color: var(--rh-on-surface); font-variant-numeric: tabular-nums; }
+.rfq-x .rx-ring span { font-size: 18px; color: var(--rh-secondary); }
+.rfq-x .rx-ring small { margin-top: 6px; font-size: 14px; color: var(--rh-body); }
+.rfq-x .rx-verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; max-width: 360px; }
+.rfq-x .rx-verdict .rx-alert { grid-row: span 2; margin-top: 2px; }
+.rfq-x .rx-verdict b { font-size: 18px; color: #c0264a; }
+.rfq-x .rx-verdict > span:last-child { font-size: 15px; line-height: 1.5; }
+.rfq-x .rx-checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.rfq-x .rx-checks button { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 10px 14px; border: 1px solid transparent; border-radius: 14px; background: none; font: inherit; text-align: left; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
+.rfq-x .rx-checks button:hover { background: #f6f7fb; }
+.rfq-x .rx-checks button[aria-selected="true"] { border-color: var(--rh-line); background: #ffffff; box-shadow: 0 14px 30px -20px rgba(7, 28, 50, 0.35); }
+.rfq-x .rx-checks button:focus-visible { outline: 2px solid var(--rh-primary); outline-offset: 2px; }
+.rfq-x .rx-checks .is-ok, .rfq-x .rx-finding.is-ok { --k: #0e7a55; }
+.rfq-x .rx-checks .is-bad, .rfq-x .rx-finding.is-bad { --k: #c0264a; }
+.rfq-x .rx-checks .is-warn, .rfq-x .rx-finding.is-warn { --k: #b26b00; }
+.rfq-x .rx-st { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; color: #ffffff; background: var(--k); }
+.rfq-x .rx-st svg { width: 12px; height: 12px; }
+.rfq-x .rx-checks b { font-size: 15px; color: var(--rh-on-surface); }
+.rfq-x .rx-checks em { margin-left: auto; font-style: normal; font-size: 12px; font-weight: 700; white-space: nowrap; color: var(--k); }
+.rfq-x .rx-finding { margin-top: 24px; padding: 24px 28px; border-radius: 18px; background: color-mix(in srgb, var(--k) 6%, #ffffff); animation: rx-in 0.4s var(--hp-ease) both; }
+.rfq-x .rx-finding ul { list-style: none; display: grid; gap: 10px; }
+.rfq-x .rx-finding li { position: relative; padding-left: 20px; font-size: 16px; color: var(--rh-on-surface); }
+.rfq-x .rx-finding li::before { content: ''; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--k); }
+
+/* ---------- ROI: four figures, each drawn; then one panel ---------- */
+.rfq-x .rx-stats { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; margin-top: 48px; }
+.rfq-x .rx-stats li { display: grid; align-content: start; gap: 12px; }
+.rfq-x .rx-stats p { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--rh-on-surface); }
+.rfq-x .rx-stats p svg { width: 18px; height: 18px; color: var(--rh-primary); }
+.rfq-x .rx-stats li > b { font-family: var(--font-display); font-size: clamp(36px, 3.6vw, 48px); line-height: 1; letter-spacing: -0.03em; color: transparent; background: linear-gradient(90deg, #493ee5, #0092b8); -webkit-background-clip: text; background-clip: text; }
+.rfq-x .rx-stats li > span:last-child { font-size: 15px; line-height: 1.5; color: var(--rh-body); }
+.rfq-x .rx-meter { position: relative; display: block; height: 8px; border-radius: 4px; background: #e6e8f0; }
+.rfq-x .rx-meter i { position: absolute; top: 0; bottom: 0; left: calc(var(--from) * 1%); width: calc((var(--to) - var(--from)) * 1%); border-radius: 4px; background: linear-gradient(90deg, #635bff, #0092b8); }
+.rfq-x .rx-meter.is-scale { background: repeating-linear-gradient(90deg, #e6e8f0 0 calc(10% - 2px), transparent calc(10% - 2px) 10%); }
+.rfq-x .rx-blocks { display: flex; gap: 4px; height: 8px; }
+.rfq-x .rx-blocks i { flex: 1; border-radius: 4px; background: linear-gradient(90deg, #635bff, #0092b8); }
+.rfq-x .rx-blocks i:first-child { background: #b9b4f6; }
+.rfq-x .rx-blocks i.is-maybe { background: repeating-linear-gradient(135deg, #0092b8 0 4px, #e6e8f0 4px 8px); }
+.rfq-x .rx-ro-panel { max-width: 760px; margin: 64px auto 0; }
+.rfq-x .rx-ro-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: #ffffff; box-shadow: 0 0 0 1px var(--rh-line); }
+.rfq-x .rx-ro-tabs button { padding: 9px 18px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 14.5px; font-weight: 700; color: var(--rh-secondary); cursor: pointer; }
+.rfq-x .rx-ro-tabs button span { font-weight: 500; }
+.rfq-x .rx-ro-tabs button[aria-selected="true"] { color: #ffffff; background: var(--rh-on-surface); }
+.rfq-x .rx-ro-tabs button:focus-visible { outline: 2px solid var(--rh-primary); outline-offset: 2px; }
+.rfq-x .rx-ro-panel .ro-bench, .rfq-x .rx-ro-panel .ro-example { margin-top: 20px; padding: 28px; border: 0; box-shadow: 0 20px 50px -34px rgba(7, 28, 50, 0.35); animation: rx-in 0.4s var(--hp-ease) both; }
+.rfq-x .rx-ro-panel .ro-sliders, .rfq-x .rx-ro-panel .ro-donuts { margin-top: 0; }
+
+/* ---------- closing: the form over the fabrication shop, in daylight ---------- */
+.rfq-x .rp-cta { position: relative; overflow: hidden; background: var(--rh-surface); }
+.rfq-x .rp-cta-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rfq-x .rp-cta::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(248, 249, 255, 0.96) 0%, rgba(248, 249, 255, 0.88) 55%, rgba(239, 244, 255, 0.8) 100%); }
+.rfq-x .rp-cta .wrap { position: relative; z-index: 1; }
+.rfq-x .rp-cta .cta-copy h2 { color: var(--rh-on-surface); }
+.rfq-x .rp-cta .cta-copy p { color: var(--rh-body); }
+.rfq-x .rp-cta .cta-alt a { color: var(--rh-primary); }
+.rfq-x .rp-cta .sample-form { box-shadow: 0 40px 80px -40px rgba(7, 28, 50, 0.35); }
+
+@media (max-width: 1000px) {
+  .rfq-x .rx-agents, .rfq-x .rx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rfq-x .rx-rd { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+}
+@media (max-width: 640px) {
+  .rfq-x .rx-win { margin-top: 32px; border-radius: 18px; }
+  .rfq-x .rx-bar { padding: 12px 16px; }
+  .rfq-x .rx-bar em { flex-basis: 100%; margin-left: 0; }
+  .rfq-x .rx-stages { padding: 12px 8px 0; }
+  .rfq-x .rx-stages::after { left: 8px; right: 8px; }
+  .rfq-x .rx-progress { left: 8px; width: calc((100% - 16px) * (var(--at) + 1) / 5); }
+  .rfq-x .rx-stages button { flex-direction: column; gap: 4px; padding: 6px 2px 12px; font-size: 11.5px; }
+  .rfq-x .rx-pane { min-height: 0; padding: 28px 18px 32px; }
+  .rfq-x .rx-files { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .rfq-x .rx-sheet { width: 76px; height: 94px; margin-bottom: 10px; padding-top: 34px; }
+  .rfq-x .rx-intake { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; }
+  .rfq-x .rx-mini { grid-auto-flow: column; }
+  .rfq-x .rx-arrow { width: 2px; height: 36px; background: repeating-linear-gradient(180deg, var(--rh-primary) 0 6px, transparent 6px 11px); }
+  .rfq-x .rx-arrow::after { right: -4px; top: auto; bottom: -8px; border: 5px solid transparent; border-top: 7px solid var(--rh-primary); }
+  .rfq-x .rx-intake-card { padding: 24px; text-align: center; }
+  .rfq-x .rx-agents { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .rfq-x .rx-risks-h { font-size: 18px; }
+  .rfq-x .rx-risks li { grid-template-columns: minmax(0, 1fr); padding-left: 14px; }
+  .rfq-x .rx-risks li em { justify-self: start; }
+  .rfq-x .rx-model { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .rfq-x .rx-model::before { left: 21px; right: auto; top: 22px; bottom: 40px; width: 2px; height: auto; background: repeating-linear-gradient(180deg, #c9cdf9 0 6px, transparent 6px 11px); }
+  .rfq-x .rx-model li { grid-template-columns: 44px minmax(0, 1fr); align-items: start; }
+  .rfq-x .rx-rd { margin-top: 36px; }
+  .rfq-x .rx-ring { width: min(260px, 100%); }
+  .rfq-x .rx-checks { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .rfq-x .rx-finding { padding: 20px; }
+  .rfq-x .rx-stats { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 32px; }
+  .rfq-x .rx-ro-panel { margin-top: 44px; }
+  .rfq-x .rx-ro-tabs { display: flex; border-radius: 18px; }
+  .rfq-x .rx-ro-tabs button { flex: 1 1 auto; border-radius: 14px; }
+  .rfq-x .rx-ro-panel .ro-bench, .rfq-x .rx-ro-panel .ro-example { padding: 18px; }
+  .rfq-x .rx-ro-panel .ro-donuts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rfq-x .rx-pane > *, .rfq-x .rx-files li, .rfq-x .rx-agent, .rfq-x .rx-risks li, .rfq-x .rx-model li, .rfq-x .rx-finding, .rfq-x .rx-ro-panel .ro-bench, .rfq-x .rx-ro-panel .ro-example { animation: none; }
+  .rfq-x .rx-progress, .rfq-x .rx-tick { transition: none; }
+}

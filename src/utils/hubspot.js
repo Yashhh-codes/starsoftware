@@ -1,4 +1,4 @@
-import { HUBSPOT_FORM_ID, HUBSPOT_PORTAL_ID } from '../data/demo';
+import { CONTACT_FORM_ID, HUBSPOT_FORM_ID, HUBSPOT_PORTAL_ID, HUBSPOT_SENDS_PHONE } from '../data/demo';
 
 const TIMEOUT_MS = 8000;
 
@@ -8,15 +8,13 @@ export function splitName(name) {
   return { first, last: rest.join(' ') };
 }
 
-// Sends a demo request to the HubSpot form (its submission API, which takes
-// no key). Resolves { sent: false } while the IDs in src/data/demo.js are
-// empty; rejects if HubSpot refuses or doesn't answer in time.
-export async function submitDemoRequest({ name, email }) {
-  if (!HUBSPOT_PORTAL_ID || !HUBSPOT_FORM_ID) return { sent: false };
+const contact = (field, value) => ({ objectTypeId: '0-1', name: field, value });
 
-  const { first, last } = splitName(name);
-  const contact = (field, value) => ({ objectTypeId: '0-1', name: field, value });
-  const fields = [contact('firstname', first), ...(last ? [contact('lastname', last)] : []), contact('email', email)];
+// Sends fields to a HubSpot form through its submission API (no key needed).
+// Resolves { sent: false } when the form has no ID yet; rejects if HubSpot
+// refuses or doesn't answer in time.
+async function submitForm(formId, fields) {
+  if (!HUBSPOT_PORTAL_ID || !formId) return { sent: false };
 
   // HubSpot's visitor cookie, when its tracking code is on the site, ties
   // the request to the visitor's earlier page views.
@@ -26,18 +24,39 @@ export async function submitDemoRequest({ name, email }) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
-    const response = await fetch(
-      `https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${HUBSPOT_FORM_ID}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ fields, context }),
-        signal: controller.signal,
-      }
-    );
+    const response = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${HUBSPOT_PORTAL_ID}/${formId}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields, context }),
+      signal: controller.signal,
+    });
     if (!response.ok) throw new Error(`HubSpot answered ${response.status}`);
     return { sent: true };
   } finally {
     clearTimeout(timer);
   }
+}
+
+const nameFields = (name) => {
+  const { first, last } = splitName(name);
+  return [contact('firstname', first), ...(last ? [contact('lastname', last)] : [])];
+};
+
+// A demo request: name, email and (once the HubSpot form has the field, see
+// HUBSPOT_SENDS_PHONE) the phone number.
+export function submitDemoRequest({ name, email, phone }) {
+  const fields = [...nameFields(name), contact('email', email)];
+  if (HUBSPOT_SENDS_PHONE && phone) fields.push(contact('phone', phone));
+  return submitForm(HUBSPOT_FORM_ID, fields);
+}
+
+// A "Talk to us" message, to its own HubSpot form once it has an ID.
+export function submitContactRequest({ name, email, phone, company, message }) {
+  return submitForm(CONTACT_FORM_ID, [
+    ...nameFields(name),
+    contact('email', email),
+    contact('phone', phone),
+    contact('company', company),
+    contact('message', message),
+  ]);
 }

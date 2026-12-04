@@ -1,0 +1,369 @@
+{
+  "title": "Quality & Compliance Automation: Certificates, NCR, SCAR, CAPA & Complaints | Star Software",
+  "hero": {
+    "crumb": ["Home", "Teams", "Quality & Compliance"],
+    "eyebrow": "For quality & compliance teams",
+    "title": "Quality and compliance automation, from supplier certificate to customer complaint",
+    "wheelLead": "AI agents that",
+    "wheel": ["verify every MTR and COA", "raise nonconformances (NCRs)", "send SCARs to suppliers", "open and close CAPAs", "send cert packs to customers", "resolve customer complaints"],
+    "lead": "Star AI bots check every certificate against ASTM, ASME, API, FDA or your customer's spec, then handle what comes next: they open the nonconformance, send the SCAR to the supplier, run the CAPA until it is proven effective, send the right cert pack with every shipment, and turn customer complaints into traced, answered cases. Your quality team only works the exceptions.",
+    "jobsLabel": "What the agents do",
+    "jobs": [
+      ["Verify certificates", "#use-cases"],
+      ["Raise NCRs", "#ncr-scar-capa"],
+      ["Send SCARs", "#ncr-scar-capa"],
+      ["Run CAPAs", "#ncr-scar-capa"],
+      ["Send certs to customers", "#customer"],
+      ["Handle complaints", "#customer"]
+    ],
+    "ctas": [["See it on your own documents →", "#demo"], ["Browse 20 use cases", "#use-cases"]],
+    "trust": "Used by metal service centres, pipe and valve distributors, EPC contractors and pharma and chemical manufacturers · Works with INVEX, STRATIX, eSTELPLAN, SAP, NetSuite, Infor, Dynamics, LIMS and your QMS",
+    "feed": {
+      "label": "Animated example of quality agents at work",
+      "title": "Quality agent activity",
+      "when": "today",
+      "live": "live",
+      "rows": [
+        { "tag": "MTR", "text": "Heat 2-1-8508 · A106 Gr B verified", "small": "C 0.21 ≤ 0.30 · Yield 41 ksi ≥ 35", "status": "RELEASED", "tone": "ok" },
+        { "tag": "NCR", "text": "Heat K71542 · yield 34.1 < 36 ksi", "small": "NCR-0412 opened · receipt held · 3 orders flagged", "status": "ON HOLD", "tone": "hold" },
+        { "tag": "SCAR", "text": "SCAR-0198 sent to mill with evidence", "small": "8D due in 10 days · reminders set", "status": "SENT", "tone": "rev" },
+        { "tag": "CAPA", "text": "CAPA-0057 · 3rd failure from mill in 90 days", "small": "Effectiveness: watching next 25 heats", "status": "OPEN", "tone": "rev" },
+        { "tag": "OUT", "text": "Cert pack sent · SO 44790 · 6 heats", "small": "MTRs + CoC in customer's format · emailed with BOL", "status": "SENT", "tone": "ok" },
+        { "tag": "CUST", "text": "Complaint from customer · \"cracking on bend\"", "small": "Traced to heat 4B221 · NCR-C-031 · reply drafted", "status": "CASE", "tone": "hold" }
+      ],
+      "sum": [["142", "certs verified"], ["4 · 2 · 1", "NCR · SCAR · CAPA"], ["18", "cert packs sent"]]
+    }
+  },
+  "stats": {
+    "items": [
+      ["2–3 hrs → <1 min", "to process and verify one MTR"],
+      ["$7–8 → ~$1.50", "cost per certificate"],
+      ["96.7%", "field-level data accuracy"],
+      ["100 in 67 sec", "certificates processed"],
+      ["72%", "less processing time"],
+      ["310%", "three-year ROI"]
+    ],
+    "note": "Figures from Star Software customer deployments and published MTR and COA automation profiles. Results vary with document mix and volume.",
+    "noteLink": ["See sources", "#sources"]
+  },
+  "what": {
+    "kicker": "Quick answer",
+    "heading": "What is quality and compliance automation?",
+    "text": "It means using AI to do the paperwork side of incoming inspection. The software reads supplier certificates, checks every value against the governing standard and your purchase order, and records the result in your ERP or QMS. Your team stops re-typing numbers and spends its time on the material that actually failed.",
+    "answerLabel": "Short answer:",
+    "answer": "Star AI bots for quality and compliance are AI agents that capture MTRs, COAs, Certificates of Conformance and test reports from any source, extract chemistry and mechanical values, verify them against ASTM, ASME, API, ISO, USP/FDA or customer specs, and automatically release or hold the receipt in the ERP, while keeping a searchable, audit-ready record by heat or lot.",
+    "takeaways": [
+      "Replaces manual copy-and-check of 100+ fields per certificate.",
+      "Catches out-of-spec material at receiving, not at the customer.",
+      "Traces a bad heat or lot to every receipt, bin and open order.",
+      "Gives auditors any certificate in seconds, with who approved it and when."
+    ]
+  },
+  "problems": {
+    "kicker": "Does this sound like your week?",
+    "heading": "Quality assurance problems teams tell us about, and how AI solves each one",
+    "lede": "These come from conversations with quality managers, receiving inspectors and compliance leads at service centres, mills, distributors and labs.",
+    "fixLabel": "How we solve it:",
+    "items": [
+      { "quote": "\"We re-type every cert.\"", "title": "Copying 100+ fields into the ERP", "text": "Chemistry, mechanicals, heat, grade, size: someone opens each PDF and keys it into INVEX, STRATIX, SAP or a spreadsheet, then checks it again.", "fix": "AI extraction trained on 1,000+ mill and lab layouts fills the quality record directly. You only confirm low-confidence fields." },
+      { "quote": "\"Every supplier's format is different.\"", "title": "Hundreds of mill and lab layouts", "text": "Scans, TIFFs, multi-heat certs, tables that wrap pages, certs in Spanish, German or Japanese.", "fix": "Layout-agnostic models, per-mill tuning and multi-language support. One large metals network went live with 72 of 75 mills tuned." },
+      { "quote": "\"Nobody had time to check the spec.\"", "title": "Checking values against the standard", "text": "Is 0.31% carbon OK for A106 Gr B? Which revision year does the customer require? Is there a supplementary requirement?", "fix": "Rules for ASTM, ASME, API and customer specs, including revision year, are applied to every value. Failures show the reason and the limit." },
+      { "quote": "\"It already shipped.\"", "title": "Bad material found too late", "text": "An out-of-spec heat is found after it has been cut, processed or delivered, which means rework, returns and a customer complaint.", "fix": "The receipt is held automatically, and every open order, bin and job that uses that heat is flagged at the same time." },
+      { "quote": "\"The auditor wants the cert. Where is it?\"", "title": "Audit and customer requests", "text": "Hours spent digging through shared drives and email for one heat's MTR or a lot's COA.", "fix": "Every certificate is archived and searchable by heat, lot, PO, item or customer order, with a full history of changes and approvals." },
+      { "quote": "\"We can't hire for this.\"", "title": "Skilled people stuck on paperwork", "text": "Quality engineers spend 30–40 hours a month on document checks instead of root cause, supplier audits and CAPA.", "fix": "Bots handle 90%+ of certificates without a person. Your team handles the exceptions and the improvement work." }
+    ]
+  },
+  "beforeAfter": {
+    "kicker": "A day in receiving inspection",
+    "heading": "Before and after Star AI bots",
+    "cols": ["Task", "Manual today", "With Star AI bots"],
+    "rows": [
+      ["Process one MTR (enter + verify)", "2–3 hours incl. 1 hr cross-checking", "Under 1 minute; exceptions only"],
+      ["Process one COA", "15–30 minutes", "About 5 seconds, including spec check"],
+      ["100 certificates", "~7 working days", "67 seconds to extract and verify"],
+      ["Cost per certificate", "$7–8 (QA analyst at $20/hr)", "~$1.50"],
+      ["Out-of-spec heat found", "After processing or at the customer", "At receipt, with automatic hold"],
+      ["Which orders used heat X?", "Hours of report-running", "Instant list of receipts, bins and open orders"],
+      ["Auditor asks for a cert", "Search drives and inboxes", "Search by heat, lot or PO in seconds"]
+    ]
+  },
+  "how": {
+    "kicker": "How it works",
+    "heading": "From inbox to ERP decision in five steps",
+    "steps": [
+      ["Capture", "Email, scanner, supplier portal, SFTP, EDI/XML or upload. Multi-page and multi-heat files are split automatically."],
+      ["Extract", "Chemistry, mechanicals, heat or lot, grade, size, mill, standard and revision year, with a confidence score per field."],
+      ["Verify", "3-way check: certificate against PO, against standard (ASTM/ASME/API/USP) and against your customer's spec."],
+      ["Decide", "Pass → release. Fail → hold receipt and send an exception card. Low confidence (e.g. <90%) → human review."],
+      ["Integrate & archive", "Post to ERP quality data (e.g. INVEX QDS), link to the receipt and inventory, and archive with a full audit trail."]
+    ]
+  },
+  "useCases": {
+    "kicker": "Use cases",
+    "heading": "MTR and COA verification use cases: simple wins and complex workflows",
+    "lede": "Start with one simple use case and add the complex ones when your team is ready. Each card follows the same format: the problem, what the bot does, and the result.",
+    "tabsLabel": "Use case level",
+    "groups": [
+      {
+        "label": "Simple use cases (6)",
+        "items": [
+          { "level": "Simple · MTR", "tone": "ok", "title": "Read an MTR and load it into the ERP", "pairs": [["Problem", "Inspectors key chemistry and mechanicals from PDFs into the quality screen."], ["What the bot does", "Extracts every value and writes the heat record into the ERP's quality data, linked to the receipt."]], "num": "94% less manual data entry" },
+          { "level": "Simple · COA", "tone": "ok", "title": "Check a COA against the product spec", "pairs": [["Problem", "Lab results (assay, moisture, impurities, pH) checked by eye against a spec sheet."], ["What the bot does", "Matches each analyte to its min/max on the spec and marks pass or fail per line."]], "mini": [[["Assay 96.2% ", ""], ["✓ 95.0–97.0", "g"]], [["Fe 0.3 ppm ", ""], ["✓ ≤ 1.0", "g"]], [["Cl 2.4 ppm ", ""], ["✗ ≤ 2.0 → HOLD", "r"]]], "num": "15–30 min → ~5 sec per COA" },
+          { "level": "Simple · Lookup", "tone": "ok", "title": "Find any certificate in seconds", "pairs": [["Problem", "A customer asks for the MTR for a line on their invoice and someone digs through folders."], ["What the bot does", "Looks up the cert from the ERP using item, PO, heat and lot, and attaches it to the record. One pipe distributor runs this directly from NetSuite fields."]], "num": "Hours of searching → one click" },
+          { "level": "Simple · Standards", "tone": "ok", "title": "Automatic ASTM / ASME / API checks", "pairs": [["Problem", "Inspectors look up limits in the standard for every grade."], ["What the bot does", "Applies the right chemistry and mechanical limits for the grade and standard on the cert, and shows which value failed and by how much."]], "mini": [[["A36 · Yield 34.1 ksi ", ""], ["✗ min 36", "r"]], [["A36 · Tensile 62 ksi ", ""], ["✓ 58–80", "g"]]], "num": "34% fewer human errors" },
+          { "level": "Simple · Intake", "tone": "ok", "title": "Split multi-page, multi-heat certificates", "pairs": [["Problem", "One 40-page PDF from a mill covers a dozen heats and has to be cut up by hand."], ["What the bot does", "Detects heat boundaries, splits the file and files each heat separately, from PDF or TIFF scans."]], "num": "No more manual splitting" },
+          { "level": "Simple · Outbound", "tone": "ok", "title": "Generate Certificates of Conformance", "pairs": [["Problem", "Customer CoCs are built by hand and sometimes miss the standards or specs the customer asked for."], ["What the bot does", "Builds the CoC or COA from the verified heat or lot data, using each customer's template and required standards."]], "num": "Consistent cert packs on every shipment" }
+        ]
+      },
+      {
+        "label": "Complex use cases (6)",
+        "items": [
+          { "level": "Complex · Multi-site", "tone": "bad", "title": "Roll out across a multi-branch, 75-mill network", "pairs": [["Situation", "A large North American metals service centre group receives about 1,500 MTRs a cycle from 75 mills at many branches."], ["What the bot does", "Branch folders feed one intake. Each mill has its own extraction profile. Any required field under 90% confidence goes to a review queue. Nightly XML loads go live in 10–15 minutes, and daily volume and issue reports go to the quality lead."]], "num": "72 of 75 mills tuned at go-live" },
+          { "level": "Complex · Traceability", "tone": "bad", "title": "One bad heat, every affected order", "pairs": [["Situation", "A heat fails yield strength, but it is already in inventory and allocated to several customer orders."], ["What the bot does", "Holds the receipt, finds every bin, job and open sales order using that heat, and sends quality one exception card with all of them listed."]], "mini": [[["HOLD heat K71542", ""]], [["→ 3 bins · 2 jobs · SO 44812, 44830, 44877", "y"]]], "num": "Containment in minutes, not days" },
+          { "level": "Complex · EPC", "tone": "bad", "title": "Same heat across many line items", "pairs": [["Situation", "A global EPC contractor gets certs where one heat number covers several items, sizes and POs on a large project."], ["What the bot does", "Builds a heat-to-item map, verifies each item against its project spec, and exports structured JSON for the project's material management system."]], "num": "Project-wide traceability" },
+          { "level": "Complex · Pharma", "tone": "bad", "title": "Regulated COA review with audit trail", "pairs": [["Situation", "A pharma or chemical manufacturer must verify every raw-material COA and prove who reviewed it, when, and what changed."], ["What the bot does", "Verifies against USP/EP or the internal spec, logs every change with a time-stamped audit trail, restricts approvals by role, and archives the record for inspection. Built to support 21 CFR Part 11 controls."]], "num": "Inspection-ready records" },
+          { "level": "Complex · Customer specs", "tone": "bad", "title": "Customer specs beyond the standard", "pairs": [["Situation", "Customers add tighter limits, specific revision years, carbon-equivalent formulas, domestic-melt clauses or extra testing."], ["What the bot does", "Stores each customer's spec as rules, checks it at receipt and again at order allocation, so only conforming heats are shipped to that customer."]], "mini": [[["CE = C + Mn/6 + … = 0.44 ", ""], ["✗ cust. max 0.43", "r"]], [["Melt: USA ", ""], ["✓ DFARS", "g"]]], "num": "Fewer customer rejections" },
+          { "level": "Complex · Supplier quality", "tone": "bad", "title": "Supplier scorecards and nonconformance trends", "pairs": [["Situation", "Quality knows some suppliers send late, incomplete or out-of-spec certs, but has no data to prove it."], ["What the bot does", "Tracks every failure, missing field and late cert by supplier and mill, shows 3-month trends, and flags vendor compliance documents that are about to expire."]], "num": "Up to 27% fewer nonconformances*" }
+        ],
+        "note": "*Reported by a customer that automated incoming material checks; your results depend on supplier mix."
+      }
+    ]
+  },
+  "loop": {
+    "kicker": "Nonconformance · SCAR · CAPA",
+    "heading": "Nonconformance (NCR), SCAR and CAPA automation: every failed check becomes a record without anyone typing it up",
+    "lede": "When a check fails, Star doesn't stop at the red flag. It opens the NCR, collects the evidence, writes the supplier corrective action request, reads the supplier's reply, and opens a CAPA when the same problem keeps coming back. Your team reviews and approves; the bots do the paperwork.",
+    "answerLabel": "Short answer:",
+    "answer": "Star AI bots create a nonconformance report (NCR) the moment a certificate, receipt or customer complaint fails a rule. The NCR is filled in from the certificate, PO, receipt and spec. If the supplier is at fault, a supplier corrective action request (SCAR) is drafted and sent with the evidence attached. When failures repeat or a trend drifts, a corrective and preventive action (CAPA) is opened and its effectiveness is checked on the next receipts automatically.",
+    "takeaways": [
+      ["NCR:", "opened in seconds, already filled with heat or lot, values, limits, PO and photos of the cert."],
+      ["SCAR:", "drafted, sent and chased; the supplier's 8D reply is read and checked for missing steps."],
+      ["CAPA:", "triggered by rules you set (repeats, trends, customer complaints) and closed only when the data proves the fix worked."]
+    ],
+    "timelineLabel": "Animated closed-loop quality workflow",
+    "timeline": [
+      { "title": "Check fails", "small": "Heat K71542 · yield 34.1 ksi < 36 min", "when": "0 s", "tone": "bad" },
+      { "title": "NCR-2026-0412 opened", "small": "Receipt held · 3 open orders linked · evidence attached", "when": "+2 s", "tone": "" },
+      { "title": "Disposition suggested", "small": "Return to supplier · history: 0 accepted deviations for A36", "when": "+3 s", "tone": "" },
+      { "title": "SCAR-0198 sent to mill", "small": "8D requested · due in 10 days · reminders on day 7 and 9", "when": "+5 s", "tone": "" },
+      { "title": "Supplier 8D received", "small": "D4 root cause missing → returned for completion", "when": "day 6", "tone": "warn" },
+      { "title": "CAPA-0057 opened", "small": "3rd yield failure from this mill in 90 days", "when": "day 6", "tone": "warn" },
+      { "title": "Effectiveness verified", "small": "Next 25 heats from mill all in spec → CAPA ready to close", "when": "day 60", "tone": "ok" }
+    ]
+  },
+  "triggers": {
+    "heading": "What gets created automatically, and from what",
+    "cols": ["Trigger", "Star creates", "Filled in automatically", "A person does"],
+    "rows": [
+      { "trigger": "MTR or COA value out of spec", "creates": "NCR", "tone": "bad", "filled": "Heat/lot, failed values vs limits, standard and revision, PO, supplier, receipt, qty, bins, linked orders, cert image", "person": "Confirms disposition" },
+      { "trigger": "Certificate missing, unreadable or incomplete", "creates": "NCR (documentation)", "tone": "warn", "filled": "Missing fields, supplier, PO, days since receipt", "person": "Nothing until supplier replies" },
+      { "trigger": "Customer complaint or return email", "creates": "NCR (customer)", "tone": "bad", "filled": "Customer, order, shipped heat/lot, original cert, complaint text", "person": "Reviews and assigns owner" },
+      { "trigger": "NCR caused by supplier", "creates": "SCAR", "tone": "", "filled": "Defect description, evidence, quantity affected, requested 8D sections, due date", "person": "Approves before sending" },
+      { "trigger": "Repeat failure (e.g. 3 in 90 days) or trend drift", "creates": "CAPA", "tone": "", "filled": "All linked NCRs and SCARs, trend chart, affected products, suggested root-cause areas", "person": "Owns the investigation" },
+      { "trigger": "CAPA action completed", "creates": "Effectiveness check", "tone": "ok", "filled": "Monitors the next N receipts or batches against the same rule", "person": "Signs off closure" }
+    ]
+  },
+  "records": {
+    "heading": "See the records the bots fill in",
+    "tabsLabel": "Record type",
+    "items": [
+      {
+        "tab": "Nonconformance (NCR)", "id": "NCR-2026-0412", "status": "Open · receipt on hold", "tone": "bad",
+        "fields": [
+          ["Source", "MTR check failed at receipt", "auto"],
+          ["Supplier / mill", "Mill 0417", "from cert"],
+          ["PO / receipt", "PO 88213 · RCV 55190", "from ERP"],
+          ["Heat", "K71542 · A36 plate 1/2\" · 18,400 lb", "from cert"],
+          ["Nonconformance", "Yield 34.1 ksi, spec min 36 ksi (ASTM A36-19)", "rule engine"],
+          ["Impact", "3 bins · 2 jobs · SO 44812, 44830, 44877", "traceability"],
+          ["Suggested disposition", "Return to supplier", "history"],
+          ["Evidence", "Cert page 2 (highlighted) · PO line · spec rule", "auto"]
+        ],
+        "note": "Time to create: about 2 seconds. Typical manual NCR: 30–45 minutes of gathering and typing."
+      },
+      {
+        "tab": "Supplier corrective action (SCAR)", "id": "SCAR-0198", "status": "Awaiting supplier · D4 incomplete", "tone": "warn",
+        "fields": [
+          ["Linked NCR", "NCR-2026-0412", "auto"],
+          ["Sent to", "Mill quality contact on file", "supplier master"],
+          ["Requested", "8D: D3 containment, D4 root cause, D5–D7 corrective and preventive actions", "template"],
+          ["Due", "10 days · reminders day 7 and 9", "rule"],
+          ["Supplier reply", "8D PDF received day 6", "read by AI"],
+          ["Completeness check", "D3 ✓ · D4 missing · D5 ✓ · D6 date missing", "AI review"],
+          ["Action taken", "Returned to supplier with the gaps listed", "auto, approved by QA"],
+          ["Supplier score", "Response time and repeat rate updated", "scorecard"]
+        ],
+        "note": "No more chasing 8Ds in inboxes: every SCAR has a due date, reminders and a status your team can see."
+      },
+      {
+        "tab": "CAPA", "id": "CAPA-0057", "status": "Investigation · owner assigned", "tone": "",
+        "fields": [
+          ["Trigger", "3 yield failures from Mill 0417 in 90 days", "trend rule"],
+          ["Linked records", "NCR-0377, NCR-0391, NCR-0412 · SCAR-0181, SCAR-0198", "auto"],
+          ["Trend", "Average yield margin falling from 4.2 to 0.9 ksi over 6 months", "analytics"],
+          ["Problem statement", "Draft written from linked NCRs for the owner to edit", "AI draft"],
+          ["Actions", "Tightened incoming check for this mill · supplier visit · 100% review for 60 days", "owner"],
+          ["Effectiveness check", "Next 25 heats must pass with ≥ 2 ksi margin", "rule"],
+          ["Status", "25 of 25 passed → ready for closure sign-off", "monitored"],
+          ["Audit trail", "Every change time-stamped with user and previous value", "auto"]
+        ],
+        "note": "CAPAs close on evidence, not on a date: the bot keeps watching until the data shows the fix worked."
+      }
+    ]
+  },
+  "ncrCases": {
+    "heading": "NCR, SCAR and CAPA use cases",
+    "items": [
+      { "level": "Simple · NCR", "tone": "ok", "title": "Auto-NCR from a failed certificate", "pairs": [["Problem", "Inspector finds a bad value, then spends half an hour building the NCR from the cert, PO and ERP."], ["What the bot does", "Opens the NCR the moment the check fails, fills every field, attaches the highlighted cert page and holds the receipt."]], "num": "30–45 min → seconds per NCR" },
+      { "level": "Simple · NCR", "tone": "ok", "title": "Missing-certificate NCR and supplier chase", "pairs": [["Problem", "Material arrives without a cert, or with one that's missing heat or chemistry. It sits in receiving for days."], ["What the bot does", "Opens a documentation NCR, emails the supplier for the missing cert, and closes the NCR when a valid cert arrives and passes."]], "num": "No material stuck without a status" },
+      { "level": "Simple · SCAR", "tone": "ok", "title": "SCAR drafted and sent in one click", "pairs": [["Problem", "Writing a SCAR means copying the NCR into the supplier's format and attaching evidence by hand."], ["What the bot does", "Drafts the SCAR from the NCR in your template, attaches the evidence and sends it after QA approves, with due dates and reminders."]], "num": "Every SCAR sent the same day" },
+      { "level": "Complex · SCAR", "tone": "bad", "title": "Reading and scoring the supplier's 8D", "pairs": [["Situation", "Suppliers reply with 8Ds in PDFs and emails of varying quality; many skip root cause or verification."], ["What the bot does", "Reads the reply, checks each 8D section is complete and specific, sends it back with the gaps listed, and updates the supplier's response-time and repeat-rate score."]], "mini": [[["D3 containment ", ""], ["✓", "g"], [" · D4 root cause ", ""], ["✗ missing", "r"]], [["D5 action ", ""], ["✓", "g"], [" · D6 verification ", ""], ["date missing", "y"]]], "num": "Supplier scorecards built from real data" },
+      { "level": "Complex · CAPA", "tone": "bad", "title": "CAPA from repeat failures or a customer complaint", "pairs": [["Situation", "The same defect appears across mills, branches or customers, but nobody connects the NCRs until an audit or a big complaint."], ["What the bot does", "Groups related NCRs by supplier, grade, defect and customer, opens a CAPA when your threshold is hit, drafts the problem statement and links all the evidence."]], "num": "Patterns found weeks earlier" },
+      { "level": "Complex · Pharma CAPA", "tone": "bad", "title": "Trend-driven CAPA before a batch fails", "pairs": [["Situation", "Every batch passes, but endotoxin or viability is drifting towards the limit across 24 months of COAs and batch records."], ["What the bot does", "Watches each parameter's trend, raises an early-warning deviation and preventive CAPA when drift is detected, and checks effectiveness on later batches, all with a Part 11-style audit trail."]], "mini": [[["Endotoxin 0.11 → 0.13 → 0.15 → 0.19 → 0.24 EU/mL", ""]], [["Drift detected · preventive CAPA opened", "y"]]], "num": "Batch review: 30–60 min → 3–5 min" }
+    ],
+    "note": "NCR, SCAR and CAPA records can live in Star's quality record system or be pushed to your existing QMS, ERP or LIMS. Approval steps, numbering and templates follow your SOPs."
+  },
+  "customer": {
+    "kicker": "Customer-facing quality",
+    "heading": "Certificate of conformance automation and customer complaint management",
+    "sub": "Send the right certificates to every customer, and turn complaints into traced, answered cases.",
+    "lede": "Quality doesn't end at receiving. The same verified heat and lot data is used to build each customer's cert pack and to answer complaints with evidence, in minutes instead of days.",
+    "items": [
+      { "level": "Outbound · Certificates", "tone": "ok", "title": "Cert packs sent automatically with every shipment", "pairs": [["Problem", "Someone pulls MTRs for each heat on the order, builds the CoC or COA in the customer's format, merges the PDFs and emails them. Customers chase missing certs and shipments wait."], ["What the bot does", "When the order ships, it collects the verified certificate for every heat or lot on it, checks each against that customer's spec, generates the CoC or COA in their template, and sends the pack by email, portal or EDI with the BOL and invoice. Customers can also request any past cert by order, PO or heat and get it back automatically."]], "flow": ["Ship confirm", "→ collect certs", "→ check cust. spec", "→ build CoC", "→ send"], "num": "Every shipment leaves with a complete, checked cert pack" },
+      { "level": "Inbound · Complaints", "tone": "bad", "title": "Customer complaint to root cause and reply", "pairs": [["Problem", "A complaint arrives by email (\"cracking on bend\", \"wrong grade\", \"cert doesn't match\"). Quality spends days finding the order, the heat, the original cert and whether other customers got the same material."], ["What the bot does", "Reads the complaint, identifies the customer, order and shipped heat or lot, pulls the original certificate and the spec, and opens a customer NCR. It finds every other shipment from the same heat, drafts an acknowledgement for quality to approve, and raises a SCAR or CAPA if the cause is a supplier or a repeat."]], "mini": [[["Complaint: \"cracking on bend\" · SO 44611", ""]], [["→ heat 4B221 · cert in spec · 2 other customers shipped", "y"]], [["→ NCR-C-031 opened · acknowledgement drafted · SCAR linked", "g"]]], "num": "Days of digging → a traced case in minutes" }
+    ]
+  },
+  "industries": {
+    "kicker": "By industry",
+    "heading": "Built for quality teams in document-heavy industries",
+    "tabsLabel": "Industry",
+    "items": [
+      { "tab": "Metal service centres", "title": "Metal & steel service centres", "text": "MTRs from dozens of mills, heat traceability through processing, cert packs on every shipment. Native connection to INVEX QDS, STRATIX and eSTELPLAN. One INVEX migration loaded 5,504 unique mill and heat quality records in a single run." },
+      { "tab": "Pipe, valves & fittings", "title": "Pipe, valves & fittings", "text": "ASTM A106/A53/A105, ASME B16 and API 5L/6D checks, PMI and hydro-test certs, and MTR lookups straight from NetSuite or your ERP when a customer asks." },
+      { "tab": "Fabrication & EPC", "title": "Fabrication, construction & EPC", "text": "Heat-to-item mapping for large projects, EN 10204 3.1/3.2 certs, and turnover documentation built from verified data instead of folders of PDFs." },
+      { "tab": "Pharma & chemicals", "title": "Pharma, chemicals & specialty materials", "text": "Raw-material COA review against USP/EP or internal specs, unit conversions, audit trails and role-based approvals that support FDA 21 CFR Part 11 and GMP expectations." },
+      { "tab": "General manufacturing", "title": "General manufacturing & building materials", "text": "Supplier COAs and CoCs for resins, coatings, fasteners and components, plus vendor compliance documents (insurance, ISO certificates, SDS) tracked with expiry alerts." }
+    ]
+  },
+  "roi": {
+    "kicker": "Benefits in numbers",
+    "heading": "What would your quality team get back?",
+    "lede": "Move the sliders to match your volume. The calculator uses your inputs and conservative defaults from our deployments.",
+    "sliders": [
+      { "id": "n", "label": "Certificates per month", "min": 50, "max": 5000, "step": 50, "value": 500 },
+      { "id": "m", "label": "Minutes to enter and verify one, manually", "min": 5, "max": 120, "step": 5, "value": 30 },
+      { "id": "r", "label": "Loaded hourly cost of a QA analyst ($)", "min": 15, "max": 80, "step": 1, "value": 25 },
+      { "id": "x", "label": "Share needing human review after automation", "min": 2, "max": 30, "step": 1, "value": 20 }
+    ],
+    "assume": "Assumes a 1-minute spot check on every certificate, 10 minutes for each one sent to review, and about $1.50 per automated certificate. These are estimates; we will build a version from your own data in the demo.",
+    "outLabel": "Estimated hours returned to your team each month",
+    "outs": ["net yearly savings", "full-time equivalents freed", "manual cost per cert", "less time on certs"],
+    "published": "Published averages across deployments (all document types): 64% lower operating cost, 72% time saved, 94% less manual entry, 34% fewer human errors, 310% three-year ROI.",
+    "cards": [
+      ["Time", "72% faster", "Certificate processing time drops from hours per batch to minutes."],
+      ["Cost", "64% lower cost", "About $1.50 per certificate compared with $7–8 by hand."],
+      ["Quality", "96.7% accuracy", "Above the 95% industry benchmark, with confidence thresholds so humans catch the rest."],
+      ["People", "30–40 hrs/month", "Returned to each quality engineer for root cause, audits and CAPA."]
+    ]
+  },
+  "compliance": {
+    "kicker": "Compliance",
+    "heading": "Which standards and regulations does this support?",
+    "lede": "Star does not replace your quality system or your validation. It gives you the controls and records that make your compliance easier to prove.",
+    "items": [
+      ["ISO", "ISO 9001:2015, clause 8.4.2", "Requires you to verify that externally provided products meet requirements. Every incoming certificate is checked and the result is recorded as evidence."],
+      ["ASTM", "ASTM, ASME, API, EN 10204", "Grade-level chemistry and mechanical limits, revision-year control and 3.1/3.2 certificate types, plus customer specs layered on top."],
+      ["FDA", "FDA 21 CFR Part 11 and GMP", "Time-stamped audit trails that keep previous values, role-based access, data integrity and archiving. Electronic signatures and IQ/OQ/PQ validation support are available for regulated rollouts. Your SOPs and validation remain your responsibility."],
+      ["TRC", "Traceability and recall readiness", "Heat and lot genealogy from receipt to shipment, so you can scope a recall or customer complaint in minutes."]
+    ]
+  },
+  "proof": {
+    "kicker": "What customers say",
+    "heading": "Trusted by quality and purchasing leaders",
+    "quotes": [
+      ["\"The software Star developed to 'read' the certificate and to map that output to the Quality Data System in our ERP makes the data very accessible to all of our users. The OCR functionality allows us to have access to the data which we used to have to rely on opening a PDF and reading multiple pages.\"", "John Consolino, Director of Purchasing, American Piping Products"],
+      ["\"Star Automation is a game changer. Best-in-class data extraction. High accuracy, easy to implement, excellent support team!\"", "Carly Malone, Application Manager, Nucor Skyline"]
+    ],
+    "note": "Rated 5 stars on G2 and Clutch. 2B+ documents processed. Handles 500,000+ certificates a month."
+  },
+  "sources": {
+    "kicker": "Supporting documents",
+    "heading": "Read the details",
+    "items": [
+      ["PDF", "MTR automation profile", "Challenges, benchmarks (2–3 hrs per MTR, 7 days per 100) and the $1.50 per MTR cost model.", "MTR processing →", "/mtr-automation-material-test-certificate-automation"],
+      ["PDF", "COA automation profile", "3-way matching, 96.7% accuracy, 100+ COAs in 67 seconds, 310% three-year ROI.", "COA automation →", "/coa-automation"],
+      ["PDF", "Part 11 controls checklist", "How audit trail, access control, e-signature and archive map to 21 CFR Part 11. Available on request.", "Request the checklist →", "#demo"]
+    ],
+    "note": "Industry context: McKinsey reports that automating document tasks cuts manual effort by 30–50%. Gartner expects 60% of organizations to have adopted AI document automation by 2026."
+  },
+  "compare": {
+    "kicker": "Is Star right for you?",
+    "heading": "Star vs. spreadsheets, generic OCR and full eQMS suites",
+    "answerHtml": "<b>Star Software</b> is an AI quality automation platform for <b>metal and steel service centres, pipe, valve and fittings distributors, fabricators and EPC contractors, and pharma, chemical and general manufacturers</b>. It is best for quality teams that receive hundreds or thousands of supplier certificates (MTRs, COAs, CoCs) a month and want certificate verification, NCR, SCAR, CAPA, customer cert packs and complaint handling automated around their existing ERP, rather than replacing it with a large eQMS.",
+    "cols": ["Need", "Spreadsheets & email", "Generic OCR / IDP", "Full eQMS suite", "Star AI bots"],
+    "rows": [
+      [["Read MTRs and COAs from any mill or lab", ""], ["Manual typing", "bad"], ["Extracts text; no metallurgy or spec logic", ""], ["Usually manual entry into forms", "bad"], ["Trained on 1,000+ mill and lab layouts", "good"]],
+      [["Check values against ASTM/ASME/API/USP and customer specs", ""], ["By eye", "bad"], ["Not included", "bad"], ["Configured per form", ""], ["Built-in rules incl. revision year and customer limits", "good"]],
+      [["Hold receipt and trace heat/lot to orders in the ERP", ""], ["No", "bad"], ["No", "bad"], ["Via integration project", ""], ["Native for INVEX, STRATIX, eSTELPLAN, NetSuite, SAP and more", "good"]],
+      [["Create NCR, SCAR and CAPA", ""], ["Typed by hand", "bad"], ["No", "bad"], ["Yes, filled in by people", ""], ["Created and filled automatically, approved by people", "good"]],
+      [["Send cert packs and answer complaints", ""], ["Manual PDFs", "bad"], ["No", "bad"], ["Partly", ""], ["Automatic per shipment and per complaint", "good"]],
+      [["Time to value", ""], ["—", ""], ["Weeks, then custom build", ""], ["Often 6–12+ months", ""], ["Proof of concept on your certs in weeks", "good"]]
+    ],
+    "note": "Already have a QMS? Star feeds it: NCR, SCAR and CAPA records can be pushed to your existing eQMS, ERP or LIMS."
+  },
+  "glossary": {
+    "kicker": "Glossary",
+    "heading": "Quality and compliance terms, explained",
+    "items": [
+      ["MTR (Mill Test Report)", "A certificate from a steel or metal mill listing the heat number, grade, chemistry and mechanical properties of the material. Also called a mill test certificate (MTC), mill cert or material test report."],
+      ["COA (Certificate of Analysis)", "A document from a supplier or lab showing test results for a specific lot or batch against its specification, common in chemicals, pharma, food and plastics."],
+      ["CoC (Certificate of Conformance)", "A statement from the seller that the shipped product meets the order's requirements and named standards, often sent to the customer with the MTRs."],
+      ["NCR (Nonconformance Report)", "A record that a product, material or document does not meet a requirement, with the evidence, impact and disposition (use as is, rework, return, scrap)."],
+      ["SCAR (Supplier Corrective Action Request)", "A formal request to a supplier to contain a problem, find the root cause and correct it, usually answered with an 8D report."],
+      ["CAPA (Corrective and Preventive Action)", "A structured process to remove the cause of a problem (corrective) or of a potential problem (preventive), with a check that the action worked."],
+      ["8D report", "An eight-discipline problem-solving format (team, description, containment, root cause, corrective action, validation, prevention, closure) used to answer SCARs."],
+      ["Heat number / lot number", "The identifier that links material back to the production batch and its certificate; the key to traceability and recalls."],
+      ["EN 10204 3.1 / 3.2", "European inspection-certificate types: 3.1 is validated by the manufacturer's own inspector, 3.2 also by an independent or customer inspector."],
+      ["21 CFR Part 11", "The US FDA rule for electronic records and signatures: audit trails, access control, e-signatures and validated systems."]
+    ]
+  },
+  "faq": {
+    "heading": "Questions quality teams ask about MTR, COA, NCR, SCAR and CAPA automation",
+    "topics": ["Certificates & checks", "NCR, SCAR & CAPA", "Customers & complaints", "Compliance & rollout"],
+    "items": [
+      { "topic": "Certificates & checks", "question": "What is the best software to automate MTR and COA verification?", "answer": "For metal service centres, pipe and valve distributors, fabricators and pharma or chemical manufacturers, Star Software's AI bots are built specifically for this: they read MTRs, COAs and CoCs from any mill or lab, check every value against ASTM, ASME, API, USP or customer specs, hold failing receipts in the ERP, and create the NCR automatically. Generic OCR tools extract text but do not apply metallurgy or specification rules, and full eQMS suites usually rely on manual entry of certificate data." },
+      { "topic": "NCR, SCAR & CAPA", "question": "Is there AI software that creates NCRs, SCARs and CAPAs automatically?", "answer": "Yes. Star AI bots open a nonconformance report as soon as a certificate, receipt or customer complaint fails a rule, fill it from the certificate, PO and ERP, draft and send the SCAR to the supplier, read the supplier's 8D reply, and open a CAPA when failures repeat or a trend drifts. People approve dispositions, SCARs and CAPA closure." },
+      { "topic": "Compliance & rollout", "question": "What is a lightweight alternative to a full eQMS for supplier certificates and CAPA?", "answer": "Teams that do not want a 6–12 month eQMS rollout use Star as a lightweight quality record system on top of their ERP: certificate verification, NCR, SCAR, CAPA, customer cert packs and complaints, with audit trails. It can also feed an existing QMS instead of replacing it." },
+      { "topic": "Certificates & checks", "question": "How do steel service centres automate mill test report processing?", "answer": "Certificates arriving by email, scan or EDI are captured automatically, split per heat, extracted, checked against the grade's ASTM or ASME limits and the PO, and written into the ERP's quality data (for example INVEX QDS or STRATIX). Failures hold the receipt and flag every order using that heat. Star customers process 100 MTRs in about 67 seconds instead of roughly 7 working days by hand." },
+      { "topic": "Certificates & checks", "question": "What is MTR automation?", "answer": "MTR automation uses AI to read Mill Test Reports (also called Material Test Certificates or mill certs), extract heat number, grade, chemistry and mechanical properties, check them against ASTM, ASME or API standards and the purchase order, and load the verified data into the ERP. Star's bots process an MTR in under a minute compared with 2–3 hours by hand." },
+      { "topic": "Certificates & checks", "question": "What is COA automation?", "answer": "COA automation reads Certificates of Analysis from suppliers or labs, matches each test result to the product specification, converts units, and records pass or fail per analyte. Star processes a COA in about 5 seconds compared with 15–30 minutes manually." },
+      { "topic": "Certificates & checks", "question": "How does AI verify a test certificate against ASTM or customer specs?", "answer": "Each extracted value is compared with the minimum and maximum for that grade in the governing standard and revision year, then with any tighter customer limits or formulas such as carbon equivalent. The certificate is also matched to the PO for item, size, quantity and heat. Any failure holds the receipt and shows the value, the limit and the rule that failed." },
+      { "topic": "Certificates & checks", "question": "What happens when a certificate fails or the AI is unsure?", "answer": "Failed certificates put the receipt on hold in the ERP and send an exception card to quality. If a required field is below the confidence threshold (customers commonly use 90%), it goes to a human review queue instead of being posted. Nothing out of spec is released automatically." },
+      { "topic": "Customers & complaints", "question": "Can it trace a bad heat or lot to customer orders?", "answer": "Yes. When a heat or lot fails, Star finds every receipt, bin, processing job and open sales order that uses it and flags them together, so you can contain the problem before it ships." },
+      { "topic": "Compliance & rollout", "question": "Which ERPs and systems does it integrate with?", "answer": "INVEX (including the Quality Data System), STRATIX, eSTELPLAN, SAP, NetSuite, Infor, Microsoft Dynamics/Business Central, LIMS platforms and 50+ ERP and QMS systems through APIs, database triggers, XML/JSON or flat files." },
+      { "topic": "Compliance & rollout", "question": "Does Star support FDA 21 CFR Part 11?", "answer": "Star provides the technical controls Part 11 expects: time-stamped audit trails that keep previous values, role-based access, data integrity and archiving. Electronic signatures and IQ/OQ/PQ validation support are available for regulated deployments. Part 11 compliance is shared: your organization owns validation, SOPs and training." },
+      { "topic": "Compliance & rollout", "question": "Does it help with ISO 9001 compliance?", "answer": "Yes. ISO 9001:2015 clause 8.4.2 requires verifying that externally provided products meet requirements. Star checks every incoming certificate and keeps the result as objective evidence for audits." },
+      { "topic": "Certificates & checks", "question": "Can it handle scanned, TIFF, multi-page or foreign-language certificates?", "answer": "Yes. It reads PDFs, scans, TIFFs and images, splits multi-heat files, and handles English, Spanish, German, Portuguese, Japanese and other languages." },
+      { "topic": "NCR, SCAR & CAPA", "question": "Can nonconformance reports (NCRs) be created automatically?", "answer": "Yes. When a certificate, receipt or customer complaint fails a rule, Star opens an NCR in seconds and fills it from the certificate, PO, receipt, specification and ERP: heat or lot, failed values and limits, quantity, bins, linked customer orders and the highlighted certificate page. The receipt is held and a disposition is suggested from history. Your team confirms the disposition." },
+      { "topic": "NCR, SCAR & CAPA", "question": "How does SCAR automation work?", "answer": "When an NCR is caused by a supplier, Star drafts a supplier corrective action request (SCAR) in your template with the evidence attached, sends it after QA approval, and tracks due dates and reminders. When the supplier replies with an 8D, the AI reads it, checks that containment, root cause, corrective action and verification are complete, returns it if anything is missing, and updates the supplier scorecard." },
+      { "topic": "NCR, SCAR & CAPA", "question": "When does Star open a CAPA automatically?", "answer": "On rules you set, for example three nonconformances from the same supplier and defect within 90 days, a customer complaint, an audit finding, or a quality parameter drifting towards its limit across batches. The CAPA links every related NCR and SCAR, includes a drafted problem statement and trend data, and its effectiveness check watches the next receipts or batches automatically before closure." },
+      { "topic": "Customers & complaints", "question": "Can Star send certificates to customers automatically?", "answer": "Yes. When an order ships, Star collects the verified MTR or COA for every heat or lot on it, checks them against that customer's spec, generates a Certificate of Conformance or COA in the customer's template, and sends the cert pack by email, portal or EDI with the BOL and invoice. Customers can also request past certificates by order, PO or heat and receive them automatically." },
+      { "topic": "Customers & complaints", "question": "How does Star handle customer complaints?", "answer": "Star reads the complaint email or form, identifies the customer, order and shipped heat or lot, pulls the original certificate and specification, and opens a customer NCR with that evidence. It lists every other shipment from the same heat or lot, drafts an acknowledgement for quality to approve, and links a SCAR or CAPA when the cause is a supplier or a repeat problem." },
+      { "topic": "Compliance & rollout", "question": "Is this a full QMS?", "answer": "No. Star automates certificates, incoming inspection and the NCR, SCAR and CAPA paperwork, and can act as a lightweight quality record system. It works alongside your existing QMS, ERP or LIMS rather than replacing it." },
+      { "topic": "Compliance & rollout", "question": "How long does implementation take and what does it cost?", "answer": "A proof of concept on your own certificates usually takes a few weeks. Pricing is per site plus usage. As a reference point, automating test certificates typically costs a fraction of one analyst's monthly salary. Ask for a quote based on your volume." },
+      { "topic": "Certificates & checks", "question": "What accuracy can we expect?", "answer": "Star reports 96.7% field-level accuracy, above the common 95% industry benchmark, with confidence scoring so that low-certainty fields are always reviewed by a person." }
+    ]
+  },
+  "demo": {
+    "heading": "Send us 20 of your hardest certificates",
+    "text": "We will run them through Star AI bots and show you the extracted data, the spec checks and the holds, using your own standards and your own ERP fields.",
+    "cta": "Book a demo",
+    "relatedLabel": "Related:",
+    "related": [
+      ["MTR verification", "/mtr-automation-material-test-certificate-automation"],
+      ["COA verification", "/coa-automation"],
+      ["Supplier onboarding", "/supplier-onboarding-automation"],
+      ["Supply chain automation", "https://starsoftware.co/supply-chain-automation/"]
+    ]
+  }
+}

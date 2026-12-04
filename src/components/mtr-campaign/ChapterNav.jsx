@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useIdleFade } from '../../utils/idleFade';
 
 // The sticky "On this page" bar. It appears once the first chapter comes up
 // the screen, marks the chapter being read, and on narrow screens scrolls
@@ -7,6 +8,8 @@ export default function ChapterNav({ chapters }) {
   const [current, setCurrent] = useState(null);
   const [shown, setShown] = useState(false);
   const listRef = useRef(null);
+  const navRef = useRef(null);
+  useIdleFade(navRef);
 
   useEffect(() => {
     const update = () => {
@@ -37,7 +40,7 @@ export default function ChapterNav({ chapters }) {
   }, [current]);
 
   return (
-    <nav className={`cn${shown ? ' is-shown' : ''}`} aria-label="On this page">
+    <nav ref={navRef} className={`cn${shown ? ' is-shown' : ''}`} aria-label="On this page">
       <ol ref={listRef}>
         {chapters.map(([id, label], i) => (
           <li key={id}>

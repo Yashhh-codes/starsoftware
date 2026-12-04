@@ -1,0 +1,1226 @@
+{
+ "hero": {
+  "crumb": [
+   "Procurement automation",
+   "/procurement-automation",
+   "Supplier onboarding"
+  ],
+  "title": "AI Supplier Onboarding Automation",
+  "subtitle": "Collect, verify and approve new suppliers, then create them in your ERP.",
+  "text": "Star's onboarding agent gathers the W-9, bank letter, insurance and quality certificates, checks them against each other and against official sources, and routes only the exceptions to your team. Approved suppliers arrive in the ERP with every field traced to the document it came from.",
+  "ctas": [
+   [
+    "Book a demo",
+    "#demo"
+   ],
+   [
+    "See onboarding workflows",
+    "#workflows"
+   ]
+  ],
+  "tagsLabel": "What the agent checks",
+  "tags": [
+   "Tax ID",
+   "Sanctions",
+   "Bank details",
+   "Duplicates",
+   "Insurance",
+   "Quality certificates"
+  ],
+  "steps": [
+   "Input",
+   "Extract",
+   "Validate",
+   "Exceptions",
+   "ERP"
+  ],
+  "graphTitle": "Context graph · VND-0192",
+  "nodes": [
+   {
+    "id": "em",
+    "badge": "EM",
+    "name": "Supplier email",
+    "sub": "5 attachments",
+    "kind": "mail"
+   },
+   {
+    "id": "w9",
+    "badge": "W9",
+    "name": "W-9 form",
+    "sub": "Name · EIN · address",
+    "kind": "doc"
+   },
+   {
+    "id": "bk",
+    "badge": "BK",
+    "name": "Bank letter",
+    "sub": "Remit-to ••4417",
+    "kind": "doc"
+   },
+   {
+    "id": "coi",
+    "badge": "CI",
+    "name": "Insurance cert.",
+    "sub": "GL $2M · to 03/27",
+    "kind": "doc"
+   },
+   {
+    "id": "iso",
+    "badge": "IS",
+    "name": "ISO 9001 cert.",
+    "sub": "QMS-44817",
+    "kind": "doc"
+   },
+   {
+    "id": "terms",
+    "badge": "TM",
+    "name": "Signed terms",
+    "sub": "Net 30 · MSA v3",
+    "kind": "doc"
+   },
+   {
+    "id": "tin",
+    "badge": "TN",
+    "name": "TIN check",
+    "sub": "IRS match",
+    "kind": "check"
+   },
+   {
+    "id": "ofac",
+    "badge": "SX",
+    "name": "Sanctions",
+    "sub": "OFAC · 0 hits",
+    "kind": "check"
+   },
+   {
+    "id": "dup",
+    "badge": "DP",
+    "name": "Duplicates",
+    "sub": "0 of 1,284",
+    "kind": "check"
+   },
+   {
+    "id": "renew",
+    "badge": "RN",
+    "name": "ISO renewal",
+    "sub": "Requested",
+    "kind": "warn"
+   },
+   {
+    "id": "vr",
+    "badge": "ERP",
+    "name": "Vendor record",
+    "sub": "SAP · BP 100482",
+    "kind": "erp"
+   }
+  ],
+  "caption": "Supplier onboarding, start to finish: five documents in, one verified vendor record out. Every field stays linked to the page it came from.",
+  "label": "Animated example: an AI agent onboards a new supplier. It reads the W-9, bank letter, insurance certificate, ISO certificate and signed terms, cross-checks them, flags an expired certificate and creates the vendor in the ERP.",
+  "frames": [
+   {
+    "stage": 0,
+    "file": "Inbox · Supplier onboarding: Harbor Metals LLC",
+    "status": "New email · 5 attachments classified",
+    "time": "0.6 s · 0 touches",
+    "no": "01",
+    "title": "Collect the onboarding pack",
+    "text": "The supplier sends five attachments. Each is identified as a W-9, bank letter, insurance certificate, ISO certificate or signed terms before anyone opens it.",
+    "nodes": {
+     "em": "a",
+     "w9": "q",
+     "bk": "q",
+     "coi": "q",
+     "iso": "q",
+     "terms": "q"
+    }
+   },
+   {
+    "stage": 1,
+    "file": "W-9_HarborMetals.pdf",
+    "status": "Reading W-9 · 5 fields",
+    "time": "1.1 s · 0 touches",
+    "no": "02",
+    "title": "Read the W-9",
+    "text": "Legal name, tax classification, address and EIN are lifted from the form, each one linked to where it sits on the page.",
+    "nodes": {
+     "em": "ok",
+     "w9": "a"
+    }
+   },
+   {
+    "stage": 1,
+    "file": "Bank_letter_FLB.pdf",
+    "status": "Reading bank letter · 4 fields",
+    "time": "1.5 s · 0 touches",
+    "no": "02",
+    "title": "Read the bank letter",
+    "text": "Account holder, routing and account number are captured for remit-to. Account numbers stay masked everywhere except the vendor record.",
+    "nodes": {
+     "w9": "ok",
+     "bk": "a"
+    }
+   },
+   {
+    "stage": 1,
+    "file": "COI_2026-27.pdf",
+    "status": "Reading insurance certificate",
+    "time": "1.9 s · 0 touches",
+    "no": "02",
+    "title": "Read the insurance certificate",
+    "text": "Insured name, coverage limits and policy dates are extracted so expiry can be tracked. Signed terms are read in the same pass.",
+    "nodes": {
+     "bk": "ok",
+     "coi": "a",
+     "terms": "ok"
+    }
+   },
+   {
+    "stage": 2,
+    "file": "vendor-verification_VND-0192",
+    "status": "Cross-checking 7 rules",
+    "time": "2.4 s · 0 touches",
+    "no": "03",
+    "title": "Cross-check every document",
+    "text": "Names, tax ID and bank details are compared across documents, matched with the IRS, screened against sanctions lists and checked for duplicates in your vendor master.",
+    "nodes": {
+     "coi": "ok",
+     "tin": "ok",
+     "ofac": "ok",
+     "dup": "ok"
+    }
+   },
+   {
+    "stage": 3,
+    "file": "ISO9001_cert.jpg",
+    "status": "Exception · certificate expired",
+    "time": "2.9 s · 0 touches",
+    "no": "04",
+    "title": "Catch what is missing or expired",
+    "text": "The ISO 9001 certificate expired in August. Star asks the supplier for the renewal and keeps the quality status on hold until it arrives.",
+    "nodes": {
+     "iso": "w",
+     "renew": "w"
+    }
+   },
+   {
+    "stage": 4,
+    "file": "Business partner 100482",
+    "status": "Vendor created in SAP",
+    "time": "3.6 s · 1 approval",
+    "no": "05",
+    "title": "Create the vendor in your ERP",
+    "text": "The vendor record is written to SAP with every field linked to its source document. One approval from procurement replaces a day of data entry.",
+    "nodes": {
+     "vr": "ok"
+    }
+   }
+  ]
+ },
+ "trust": {
+  "label": "Trusted by",
+  "names": [
+   "Nucor Skyline",
+   "American Piping Products",
+   "Mitsubishi Electric",
+   "Coilplus",
+   "Invera",
+   "Willbanks"
+  ]
+ },
+ "glance": {
+  "heading": "Supplier onboarding automation at a glance",
+  "updated": "Last updated October 30, 2026",
+  "definition": "<strong>Supplier onboarding automation</strong> uses AI agents to collect a new supplier's documents, verify tax ID, sanctions status, bank ownership, insurance and quality certificates, route approvals and create the vendor in your ERP. People handle only the exceptions.",
+  "facts": [
+   [
+    "Documents read",
+    "W-9 / W-8, bank letters, insurance certificates, ISO / IATF / AS9100, signed terms, questionnaires, compliance declarations."
+   ],
+   [
+    "Checks",
+    "IRS TIN match, sanctions screening, bank ownership, duplicates, insurance limits, certificate expiry."
+   ],
+   [
+    "Workflows",
+    "Domestic, international, bank changes, certificate renewals, quality-critical suppliers, returning suppliers."
+   ],
+   [
+    "Systems",
+    "SAP, NetSuite, Dynamics 365, Acumatica, Coupa, Epicor, Invera, Oracle and others via API."
+   ],
+   [
+    "Time to go live",
+    "Two to four weeks for the first supplier category."
+   ]
+  ]
+ },
+ "documents": {
+  "kicker": "The onboarding pack",
+  "heading": "Every document a new supplier sends, read and checked",
+  "lede": "Most onboarding delays come from chasing and re-keying documents. Star reads all of them in whatever format they arrive, and asks the supplier for anything missing or expired.",
+  "groups": [
+   {
+    "title": "Tax and legal",
+    "text": "Who the supplier is, legally.",
+    "docs": [
+     "W-9",
+     "W-8BEN-E",
+     "Business registration",
+     "Signed terms / MSA",
+     "NDA"
+    ]
+   },
+   {
+    "title": "Banking",
+    "text": "Where you will send money.",
+    "docs": [
+     "Bank letter",
+     "Voided cheque",
+     "IBAN / SWIFT details",
+     "Remittance contact"
+    ]
+   },
+   {
+    "title": "Insurance and risk",
+    "text": "What happens if something goes wrong.",
+    "docs": [
+     "Certificate of insurance",
+     "Additional insured endorsement",
+     "Workers' comp",
+     "Safety record (EMR)"
+    ]
+   },
+   {
+    "title": "Quality",
+    "text": "Whether they can make what you buy.",
+    "docs": [
+     "ISO 9001",
+     "IATF 16949",
+     "AS9100",
+     "Sample test certificate",
+     "Sample COA",
+     "Quality questionnaire"
+    ]
+   },
+   {
+    "title": "Compliance and ESG",
+    "text": "What regulators and customers ask you about.",
+    "docs": [
+     "Conflict minerals (CMRT)",
+     "RoHS / REACH declaration",
+     "Safety data sheets",
+     "Code of conduct",
+     "Diversity certificate"
+    ]
+   }
+  ]
+ },
+ "policy": {
+  "kicker": "Your policy, your rules",
+  "heading": "Turn your onboarding policy into checks the agent follows",
+  "lede": "",
+  "steps": [
+   [
+    "1",
+    "Share the policy you already have",
+    "Your supplier onboarding procedure, vendor master checklist or audit findings, as a PDF or document."
+   ],
+   [
+    "2",
+    "Star drafts the rules",
+    "Each requirement becomes a rule tied to the clause it came from, set per supplier category, country and risk level."
+   ],
+   [
+    "3",
+    "You approve them",
+    "Nothing runs until procurement, finance or QA approves the rule. Change the policy later and the rules update with it."
+   ]
+  ],
+  "label": "Example: onboarding policy clauses turned into rules",
+  "bar": "PUR-POL-07 · Supplier onboarding procedure · rev 4",
+  "barPill": "4 rules drafted",
+  "clauses": [
+   [
+    "§3.2",
+    "Suppliers of raw material shall maintain ",
+    "ISO 9001 or IATF 16949 certification",
+    "."
+   ],
+   [
+    "§4.1",
+    "Suppliers shall carry general and automobile liability of ",
+    "not less than $1,000,000",
+    " per occurrence."
+   ],
+   [
+    "§5.3",
+    "Banking details shall be ",
+    "confirmed by telephone to a number held on file",
+    "."
+   ],
+   [
+    "§6.1",
+    "Quality-critical suppliers require ",
+    "approval by Quality Assurance",
+    "."
+   ]
+  ],
+  "rules": [
+   [
+    "R1",
+    "Raw-material suppliers must hold ISO 9001 or IATF 16949.",
+    "§3.2",
+    "Approved",
+    true
+   ],
+   [
+    "R2",
+    "General liability and auto liability at least $1,000,000 each.",
+    "§4.1",
+    "Approved",
+    true
+   ],
+   [
+    "R3",
+    "Bank details are confirmed by calling a number already on file.",
+    "§5.3",
+    "Needs review",
+    false
+   ],
+   [
+    "R4",
+    "Quality-critical suppliers need QA approval in addition to purchasing.",
+    "§6.1",
+    "Needs review",
+    false
+   ]
+  ]
+ },
+ "workflows": {
+  "kicker": "Onboarding workflows",
+  "heading": "Supplier onboarding workflows you can build with Star",
+  "lede": "Different suppliers carry different risks. These six workflows show how the same agent handles each one, including the decision points where a person steps in.",
+  "tabs": [
+   "Domestic material supplier",
+   "International supplier",
+   "Bank detail change",
+   "Certificate expiry and renewal",
+   "Quality-critical supplier",
+   "Returning or duplicate supplier"
+  ],
+  "panels": [
+   {
+    "id": "domestic",
+    "title": "Domestic material supplier",
+    "answer": "A U.S. mill or service center supplying raw material.",
+    "meta": [
+     [
+      "Trigger",
+      "A buyer adds a new mill to RFQ-2291 and needs it approved before the award."
+     ],
+     [
+      "Steps",
+      "7 steps · 1 decision point"
+     ],
+     [
+      "People involved",
+      "Only at the decision points that fail, and at the approvals you require"
+     ]
+    ],
+    "card": "Workflow · Domestic material supplier",
+    "label": "Workflow: Domestic material supplier",
+    "steps": [
+     {
+      "kind": "ws",
+      "title": "Invite and collect",
+      "detail": "Secure upload link sent; document list set by category: raw material, critical",
+      "branch": null
+     },
+     {
+      "kind": "ws",
+      "title": "Read the pack",
+      "detail": "W-9, bank letter, certificate of insurance, ISO 9001, signed terms",
+      "branch": null
+     },
+     {
+      "kind": "ws",
+      "title": "Verify identity",
+      "detail": "IRS TIN match · OFAC and denied-party screen · bank holder = legal name",
+      "branch": null
+     },
+     {
+      "kind": "wd",
+      "title": "Insurance meets policy?",
+      "detail": "General liability and auto at least $1M each (policy §4.1)",
+      "branch": [
+       [
+        "Yes",
+        "Continue"
+       ],
+       [
+        "No",
+        "Ask the broker for an updated certificate; onboarding paused"
+       ]
+      ]
+     },
+     {
+      "kind": "ws",
+      "title": "Quality review",
+      "detail": "QA checks a sample test certificate for heat traceability, spec coverage and EN 10204 type",
+      "branch": null
+     },
+     {
+      "kind": "ws",
+      "title": "Two approvals",
+      "detail": "Purchasing manager, then QA, because the category is quality-critical",
+      "branch": null
+     },
+     {
+      "kind": "wo",
+      "title": "Vendor live",
+      "detail": "Vendor created in the ERP · added to the approved supplier list for carbon flat-rolled · expiry reminders scheduled",
+      "branch": null
+     }
+    ]
+   },
+   {
+    "id": "international",
+    "title": "International supplier",
+    "answer": "A supplier invoicing from outside the U.S.",
+    "meta": [
+     [
+      "Trigger",
+      "Procurement adds a component maker in Germany with euro pricing."
+     ],
+     [
+      "Steps",
+      "7 steps · 1 decision point"
+     ],
+     [
+      "People involved",
+      "Only at the decision points that fail, and at the approvals you require"
+     ]
+    ],
+    "card": "Workflow · International supplier",
+    "label": "Workflow: International supplier",
+    "steps": [
+     {
+      "kind": "ws",
+      "title": "Read tax form",
+      "detail": "W-8BEN-E: entity type, treaty country, limitation on benefits",
+      "branch": null
+     },
+     {
+      "kind": "ws",
+      "title": "Validate registrations",
+      "detail": "EU VAT number checked against VIES · company registration matched to legal name",
+      "branch": null
+     },
+     {
+      "kind": "ws",
+      "title": "Validate bank details",
+      "detail": "IBAN checksum and SWIFT/BIC format · bank country = supplier country",
+      "branch": null
+     },
+     {
+      "kind": "ws",
+      "title": "Screen",
+      "detail": "OFAC plus EU and UK consolidated lists, per your compliance policy",
+      "branch": null
+     },
+     {
+      "kind": "wd",
+      "title": "Withholding applies?",
+      "detail": "Based on the W-8 claim and the payment type in the signed terms",
+      "branch": [
+       [
+        "Yes",
+        "Withholding tax code set; tax team notified"
+       ],
+       [
+        "No",
+        "Standard foreign vendor settings"
+       ]
+      ]
+     },
+     {
+      "kind": "ws",
+      "title": "Commercial settings",
+      "detail": "Currency EUR · wire payment · Incoterms and payment terms taken from the signed terms",
+      "branch": null
+     },
+     {
+      "kind": "wo",
+      "title": "Vendor live",
+      "detail": "Foreign vendor created with tax, currency and payment method set, each linked to its source",
+      "branch": null
+     }
+    ]
+   },
+   {
+    "id": "bankchange",
+    "title": "Bank detail change",
+    "answer": "The most common route for vendor payment fraud.",
+    "meta": [
+     [
+      "Trigger",
+      "An existing supplier emails a letter saying it has changed banks."
+     ],
+     [
+      "Steps",
+      "7 steps · 1 decision point"
+     ],
+     [
+      "People involved",
+      "Only at the decision points that fail, and at the approvals you require"
+     ]
+    ],
+    "card": "Workflow · Bank detail change",
+    "label": "Workflow: Bank detail change",
+    "steps": [
+     {
+      "kind": "ws",
+      "title": "Classify the request",
+      "detail": "Email identified as a bank change; letter and sender extracted",
+      "branch": null
+     },
+     {
+      "kind": "ws",
+      "title": "Compare to the record",
+      "detail": "New details vs. vendor master and previous letters · sender domain vs. domain on file",
+      "branch": null
+     },
+     {
+      "kind": "wd",
+      "title": "Warning signs?",
+      "detail": "Look-alike domain, urgent wording, new country, account used by another vendor",
+      "branch": [
+       [
+        "Yes",
+        "Change blocked; treasury and the buyer alerted"
+       ],
+       [
+        "No",
+        "Continue with verification"
+       ]
+      ]
+     },
+     {
+      "kind": "ws",
+      "title": "Call back",
+      "detail": "Task to call the supplier on the number already on file, never the one in the email",
+      "branch": null
+     },
+     {
+      "kind": "ws",
+      "title": "Second approver",
+      "detail": "Finance approves; the requester cannot approve their own change",
+      "branch": null
+     },
+     {
+      "kind": "ws",
+      "title": "Hold the first payment",
+      "detail": "First payment to the new account is held for review",
+      "branch": null
+     },
+     {
+      "kind": "wo",
+      "title": "Change applied",
+      "detail": "Vendor master updated with an audit trail of who checked what, and when",
+      "branch": null
+     }
+    ]
+   },
+   {
+    "id": "expiry",
+    "title": "Certificate expiry and renewal",
+    "answer": "Keeping every supplier's file current without a spreadsheet.",
+    "meta": [
+     [
+      "Trigger",
+      "A daily check of every supplier certificate with an expiry date."
+     ],
+     [
+      "Steps",
+      "5 steps · 1 decision point"
+     ],
+     [
+      "People involved",
+      "Only at the decision points that fail, and at the approvals you require"
+     ]
+    ],
+    "card": "Workflow · Certificate expiry and renewal",
+    "label": "Workflow: Certificate expiry and renewal",
+    "steps": [
+     {
+      "kind": "ws",
+      "title": "Find what is expiring",
+      "detail": "Insurance, ISO 9001, IATF 16949, AS9100 and annual CMRT due in the next 60 days",
+      "branch": null
+     },
+     {
+      "kind": "ws",
+      "title": "Remind the supplier",
+      "detail": "Automatic reminders at 60, 30 and 7 days to the contact on file",
+      "branch": null
+     },
+     {
+      "kind": "ws",
+      "title": "Read the renewal",
+      "detail": "New dates, insured name and limits compared to the previous certificate",
+      "branch": null
+     },
+     {
+      "kind": "wd",
+      "title": "Lapsed with no renewal?",
+      "detail": "Expiry date passed and nothing received",
+      "branch": [
+       [
+        "Yes",
+        "New POs blocked in affected categories; buyers with open POs notified"
+       ],
+       [
+        "No",
+        "File updated, reminders reset"
+       ]
+      ]
+     },
+     {
+      "kind": "wo",
+      "title": "Always-current file",
+      "detail": "Every supplier shows valid, expiring or lapsed at a glance, with the certificate one click away",
+      "branch": null
+     }
+    ]
+   },
+   {
+    "id": "critical",
+    "title": "Quality-critical supplier",
+    "answer": "Automotive and aerospace parts that need full qualification.",
+    "meta": [
+     [
+      "Trigger",
+      "A supplier is nominated for a safety-critical machined part."
+     ],
+     [
+      "Steps",
+      "6 steps · 1 decision point"
+     ],
+     [
+      "People involved",
+      "Only at the decision points that fail, and at the approvals you require"
+     ]
+    ],
+    "card": "Workflow · Quality-critical supplier",
+    "label": "Workflow: Quality-critical supplier",
+    "steps": [
+     {
+      "kind": "ws",
+      "title": "Check certification",
+      "detail": "IATF 16949 or AS9100: certificate number, scope and sites match the part",
+      "branch": null
+     },
+     {
+      "kind": "ws",
+      "title": "Score the questionnaire",
+      "detail": "Supplier quality questionnaire extracted and scored against your weighting",
+      "branch": null
+     },
+     {
+      "kind": "ws",
+      "title": "Read first-article evidence",
+      "detail": "First article inspection (AS9102) or PPAP package checked against drawing characteristics",
+      "branch": null
+     },
+     {
+      "kind": "wd",
+      "title": "Score above threshold?",
+      "detail": "Questionnaire score, open findings and FAI results combined",
+      "branch": [
+       [
+        "Yes",
+        "Full approval for the nominated part family"
+       ],
+       [
+        "No",
+        "Conditional approval, restricted parts, corrective action request issued"
+       ]
+      ]
+     },
+     {
+      "kind": "ws",
+      "title": "QA sign-off",
+      "detail": "Quality engineer approves with the evidence pack attached",
+      "branch": null
+     },
+     {
+      "kind": "wo",
+      "title": "Approved with scope",
+      "detail": "Approved supplier list entry with part families, sites and next audit date",
+      "branch": null
+     }
+    ]
+   },
+   {
+    "id": "duplicate",
+    "title": "Returning or duplicate supplier",
+    "answer": "Stopping the same company from appearing twice.",
+    "meta": [
+     [
+      "Trigger",
+      "A request arrives for a supplier that might already exist."
+     ],
+     [
+      "Steps",
+      "5 steps · 2 decision points"
+     ],
+     [
+      "People involved",
+      "Only at the decision points that fail, and at the approvals you require"
+     ]
+    ],
+    "card": "Workflow · Returning or duplicate supplier",
+    "label": "Workflow: Returning or duplicate supplier",
+    "steps": [
+     {
+      "kind": "ws",
+      "title": "Match against the master",
+      "detail": "Name, tax ID, address, bank account and email domain compared with active and inactive vendors",
+      "branch": null
+     },
+     {
+      "kind": "wd",
+      "title": "Existing vendor found?",
+      "detail": "Exact or close match above your threshold",
+      "branch": [
+       [
+        "Yes",
+        "Reactivate or update: only changed fields shown for approval"
+       ],
+       [
+        "No",
+        "Continue as a new supplier"
+       ]
+      ]
+     },
+     {
+      "kind": "ws",
+      "title": "Conflict check",
+      "detail": "Bank account and address compared with employee records",
+      "branch": null
+     },
+     {
+      "kind": "wd",
+      "title": "Conflict found?",
+      "detail": "A supplier detail matches an employee",
+      "branch": [
+       [
+        "Yes",
+        "Routed to compliance before anything else happens"
+       ],
+       [
+        "No",
+        "Normal approval route"
+       ]
+      ]
+     },
+     {
+      "kind": "wo",
+      "title": "One clean record",
+      "detail": "No duplicate vendors, and conflicts of interest are logged",
+      "branch": null
+     }
+    ]
+   }
+  ],
+  "moreHeading": "More workflows teams build on the same agent",
+  "more": [
+   [
+    "On-site contractor",
+    "Certificate of insurance with additional-insured endorsement, workers' comp, safety record and site rules signed before a badge is issued."
+   ],
+   [
+    "Conflict minerals and ESG",
+    "Annual CMRT and RoHS/REACH declarations requested, read and compared year on year, with gaps sent back to the supplier."
+   ],
+   [
+    "Periodic re-screening",
+    "Every active supplier re-screened against sanctions lists monthly; W-9s refreshed on your schedule."
+   ],
+   [
+    "Supplier diversity",
+    "Diversity certificates read, verified for expiry and issuing body, and reported by spend category."
+   ],
+   [
+    "Contract and NDA routing",
+    "Supplier redlines to your terms or NDA detected and routed to legal before onboarding continues."
+   ],
+   [
+    "Supplier offboarding",
+    "Inactive suppliers flagged, open POs and invoices checked, and the vendor blocked with a reason code."
+   ]
+  ]
+ },
+ "capabilities": {
+  "kicker": "Capabilities",
+  "heading": "What the onboarding agent does",
+  "lede": "",
+  "items": [
+   [
+    "Collect",
+    "Invitation emails and a secure upload link per supplier, with the document list set by category. Reminders go out until the pack is complete."
+   ],
+   [
+    "Read any format",
+    "PDFs, scans, phone photos, spreadsheets and email bodies. Every field keeps a link to the page and position it came from."
+   ],
+   [
+    "Verify tax IDs",
+    "W-9 and W-8 data extracted and checked: IRS TIN matching for U.S. suppliers, VAT and registration numbers for others."
+   ],
+   [
+    "Screen",
+    "Sanctions and denied-party lists you choose, with possible matches shown to a reviewer, and scheduled re-screening."
+   ],
+   [
+    "Protect bank details",
+    "Holder-name match, format validation, shared-account detection, callback tasks and two-person approval for changes."
+   ],
+   [
+    "Find duplicates",
+    "Fuzzy matching on name, tax ID, address, bank account and domain across active and inactive vendors."
+   ],
+   [
+    "Track certificates",
+    "Insurance, ISO, IATF, AS9100 and compliance declarations with expiry reminders and purchasing blocks when they lapse."
+   ],
+   [
+    "Route approvals",
+    "Approvers chosen by category, country, spend and risk score. Each approver sees the evidence, not just a form."
+   ],
+   [
+    "Create the vendor",
+    "Vendor master records written to the ERP with tax, bank, payment and quality fields set, and a full audit trail."
+   ]
+  ]
+ },
+ "compare": {
+  "kicker": "Manual vs. automated",
+  "heading": "Supplier onboarding, before and after Star",
+  "lede": "",
+  "head": [
+   "Step",
+   "Typical manual process",
+   "With Star"
+  ],
+  "rows": [
+   [
+    "Collecting documents",
+    "Emails back and forth for weeks; files saved to shared drives",
+    "One upload link, automatic reminders, pack checked for completeness"
+   ],
+   [
+    "Tax ID check",
+    "Typed from the W-9 into a portal, if it happens at all",
+    "Extracted and TIN-matched automatically"
+   ],
+   [
+    "Sanctions screening",
+    "Run once at setup, rarely repeated",
+    "At setup and on a schedule, with match reasons shown"
+   ],
+   [
+    "Bank verification",
+    "Trust the letter; changes accepted by email",
+    "Holder match, callback task, second approver, first payment held"
+   ],
+   [
+    "Duplicate check",
+    "Search the vendor list by name",
+    "Name, tax ID, bank, address and domain matched together"
+   ],
+   [
+    "Certificate tracking",
+    "Spreadsheet of expiry dates, often out of date",
+    "Dates extracted, reminders sent, lapses block new POs"
+   ],
+   [
+    "ERP entry",
+    "Re-keyed by AP or purchasing",
+    "Written to the ERP with every field linked to its source"
+   ]
+  ]
+ },
+ "integrations": {
+  "kicker": "ERP and procurement integrations",
+  "heading": "Vendors created where your team already works",
+  "lede": "Star reads your vendor master to spot duplicates and conflicts, then writes approved suppliers back with tax, bank, payment-term and quality fields set.",
+  "points": [
+   [
+    "Reads:",
+    "vendor master, employee bank and address data for conflict checks, purchasing categories."
+   ],
+   [
+    "Writes:",
+    "new vendors, updates, bank changes after approval, purchasing blocks when certificates lapse."
+   ]
+  ],
+  "label": "Supported ERP systems",
+  "systems": [
+   [
+    "SAP",
+    "S/4HANA, ECC, Business One",
+    "/mtr-campaign/systems/sap.svg"
+   ],
+   [
+    "Oracle NetSuite",
+    "Vendor records",
+    "/mtr-campaign/systems/netsuite.png"
+   ],
+   [
+    "Microsoft Dynamics 365",
+    "Finance, Business Central",
+    "/mtr-campaign/systems/dynamics365.svg"
+   ],
+   [
+    "Epicor",
+    "Kinetic, Prophet 21",
+    ""
+   ],
+   [
+    "Invera",
+    "Metals service center ERP",
+    ""
+   ],
+   [
+    "Oracle",
+    "Fusion Cloud, EBS, JD Edwards",
+    "/mtr-campaign/systems/oracle.svg"
+   ],
+   [
+    "Acumatica",
+    "Vendor records",
+    ""
+   ],
+   [
+    "Coupa",
+    "Supplier records",
+    ""
+   ],
+   [
+    "Anything else",
+    "REST API, flat files, SFTP",
+    ""
+   ]
+  ]
+ },
+ "related": {
+  "kicker": "Procurement automation",
+  "heading": "After onboarding: the rest of the procurement workflow",
+  "lede": "",
+  "items": [
+   {
+    "title": "Supplier quotes",
+    "text": "Compare bids across price, lead time, grade and terms.",
+    "more": "Learn more →",
+    "href": "/procurement-automation#supplier-quotes"
+   },
+   {
+    "title": "Purchase orders",
+    "text": "Create POs and check every order confirmation.",
+    "more": "Learn more →",
+    "href": "/procurement-automation#purchase-orders"
+   },
+   {
+    "title": "Quality & compliance",
+    "text": "Verify test certificates, COAs and certificates of conformance.",
+    "more": "Learn more →",
+    "href": "/procurement-automation#compliance"
+   },
+   {
+    "title": "Invoice matching",
+    "text": "Three-way match supplier invoices against POs and receipts.",
+    "more": "Learn more →",
+    "href": "/procurement-automation#invoice-matching"
+   }
+  ]
+ },
+ "faq": {
+  "kicker": "FAQ",
+  "heading": "Supplier onboarding automation questions",
+  "lede": "Answers to the questions procurement and finance teams ask most, including the ones they ask AI assistants.",
+  "topics": [
+   "The basics",
+   "Verification and risk",
+   "Systems and rollout"
+  ],
+  "items": [
+   {
+    "id": "ob-1",
+    "topic": "The basics",
+    "question": "What is supplier onboarding?",
+    "html": "<p>Supplier onboarding is the process of collecting a new supplier's legal, tax, banking, insurance and quality information, verifying it, getting the right approvals and creating the supplier in your ERP so it can receive purchase orders and payments. Vendor onboarding means the same thing; procurement teams tend to say supplier, finance teams vendor.</p>"
+   },
+   {
+    "id": "ob-2",
+    "topic": "The basics",
+    "question": "What is supplier onboarding automation?",
+    "html": "<p>Supplier onboarding automation uses AI agents to collect a new supplier's documents, read them, verify the details against official sources and your own records, route the approval, and create the vendor in your ERP. People only handle the exceptions, such as an expired certificate or a bank account that does not match the supplier's legal name.</p>"
+   },
+   {
+    "id": "ob-3",
+    "topic": "The basics",
+    "question": "Why is supplier onboarding slow?",
+    "html": "<p>Documents arrive in pieces and in different formats, someone has to chase what is missing, details are typed into the ERP by hand, and checks such as TIN matching, sanctions screening and bank verification are run separately by different teams. Each hand-off adds days.</p>"
+   },
+   {
+    "id": "ob-4",
+    "topic": "The basics",
+    "question": "What should a supplier onboarding checklist include?",
+    "html": "<p>At minimum: a W-9 (or W-8 for foreign suppliers), a bank letter or voided cheque, a certificate of insurance meeting your limits, signed terms or an MSA, and contact details for orders and remittance. Depending on the supplier, add quality certificates (ISO 9001, IATF 16949, AS9100), sample test certificates or COAs, compliance declarations (conflict minerals, RoHS, REACH), safety data sheets and an NDA. Then verify the tax ID, sanctions status, bank ownership and duplicates before approval.</p>"
+   },
+   {
+    "id": "ob-5",
+    "topic": "The basics",
+    "question": "Which onboarding documents can Star read?",
+    "html": "<p>Tax forms (W-9, W-8BEN-E), bank letters and voided cheques, certificates of insurance and endorsements, quality certificates (ISO 9001, IATF 16949, AS9100), sample test certificates and COAs, signed supplier terms and NDAs, supplier questionnaires, conflict minerals reports (CMRT), RoHS and REACH declarations, safety data sheets and business registration documents. Documents can arrive as PDFs, scans, photos, spreadsheets or email bodies.</p>"
+   },
+   {
+    "id": "ob-6",
+    "topic": "Verification and risk",
+    "question": "How do you verify a supplier's W-9 and tax ID?",
+    "html": "<p>Star extracts the legal name, tax classification, address and TIN from the W-9 and checks that the name and TIN combination matches IRS records, so 1099 reporting and backup withholding problems are caught before the first payment.</p>"
+   },
+   {
+    "id": "ob-7",
+    "topic": "Verification and risk",
+    "question": "How does Star verify supplier bank details?",
+    "html": "<p>Star checks that the account holder on the bank letter matches the supplier's legal name, validates routing, IBAN and SWIFT formats, checks the account is not already used by another vendor or an employee, and can require a callback to a phone number already on file before the details are activated. Bank detail changes follow the same controls, with a second approver.</p>"
+   },
+   {
+    "id": "ob-8",
+    "topic": "Verification and risk",
+    "question": "How do you prevent vendor bank fraud during onboarding and bank changes?",
+    "html": "<p>Never accept bank details from email alone. Star checks the account holder against the supplier's legal name, looks for accounts shared with other vendors or employees, detects look-alike sender domains, creates a callback task to a phone number already on file, requires a second approver and can hold the first payment to a new account for review.</p>"
+   },
+   {
+    "id": "ob-9",
+    "topic": "Verification and risk",
+    "question": "Which sanctions and watch lists can be screened?",
+    "html": "<p>Screening can be configured against the U.S. OFAC lists and other government lists your compliance team requires, such as EU, UK and UN consolidated lists and denied-party lists. Possible matches are shown to a reviewer with the reason for the match; suppliers are re-screened on a schedule you choose.</p>"
+   },
+   {
+    "id": "ob-10",
+    "topic": "Verification and risk",
+    "question": "What is the difference between supplier onboarding and supplier qualification?",
+    "html": "<p>Onboarding makes a supplier able to transact: legal, tax, banking and insurance. Qualification proves it can supply to your quality requirements: certifications such as ISO 9001, IATF 16949 or AS9100, a quality questionnaire, and first-article or PPAP evidence. Quality-critical suppliers need both, and Star runs them in one workflow with QA sign-off.</p>"
+   },
+   {
+    "id": "ob-11",
+    "topic": "Verification and risk",
+    "question": "How are certificate expiry dates tracked?",
+    "html": "<p>Every certificate's validity dates are extracted when it arrives. Star sends reminders to the supplier before expiry, reads the renewal when it comes back, and can block new purchase orders in affected categories if a certificate lapses.</p>"
+   },
+   {
+    "id": "ob-12",
+    "topic": "Systems and rollout",
+    "question": "Can different types of supplier follow different workflows?",
+    "html": "<p>Yes. Rules are set per supplier category, country and risk level. A domestic raw-material mill, an overseas component maker and an on-site contractor can each have their own document list, checks, approvers and ERP settings, all on the same workspace.</p>"
+   },
+   {
+    "id": "ob-13",
+    "topic": "Systems and rollout",
+    "question": "Can AI onboard international suppliers?",
+    "html": "<p>Yes. Star reads W-8BEN-E forms, validates VAT and company registration numbers, checks IBAN and SWIFT formats, screens against the sanctions lists your policy requires, and sets currency, payment method and withholding tax codes on the vendor record.</p>"
+   },
+   {
+    "id": "ob-14",
+    "topic": "Systems and rollout",
+    "question": "Which ERP and procurement systems does supplier onboarding integrate with?",
+    "html": "<p>SAP S/4HANA and ECC, Oracle NetSuite, Microsoft Dynamics 365, Acumatica, Oracle, Epicor and Invera, procurement platforms such as Coupa, and other systems through REST APIs, flat files and SFTP. Star reads the vendor or supplier master to detect duplicates and writes the approved vendor record back, with every field linked to its source document.</p>"
+   },
+   {
+    "id": "ob-15",
+    "topic": "Systems and rollout",
+    "question": "Does Star work with Coupa supplier onboarding?",
+    "html": "<p>Yes. Star reads the documents suppliers submit, runs the verification checks and updates the supplier record in Coupa, so your team reviews exceptions instead of re-keying information from attachments.</p>"
+   },
+   {
+    "id": "ob-16",
+    "topic": "Systems and rollout",
+    "question": "What is the best supplier onboarding software for manufacturers?",
+    "html": "<p>Look for software that reads every document in the pack, not just forms; verifies tax ID, sanctions and bank ownership automatically; handles quality certificates for industrial suppliers; tracks expiry dates; and writes the approved vendor straight to your ERP with an audit trail. Star Software is built for manufacturing, distribution and metals companies with exactly these needs.</p>"
+   },
+   {
+    "id": "ob-17",
+    "topic": "Systems and rollout",
+    "question": "How long does it take to go live?",
+    "html": "<p>A standard onboarding workflow typically goes live in two to four weeks, depending on ERP access and how many supplier categories you start with. Most teams begin with one category, such as raw-material suppliers, and add others once the rules are proven.</p>"
+   }
+  ]
+ },
+ "demo": {
+  "kicker": "Request a demo",
+  "heading": "Watch a real supplier get onboarded",
+  "lede": "Send us one onboarding pack, with the W-9, bank letter and certificates redacted however you like. We will show the extraction, every check and the vendor record created in your ERP.",
+  "points": [
+   "30-minute walkthrough with a solutions engineer",
+   "Your documents, your policy, your ERP",
+   "A plan for the first supplier category to go live"
+  ],
+  "fields": [
+   {
+    "label": "Name",
+    "name": "name",
+    "type": "text",
+    "auto": "name",
+    "options": []
+   },
+   {
+    "label": "Work email",
+    "name": "email",
+    "type": "email",
+    "auto": "email",
+    "options": []
+   },
+   {
+    "label": "Company",
+    "name": "company",
+    "type": "text",
+    "auto": "organization",
+    "options": []
+   },
+   {
+    "label": "ERP",
+    "name": "erp",
+    "type": "select",
+    "auto": "",
+    "options": [
+     "SAP",
+     "Oracle NetSuite",
+     "Microsoft Dynamics 365",
+     "Epicor",
+     "Invera",
+     "Acumatica",
+     "Coupa",
+     "Oracle",
+     "Other / not sure"
+    ]
+   },
+   {
+    "label": "New suppliers per month",
+    "name": "volume",
+    "type": "select",
+    "auto": "",
+    "options": [
+     "Fewer than 10",
+     "10 to 50",
+     "50 to 200",
+     "More than 200"
+    ]
+   }
+  ],
+  "submit": "Book a demo",
+  "fine": "Or send a sample document first at <a href=\"/#demo\">starsoftware.co</a>. We reply within one business day."
+ }
+}

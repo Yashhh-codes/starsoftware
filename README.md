@@ -1,13 +1,11 @@
 # Star Software website
 
-The redesigned Star Software marketing site: a homepage hero and the
-Resources section, which pulls its blog posts live from starsoftware.co's
-WordPress.
+The Star Software marketing site, live at **https://starsoftware.co** since
+December 2026. WordPress stays the CMS for blog posts and form entries at
+**https://cms.starsoftware.co** (hidden from search engines).
 
-**Live site:** https://starsoftware.vercel.app
-
-Built with React 19, Vite 6 and React Router 7, with lucide-react for icons.
-Styles are plain CSS files beside the components (no CSS framework).
+Built with React 19, Vite 6 and React Router 7. Styles are plain CSS files
+beside the components. Hosted on Vercel.
 
 ## Getting started
 
@@ -20,96 +18,69 @@ npm run dev
 
 The site runs at http://localhost:3000.
 
-| Command           | What it does                                  |
-| ----------------- | --------------------------------------------- |
-| `npm run dev`     | Start the dev server with hot reload          |
-| `npm run build`   | Build the production site into `dist/`        |
-| `npm run preview` | Serve the built `dist/` locally to check it   |
+| Command           | What it does                                                        |
+| ----------------- | ------------------------------------------------------------------- |
+| `npm run dev`     | Dev server with hot reload                                          |
+| `npm run build`   | Production build into `dist/`, then the prerender and the sitemap  |
+| `npm run preview` | Serve the built `dist/` locally                                     |
+
+`npm run build` runs four steps: the browser build, a server-render build
+(`src/entry-server.jsx` into `dist-ssr/`), `scripts/prerender.mjs` (gives
+every public page its own HTML file with its title, tags and full text, and
+links that page's own code and styles), and `scripts/sitemap.mjs`.
 
 ### Environment
 
-One optional setting, `VITE_WP_API_URL`: the WordPress REST API the posts
-come from. It defaults to `https://starsoftware.co/wp-json/wp/v2`, so nothing
-needs setting to run the site. To point it at a staging WordPress, copy
-`.env.example` to `.env.local` and change the URL (and set the same variable
-in Vercel's project settings for deploys).
+Copy `.env.example` to `.env.local` for local work. Every setting is
+optional for running the site:
 
-## Pages
+- `VITE_WP_API_URL`: the WordPress REST API (default
+  `https://cms.starsoftware.co/wp-json/wp/v2`).
+- `MTR_AUTH_URL`, `MTR_EXTRACT_URL`, `MTR_CLIENT`, `MTR_CLIENT_ID`,
+  `MTR_CLIENT_SECRET`: the live MTR extraction on the MTR page. Server-side
+  only; never commit their values or prefix them with `VITE_`. Without them
+  the page says live reading isn't available.
 
-| Path                       | Page                                                           |
-| -------------------------- | -------------------------------------------------------------- |
-| `/`                        | Homepage: hero video, customer logos, COA feature cards        |
-| `/resources`               | Resources landing page (all sections below)                    |
-| `/resources/:slug`         | A blog post, with its "On this page" sidebar                   |
-| `/resources/stories/:slug` | A case study or success story                                  |
-| `/mtr-automation`          | MTR automation landing page (copy in `src/data/mtrLanding.js`) |
-| `/coa-automation`          | COA automation landing page (copy in `src/data/coaLanding.js`) |
-| `/about-us`                | About page (copy in `src/data/about.js`)                       |
+On Vercel the same names are set in the project's environment variables.
 
-The resources page, top to bottom: hero with search and topic pills, Latest,
-the article library (filters, sort, pages), Browse by topic, Whitepapers, QA
-Engineering Resource Center, Comparison sheets, Customer stories, Long reads,
-Industry news, FAQs, and a closing call to action.
+## How the site works
 
-Links like `/resources#faqs`, `/resources?stories=case-study#stories` or
-`/resources?type=guide&category=mtr#library` open the page at that section
-with the matching tab or filter selected. The navbar's Resources menu
-(`src/data/resourceNav.js`) uses these.
-
-## Where the content comes from
-
-| Content                        | Source                                              | Updates                    |
-| ------------------------------ | --------------------------------------------------- | -------------------------- |
-| Blog posts (all of them)       | WordPress REST API, fetched in the browser          | Live, on every page load   |
-| FAQs                           | `src/data/faqData.js`, copied from starsoftware.co  | By hand                    |
-| Case studies, success stories  | `src/data/customerStories.js`, from the revamped case study copy (Oct 2026) | By hand |
-| QA checklist PDFs              | `src/data/qaResources.js`, links to starsoftware.co | By hand                    |
-| Whitepapers                    | `src/data/whitepapersData.js`                       | **Placeholder content**    |
-
-- **Blog posts** are fetched by `src/api/wordpress.js` and the hooks in
-  `src/hooks/useResources.js`. A new post on WordPress shows up on the next
-  page load with no code change. If the API can't be reached, the hub falls
-  back to a saved snapshot (`src/data/resourcesData.js` and
-  `articleContent.js`) so it never shows an empty page.
-- **Post bodies** are cleaned to an allowlist of tags (`src/utils/postHtml.js`)
-  and then dressed up automatically (`src/utils/enhanceArticle.js`): item
-  cards, numbered steps, fact rows, process flows, card grids, framed tables,
-  callouts, number cards, FAQ cards and pull quotes are picked out of the
-  post's own structure and text, so new posts get them too (see DESIGN.md).
-- **FAQs, stories and QA PDFs** aren't available through the WordPress API, so
-  they were copied from the live pages. When those pages change, rebuild the
-  data files from them rather than editing by hand.
-- **Whitepapers** are topic outlines only, with no PDFs attached yet; their
-  download buttons stay disabled until each entry gets a `file` URL.
+- **Page addresses** match the old WordPress site (with a trailing slash), so
+  existing links and search rankings carry over. Old addresses that moved are
+  redirected in `vercel.json`.
+- **Pages** are listed in `src/App.jsx`; each loads on demand with only its
+  own code and styles.
+- **Blog posts** live at `/<post-slug>/`. `api/page.js` (a Vercel function)
+  fetches the post from WordPress and returns it as ready-made HTML for search
+  engines; the React app then draws the designed article page. A post
+  published in WordPress appears within about an hour.
+- **Page titles and descriptions** are in `src/data/pageMeta.js` (pages that
+  kept their old address keep their old Yoast tags, `src/data/oldSiteSeo.js`).
+- **Forms** send to the Star team's Contact Form 7 forms in WordPress
+  (`src/utils/leads.js`, `src/data/leadForms.js`), and demo and contact
+  requests to HubSpot as well. Off the live domain they run in test mode and
+  send nothing.
+- **Tracking tags** load only on starsoftware.co (`src/data/tracking.js`).
+- **MTR extraction**: `api/mtr-extract.js` and `server/mtrExtract.js`.
+- **Fonts** (Hanken Grotesk, JetBrains Mono) are served from `public/fonts/`.
 
 ## Project layout
 
 ```
+api/            Vercel functions: blog post pages, MTR extraction
+server/         MTR extraction logic
+scripts/        Prerender and sitemap, run by `npm run build`
 src/
-  api/wordpress.js       WordPress REST client (posts, categories, tags, media)
-  hooks/useResources.js  Live posts with the saved-snapshot fallback
-  pages/                 ResourceHub, ArticleDetail, StoryDetail
-  components/            Navbar, Footer, homepage sections, resource sections
-  data/                  Navbar links, FAQs, stories, QA PDFs, whitepapers,
-                         product stats and the saved post snapshot
-  utils/                 Post HTML cleaning, section splitting, enhancements
-vid2/                    The homepage hero video
-public/feature-videos/   The two COA feature videos on the homepage
+  App.jsx       Routes
+  pages/        One file per page
+  components/   Navbar, Footer, page sections
+  data/         Page copy, page tags, forms, tracking, navigation
+  utils/        Leads, tracking, page tags, post HTML cleaning
+public/         Images, videos, PDFs, fonts, served as they are
+campaign/       Source of the campaign landing pages
 ```
-
-Layout across screen sizes is handled in `src/pages/ResourceResponsive.css`:
-on phones the card shelves swipe sideways, and from 1600px wide the resources
-pages scale up as a whole so they don't look small on large monitors.
 
 ## Deploying
 
-Vercel builds and deploys automatically on every push to `main`
-(`vercel.json` holds the settings, including the rewrite that lets
-`/resources/...` URLs load directly).
-
-If a push doesn't appear on the live site, check the project's
-**Deployments** tab on vercel.com: if no deployment was created for the
-commit, use **Redeploy** on the latest one.
-
-The tag `before-resources-redesign` marks the resources page before the live
-WordPress feed and the shelves redesign, in case it's ever needed again.
+The site is deployed to Vercel from the command line (`vercel deploy --prod`
+in this folder). Pushing to this repository does not deploy anything.

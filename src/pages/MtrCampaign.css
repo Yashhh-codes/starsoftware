@@ -54,16 +54,16 @@
   background: #fff;
 }
 
-/* Not inside the workflow stage (.hs) or the FAQ (.mc-faq), which bring
+/* Not inside the workflow stage (.hs) or the FAQ (.rx-faqs), which bring
    their own; :where keeps the specificity as it was. */
-.mc-page img:where(:not(.hs *, .mc-faq *)),
+.mc-page img:where(:not(.hs *, .rx-faqs *)),
 .mc-page video,
 .mc-page canvas {
   display: block;
   max-width: 100%;
 }
 
-.mc-page svg:where(:not(.hs *, .mc-faq *)) {
+.mc-page svg:where(:not(.hs *, .rx-faqs *)) {
   display: block;
   width: 1em;
   height: 1em;
@@ -260,7 +260,7 @@
 .mc-page .oa-k {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   margin-bottom: 22px;
   font-size: 18px;
   line-height: 24px;
@@ -271,12 +271,11 @@
 }
 
 .mc-page .oa-k i {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--rh-radius-md);
   flex: none;
-  background: url(/mtr-campaign/logo-star-white.png) center / 19px auto no-repeat,linear-gradient(135deg,#493ee5,#635bff 55%,#0092b8);
-  box-shadow: 0 6px 16px -6px #493ee599;
+  width: 36px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #493ee5 0%, #635bff 45%, #0092b8 100%);
 }
 
 @media (max-width:720px) {
@@ -5127,7 +5126,7 @@ html.nav-menu-open :where(.mc-page) body {
 
 .mc-page .mc-footer-contact ul {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.12fr);
   gap: 14px;
   list-style: none;
 }
@@ -5216,10 +5215,14 @@ html.nav-menu-open :where(.mc-page) body {
   }
 }
 
-/* The office and email one above the other. */
+/* The office on its own row, phone and email side by side under it. */
 @media (max-width: 1000px) {
   .mc-page .mc-footer-contact ul {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .mc-page .mc-footer-contact li:first-child {
+    grid-column: 1 / -1;
   }
 }
 
@@ -5286,80 +5289,6 @@ html.nav-menu-open :where(.mc-page) body {
   .mc-page .mc-send .statement {
     font-size: 30px;
   }
-}
-
-/* ==========================================================================
-   FAQ (CampaignFaq): the Resources page's FaqSection. Its own styles load
-   with it (ResourceExtras.css); these are the hub values and the eyebrow,
-   heading and "show all" styles it relies on, from ResourceHub.css and
-   ResourceSections.css.
-   ========================================================================== */
-
-.mc-page .mc-faq {
-  --rh-surface-lowest: #ffffff;
-  --rh-outline-variant: #c7c4d8;
-  /* The topic column sticks clear of the chapter bar. */
-  --rh-nav-height: 58px;
-  --rh-gutter: 1.5rem;
-  --rh-gutter-mobile: 1rem;
-}
-
-.mc-page .mc-faq .rh-section-eyebrow {
-  display: inline-block;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 24px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--rh-primary);
-}
-
-.mc-page .mc-faq .rh-h2 {
-  margin-top: 0.375rem;
-  font-family: var(--rh-font);
-  font-weight: 700;
-  font-size: 26px;
-  line-height: 34px;
-  letter-spacing: -0.015em;
-  color: var(--rh-on-surface);
-}
-
-.mc-page .mc-faq .rx-faqs-side .rh-h2 {
-  margin-top: 0.625rem;
-}
-
-@media (min-width: 768px) {
-  .mc-page .mc-faq .rh-h2 {
-    font-size: 38px;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-  }
-}
-
-.mc-page .mc-faq .rs-see-all {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  flex-shrink: 0;
-  padding: 0.5rem 0;
-  border: none;
-  background: none;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--rh-primary);
-  cursor: pointer;
-  white-space: nowrap;
-  transition: gap 0.15s ease;
-}
-
-.mc-page .mc-faq .rs-see-all:hover {
-  gap: 0.625rem;
-}
-
-.mc-page .mc-faq .rs-see-all:focus-visible {
-  outline: 2px solid var(--rh-primary);
-  outline-offset: 3px;
 }
 
 /* ==========================================================================

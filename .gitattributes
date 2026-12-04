@@ -1,8 +1,2 @@
-# Binary assets: never convert line endings.
+# PDFs are binary: never convert their line endings.
 *.pdf binary
-*.woff2 binary
-*.webp binary
-*.png binary
-*.jpg binary
-*.ico binary
-*.mp4 binary

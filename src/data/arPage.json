@@ -1,0 +1,2213 @@
+{
+ "hero": {
+  "kicker": "Accounts receivable (AR) automation software · 10M+ documents processed",
+  "title": "Accounts receivable automation for steel service centers, metal manufacturers, pharma and wholesale distributors",
+  "lede": "Star Software's AI accounts receivable agents send payment requests, read every remittance, match cash to open invoices, code short pays and post the receipt to your ERP the same day — then chase what's still open. No re-keying, no spreadsheets, no unapplied cash at month-end.",
+  "pills": [
+   [
+    "Payment Request",
+    "#payment-request"
+   ],
+   [
+    "Cash Application",
+    "#cash-application"
+   ],
+   [
+    "Collections & Reminders",
+    "#collections"
+   ],
+   [
+    "Customer Portal & Autopay",
+    "#payment-portal"
+   ],
+   [
+    "Deductions & Short-pay",
+    "#deductions"
+   ]
+  ],
+  "pillsLabel": "Jump to a feature",
+  "updated": "Last updated 30 October 2026 · Star Software",
+  "updatedIso": "2026-10-30",
+  "ctas": [
+   [
+    "Request a demo",
+    "#demo"
+   ],
+   [
+    "Send a sample remittance",
+    "#demo"
+   ]
+  ],
+  "erps": "Posts to Stratix, eSTELPLAN, INVEX, SAP, NetSuite, Dynamics 365 and Epicor. Live in weeks, not quarters."
+ },
+ "trust": {
+  "label": "Trusted by finance, purchasing and quality teams at",
+  "names": [
+   "Nucor Skyline",
+   "American Piping Products",
+   "Mitsubishi Electric",
+   "Coilplus",
+   "Invera",
+   "Willbanks"
+  ]
+ },
+ "definition": {
+  "kicker": "Definition",
+  "heading": "What is accounts receivable (AR) automation?",
+  "answer": "<strong>Accounts receivable (AR) automation</strong> is software that handles the work between sending an invoice and closing it in the ledger: requesting payment, capturing remittance advice, matching each payment to the right open invoices, coding short pays and deductions, posting the cash receipt to the ERP and following up on anything still outstanding. Star Software does this with document-reading AI agents that already process mill test reports, certificates of analysis and supplier invoices for industrial companies — so the same engine that reads a heat number on an MTR reads an invoice number on a remittance. AR automation is also called A/R automation, receivables automation or, when it extends to order entry and invoicing, order-to-cash (O2C) automation.",
+  "cards": [
+   [
+    "Why it matters",
+    "Cash sits unapplied for days",
+    "Manual cash application averages three to seven days from deposit to posting. Until then, credit holds block shipments to customers who have already paid."
+   ],
+   [
+    "Why it matters",
+    "Deductions hide in the noise",
+    "Weight variances, freight allowances, scrap credits and rebates arrive as short pays with no explanation. Catching them after posting means chasing pennies months later."
+   ],
+   [
+    "Why it matters",
+    "Collectors chase, they don't collect",
+    "Without a live view of promises, disputes and portal activity, AR teams send reminders to customers who have already paid and miss the ones who haven't."
+   ]
+  ]
+ },
+ "facts": {
+  "heading": "Star AR automation at a glance",
+  "items": [
+   [
+    "Product",
+    "Star AR automation: payment requests, cash application, collections &amp; reminders, customer payment portal &amp; autopay, deductions &amp; short-pay handling"
+   ],
+   [
+    "Built for",
+    "Metal &amp; steel service centers, metal &amp; steel manufacturers, pharmaceutical manufacturers and wholesale distributors — plus pipes, valves &amp; fittings suppliers and general manufacturers"
+   ],
+   [
+    "ERP integrations",
+    "Stratix, eSTELPLAN, INVEX, Metalware, SAP S/4HANA and Business One, Oracle NetSuite, Microsoft Dynamics 365, Epicor, Infor, Sage, QuickBooks"
+   ],
+   [
+    "Remittance formats",
+    "Email body, PDF, images, Excel/CSV, EDI 820, ACH CTX/CCD+, lockbox and cheque images, BAI2/MT940, customer portal exports"
+   ],
+   [
+    "What the AI does",
+    "Reads documents, verifies them against the ERP and bank, analyses customer history, decides and posts — with human review below your confidence threshold"
+   ],
+   [
+    "Rollout",
+    "Live in weeks; starts in review mode on live payments, then auto-posts as confidence builds"
+   ],
+   [
+    "Governance",
+    "Role-based access, full audit trail, source provenance, human review gates, write-off limits"
+   ],
+   [
+    "Company",
+    "Star Software, document and workflow automation since 2012; offices in Montreal, Canada and Bhopal, India; 10M+ documents processed"
+   ],
+   [
+    "Contact",
+    "<a href=\"mailto:info@starsoftware.co\">info@starsoftware.co</a> · +1 (254) 326-1661"
+   ]
+  ]
+ },
+ "features": {
+  "kicker": "Capabilities",
+  "heading": "One accounts receivable workspace, five AI agents",
+  "lede": "Start with the piece that hurts most. Each capability runs on its own or as part of the full order-to-cash loop, and every action is logged, reviewable and reversible.",
+  "tabsLabel": "AR automation capabilities",
+  "tabs": [
+   "Payment Request",
+   "Cash Application",
+   "Collections & Reminders",
+   "Customer Portal & Autopay",
+   "Deductions & Short-pay"
+  ],
+  "items": [
+   {
+    "id": "payment-request",
+    "anim": "pr",
+    "title": "Payment Request: send a pay-now link with every invoice and statement",
+    "text": "Star generates a payment request the moment an invoice or monthly statement is issued in your ERP, emails it to the right AP contact and lets the customer settle one invoice or twenty in a single click — by ACH, card or wire instructions. Payment confirmations and the remittance detail come back automatically, so the receipt is already matched before it reaches cash application.",
+    "checks": [
+     "<strong>Pay-by-link on invoices and statements</strong> — one secure link covers multiple open items; customers choose what to pay and add remittance notes.",
+     "<strong>Scheduled and triggered requests</strong> — on invoice date, on due date, on partial payment, or on a credit-hold release.",
+     "<strong>Surcharge rules you control</strong> — pass card fees through where permitted, keep ACH free, set per-customer exceptions.",
+     "<strong>Sales-rep ready</strong> — reps can send a payment request from their phone before the next delivery.",
+     "<strong>Built-in reconciliation</strong> — every payment arrives with the invoice references attached, so it posts straight through."
+    ],
+    "stats": [
+     [
+      "1 click",
+      "to pay multiple invoices"
+     ],
+     [
+      "Same day",
+      "receipt posted to ERP"
+     ],
+     [
+      "0 logins",
+      "required from your customer"
+     ]
+    ],
+    "more": null,
+    "tableTitle": "How a payment request flows",
+    "tableHead": null,
+    "rows": [
+     [
+      "Trigger",
+      "Invoice INV-20940 posted in Stratix, Net 30"
+     ],
+     [
+      "Request",
+      "Email + link to AP contact; PDF invoice and MTR attached"
+     ],
+     [
+      "Customer",
+      "Pays 3 invoices via ACH, notes \"less freight credit\""
+     ],
+     [
+      "Star",
+      "Matches 3 invoices, flags freight short pay, posts receipt"
+     ],
+     [
+      "Result",
+      "Confirmation sent; aging and credit limit updated"
+     ]
+    ],
+    "note": "Works alongside your existing lockbox and bank feeds — payment requests are an additional channel, not a replacement."
+   },
+   {
+    "id": "cash-application",
+    "anim": "ca",
+    "title": "Cash Application: every remittance read, every payment matched, posted the same day",
+    "text": "Remittance advice arrives as emails, PDF attachments, ACH CTX addenda, EDI 820 files, lockbox images, customer-portal exports and bank statements. Star's agent reads all of them, matches each payment to open invoices — one-to-one, one-to-many and partial — and posts the cash receipt with the correct application to your ERP. Anything below your confidence threshold goes to a person with the proposed match already filled in.",
+    "checks": [
+     "<strong>Any remittance format</strong> — email body, PDF, Excel, EDI 820, ACH/CTX, BAI2/MT940 bank feeds, lockbox and check images.",
+     "<strong>Fuzzy invoice matching</strong> — missing, truncated or re-formatted invoice numbers are resolved by amount, PO, customer reference and date.",
+     "<strong>Multi-entity, multi-currency</strong> — one wire across two subsidiaries and eleven open items is a normal Tuesday.",
+     "<strong>Confidence-based autonomy</strong> — set the threshold; matches above it post automatically, below it wait for review. Every correction becomes a rule.",
+     "<strong>Direct ERP posting</strong> — closes invoices, updates aging and releases credit holds without re-keying."
+    ],
+    "stats": [
+     [
+      "80%+",
+      "straight-through target in month one"
+     ],
+     [
+      "98%",
+      "field-level extraction accuracy"
+     ],
+     [
+      "Minutes",
+      "from deposit to posted receipt"
+     ]
+    ],
+    "more": [
+     "Explore cash application in depth →",
+     "cash-application.html"
+    ],
+    "tableTitle": "Manual vs. Star",
+    "tableHead": [
+     "Step",
+     "Manual",
+     "Star agent"
+    ],
+    "rows": [
+     [
+      "Capture",
+      "Download from portals, print emails",
+      "Auto-ingested from every channel"
+     ],
+     [
+      "Match",
+      "Spreadsheet lookups",
+      "AI match with confidence score"
+     ],
+     [
+      "Short pays",
+      "Found after posting",
+      "Flagged and coded before posting"
+     ],
+     [
+      "Post",
+      "Keyed into ERP",
+      "API post, batch reference attached"
+     ],
+     [
+      "Cycle time",
+      "3–7 days",
+      "Same day"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "id": "collections",
+    "anim": "col",
+    "title": "Collections & Reminders: follow-ups that know who already paid",
+    "text": "Because collections runs on the same ledger as cash application, reminders stop the moment a payment lands, a promise-to-pay is logged or a dispute is opened. Sequences are tuned by customer segment — key accounts get a personal note from their collector, long-tail accounts get a timed, automated cadence with a payment request attached.",
+    "checks": [
+     "<strong>Segmented cadences</strong> — different timing, tone and escalation for key accounts, long-tail and high-risk customers.",
+     "<strong>Promise-to-pay and dispute tracking</strong> — logged from email replies or the portal; broken promises re-prioritise the worklist.",
+     "<strong>Collector worklist</strong> — a daily, prioritised queue by amount, age and risk, with the full thread and documents in one view.",
+     "<strong>Loop in sales</strong> — auto-copy the rep, or escalate to them when a customer goes quiet.",
+     "<strong>AR aging and DSO dashboards</strong> — by entity, branch, region, collector; export the as-of aging your auditors ask for."
+    ],
+    "stats": [
+     [
+      "Auto-stop",
+      "when paid, promised or disputed"
+     ],
+     [
+      "1 queue",
+      "per collector, re-ranked daily"
+     ],
+     [
+      "Full audit",
+      "of every touch and reply"
+     ]
+    ],
+    "more": null,
+    "tableTitle": "Example cadence — long-tail accounts",
+    "tableHead": null,
+    "rows": [
+     [
+      "Due − 5 days",
+      "Friendly reminder + payment request link"
+     ],
+     [
+      "Due date",
+      "Statement with pay-now; copy to AP contact"
+     ],
+     [
+      "Due + 7",
+      "Second notice; collector notified of no reply"
+     ],
+     [
+      "Due + 14",
+      "Escalation to sales rep; promise-to-pay requested"
+     ],
+     [
+      "Due + 30",
+      "Credit-hold warning; account flagged for review"
+     ]
+    ],
+    "note": "Every step is editable per segment, and sequences pause automatically on a logged promise or dispute."
+   },
+   {
+    "id": "payment-portal",
+    "anim": "portal",
+    "title": "Customer Payment Portal & Autopay: no login, no phone calls, no cheques in the mail",
+    "text": "Every reminder, statement and payment request links to a self-service page where your customer can see their full account standing, download invoices with the attached MTR or COA, apply credits, raise a dispute and pay — without creating an account. Customers who want to stop thinking about it set up autopay on delivery, weekly, monthly or on due date.",
+    "checks": [
+     "<strong>Guest access</strong> — the link in the email is the login; nothing to remember.",
+     "<strong>Pay what you choose</strong> — select invoices, apply open credits, add remittance notes, pay by ACH or card.",
+     "<strong>Autopay with variable amounts</strong> — charge whatever is due each period, not a fixed amount; confirmations go out automatically.",
+     "<strong>Documents in context</strong> — invoice, packing list, bill of lading and test certificate side by side.",
+     "<strong>Disputes from the portal</strong> — customers attach the evidence; the ticket lands with the right owner in your team."
+    ],
+    "stats": [
+     [
+      "24/7",
+      "account standing visible"
+     ],
+     [
+      "ACH & card",
+      "with your surcharge rules"
+     ],
+     [
+      "Auto-posted",
+      "portal payments need no matching"
+     ]
+    ],
+    "more": null,
+    "tableTitle": "What your customer sees",
+    "tableHead": null,
+    "rows": [
+     [
+      "Open",
+      "5 invoices · $61,340.00 · 2 past due"
+     ],
+     [
+      "Credits",
+      "CM-1183 scrap credit · $412.00 available"
+     ],
+     [
+      "Documents",
+      "Invoice PDF · MTR heat HN51209 · BOL"
+     ],
+     [
+      "Actions",
+      "Pay selected · Set up autopay · Raise a dispute"
+     ],
+     [
+      "History",
+      "Last 12 months of payments and statements"
+     ]
+    ],
+    "note": ""
+   },
+   {
+    "id": "deductions",
+    "anim": "ded",
+    "title": "Deductions & Short-pay handling: coded before posting, routed to the right owner",
+    "text": "Industrial customers short-pay for reasons that are legitimate but undocumented: a 1.8% weight variance on a coil, a freight allowance agreed by email, a scrap return, a price-in-effect adjustment, a rebate accrual. Star compares every payment to the invoice, classifies the difference against your deduction policy and historical patterns, writes off what is within tolerance, and routes the rest to the person who can decide — with the invoice, the remittance and the customer thread attached.",
+    "checks": [
+     "<strong>Tolerance rules from your SOP</strong> — \"under $250 or 0.5%, whichever is lower, write off to tolerance account\" becomes an executable rule.",
+     "<strong>Industry deduction codes</strong> — weight/theoretical variance, freight, scrap credit, quality claim, price adjustment, early-pay discount, bank fee, tax rounding, rebate.",
+     "<strong>Dispute routing</strong> — to sales, quality or logistics in Teams, Slack or email; resolution closes the item in the ERP.",
+     "<strong>Overpayments handled</strong> — applied as credit or queued for refund according to policy.",
+     "<strong>Learning loop</strong> — every human decision becomes a rule, so the same deduction never reaches a person twice."
+    ],
+    "stats": [
+     [
+      "Before posting",
+      "not weeks after"
+     ],
+     [
+      "Owner-routed",
+      "with evidence attached"
+     ],
+     [
+      "Rule per decision",
+      "autonomy compounds weekly"
+     ]
+    ],
+    "more": null,
+    "tableTitle": "Short-pay decision example",
+    "tableHead": null,
+    "rows": [
+     [
+      "Invoice",
+      "INV-20933 · $29,480.00 · 42,100 lb hot-rolled coil"
+     ],
+     [
+      "Paid",
+      "$28,867.60 · remittance note \"scale ticket attached\""
+     ],
+     [
+      "Difference",
+      "$612.40 (2.08%) — outside 0.5% tolerance"
+     ],
+     [
+      "Code",
+      "DED-WV weight variance · confidence 94%"
+     ],
+     [
+      "Route",
+      "Quality + sales rep; invoice held open pending credit memo"
+     ]
+    ],
+    "note": ""
+   }
+  ]
+ },
+ "industries": {
+  "kicker": "By industry",
+  "heading": "Accounts receivable automation by industry",
+  "lede": "Metal and steel service centers, metal manufacturers, pharmaceutical manufacturers and wholesale distributors each get paid differently — different remittance formats, deduction reasons and ERPs. Pick yours to see how Star is configured for it.",
+  "tabsLabel": "Industries",
+  "items": [
+   {
+    "id": "ind-steel-service-centers",
+    "tab": [
+     "Metal & steel service centers",
+     "Coil, sheet, plate, bar and tube processors on Stratix, eSTELPLAN and INVEX"
+    ],
+    "anim": "ind-ssc",
+    "title": "How does accounts receivable automation work for a steel service center?",
+    "text": "A service center invoices by actual weight, ships against blanket POs and sells to fabricators and OEMs who short-pay for weight variances, freight and scrap returns. Star reads the remittance, matches it against the open items in Stratix, eSTELPLAN or INVEX, compares invoiced weight to the customer's scale ticket when it is attached, and codes the difference as a weight variance, freight allowance or quality claim — before the receipt posts. Payment requests go out with the invoice, the packing list and the MTR for the heat, so customers can pay without calling to ask for a cert.",
+    "pains": {
+     "heading": "Where the time goes today",
+     "list": [
+      "Keying lockbox and ACH receipts into the metals ERP, then hunting for the invoice numbers the customer left off.",
+      "Reconciling theoretical vs. actual weight disputes months after the coil shipped.",
+      "Credit holds on good customers whose cheque is sitting in the lockbox queue.",
+      "Customers asking for the MTR before they will release payment."
+     ]
+    },
+    "built": {
+     "heading": "Built for how service centers price and invoice",
+     "text": "Service centers (service centres in Canada) price coil, sheet, plate and bar per CWT or per piece, invoice on theoretical or actual scale weight, add alloy, fuel and energy surcharges, and bill processing — slitting, cut-to-length, shearing, sawing, toll processing — as separate lines. Star reads every remittance against those lines, so a short pay on a surcharge, a drop or remnant credit, or a theoretical-versus-actual weight difference is identified and coded instead of disappearing into unapplied cash."
+    },
+    "faq": {
+     "heading": "Questions steel service centers ask",
+     "items": [
+      [
+       "How do steel service centers reduce DSO?",
+       "Steel service centers reduce DSO by sending a payment request with the MTR attached when the invoice posts, applying cash the same day so credit holds release, and coding weight and surcharge short pays before posting so disputes start immediately. Star Software automates each step inside Stratix, eSTELPLAN or INVEX."
+      ],
+      [
+       "Can AI match remittances to invoices priced on theoretical weight?",
+       "Yes. Star Software compares the paid amount with the invoice lines, recognizes when the difference equals the gap between theoretical and actual scale weight, and codes it as a weight variance using the scale ticket when the customer sends one."
+      ],
+      [
+       "How do service centers handle surcharge and price disputes on steel invoices?",
+       "Code them before the cash posts. Star Software checks each short pay against the surcharge and price-in-effect on the invoice, writes off amounts within tolerance and routes the rest to inside sales with the invoice, remittance and customer email attached."
+      ]
+     ]
+    },
+    "more": [
+     "Read the steel service center guide →",
+     "/ar-automation"
+    ],
+    "side": [
+     [
+      "Typical deductions Star codes",
+      [
+       "Weight / theoretical variance",
+       "Freight allowance and prepaid freight",
+       "Scrap and return credits",
+       "Price-in-effect and surcharge adjustments",
+       "Quality claims tied to a heat number"
+      ]
+     ],
+     [
+      "Remittance sources",
+      [
+       "Lockbox images and cheque stubs",
+       "ACH CTX / EDI 820 from OEM customers",
+       "Emailed PDF and Excel remittances",
+       "Customer AP portals"
+      ]
+     ],
+     [
+      "ERPs",
+      [
+       "Stratix",
+       "eSTELPLAN",
+       "INVEX",
+       "Metalware",
+       "SAP",
+       "Dynamics 365"
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "ind-steel-metal-manufacturing",
+    "tab": [
+     "Metal & steel manufacturing",
+     "Steel mills, foundries, forging, fabrication and extrusion"
+    ],
+    "anim": "ind-metal",
+    "title": "How does accounts receivable automation work for metal and steel manufacturers?",
+    "text": "Mills, foundries, forgers and fabricators sell large, milestone-billed orders to a concentrated customer base that pays by wire or EDI 820 — often one payment covering a dozen invoices across two of your legal entities, with progress-billing retainage and rebate accruals netted out. Star splits the payment across entities, matches each invoice line, applies the agreed rebate or retainage from your customer terms, and posts to SAP, Dynamics or Epicor in one batch. Collections sequences are built for key-account relationships: the collector sees the whole thread before anything goes out.",
+    "pains": {
+     "heading": "Where the time goes today",
+     "list": [
+      "Splitting a single wire across invoices, entities and currencies by hand.",
+      "Tracking retainage, milestone and rebate deductions in side spreadsheets.",
+      "Month-end unapplied cash that forces manual journal entries.",
+      "Sales and credit disagreeing on whether a short pay is a dispute or an agreed allowance."
+     ]
+    },
+    "built": {
+     "heading": "Built for mills, foundries, forging shops and fabricators",
+     "text": "Metal and steel manufacturers receive fewer but larger payments: wires and EDI 820 files covering dozens of invoices across plants and legal entities, net of retainage, progress or milestone billing holdbacks, change orders and raw-material price-escalation adjustments. Star standardizes cash application across plants, splits each payment by entity, applies retainage and rebates per contract, reads lockbox images instead of paying per-item keying fees, and keeps credit and order holds in sync with what has actually been paid."
+    },
+    "faq": {
+     "heading": "Questions metal manufacturers ask",
+     "items": [
+      [
+       "How do manufacturers standardize cash application across multiple plants?",
+       "Run one cash application process for every plant and entity. Star Software captures remittances from all channels into one queue, splits each payment by invoice ownership, applies it in each plant's ledger and posts to SAP, Epicor, Infor or Dynamics 365 with the same rules and audit trail."
+      ],
+      [
+       "How do I manage retainage and progress billing in accounts receivable?",
+       "Record retainage and milestone holdbacks as expected deductions rather than short pays. Star Software applies retainage per contract terms, keeps the held amount visible as open, and reminds the customer when the release milestone is reached."
+      ],
+      [
+       "Does unposted cash cause credit holds and order holds?",
+       "Yes — until a payment is applied, the ERP still shows the balance as open, so credit limits can block new orders from customers who have already paid. Same-day cash application with Star Software releases those holds as soon as the payment is matched."
+      ]
+     ]
+    },
+    "more": [
+     "Read the metals manufacturing guide →",
+     "/ar-automation"
+    ],
+    "side": [
+     [
+      "Typical deductions Star codes",
+      [
+       "Retainage and milestone holdbacks",
+       "Volume rebates and accruals",
+       "Alloy and scrap surcharges",
+       "Bank and wire fees",
+       "Quality / non-conformance claims"
+      ]
+     ],
+     [
+      "Remittance sources",
+      [
+       "Wire and EDI 820 with multi-invoice detail",
+       "Bank statements (BAI2 / MT940)",
+       "Customer AP portal exports",
+       "Emailed remittances in any language"
+      ]
+     ],
+     [
+      "ERPs",
+      [
+       "SAP S/4HANA",
+       "Dynamics 365",
+       "Epicor",
+       "Infor",
+       "Oracle",
+       "NetSuite"
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "ind-pharma-manufacturing",
+    "tab": [
+     "Pharmaceutical manufacturing",
+     "Branded, generic, API and CDMO manufacturers, plus specialty chemicals"
+    ],
+    "anim": "ind-pharma",
+    "title": "How does accounts receivable automation work for pharmaceutical manufacturers?",
+    "text": "Pharma and specialty-chemical AR is dominated by deductions that are contractual, not accidental: wholesaler chargebacks, GPO and contract-price adjustments, returns, shelf-stock adjustments and fees for service. Star reads the chargeback and remittance detail from wholesaler portals and EDI 820/844 files, validates each deduction against the contract price and lot, applies what is valid, disputes what is not and posts the net receipt to SAP or NetSuite. The same validation engine that checks a COA against your specification checks a chargeback against your contract.",
+    "pains": {
+     "heading": "Where the time goes today",
+     "list": [
+      "Validating thousands of chargeback lines a month against contract pricing.",
+      "Chasing invalid deductions after the 60-day window has closed.",
+      "Keeping lot and batch traceability on every credit for audit.",
+      "Reconciling net payments from a handful of very large wholesalers."
+     ]
+    },
+    "built": {
+     "heading": "Built for wholesaler chargebacks and gross-to-net",
+     "text": "Pharmaceutical manufacturers are paid mainly by the big three wholesalers — McKesson, Cencora and Cardinal Health — net of chargebacks, rebates, GPO administration fees, returns and service fees. Star connects each remittance to the EDI 844 chargeback request and EDI 849 response, validates every line against WAC and contract price, NDC and eligibility, applies valid deductions, disputes invalid ones within the deadline and posts the net receipt with lot traceability, closing gross-to-net leakage that generic accounts receivable tools miss."
+    },
+    "faq": {
+     "heading": "Questions pharmaceutical manufacturers ask",
+     "items": [
+      [
+       "How do pharma manufacturers reconcile wholesaler chargebacks with payments?",
+       "Match each wholesaler remittance to the chargeback lines it deducts, then validate every line against contract pricing before applying it. Star Software reads the remittance and EDI 844/849 data together, applies valid chargebacks, disputes invalid ones and posts the net receipt to SAP or NetSuite."
+      ],
+      [
+       "What is the difference between EDI 844 and EDI 849?",
+       "EDI 844 is the product transfer account adjustment a wholesaler sends to claim a chargeback; EDI 849 is the manufacturer's response accepting or rejecting each line. Star Software uses both to validate the deductions that appear on wholesaler payments."
+      ],
+      [
+       "How does AI reduce gross-to-net leakage from invalid deductions?",
+       "By checking every deduction line against contract price, eligibility and duplicate claims before the cash is applied, and disputing what fails inside the claim window. Star Software flags invalid lines automatically, so recoveries that are usually written off are captured."
+      ]
+     ]
+    },
+    "more": [
+     "Read the pharmaceutical manufacturing guide →",
+     "/ar-automation"
+    ],
+    "side": [
+     [
+      "Typical deductions Star codes",
+      [
+       "Wholesaler chargebacks (EDI 844/849)",
+       "GPO / contract price adjustments",
+       "Returns and expired-product credits",
+       "Distribution service fees",
+       "Prompt-pay discounts"
+      ]
+     ],
+     [
+      "Remittance sources",
+      [
+       "EDI 820 / 844 from wholesalers",
+       "Wholesaler and GPO portals",
+       "Bank feeds and lockbox",
+       "Emailed remittances from distributors"
+      ]
+     ],
+     [
+      "ERPs",
+      [
+       "SAP",
+       "NetSuite",
+       "Dynamics 365",
+       "Oracle",
+       "Infor",
+       "QAD"
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "ind-wholesale-distribution",
+    "tab": [
+     "Wholesale distribution",
+     "Industrial/MRO, electrical, HVAC, building-materials and food distributors"
+    ],
+    "anim": "ind-wholesale",
+    "title": "How does accounts receivable automation work for wholesale distributors?",
+    "text": "Wholesalers run on volume: thousands of customers, monthly statements, small invoices and a sales force that is closer to the customer than the AR desk is. Star sends statements and payment requests with a pay-now link, lets customers settle on a no-login portal or enrol in autopay, applies your card-surcharge policy, and auto-posts every online payment. The collector's day starts with a prioritised worklist instead of an aging report, and reps can nudge a past-due account from the truck.",
+    "pains": {
+     "heading": "Where the time goes today",
+     "list": [
+      "Printing and mailing statements, then re-keying the cheques that come back.",
+      "Card fees that nobody passes through because the process is manual.",
+      "Collectors working the same accounts the rep is already talking to.",
+      "Cash on delivery that could be autopay."
+     ]
+    },
+    "built": {
+     "heading": "Built for high-volume distributors",
+     "text": "Industrial and MRO, electrical, HVAC and plumbing, building-materials and food distributors handle thousands of small payments: contractor and job accounts with lien waivers, counter and will-call sales, large customers paying through AP portals such as Ariba and Coupa, vendor rebates, RMA returns, freight charges and pricing-matrix disputes. Star posts portal, autopay and payment-request payments automatically, reads lockbox and emailed remittances for the rest, codes rebate, return, freight and pricing deductions, and keeps Epicor Prophet 21, Eclipse, Infor CloudSuite Distribution or NetSuite up to date."
+    },
+    "faq": {
+     "heading": "Questions wholesale distributors ask",
+     "items": [
+      [
+       "How does accounts receivable automation help wholesale distributors?",
+       "It removes the manual work behind thousands of small invoices: statements and payment requests go out with pay-now links, online and autopay payments post automatically, remittances are matched without keying and collectors work a prioritized list. Star Software does all of this in one workspace connected to the distributor's ERP."
+      ],
+      [
+       "How can distributors lower credit card fees on B2B payments?",
+       "Steer customers to free ACH in every payment request and portal, and apply a card surcharge where local rules allow. Star Software applies surcharge rules per customer automatically and keeps ACH free."
+      ],
+      [
+       "How do distributors handle short pays and pricing disputes?",
+       "Code each short pay against the pricing matrix, rebate agreement or return before posting, then route it to the branch or rep who owns the account. Star Software does this automatically and stops collection reminders on disputed invoices until they are resolved."
+      ]
+     ]
+    },
+    "more": [
+     "Read the wholesale distribution guide →",
+     "/ar-automation"
+    ],
+    "side": [
+     [
+      "Typical deductions Star codes",
+      [
+       "Early-pay discounts taken late",
+       "Return and restocking credits",
+       "Pricing and promotion adjustments",
+       "Card surcharge disputes",
+       "Freight minimums"
+      ]
+     ],
+     [
+      "Remittance sources",
+      [
+       "Portal and autopay (pre-matched)",
+       "Lockbox cheques and ACH",
+       "Emailed statements marked up by hand",
+       "Card payments by phone, entered by reps"
+      ]
+     ],
+     [
+      "ERPs",
+      [
+       "Infor CloudSuite Distribution",
+       "Epicor P21 / Eclipse",
+       "NetSuite",
+       "Dynamics 365 BC",
+       "Sage",
+       "QuickBooks"
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "ind-pipe-valves-fittings",
+    "tab": [
+     "Pipes, valves & fittings",
+     "PVF distributors and manufacturers serving energy and construction"
+    ],
+    "anim": "ind-pvf",
+    "title": "How does accounts receivable automation work for pipe, valve and fittings suppliers?",
+    "text": "PVF businesses ship high-SKU, project-based orders to contractors, EPCs and MRO buyers who pay on job milestones and dispute line items rather than invoices. Star matches at line level — the right fittings on the right release — attaches the MTR or pressure-test certificate the customer needs for traceability, and sends payment requests per project or per release so the contractor's AP can pay what has been approved. Customers who buy weekly set up autopay and stop sending cheques.",
+    "pains": {
+     "heading": "Where the time goes today",
+     "list": [
+      "Line-level reconciliation of partial payments against multi-release orders.",
+      "Contractors withholding payment until certifications arrive.",
+      "Card payments from small accounts eating margin without a surcharge policy.",
+      "Statements that bounce because the AP contact changed on the project."
+     ]
+    },
+    "built": null,
+    "faq": null,
+    "more": [
+     "Read the PVF guide →",
+     "/ar-automation"
+    ],
+    "side": [
+     [
+      "Typical deductions Star codes",
+      [
+       "Partial-release and backorder short pays",
+       "Restocking and return credits",
+       "Project retainage",
+       "Freight and expedite charges",
+       "Card surcharge disputes"
+      ]
+     ],
+     [
+      "Remittance sources",
+      [
+       "Contractor AP portals and lien-waiver packages",
+       "ACH with emailed remittance PDF",
+       "Card and ACH via payment request",
+       "Lockbox cheques"
+      ]
+     ],
+     [
+      "ERPs",
+      [
+       "Epicor Prophet 21",
+       "Infor SX.e / CloudSuite",
+       "Eclipse",
+       "NetSuite",
+       "Dynamics 365",
+       "SAP"
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "ind-general-manufacturing",
+    "tab": [
+     "General manufacturing",
+     "Discrete and process manufacturers on SAP, NetSuite, Dynamics or Epicor"
+    ],
+    "anim": "ind-gen",
+    "title": "How does accounts receivable automation work for general manufacturers?",
+    "text": "Discrete and process manufacturers sell through a mix of OEM contracts, distributors and direct accounts, each with its own remittance habits — EDI from the OEM, portals from the big-box distributor, emailed PDFs from everyone else. Star normalises all of it into one matching queue, posts to your ERP with the right application and deduction codes, and runs collections cadences by segment. Because Star already handles your supplier invoices and quality documents, the same workspace, users and audit trail cover AR.",
+    "pains": {
+     "heading": "Where the time goes today",
+     "list": [
+      "Three different remittance processes for three customer types.",
+      "Unapplied cash at close that distorts DSO and credit decisions.",
+      "Deductions nobody owns because they sit between sales, quality and finance.",
+      "Manual DSO and aging reporting for the CFO."
+     ]
+    },
+    "built": null,
+    "faq": null,
+    "more": [
+     "Read the manufacturing guide →",
+     "/ar-automation"
+    ],
+    "side": [
+     [
+      "Typical deductions Star codes",
+      [
+       "OEM price and PO-tolerance adjustments",
+       "Volume rebates",
+       "Quality and warranty claims",
+       "Freight and expedite",
+       "Early-pay discounts"
+      ]
+     ],
+     [
+      "Remittance sources",
+      [
+       "EDI 820 from OEMs",
+       "Distributor AP portals",
+       "Emailed PDF and spreadsheet remittances",
+       "Bank feeds and lockbox"
+      ]
+     ],
+     [
+      "ERPs",
+      [
+       "SAP",
+       "NetSuite",
+       "Dynamics 365",
+       "Epicor Kinetic",
+       "Infor",
+       "Plex"
+      ]
+     ]
+    ]
+   }
+  ]
+ },
+ "agents": {
+  "kicker": "Star AI agents",
+  "heading": "What can Star's AI agents help with?",
+  "answer": "<strong>Star Software's AI agents do more than data entry.</strong> They read business documents, verify them against your ERP and source records, analyse them against each customer's or supplier's past history, and make decisions — applying cash, coding deductions, flagging non-conforming material, releasing credit holds — inside the rules and approval limits you set. A person stays in the loop for anything below your confidence threshold.",
+  "levels": [
+   [
+    "01",
+    "Read",
+    "Extract every field from any layout — email, PDF, scan, spreadsheet, EDI — with no templates.",
+    "In AR: payer, amount, invoice references and handwritten notes from a cheque stub."
+   ],
+   [
+    "02",
+    "Verify",
+    "Check what was read against the truth: the ERP, the bank file, the contract, the specification.",
+    "In AR: are these invoices open, does the total equal the deposit, does the chargeback match contract price?"
+   ],
+   [
+    "03",
+    "Analyse with history",
+    "Compare each document with past behaviour to spot what is normal and what is not.",
+    "In AR: this customer always nets freight on the last invoice; this variance is twice their usual."
+   ],
+   [
+    "04",
+    "Decide and act",
+    "Take the next step automatically when confidence is high, and route it with a recommendation when it isn't.",
+    "In AR: apply the cash, code the deduction, write off within tolerance, release the hold, send the payment request."
+   ]
+  ],
+  "acrossHeading": "Star AI agents across your business",
+  "acrossLede": "AR automation runs in the same workspace as Star's other agents, with shared users, integrations, rules and audit trail.",
+  "cards": [
+   [
+    "Finance · AR",
+    "Cash application",
+    "Reads remittances, matches payments to invoices, codes short pays and posts receipts to the ERP.",
+    "Cash application →",
+    "cash-application.html"
+   ],
+   [
+    "Finance · AR",
+    "Payment requests & portal",
+    "Sends pay-now links with invoices and statements; customers pay or set up autopay without a login.",
+    "Payment requests →",
+    "ar-automation.html#payment-request"
+   ],
+   [
+    "Finance · AR",
+    "Collections & deductions",
+    "Runs reminder cadences that stop on payment, logs promises and routes deductions to the right owner.",
+    "Collections →",
+    "ar-automation.html#collections"
+   ],
+   [
+    "Finance · AP",
+    "Accounts payable",
+    "Captures supplier invoices, matches them to POs and receipts, and flags price and quantity exceptions before approval.",
+    "AP automation →",
+    "/ap-automation"
+   ],
+   [
+    "Compliance",
+    "MTR verification",
+    "Reads mill test reports, checks chemistry and mechanical properties against your spec and blocks non-conforming heats.",
+    "MTR verification →",
+    "/mtr-automation-material-test-certificate-automation"
+   ],
+   [
+    "Compliance",
+    "COA verification",
+    "Checks certificates of analysis against your specification limits instead of trusting the supplier's pass/fail.",
+    "COA verification →",
+    "/coa-automation"
+   ],
+   [
+    "Operations",
+    "Order processing",
+    "Turns emailed POs into validated sales orders in the ERP, checking prices, items and terms.",
+    "Order processing →",
+    "/"
+   ],
+   [
+    "Operations",
+    "RFQ to quote",
+    "Reads RFQs and drawings, matches items to your catalogue and drafts the quote for review.",
+    "RFQ to quote →",
+    "/rfq-to-quote"
+   ],
+   [
+    "Operations",
+    "Supplier onboarding",
+    "Collects and verifies supplier documents — tax forms, certificates, bank details — before the vendor is activated.",
+    "Supplier onboarding →",
+    "/supplier-onboarding-automation"
+   ]
+  ]
+ },
+ "how": {
+  "kicker": "How it works",
+  "heading": "From invoice to closed item in five steps",
+  "lede": "Each step is a Star agent with its own rules, approvals and audit trail. Turn them on one at a time or all at once.",
+  "steps": [
+   {
+    "title": "Request",
+    "text": "Invoices and statements go out with a pay-now link, the documents the customer needs and the right AP contact.",
+    "link": null
+   },
+   {
+    "title": "Capture",
+    "text": "Remittances arrive from email, EDI, portals, lockbox and bank feeds and are read field by field.",
+    "link": null
+   },
+   {
+    "title": "Match",
+    "text": "Payments are matched to open invoices with a confidence score; short pays are coded against your policy.",
+    "link": [
+     "How matching works →",
+     "cash-application.html"
+    ]
+   },
+   {
+    "title": "Post",
+    "text": "The receipt posts to your ERP via API, closing invoices, updating aging and releasing holds.",
+    "link": null
+   },
+   {
+    "title": "Collect",
+    "text": "Open items enter segmented cadences; promises, disputes and portal activity update the worklist live.",
+    "link": null
+   }
+  ]
+ },
+ "integrations": {
+  "kicker": "Integrations",
+  "heading": "Posts straight to the ERP your industry runs on",
+  "lede": "Metals-specific systems first, mainstream ERPs alongside. Two-way sync keeps the ERP as the system of record; Star writes receipts, applications, credit memos and notes, and reads open items, customers and terms.",
+  "text": "Banks, lockbox providers and payment processors connect through file exchange or API. Human-in-the-loop reviews run in Microsoft Teams, Slack or email.",
+  "label": "Supported systems",
+  "systems": [
+   "Stratix",
+   "eSTELPLAN",
+   "INVEX",
+   "Metalware",
+   "SAP S/4HANA",
+   "SAP Business One",
+   "Oracle NetSuite",
+   "Dynamics 365",
+   "Epicor Prophet 21",
+   "Epicor Kinetic",
+   "Infor CloudSuite",
+   "Sage Intacct",
+   "QuickBooks",
+   "Microsoft Teams",
+   "Slack",
+   "Lockbox & bank feeds"
+  ]
+ },
+ "results": {
+  "kicker": "Results",
+  "heading": "What industrial finance teams see with Star",
+  "lede": "Published outcomes from Star customers on document and invoice automation — the same extraction and validation engine that powers AR.",
+  "stats": [
+   [
+    "95%",
+    "increase in manual data-entry efficiency in the first month — American Piping Products"
+   ],
+   [
+    "82%",
+    "fewer manual review errors from month two with Star AI Validation"
+   ],
+   [
+    "70%",
+    "reduction in operating cost after switching to Star Automation"
+   ]
+  ],
+  "casesLabel": "Case studies",
+  "cases": [
+   "Flack Global Metals",
+   "Nucor Skyline",
+   "Friedman Steel",
+   "Apollo Scientific",
+   "Basic Metals",
+   "United Performance Metals"
+  ],
+  "casesLink": [
+   "See all case studies →",
+   "/resources"
+  ]
+ },
+ "governance": {
+  "kicker": "Governance",
+  "heading": "Governed like any system that writes to your ledger",
+  "items": [
+   [
+    "Role-based access",
+    "Collectors, credit, controllers and auditors each see what their role needs — and nothing else."
+   ],
+   [
+    "Full audit trail",
+    "Every match, write-off, reminder and posting is logged with who, when and which rule."
+   ],
+   [
+    "Source provenance",
+    "Each posted receipt links back to the remittance image and the fields read from it."
+   ],
+   [
+    "Human review gates",
+    "Confidence thresholds, write-off limits and approval chains are yours to set per entity."
+   ],
+   [
+    "Security & payments compliance",
+    "Card data is tokenised by the payment processor; Star never stores card numbers. Bank-grade ACH handling."
+   ],
+   [
+    "Retention & monitoring",
+    "Retention policies by document type, exception dashboards and alerts when a feed goes quiet."
+   ]
+  ]
+ },
+ "glossary": {
+  "kicker": "Glossary",
+  "heading": "Accounts receivable terms, defined",
+  "items": [
+   [
+    "term-ar-automation",
+    "AR automation",
+    "Software that automates the work between issuing an invoice and closing it: payment requests, remittance capture, cash application, deductions, collections and ERP posting."
+   ],
+   [
+    "term-cash-application",
+    "Cash application",
+    "Matching each customer payment to the open invoices it pays and recording that application in the ledger."
+   ],
+   [
+    "term-remittance-advice",
+    "Remittance advice",
+    "The document or data a customer sends to explain which invoices a payment covers and any amounts deducted."
+   ],
+   [
+    "term-payment-request",
+    "Payment request",
+    "A secure pay-now link sent with one or more invoices or a statement, letting the customer pay by ACH or card without logging in."
+   ],
+   [
+    "term-short-pay",
+    "Short pay",
+    "A payment for less than the invoiced amount, usually because the customer has taken a deduction."
+   ],
+   [
+    "term-deduction",
+    "Deduction",
+    "An amount a customer withholds from payment for a reason such as weight variance, freight, scrap return, pricing, rebate or a quality claim."
+   ],
+   [
+    "term-weight-variance",
+    "Weight variance",
+    "The difference between invoiced (often theoretical) weight and the weight the customer received, a common cause of short pays in metals."
+   ],
+   [
+    "term-unapplied-cash",
+    "Unapplied cash",
+    "Money received but not yet matched to specific invoices, which distorts aging, DSO and credit decisions."
+   ],
+   [
+    "term-dso",
+    "DSO (days sales outstanding)",
+    "The average number of days it takes to collect payment after a sale; lower DSO means faster cash."
+   ],
+   [
+    "term-lockbox",
+    "Lockbox",
+    "A bank service that receives customer cheques, deposits them and sends images and data files to the supplier."
+   ],
+   [
+    "term-edi-820",
+    "EDI 820",
+    "The electronic data interchange transaction for payment order / remittance advice, used by large customers to describe what they paid."
+   ],
+   [
+    "term-stp",
+    "Straight-through processing",
+    "The share of payments applied and posted automatically, without a person touching them."
+   ],
+   [
+    "term-order-to-cash",
+    "Order-to-cash (O2C)",
+    "The full cycle from customer order and credit check through invoicing, payment and cash posting; AR automation covers the stages after the invoice."
+   ],
+   [
+    "term-cash-posting",
+    "Cash posting",
+    "Recording a customer receipt in the general ledger; often used interchangeably with cash application."
+   ],
+   [
+    "term-auto-match-rate",
+    "Auto-match (hit) rate",
+    "The percentage of payments matched to invoices automatically, without a person reviewing them."
+   ],
+   [
+    "term-theoretical-weight",
+    "Theoretical weight",
+    "Steel weight calculated from dimensions and grade rather than measured on a scale; differences from actual weight cause short pays."
+   ],
+   [
+    "term-cwt",
+    "CWT pricing",
+    "Pricing per hundredweight (100 lb), common for steel coil, sheet, plate and bar sold by service centers."
+   ],
+   [
+    "term-retainage",
+    "Retainage",
+    "A percentage of an invoice the customer withholds until a project milestone or completion, common in metal fabrication and manufacturing."
+   ],
+   [
+    "term-chargeback",
+    "Chargeback (pharma)",
+    "The difference between a wholesaler's acquisition cost and the lower contract price a manufacturer agreed with a customer, claimed back from the manufacturer."
+   ],
+   [
+    "term-edi-844",
+    "EDI 844 / EDI 849",
+    "EDI 844 is a wholesaler's chargeback claim (product transfer account adjustment); EDI 849 is the manufacturer's response accepting or rejecting each line."
+   ],
+   [
+    "term-gross-to-net",
+    "Gross-to-net",
+    "The reduction from a pharmaceutical product's list price to net revenue after chargebacks, rebates, fees and returns."
+   ],
+   [
+    "term-gpo",
+    "GPO",
+    "Group purchasing organization: a buying group that negotiates contract prices with manufacturers on behalf of members."
+   ]
+  ]
+ },
+ "faq": {
+  "kicker": "FAQ",
+  "heading": "Frequently asked questions about accounts receivable automation",
+  "lede": "Answers to the questions finance and operations teams ask search engines and AI assistants such as ChatGPT, Claude, Grok and Perplexity.",
+  "groups": [
+   "Accounts receivable automation basics",
+   "Choosing AR automation software",
+   "How-to questions",
+   "What AI can do in accounts receivable",
+   "Cost, ROI and rollout",
+   "More about Star AR automation"
+  ],
+  "items": [
+   {
+    "id": "ar-1",
+    "topic": "Accounts receivable automation basics",
+    "question": "What is accounts receivable automation and how does it work?",
+    "html": "<p>Accounts receivable automation is software that handles the steps between sending an invoice and closing it in the ledger. It sends payment requests, captures remittances, applies cash to invoices, codes short pays and deductions, runs collection reminders and posts everything to the ERP. Star Software does this with AI agents. They read each document, verify it against your ERP and bank data, check it against customer history, and then apply the payment or route it to a person if it falls outside your rules.</p>"
+   },
+   {
+    "id": "ar-2",
+    "topic": "Accounts receivable automation basics",
+    "question": "What is the difference between accounts receivable automation and order-to-cash automation?",
+    "html": "<p>Order-to-cash (O2C) automation covers the whole cycle from order entry and credit checks through invoicing, payment and cash posting; accounts receivable automation is the part after the invoice — payment requests, cash application, collections and deductions. Star Software automates the AR stages and, through its order processing agent, the order-entry step as well.</p>"
+   },
+   {
+    "id": "ar-3",
+    "topic": "Accounts receivable automation basics",
+    "question": "How much can accounts receivable automation reduce DSO?",
+    "html": "<p>How much DSO drops depends on where your delays are. The biggest gains usually come from three places. First, payment requests sent at invoicing instead of waiting for the customer's AP cycle. Second, same-day cash application, so paid customers stop appearing past due. Third, resolving deductions while they are fresh. Star Software benchmarks your current cycle from sample documents before you commit.</p>"
+   },
+   {
+    "id": "ar-4",
+    "topic": "Accounts receivable automation basics",
+    "question": "Does AR automation mean accounts receivable automation?",
+    "html": "<p>Yes. In finance, AR stands for accounts receivable, the money customers owe a business. AR automation means automating receivables work such as cash application, collections, payment requests and deduction management. It has nothing to do with augmented reality. Star Software's AR automation is built for metals, manufacturing, pharmaceutical and wholesale distribution companies.</p>"
+   },
+   {
+    "id": "ar-5",
+    "topic": "Choosing AR automation software",
+    "question": "What is the best AR automation software for a steel service center?",
+    "html": "<p>The AR automation tools steel service centres most often evaluate are Star Software, Tungsten Automation (formerly Kofax), UiPath, HighRadius and Billtrust; the right choice depends on how metals-specific your AR process is. Star Software is built for steel service centres: its AI agents post natively to metals ERPs such as Stratix, eSTELPLAN and INVEX, read remittances from lockbox, ACH CTX, EDI 820 and email, code weight-variance, freight and scrap deductions before posting, and send payment requests with the MTR for the heat attached. Tungsten Automation and UiPath are broad document-capture and RPA platforms that can be configured for cash application, typically with an implementation partner, while HighRadius and Billtrust are enterprise AR suites built mainly around SAP, Oracle and NetSuite. The fairest test is to have each vendor process the same sample remittance from your own customers.</p>"
+   },
+   {
+    "id": "ar-6",
+    "topic": "Choosing AR automation software",
+    "question": "Which AI tools can automate accounts receivable for a manufacturing company?",
+    "html": "<p>Manufacturers commonly evaluate Star Software, Tungsten Automation (formerly Kofax), UiPath, HighRadius, Billtrust, Esker and Versapay. Star Software provides ready-made AI agents for payment requests, cash application, collections, the customer payment portal and deduction handling, and posts directly to SAP, Oracle NetSuite, Microsoft Dynamics 365, Epicor, Infor or INVEX. Unlike tools that only extract data or replay keystrokes, Star's agents verify each payment against the ERP and bank file, analyse the customer's payment history and decide how to apply it within the rules you set. Tungsten Automation and UiPath suit companies that want one general automation platform across many processes; HighRadius, Billtrust, Esker and Versapay are dedicated AR and order-to-cash suites.</p>"
+   },
+   {
+    "id": "ar-7",
+    "topic": "Choosing AR automation software",
+    "question": "Is there accounts receivable automation software that integrates with Stratix, eSTELPLAN or INVEX?",
+    "html": "<p>Yes — Star Software. Its AR automation reads open items and customer terms from Stratix, eSTELPLAN and INVEX and writes cash receipts, invoice applications, credit memos and notes back to them, so the metals ERP stays the system of record. Star also connects to Metalware, SAP, NetSuite, Dynamics 365, Epicor and Infor. General automation platforms such as UiPath or Tungsten Automation (formerly Kofax) can reach metals ERPs through custom bots or file imports, but those connections usually have to be built and maintained by an implementation partner.</p>"
+   },
+   {
+    "id": "ar-8",
+    "topic": "Choosing AR automation software",
+    "question": "What AR software is best for pharmaceutical manufacturers with wholesaler chargebacks?",
+    "html": "<p>Pharmaceutical and chemical manufacturers need AR software that validates every chargeback line against contract pricing before applying it. Star Software reads EDI 844/849 chargeback files and wholesaler portal remittances, checks each line against the contract price, NDC and eligibility, applies valid lines, disputes invalid ones within the deadline and posts the net receipt to SAP or NetSuite with lot traceability. Pharma finance teams also look at enterprise suites such as HighRadius and Esker and at automation platforms such as UiPath; the deciding factor is how accurately each one validates chargebacks on your own files.</p>"
+   },
+   {
+    "id": "ar-9",
+    "topic": "Choosing AR automation software",
+    "question": "What is the easiest way for a wholesale distributor to get B2B customers to pay invoices online?",
+    "html": "<p>Send every invoice and monthly statement with a pay-now link that opens a no-login payment page. Star Software does this automatically: customers select invoices, apply credits and pay by ACH or card, or enrol in autopay, and every online payment posts to the ERP already matched. Card-fee surcharge rules can be applied where local regulations allow, while ACH stays free. Payment-portal providers such as Versapay, Billtrust and Wholesail also serve distributors; Star adds AI cash application and deduction coding for the payments that still arrive by cheque, ACH or EDI.</p>"
+   },
+   {
+    "id": "ar-10",
+    "topic": "Choosing AR automation software",
+    "question": "How does Star Software compare with Kofax (Tungsten Automation), UiPath, HighRadius and Billtrust?",
+    "html": "<p>They solve the problem from different starting points. Tungsten Automation (formerly Kofax) and UiPath are horizontal automation platforms — document capture, intelligent document processing and RPA — used across many departments, with AR use cases usually built on top by the customer or a partner. HighRadius and Billtrust are enterprise AR and order-to-cash suites serving many industries, and AI-first tools such as Nanonets and Growfin target mid-market finance teams. Star Software is purpose-built for industrial companies — metals, pipes valves and fittings, pharma and chemical manufacturing and distribution — with ready-made AR agents, connectors for metals ERPs such as Stratix, eSTELPLAN and INVEX, industry deduction codes (weight variance, scrap credits, chargebacks) and the same workspace running AP, MTR and COA verification. Send the same sample remittance to each vendor to compare results on your own data.</p>"
+   },
+   {
+    "id": "ar-11",
+    "topic": "Choosing AR automation software",
+    "question": "Should I use RPA like UiPath or Kofax, or an AI agent, for cash application?",
+    "html": "<p>Use RPA when remittances are uniform and the steps never change; use an AI agent when layouts vary, invoice numbers are missing and differences need judgement. RPA bots from UiPath or Tungsten Automation (formerly Kofax) replay defined clicks and extraction rules, so they need maintenance whenever a customer changes format. An AI agent such as Star Software's reads any layout, scores its confidence, decides how to apply and code each payment within your policy, and learns from every reviewer decision. Many companies use both: RPA for system housekeeping, an AI agent for reading and deciding.</p>"
+   },
+   {
+    "id": "ar-12",
+    "topic": "How-to questions",
+    "question": "How do I automate cash application in SAP?",
+    "html": "<p>Connect a cash application tool that reads remittances from every channel, matches payments to SAP open items and posts the cash receipt through SAP's API. With Star Software you connect SAP S/4HANA or Business One, load your tolerance and deduction rules, run in review mode on live payments, and raise the auto-posting threshold as confidence builds — most teams are live within weeks.</p>"
+   },
+   {
+    "id": "ar-13",
+    "topic": "How-to questions",
+    "question": "How can I reduce DSO at a metals or manufacturing company?",
+    "html": "<p>Reduce DSO by removing the delays on both sides of the payment: send a payment request with every invoice, apply cash the same day so credit holds release, stop reminders the moment a customer pays or promises, and code deductions before posting so disputes start immediately. Star Software automates all four steps in one workspace connected to your ERP.</p>"
+   },
+   {
+    "id": "ar-14",
+    "topic": "How-to questions",
+    "question": "How do I stop customers from short-paying invoices for weight variances?",
+    "html": "<p>You can't stop every weight-variance short pay, but you can catch it before posting and resolve it with evidence. Star Software compares each payment with the invoice, reads the customer's scale ticket when it is attached, codes the difference as a weight variance, writes off amounts within your tolerance and routes the rest to quality or sales with the invoice, ticket and thread attached.</p>"
+   },
+   {
+    "id": "ar-15",
+    "topic": "How-to questions",
+    "question": "How can I automatically match customer payments to invoices from email remittances?",
+    "html": "<p>Use a cash application agent that monitors the AR inbox, reads remittance details from the email body and attachments, and matches them to open invoices by invoice number, amount, PO and customer history. Star Software does this without per-customer templates and posts the receipt to your ERP; low-confidence matches go to a reviewer pre-filled.</p>"
+   },
+   {
+    "id": "ar-16",
+    "topic": "How-to questions",
+    "question": "How do I send payment links to B2B customers for multiple invoices?",
+    "html": "<p>Use payment requests: one secure link per customer covering several open invoices or a full statement. In Star Software, payment requests are triggered automatically on invoice posting, due date or statement run, and the customer chooses which invoices to pay by ACH or card — no login required.</p>"
+   },
+   {
+    "id": "ar-17",
+    "topic": "How-to questions",
+    "question": "What should I do when a remittance has missing or wrong invoice numbers?",
+    "html": "<p>Match on everything else the payment tells you: amount combinations across open items, PO number, customer reference, ship date and the customer's past habits. Star Software proposes the most likely invoices with a confidence score, posts automatically above your threshold and remembers the mapping once a reviewer confirms it.</p>"
+   },
+   {
+    "id": "ar-18",
+    "topic": "What AI can do in accounts receivable",
+    "question": "Can AI make decisions in accounts receivable, or does it only do data entry?",
+    "html": "<p>AI can make routine AR decisions when it is given clear rules and enough history. Star Software's agents go beyond data entry: they verify payments against the ERP and bank file, analyse each customer's payment and deduction history, and decide how to apply cash, code deductions, write off within tolerance or release credit holds. Anything below your confidence threshold or above your approval limit goes to a person with a recommendation.</p>"
+   },
+   {
+    "id": "ar-19",
+    "topic": "What AI can do in accounts receivable",
+    "question": "Is AI cash application accurate enough to post without human review?",
+    "html": "<p>Yes, for payments above a confidence threshold you set. Star Software's document AI extracts fields with 98% accuracy and targets 80%+ straight-through processing in the first month; every match carries a confidence score, new deployments start in review mode, and each automatic posting is logged with the source remittance for audit.</p>"
+   },
+   {
+    "id": "ar-20",
+    "topic": "What AI can do in accounts receivable",
+    "question": "What can Star Software's AI bots help with?",
+    "html": "<p>Star Software's AI agents automate document-heavy work in finance, compliance and operations: cash application, payment requests, collections, deductions and the customer portal in AR; supplier invoice processing in AP; mill test report and certificate of analysis verification for quality teams; and order processing, RFQ-to-quote and supplier onboarding in operations. Each agent reads, verifies, analyses against history and acts in your ERP.</p>"
+   },
+   {
+    "id": "ar-21",
+    "topic": "What AI can do in accounts receivable",
+    "question": "Is it safe to let an AI agent post transactions to our ERP?",
+    "html": "<p>It is safe when the agent is governed like any system that writes business records. Star Software uses role-based access, a full audit trail, source provenance on every posting, human review gates, configurable confidence thresholds and write-off limits; card data is tokenised by the payment processor and never stored by Star.</p>"
+   },
+   {
+    "id": "ar-22",
+    "topic": "Cost, ROI and rollout",
+    "question": "How much does AR automation software cost?",
+    "html": "<p>AR automation pricing usually depends on transaction or document volume and the modules you use. Star Software offers Start, Scale and Enterprise tiers based on volume and quotes after reviewing sample documents, so you pay for the agents you turn on rather than a full suite.</p>"
+   },
+   {
+    "id": "ar-23",
+    "topic": "Cost, ROI and rollout",
+    "question": "What ROI can a metals or manufacturing company expect from AR automation?",
+    "html": "<p>Most of the return comes from less manual keying, fewer errors, faster cash and recovered deductions. Star Software customers have reported a 95% increase in data-entry efficiency in the first month, 82% fewer manual review errors and a 70% reduction in operating cost on document automation; in AR, same-day posting releases credit holds and early deduction coding recovers short pays that would otherwise be written off.</p>"
+   },
+   {
+    "id": "ar-24",
+    "topic": "Cost, ROI and rollout",
+    "question": "Can we start with just cash application and add other AR features later?",
+    "html": "<p>Yes. Each Star Software agent runs on its own. Many teams start with cash application, then add payment requests, collections and the customer portal once remittances are flowing straight through — all in the same workspace and ERP connection.</p>"
+   },
+   {
+    "id": "ar-25",
+    "topic": "More about Star AR automation",
+    "question": "What is cash application and why automate it?",
+    "html": "<p>Cash application is the process of matching incoming customer payments to the open invoices they settle and recording that application in the ledger. Automating it removes the manual lookup and keying that delays posting by days, eliminates unapplied cash at month-end, and surfaces short pays and deductions before they post rather than weeks later.</p>"
+   },
+   {
+    "id": "ar-26",
+    "topic": "More about Star AR automation",
+    "question": "What is a payment request in Star?",
+    "html": "<p>A payment request is an emailed, secure pay-now link tied to one or more open invoices or a statement. The customer selects what to pay, adds remittance notes and pays by ACH or card without creating an account. Because the invoice references travel with the payment, the receipt posts straight through to the ERP.</p>"
+   },
+   {
+    "id": "ar-27",
+    "topic": "More about Star AR automation",
+    "question": "Which remittance formats can Star read?",
+    "html": "<p>Email bodies and attachments (PDF, Excel, Word, images), EDI 820 and 844 files, ACH CTX addenda, BAI2 and MT940 bank statements, lockbox and cheque images, and exports from customer AP portals. Star's document AI already reads MTRs, COAs and invoices at scale, so unusual layouts are not a blocker.</p>"
+   },
+   {
+    "id": "ar-28",
+    "topic": "More about Star AR automation",
+    "question": "What happens when an invoice number is missing or wrong on the remittance?",
+    "html": "<p>Star matches on amount, purchase-order number, customer reference, dates and historical patterns, proposes the most likely invoices with a confidence score, and either posts (above your threshold) or sends the proposed match to a reviewer. The reviewer's answer is remembered as a rule for that customer.</p>"
+   },
+   {
+    "id": "ar-29",
+    "topic": "More about Star AR automation",
+    "question": "How does Star handle short pays and deductions in metals?",
+    "html": "<p>Each payment is compared to the invoice. Differences are classified against your deduction policy — weight or theoretical variance, freight allowance, scrap credit, price-in-effect adjustment, quality claim, rebate, bank fee — and either written off within tolerance or routed to the owner in sales, quality or logistics with the evidence attached. The invoice stays open until the credit memo or dispute resolution closes it.</p>"
+   },
+   {
+    "id": "ar-30",
+    "topic": "More about Star AR automation",
+    "question": "Does Star post directly to Stratix, eSTELPLAN, INVEX, SAP or NetSuite?",
+    "html": "<p>Yes. Star writes cash receipts, applications, credit memos and notes via API or file exchange and reads open items, customers and terms the same way, so the ERP remains the system of record. Metals ERPs are supported alongside SAP, NetSuite, Dynamics 365, Epicor, Infor, Sage and QuickBooks.</p>"
+   },
+   {
+    "id": "ar-31",
+    "topic": "More about Star AR automation",
+    "question": "Can customers pay without creating a portal account?",
+    "html": "<p>Yes. Every reminder, statement and payment request links to a guest-mode portal page where the customer can see their account, download invoices with the attached certificates, apply credits, raise a dispute, pay or enrol in autopay — no password required.</p>"
+   },
+   {
+    "id": "ar-32",
+    "topic": "More about Star AR automation",
+    "question": "Can we pass credit-card fees to customers?",
+    "html": "<p>Where local regulations allow, you can set surcharge rules per customer and keep ACH free, so card acceptance does not erode margin. Star applies the rule automatically and reconciles the fee.</p>"
+   },
+   {
+    "id": "ar-33",
+    "topic": "More about Star AR automation",
+    "question": "How do collections reminders avoid chasing customers who have already paid?",
+    "html": "<p>Collections and cash application share one ledger. A sequence stops the moment a payment is matched, a promise-to-pay is logged or a dispute is opened — and resumes only if the promise is broken.</p>"
+   },
+   {
+    "id": "ar-34",
+    "topic": "More about Star AR automation",
+    "question": "How long does implementation take?",
+    "html": "<p>Most teams are live on cash application within weeks: connect the ERP, load your deduction policy and tolerance rules, run in review mode on live remittances, then raise the autonomy threshold as confidence builds. Payment requests and the portal go live alongside.</p>"
+   },
+   {
+    "id": "ar-35",
+    "topic": "More about Star AR automation",
+    "question": "Is AR automation different from AP automation?",
+    "html": "<p>AP automation handles the invoices you receive from suppliers; AR automation handles the payments you receive from customers. Star provides both in one workspace, with shared users, integrations, rules and audit trail.</p>"
+   }
+  ]
+ },
+ "demo": {
+  "kicker": "See it on your data",
+  "heading": "Send us a sample remittance. We'll show you the agent applying it.",
+  "lede": "Upload a remittance, a lockbox page or a messy emailed PDF. We'll run it against sample open items from your ERP and walk you through the match, the deduction coding and the posting — on a 30-minute call.",
+  "ctas": [
+   [
+    "Request a demo",
+    "#demo-form"
+   ],
+   [
+    "Email us",
+    "mailto:info@starsoftware.co"
+   ]
+  ],
+  "fields": [
+   {
+    "label": "Name",
+    "name": "name",
+    "type": "text",
+    "required": true,
+    "options": []
+   },
+   {
+    "label": "Work email",
+    "name": "email",
+    "type": "email",
+    "required": true,
+    "options": []
+   },
+   {
+    "label": "Company",
+    "name": "company",
+    "type": "text",
+    "required": true,
+    "options": []
+   },
+   {
+    "label": "ERP",
+    "name": "erp",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Stratix",
+     "eSTELPLAN",
+     "INVEX",
+     "SAP",
+     "NetSuite",
+     "Dynamics 365",
+     "Epicor",
+     "Infor",
+     "Other"
+    ]
+   },
+   {
+    "label": "Document type",
+    "name": "doctype",
+    "type": "select",
+    "required": false,
+    "options": [
+     "Remittance advice",
+     "Lockbox / cheque image",
+     "EDI 820 file",
+     "Bank statement",
+     "Customer statement"
+    ]
+   }
+  ],
+  "drop": "Drop a sample document here or click to upload (PDF, image, Excel, EDI)",
+  "submit": "Send sample"
+ },
+ "anims": {
+  "hero": {
+   "title": "Star Workspace · Cash Application",
+   "tag": "Live",
+   "alt": "Animation: Star reads a remittance, matches one payment to six invoices, codes a weight-variance short pay, posts to SAP and sends a payment request",
+   "steps": [
+    [
+     "08:02",
+     "Remittance read",
+     "ACH CTX addenda · Ridgeline Steel Fabricators · 6 invoices",
+     "info",
+     "Captured"
+    ],
+    [
+     "08:02",
+     "$48,210.00 matched to INV-20931 … 20936",
+     "One payment, six invoices · confidence 99%",
+     "ok",
+     "Matched"
+    ],
+    [
+     "08:03",
+     "$612.40 short pay coded",
+     "Weight variance 2.1% on coil heat #HN51209 · owner: AR desk",
+     "warn",
+     "Review"
+    ],
+    [
+     "08:04",
+     "Cash receipt posted to SAP",
+     "Batch CR-1107 · aging updated · confirmation sent",
+     "ok",
+     "Posted"
+    ],
+    [
+     "08:06",
+     "Payment request sent",
+     "Northgate Pipe & Supply · 3 invoices due Friday · ACH or card",
+     "info",
+     "Sent"
+    ]
+   ],
+   "foot": [
+    "Straight-through today: 34 of 37",
+    "Unapplied cash: $0.00"
+   ]
+  },
+  "pr": {
+   "title": "Payment Request · Northgate Pipe & Supply",
+   "tag": "Live",
+   "alt": "Animation: a payment request email with invoices and MTR attached is sent, opened, paid by ACH, coded and posted to the ERP",
+   "doc": {
+    "name": "Email · to ap@northgate-pipe.example",
+    "lines": [
+     [
+      "Subject",
+      "3 invoices due Friday · $61,340.00"
+     ],
+     [
+      "Attached",
+      "INV-20940.pdf · MTR HN51209 · BOL"
+     ],
+     [
+      "Pay by",
+      "ACH (free) · Card · Wire details"
+     ],
+     [
+      "Link",
+      "Pay now → secure, no login"
+     ]
+    ]
+   },
+   "steps": [
+    [
+     "09:14",
+     "Payment request sent",
+     "Triggered by invoice posting in Stratix",
+     "info",
+     "Sent"
+    ],
+    [
+     "09:41",
+     "Link opened by AP contact",
+     "3 of 5 open invoices selected",
+     "info",
+     "Opened"
+    ],
+    [
+     "10:02",
+     "$40,530.00 paid by ACH",
+     "Remittance note: \"less freight credit\"",
+     "ok",
+     "Paid"
+    ],
+    [
+     "10:02",
+     "Freight short pay $310.00 coded",
+     "DED-FRT · routed to sales rep",
+     "warn",
+     "Coded"
+    ],
+    [
+     "10:03",
+     "Receipt posted · confirmation emailed",
+     "Batch CR-1112 · aging updated",
+     "ok",
+     "Posted"
+    ]
+   ],
+   "foot": [
+    "Request → cash: 48 min",
+    "Matching needed: none"
+   ]
+  },
+  "ca": {
+   "title": "Cash Application · Remittance inbox",
+   "tag": "Live",
+   "alt": "Animation: a PDF remittance is scanned field by field, matched to six invoices including a fuzzy match, and posted to the ERP",
+   "doc": {
+    "name": "Remittance_RidgelineSteel_0412.pdf",
+    "lines": [
+     [
+      "Payer",
+      "Ridgeline Steel Fabricators"
+     ],
+     [
+      "Payment",
+      "ACH · $48,210.00"
+     ],
+     [
+      "Invoices",
+      "20931, 20932, 20933, 2935*, 20936 …"
+     ],
+     [
+      "Reference",
+      "PO 77812 · remit date 04/12"
+     ]
+    ]
+   },
+   "steps": [
+    [
+     "08:02",
+     "12 fields extracted",
+     "Email PDF · 98% field confidence",
+     "info",
+     "Read"
+    ],
+    [
+     "08:02",
+     "5 invoices matched exactly",
+     "One payment → many invoices",
+     "ok",
+     "Matched"
+    ],
+    [
+     "08:02",
+     "\"2935\" resolved to INV-20935",
+     "Truncated number · matched on amount + PO",
+     "ok",
+     "Fuzzy"
+    ],
+    [
+     "08:03",
+     "Cash receipt posted",
+     "Stratix batch CR-1107 · holds released",
+     "ok",
+     "Posted"
+    ]
+   ],
+   "foot": [
+    "Straight-through: 34 of 37 today",
+    "3 sent to reviewer"
+   ]
+  },
+  "col": {
+   "title": "Collections · Long-tail cadence",
+   "tag": "Live",
+   "alt": "Animation: a reminder sequence sends a pay link, logs a promise to pay from an email reply, pauses automatically and stops when payment is matched",
+   "steps": [
+    [
+     "Due −5",
+     "Reminder + payment link sent",
+     "Coastline Fabrication · 2 invoices · $18,400",
+     "info",
+     "Sent"
+    ],
+    [
+     "Due 0",
+     "Statement opened by AP contact",
+     "Portal visit logged · no payment yet",
+     "info",
+     "Opened"
+    ],
+    [
+     "Due +3",
+     "Reply: \"paying Friday\"",
+     "Promise-to-pay logged from email",
+     "warn",
+     "PTP"
+    ],
+    [
+     "Due +3",
+     "Sequence paused automatically",
+     "Next touch only if promise is broken",
+     "info",
+     "Paused"
+    ],
+    [
+     "Fri",
+     "$18,400 received and matched",
+     "Sequence closed · collector notified",
+     "ok",
+     "Paid"
+    ]
+   ],
+   "foot": [
+    "Reminders sent after payment: 0",
+    "Collector touches: 0"
+   ]
+  },
+  "portal": {
+   "title": "Customer portal · Coastline Fabrication",
+   "tag": "Guest mode",
+   "alt": "Animation: a customer opens the no-login portal, selects invoices, applies a scrap credit, pays by ACH and enrols in autopay",
+   "doc": {
+    "name": "Account standing · no login required",
+    "lines": [
+     [
+      "Open",
+      "5 invoices · $61,340.00 · 2 past due"
+     ],
+     [
+      "Credits",
+      "CM-1183 scrap credit · $412.00"
+     ],
+     [
+      "Documents",
+      "Invoice · MTR HN51209 · BOL"
+     ]
+    ]
+   },
+   "steps": [
+    [
+     "10:11",
+     "3 invoices selected",
+     "$40,530.00 due",
+     "info",
+     "Selected"
+    ],
+    [
+     "10:11",
+     "Scrap credit applied",
+     "CM-1183 · −$412.00",
+     "info",
+     "Applied"
+    ],
+    [
+     "10:12",
+     "Paid by ACH · $40,118.00",
+     "Confirmation emailed instantly",
+     "ok",
+     "Paid"
+    ],
+    [
+     "10:12",
+     "Autopay enabled",
+     "Variable amount · charged on due date",
+     "ok",
+     "Autopay"
+    ],
+    [
+     "10:12",
+     "Receipt posted to ERP",
+     "Pre-matched · no cash application work",
+     "ok",
+     "Posted"
+    ]
+   ],
+   "foot": [
+    "Portal payments: auto-posted",
+    "Cheques avoided this month: 41"
+   ]
+  },
+  "ded": {
+   "title": "Deductions · INV-20933 hot-rolled coil",
+   "tag": "Live",
+   "alt": "Animation: invoiced and paid amounts are compared, a 2.08 percent weight variance is detected, coded and routed to quality and sales",
+   "barsTitle": "Invoice vs. payment",
+   "bars": [
+    [
+     "Invoiced",
+     "100%",
+     "$29,480.00",
+     ""
+    ],
+    [
+     "Paid",
+     "97.9%",
+     "$28,867.60",
+     "warn"
+    ],
+    [
+     "Tolerance",
+     "0.5%",
+     "≤ $147.40",
+     "muted"
+    ]
+   ],
+   "steps": [
+    [
+     "08:21",
+     "Difference $612.40 (2.08%)",
+     "Outside 0.5% tolerance · not written off",
+     "warn",
+     "Variance"
+    ],
+    [
+     "08:21",
+     "Scale ticket read",
+     "41,224 lb received vs. 42,100 lb invoiced",
+     "info",
+     "Read"
+    ],
+    [
+     "08:22",
+     "Coded DED-WV weight variance",
+     "Confidence 94% · from customer history",
+     "warn",
+     "Coded"
+    ],
+    [
+     "08:22",
+     "Routed to Quality + sales rep",
+     "Teams message with invoice, ticket, thread",
+     "info",
+     "Routed"
+    ],
+    [
+     "08:40",
+     "Decision saved as a rule",
+     "Next variance like this is auto-coded",
+     "ok",
+     "Learned"
+    ]
+   ],
+   "foot": [
+    "Coded before posting",
+    "Invoice held open for credit memo"
+   ]
+  },
+  "ind-ssc": {
+   "title": "Steel service centre · Stratix",
+   "tag": "Live",
+   "alt": "Animation: a lockbox cheque is matched in Stratix, invoiced weight is compared to the scale ticket, a weight variance is coded and a credit hold is released",
+   "barsTitle": "Coil weight · invoiced vs. scale ticket",
+   "bars": [
+    [
+     "Invoiced",
+     "100%",
+     "42,100 lb",
+     ""
+    ],
+    [
+     "Scale ticket",
+     "97.9%",
+     "41,224 lb",
+     "warn"
+    ]
+   ],
+   "steps": [
+    [
+     "07:55",
+     "Lockbox cheque #20418 read",
+     "Stub lists 4 invoices · 1 missing number",
+     "info",
+     "Read"
+    ],
+    [
+     "07:56",
+     "Matched 4 invoices in Stratix",
+     "Missing number resolved via PO",
+     "ok",
+     "Matched"
+    ],
+    [
+     "07:56",
+     "Weight variance −$612.40 coded",
+     "DED-WV · routed to inside sales",
+     "warn",
+     "Coded"
+    ],
+    [
+     "07:57",
+     "MTR for heat HN51209 attached",
+     "Sent with next payment request",
+     "info",
+     "Attached"
+    ],
+    [
+     "07:57",
+     "Credit hold released",
+     "Order 55102 free to ship",
+     "ok",
+     "Released"
+    ]
+   ],
+   "foot": [
+    "Holds released today: 6",
+    "Unapplied cash: $0.00"
+   ]
+  },
+  "ind-metal": {
+   "title": "Metals manufacturer · SAP S/4HANA",
+   "tag": "Live",
+   "alt": "Animation: one large wire is split across two entities, matched to eleven invoices, retainage and rebate are applied and the receipt is posted to SAP",
+   "doc": {
+    "name": "Wire · Apex Heavy Equipment",
+    "lines": [
+     [
+      "Amount",
+      "$412,880.00"
+     ],
+     [
+      "Entities",
+      "Forge US · Forge Canada"
+     ],
+     [
+      "Invoices",
+      "11 open items · 2 currencies"
+     ],
+     [
+      "Netted",
+      "Retainage 5% · volume rebate"
+     ]
+    ]
+   },
+   "steps": [
+    [
+     "11:02",
+     "Split across 2 legal entities",
+     "USD 318,400 · CAD 129,300",
+     "info",
+     "Split"
+    ],
+    [
+     "11:02",
+     "11 invoices matched at line level",
+     "Milestone billing · PO 4500-2231",
+     "ok",
+     "Matched"
+    ],
+    [
+     "11:03",
+     "Retainage 5% held · $21,730",
+     "Per contract terms",
+     "warn",
+     "Held"
+    ],
+    [
+     "11:03",
+     "Volume rebate applied",
+     "Q2 accrual · $6,200",
+     "ok",
+     "Applied"
+    ],
+    [
+     "11:04",
+     "Posted to SAP S/4HANA",
+     "One batch per entity",
+     "ok",
+     "Posted"
+    ]
+   ],
+   "foot": [
+    "Manual journal entries: 0",
+    "Month-end unapplied: $0.00"
+   ]
+  },
+  "ind-pvf": {
+   "title": "Pipe, valves & fittings · P21",
+   "tag": "Live",
+   "alt": "Animation: a contractor portal export is read, a partial release is matched at line level, a backorder short pay is coded and a certificate is attached",
+   "steps": [
+    [
+     "14:10",
+     "Contractor portal export read",
+     "Job #4471 · EPC Gulf Coast",
+     "info",
+     "Read"
+    ],
+    [
+     "14:10",
+     "Release 2 of 3 matched at line level",
+     "212 lines · elbows, flanges, valves",
+     "ok",
+     "Matched"
+    ],
+    [
+     "14:11",
+     "Backorder short pay coded",
+     "6 lines not shipped · $3,140",
+     "warn",
+     "Coded"
+    ],
+    [
+     "14:11",
+     "Pressure-test certificate attached",
+     "Traceability for release 2",
+     "info",
+     "Attached"
+    ],
+    [
+     "14:12",
+     "Payment request for release 3",
+     "Sent to project AP contact",
+     "info",
+     "Sent"
+    ]
+   ],
+   "foot": [
+    "Lines matched: 212 / 218",
+    "Disputes opened: 0"
+   ]
+  },
+  "ind-pharma": {
+   "title": "Pharma · EDI 844 chargebacks",
+   "tag": "Live",
+   "alt": "Animation: wholesaler chargeback lines are validated against contract prices, invalid lines are disputed and the net receipt posts to SAP",
+   "doc": {
+    "name": "EDI 844 · National wholesaler",
+    "lines": [
+     [
+      "Lines",
+      "1,284 chargeback lines"
+     ],
+     [
+      "Contract",
+      "GPO-77 · contract price per NDC"
+     ],
+     [
+      "Claimed",
+      "$96,412.30"
+     ]
+    ]
+   },
+   "steps": [
+    [
+     "09:30",
+     "Each line checked vs. contract",
+     "Price, NDC, lot, eligibility",
+     "info",
+     "Checked"
+    ],
+    [
+     "09:31",
+     "1,261 lines valid · applied",
+     "$94,880.10",
+     "ok",
+     "Valid"
+    ],
+    [
+     "09:31",
+     "23 lines invalid",
+     "Price above contract · expired eligibility",
+     "bad",
+     "Invalid"
+    ],
+    [
+     "09:32",
+     "Dispute filed in window",
+     "Evidence attached per line",
+     "warn",
+     "Disputed"
+    ],
+    [
+     "09:32",
+     "Net receipt posted to SAP",
+     "Lot traceability on every credit",
+     "ok",
+     "Posted"
+    ]
+   ],
+   "foot": [
+    "Recovered on invalid lines: $1,532.20",
+    "Audit trail: complete"
+   ]
+  },
+  "ind-wholesale": {
+   "title": "Wholesale distribution · statements run",
+   "tag": "Live",
+   "alt": "Animation: monthly statements go out with pay-now links, customers pay online, enrol in autopay, card surcharge is applied and payments auto-post",
+   "barsTitle": "How customers paid this month",
+   "bars": [
+    [
+     "Portal / link",
+     "62%",
+     "62%",
+     "ok"
+    ],
+    [
+     "Autopay",
+     "21%",
+     "21%",
+     ""
+    ],
+    [
+     "Cheque",
+     "17%",
+     "17%",
+     "muted"
+    ]
+   ],
+   "steps": [
+    [
+     "06:00",
+     "1,240 statements sent",
+     "Each with a pay-now link",
+     "info",
+     "Sent"
+    ],
+    [
+     "12:00",
+     "312 paid online today",
+     "ACH and card · no login",
+     "ok",
+     "Paid"
+    ],
+    [
+     "12:00",
+     "18 new autopay enrolments",
+     "From statement link",
+     "ok",
+     "Autopay"
+    ],
+    [
+     "12:00",
+     "Card surcharge applied per rule",
+     "ACH stays free",
+     "info",
+     "Applied"
+    ],
+    [
+     "12:01",
+     "All online payments posted",
+     "Infor CloudSuite Distribution",
+     "ok",
+     "Posted"
+    ]
+   ],
+   "foot": [
+    "Collector worklist: 14 accounts",
+    "Statements bounced: 3 → fixed"
+   ]
+  },
+  "ind-gen": {
+   "title": "General manufacturing · NetSuite",
+   "tag": "Live",
+   "alt": "Animation: remittances from an OEM EDI file, a distributor portal and an emailed PDF are normalised into one matching queue and posted to NetSuite",
+   "steps": [
+    [
+     "08:00",
+     "EDI 820 from OEM read",
+     "38 invoices · 1 payment",
+     "info",
+     "Read"
+    ],
+    [
+     "08:01",
+     "Distributor portal export read",
+     "CSV · 12 invoices · 2 deductions",
+     "info",
+     "Read"
+    ],
+    [
+     "08:01",
+     "Emailed PDF remittance read",
+     "Scanned · 3 invoices",
+     "info",
+     "Read"
+    ],
+    [
+     "08:02",
+     "3 formats → 1 matching queue",
+     "53 invoices matched",
+     "ok",
+     "Matched"
+    ],
+    [
+     "08:03",
+     "Posted to NetSuite · DSO updated",
+     "Deductions routed to owners",
+     "ok",
+     "Posted"
+    ]
+   ],
+   "foot": [
+    "Processes before: 3",
+    "Processes now: 1"
+   ]
+  },
+  "bot-levels": {
+   "title": "Star AI agent · beyond data entry",
+   "tag": "Live",
+   "alt": "Animation: a Star AI agent reads a remittance, verifies it against the ERP and bank deposit, analyses the customer's payment history, decides how to apply the payment and posts it",
+   "steps": [
+    [
+     "Read",
+     "Remittance read · 14 fields",
+     "Coastline Fabrication · ACH · $40,220.00",
+     "info",
+     "Read"
+    ],
+    [
+     "Verify",
+     "Invoices open · totals = bank deposit",
+     "Checked against SAP and BAI2 file",
+     "ok",
+     "Verified"
+    ],
+    [
+     "Analyse",
+     "Nets freight on last invoice 23 of 24 times",
+     "12 months of this customer's history",
+     "info",
+     "Analysed"
+    ],
+    [
+     "Decide",
+     "Apply in full · code $310 as freight",
+     "Within policy · confidence 97%",
+     "ok",
+     "Decided"
+    ],
+    [
+     "Act",
+     "Posted to SAP · hold released · customer notified",
+     "Every step logged for audit",
+     "ok",
+     "Done"
+    ]
+   ],
+   "foot": [
+    "Human touches: 0",
+    "Rule source: customer history + policy"
+   ]
+  }
+ }
+}

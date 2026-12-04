@@ -4,7 +4,7 @@ const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 
 // Whether the visitor asks for less motion; follows the setting live.
 export function useReducedMotion() {
-  const [reduced, setReduced] = useState(() => window.matchMedia(REDUCED_MOTION).matches);
+  const [reduced, setReduced] = useState(() => typeof window !== 'undefined' && window.matchMedia(REDUCED_MOTION).matches);
   useEffect(() => {
     const query = window.matchMedia(REDUCED_MOTION);
     const onChange = () => setReduced(query.matches);

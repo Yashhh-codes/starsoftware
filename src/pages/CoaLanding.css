@@ -3573,6 +3573,12 @@
   box-shadow: var(--mt-shadow-sm);
 }
 
+.co-industries a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .co-teams {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

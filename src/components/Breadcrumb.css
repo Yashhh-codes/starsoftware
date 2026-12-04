@@ -1,0 +1,93 @@
+/* The breadcrumb under the navbar: small, quiet, in the page's content
+   column (the page places it; this sets only how it looks). */
+.crumbs {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #667085;
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.crumbs li + li::before {
+  content: "›";
+  margin: 0 8px;
+  color: #98a2b3;
+}
+
+.crumbs a {
+  color: #4e5f78;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.crumbs a:hover {
+  color: #493ee5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.crumbs a:focus-visible {
+  outline: 2px solid #493ee5;
+  outline-offset: 2px;
+}
+
+.crumbs [aria-current="page"] {
+  color: #071c32;
+  font-weight: 600;
+}
+
+/* The product pages' label above the headline (PageKicker), as on the COA
+   page: a short accent line and the page name in capitals. */
+.page-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 22px;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #493ee5;
+}
+.page-kicker i {
+  flex: none;
+  width: 40px;
+  height: 2px;
+  border-radius: 1px;
+  background: #493ee5;
+}
+.page-kicker--center { justify-content: center; }
+/* Under the breadcrumb on the Star team's pages (LegacyPage), where the
+   page's own styles reset paragraph margins; centred heroes centre both. */
+.page-crumbs > .page-kicker { margin: 18px 0 22px; }
+.page-crumbs--center .crumbs ol { justify-content: center; }
+@media (max-width: 720px) {
+  .page-kicker { margin: 14px 0 18px; font-size: 15px; line-height: 20px; }
+  .page-kicker i { width: 32px; }
+  .page-crumbs > .page-kicker { margin: 14px 0 18px; }
+}
+
+/* On phones the links get a taller tap area without moving the line. */
+@media (max-width: 720px) {
+  .crumbs a {
+    display: inline-block;
+    padding: 12px 0;
+    margin: -12px 0;
+  }
+}

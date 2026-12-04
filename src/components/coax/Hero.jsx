@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Check, ChevronRight, PackageCheck, ScanLine, ShieldCheck, Sparkles } from 'lucide-react';
 import { Brand } from '../landing/LandingParts';
+import Breadcrumb, { TRAILS } from '../Breadcrumb';
 import { useLoop } from '../mtrx/motion';
 import { fly } from '../landing/fly';
 import { C_HERO } from '../../data/coaX';
@@ -150,19 +151,8 @@ export default function Hero() {
     <section className="cxh" aria-labelledby="cxh-title">
       <div className="cxh-bg" aria-hidden="true" />
       <div className="mt-wrap">
-        <nav className="cxh-crumbs" aria-label="Breadcrumb">
-          <ol>
-            <li>
-              <a href="/">Home</a>
-            </li>
-            <li>
-              <span>Products</span>
-            </li>
-            <li>
-              <span aria-current="page">COA Automation</span>
-            </li>
-          </ol>
-        </nav>
+        {/* The site's shared breadcrumb (with its search-engine data), as on every page. */}
+        <Breadcrumb trail={TRAILS.products('COA Automation')} className="cxh-crumbs" />
       </div>
       <div className="mt-wrap cxh-grid">
         <div className="cxh-copy">

@@ -14,7 +14,7 @@ function DecisionFlow({ decision, live = false }) {
   const ref = useRef(null);
   const reduced = useReducedMotion();
   // Narrow screens stack the flow into a tall column; start it sooner.
-  const [threshold] = useState(() => (window.innerWidth < 1100 ? 0.04 : 0.25));
+  const [threshold] = useState(() => (typeof window !== 'undefined' && window.innerWidth < 1100 ? 0.04 : 0.25));
   const onScreen = useOnScreen(ref, { threshold, once: !live });
   const [step, setStep] = useState(reduced ? doneAt : 0);
   const [run, setRun] = useState(0);

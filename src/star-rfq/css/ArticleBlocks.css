@@ -1,0 +1,1666 @@
+/* Scoped copy of the Star team's components/ArticleBlocks.css (origin/main, Nov 25) for the
+   RFQ to quote page: every rule sits under .rfq26, keyframes carry "rfq26-".
+   Generated; edit with care. */
+/* --------------------------------------------------------------------------
+   ARTICLE CALLOUTS — shared boxes for every article body
+   Plain class names on purpose: article HTML fetched from a CMS can use them
+   directly, e.g.
+
+     <div class="rh-callout">
+       <p class="rh-callout-label">Key takeaways</p>
+       <ul class="rh-checklist"><li>…</li></ul>
+     </div>
+
+     <div class="rh-stats">
+       <div class="rh-stat">
+         <p class="rh-stat-value">99%</p>
+         <p class="rh-stat-label">field-level accuracy</p>
+       </div>
+       …
+     </div>
+   -------------------------------------------------------------------------- */
+
+.rfq26 .rh-callout {
+  margin: 0 0 2rem;
+  padding: 1.75rem 2rem;
+  border: 1px solid rgba(73, 62, 229, 0.22);
+  border-radius: var(--rh-radius-xl);
+  background-color: #eeefff;
+  color: var(--rh-on-surface);
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+@media (max-width: 640px) {
+  .rfq26 .rh-callout {
+    padding: 1.375rem 1.25rem;
+  }
+}
+
+.rfq26 .rh-callout-label {
+  margin: 0 0 0.875rem;
+  font-family: var(--rh-font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rh-primary);
+}
+
+.rfq26 .rh-callout > p:not(.rh-callout-label) {
+  margin: 0;
+}
+
+.rfq26 .rh-callout > p:not(.rh-callout-label) + p {
+  margin-top: 0.75rem;
+}
+
+.rfq26 .rh-callout strong {
+  font-weight: 700;
+  color: var(--rh-on-surface);
+}
+
+/* Checklist: a blue check before each item. Drawn with a CSS mask so plain
+   HTML lists get it too, with no icon markup needed. */
+.rfq26 .rh-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.rfq26 .rh-checklist li {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.rfq26 .rh-checklist li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.4em;
+  width: 1.125rem;
+  height: 1.125rem;
+  background-color: var(--rh-primary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* Field list: a term in bold with its value underneath, for reference data
+   such as the fields on a sample document. */
+
+/* Stats: a row of cards that put the article's key numbers up front. Three
+   across by default; two or four cards lay out two across so none is left
+   on a row of its own. One column on phones. */
+.rfq26 .rh-stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 0 0 2rem;
+}
+
+@media (min-width: 640px) {
+  .rfq26 .rh-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Counts the cards (divs) only, so a caption paragraph doesn't skew it. */
+  .rfq26 .rh-stats:has(> div:nth-of-type(2):last-child),
+  .rfq26 .rh-stats:has(> div:nth-of-type(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.rfq26 .rh-stat {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 1.5rem 1.625rem;
+  border: 1px solid rgba(73, 62, 229, 0.22);
+  border-radius: var(--rh-radius-xl);
+  background-color: #eeefff;
+}
+
+/* Soft disc tucked into the top-right corner. */
+.rfq26 .rh-stat::after {
+  content: '';
+  position: absolute;
+  top: -3.25rem;
+  right: -2.75rem;
+  width: 8.5rem;
+  height: 8.5rem;
+  border-radius: 50%;
+  background-color: rgba(73, 62, 229, 0.07);
+  pointer-events: none;
+}
+
+.rfq26 .rh-stat > * {
+  position: relative;
+  z-index: 1;
+}
+
+.rfq26 .rh-stat-value {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--rh-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The rolling digits need a little more height than the value's line; the
+   negative margin keeps the card as tall as before. */
+.rfq26 .rh-stat-value .rn {
+  margin-block: -0.05em;
+}
+
+.rfq26 .rh-stat-label {
+  margin: 0.75rem 0 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--rh-on-surface);
+  opacity: 0.82;
+}
+
+@media (max-width: 639px) {
+  .rfq26 .rh-stat-value {
+    font-size: 40px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ARTICLE HTML — typography for post bodies rendered as HTML (real posts
+   now; the live REST feed later), matching the hand-built sections.
+   Selectors sit inside :where() so they carry almost no weight: the
+   callout, checklist, stat and FAQ classes always win over these defaults.
+   -------------------------------------------------------------------------- */
+
+/* Long unbroken strings in real posts (bare source URLs) wrap rather than
+   push past the column on phones. */
+.rfq26 .rh-article-html {
+  overflow-wrap: anywhere;
+}
+
+.rfq26 :where(.rh-article-html) > :first-child {
+  margin-top: 0;
+}
+
+.rfq26 :where(.rh-article-html) > :last-child {
+  margin-bottom: 0;
+}
+
+.rfq26 :where(.rh-article-html) p {
+  margin: 0 0 1.25rem;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.rfq26 :where(.rh-article-html) h3 {
+  margin: 2.25rem 0 0.875rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #0a101d;
+}
+
+.rfq26 :where(.rh-article-html) h4,
+.rfq26 :where(.rh-article-html) h5 {
+  margin: 1.75rem 0 0.625rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0a101d;
+}
+
+.rfq26 :where(.rh-article-html) ul,
+.rfq26 :where(.rh-article-html) ol {
+  margin: 0 0 1.5rem;
+  padding-left: 1.375rem;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.rfq26 :where(.rh-article-html) ul {
+  list-style: disc;
+}
+
+.rfq26 :where(.rh-article-html) ol {
+  list-style: decimal;
+}
+
+.rfq26 :where(.rh-article-html) li {
+  margin-bottom: 0.5rem;
+  padding-left: 0.25rem;
+}
+
+.rfq26 :where(.rh-article-html) li::marker {
+  color: var(--rh-primary);
+}
+
+.rfq26 :where(.rh-article-html) li > ul,
+.rfq26 :where(.rh-article-html) li > ol {
+  margin: 0.5rem 0 0;
+}
+
+.rfq26 :where(.rh-article-html) strong {
+  font-weight: 700;
+  color: #0a101d;
+}
+
+.rfq26 :where(.rh-article-html) a {
+  color: var(--rh-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(73, 62, 229, 0.35);
+  text-underline-offset: 3px;
+}
+
+.rfq26 :where(.rh-article-html) a:hover {
+  text-decoration-color: currentColor;
+}
+
+.rfq26 :where(.rh-article-html) img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.75rem 0;
+  border-radius: var(--rh-radius-lg);
+}
+
+.rfq26 :where(.rh-article-html) blockquote {
+  margin: 0 0 1.5rem;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--rh-primary-fixed);
+  color: var(--rh-on-surface);
+}
+
+/* Tables scroll sideways inside the column on narrow screens instead of
+   widening the page. */
+.rfq26 :where(.rh-article-html) table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 1.75rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.rfq26 :where(.rh-article-html) th,
+.rfq26 :where(.rh-article-html) td {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rh-outline-variant);
+  text-align: left;
+  vertical-align: top;
+  min-width: 9rem;
+}
+
+.rfq26 :where(.rh-article-html) th {
+  background-color: #eeefff;
+  font-weight: 700;
+  color: #0a101d;
+}
+
+.rfq26 :where(.rh-article-html) tbody tr:nth-child(even) td {
+  background-color: var(--rh-surface-low);
+}
+
+.rfq26 :where(.rh-article-html) table p {
+  margin: 0;
+  font-size: inherit;
+}
+
+/* Longer stat values ("15–30 minutes") step down a size to fit the card. */
+.rfq26 .rh-stat-value--long {
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+/* Numbered lists inside a callout keep their numbers, in the accent colour. */
+.rfq26 .rh-callout ol {
+  margin: 0;
+  padding-left: 1.375rem;
+  list-style: decimal;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.rfq26 .rh-callout ol li::marker {
+  color: var(--rh-primary);
+  font-weight: 700;
+}
+
+.rfq26 .rh-callout > :last-child {
+  margin-bottom: 0;
+}
+
+.rfq26 .rh-callout .rh-checklist,
+.rfq26 .rh-callout p {
+  font-size: inherit;
+}
+
+/* FAQ: each question is a card that opens to show its answer. */
+.rfq26 .rh-faq {
+  margin: 0 0 0.75rem;
+  border: 1px solid rgba(73, 62, 229, 0.22);
+  border-radius: var(--rh-radius-lg);
+  background-color: #eeefff;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.rfq26 .rh-faq[open] {
+  background-color: var(--rh-surface-lowest);
+  border-color: rgba(73, 62, 229, 0.35);
+}
+
+.rfq26 .rh-faq summary {
+  position: relative;
+  display: block;
+  padding: 1.125rem 3.25rem 1.125rem 1.375rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #0a101d;
+  cursor: pointer;
+  list-style: none;
+}
+
+.rfq26 .rh-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Plus that turns into a minus when open. */
+.rfq26 .rh-faq summary::before,
+.rfq26 .rh-faq summary::after {
+  content: '';
+  position: absolute;
+  right: 1.375rem;
+  top: 50%;
+  width: 0.875rem;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--rh-primary);
+  transition: transform 0.2s ease;
+}
+
+.rfq26 .rh-faq summary::after {
+  transform: rotate(90deg);
+}
+
+.rfq26 .rh-faq[open] summary::after {
+  transform: rotate(0deg);
+}
+
+.rfq26 .rh-faq summary:focus-visible {
+  outline: 2px solid var(--rh-primary);
+  outline-offset: 2px;
+  border-radius: var(--rh-radius-lg);
+}
+
+.rfq26 .rh-faq-answer {
+  padding: 0 1.375rem 1.25rem;
+}
+
+.rfq26 .rh-faq-answer > :last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rfq26 .rh-faq,
+  .rfq26 .rh-faq summary::before,
+  .rfq26 .rh-faq summary::after {
+    transition: none;
+  }
+}
+
+/* A longer lead-in kept as the first line of a box, above its list. */
+.rfq26 .rh-callout-lead {
+  font-weight: 600;
+}
+
+.rfq26 .rh-callout > .rh-callout-lead + ul,
+.rfq26 .rh-callout > .rh-callout-lead + ol {
+  margin-top: 0.875rem;
+}
+
+/* Checklist panel: a list whose items each open with a bold title, as one
+   framed panel of rows, each with a soft ring marker. */
+.rfq26 .rh-feature-list {
+  list-style: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  border: 1px solid var(--rh-card-border);
+  border-radius: var(--rh-radius-xl);
+  background-color: var(--rh-surface-lowest);
+  box-shadow: var(--rh-shadow-sm);
+  overflow: hidden;
+}
+
+.rfq26 .rh-feature-list > li {
+  position: relative;
+  margin: 0;
+  padding: 1.125rem 1.5rem 1.125rem 3.375rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.rfq26 .rh-feature-list > li + li {
+  border-top: 1px solid var(--rh-card-border);
+}
+
+.rfq26 .rh-feature-list > li::before {
+  content: '';
+  position: absolute;
+  left: 1.375rem;
+  top: 1.45rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1.5px solid rgba(73, 62, 229, 0.45);
+  border-radius: 50%;
+  background-color: #eeefff;
+}
+
+.rfq26 .rh-feature-list > li::marker {
+  content: none;
+}
+
+.rfq26 .rh-feature-title {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #0a101d;
+  font-size: 1.0625rem;
+}
+
+/* Pull quote: a question or quoted line set large in the accent colour. */
+.rfq26 .rh-pullquote {
+  margin: 1.75rem 0;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  border-left: 4px solid var(--rh-primary);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--rh-primary);
+}
+
+/* Some posts wrap each list item's text in its own paragraph; its margin
+   would double the list's own spacing. */
+.rfq26 :where(.rh-article-html) li > p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.rfq26 :where(.rh-article-html) li > p + p {
+  margin-top: 0.5rem;
+}
+
+/* Caption over number cards that come from Star Software rather than the
+   article; spans the whole row above the cards. */
+.rfq26 .rh-stats-caption {
+  grid-column: 1 / -1;
+  margin: 0 0 -0.125rem;
+  font-family: var(--rh-font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rh-primary);
+}
+
+/* ==========================================================================
+   Structured blocks (src/utils/enhanceArticle.js), modelled on long-form
+   comparison posts: item cards, fact rows, steps, process flows, card
+   grids and framed tables. Labels use the mono face in small capitals.
+   ========================================================================== */
+
+/* Small "Our product" pill on Star Software's own card or table row, led
+   by a star mark. */
+.rfq26 .rh-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  width: fit-content;
+  padding: 0.3125rem 0.75rem 0.3125rem 0.625rem;
+  border-radius: var(--rh-radius-full);
+  background-color: var(--rh-primary);
+  box-shadow: 0 2px 6px rgba(73, 62, 229, 0.28);
+  color: var(--rh-on-primary);
+  font-family: var(--rh-font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rfq26 .rh-badge::before {
+  content: '\2726';
+  font-size: 10px;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+/* ---------- Item cards ---------- */
+
+.rfq26 .rh-item {
+  margin: 0 0 1.25rem;
+  border: 1px solid var(--rh-card-border);
+  border-radius: var(--rh-radius-xl);
+  background-color: var(--rh-surface-lowest);
+  box-shadow: var(--rh-shadow-sm);
+  overflow: hidden;
+}
+
+.rfq26 .rh-item--ours {
+  border-color: rgba(73, 62, 229, 0.35);
+  box-shadow: inset 3px 0 0 var(--rh-primary), var(--rh-shadow-sm);
+}
+
+.rfq26 .rh-item-head {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1.375rem 1.625rem 0;
+}
+
+.rfq26 .rh-item-n {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 0.375rem;
+  border-radius: var(--rh-radius-md);
+  background-color: var(--rh-primary-fixed);
+  color: var(--rh-primary);
+  font-family: var(--rh-font-mono);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rfq26 .rh-item-title {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--rh-on-surface);
+}
+
+.rfq26 .rh-item-head .rh-badge {
+  margin-left: auto;
+}
+
+.rfq26 .rh-item-body {
+  padding: 1rem 1.625rem 1.5rem;
+}
+
+.rfq26 .rh-item-body > :last-child {
+  margin-bottom: 0;
+}
+
+.rfq26 .rh-item-over {
+  color: var(--rh-secondary);
+}
+
+.rfq26 .rh-item-foot {
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 1rem 1.625rem;
+  border-top: 1px solid var(--rh-card-border);
+  background-color: var(--rh-surface-low);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--rh-on-surface);
+}
+
+.rfq26 .rh-item-foot-label {
+  flex: none;
+  min-width: 7.5rem;
+  font-family: var(--rh-font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rh-primary);
+}
+
+.rfq26 .rh-item-foot-value > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Fact rows ---------- */
+
+/* On their own they sit in a framed panel with a divider between rows;
+   inside a card they're plain rows under a single hairline. */
+.rfq26 .rh-facts {
+  margin: 0 0 1.75rem;
+  padding: 0.375rem 1.625rem;
+  border: 1px solid var(--rh-card-border);
+  border-radius: var(--rh-radius-xl);
+  background-color: var(--rh-surface-lowest);
+  box-shadow: var(--rh-shadow-sm);
+}
+
+.rfq26 .rh-fact {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 0.875rem 0;
+}
+
+.rfq26 .rh-facts > .rh-fact + .rh-fact {
+  border-top: 1px solid var(--rh-card-border);
+}
+
+.rfq26 .rh-fact > dt {
+  padding-top: 0.25rem;
+  font-family: var(--rh-font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rh-secondary);
+}
+
+.rfq26 .rh-fact > dd {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--rh-on-surface);
+}
+
+.rfq26 .rh-fact > dd > :last-child {
+  margin-bottom: 0;
+}
+
+.rfq26 .rh-fact > dd > ul,
+.rfq26 .rh-fact > dd > ol {
+  margin-top: 0;
+  font-size: inherit;
+}
+
+.rfq26 .rh-item .rh-facts {
+  margin: 1rem 0 0;
+  padding: 0.5rem 0 0;
+  border: none;
+  border-top: 1px solid var(--rh-card-border);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.rfq26 .rh-item .rh-facts:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.rfq26 .rh-item .rh-facts > .rh-fact + .rh-fact {
+  border-top: none;
+}
+
+.rfq26 .rh-item .rh-fact {
+  padding: 0.5rem 0;
+}
+
+/* ---------- Steps ---------- */
+
+.rfq26 .rh-steps {
+  list-style: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  border: 1px solid var(--rh-card-border);
+  border-radius: var(--rh-radius-xl);
+  background-color: var(--rh-surface-lowest);
+  box-shadow: var(--rh-shadow-sm);
+  overflow: hidden;
+}
+
+.rfq26 .rh-steps > li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: 1.125rem;
+  margin: 0;
+  padding: 1.125rem 1.625rem;
+}
+
+.rfq26 .rh-steps > li + li {
+  border-top: 1px solid var(--rh-card-border);
+}
+
+.rfq26 .rh-steps > li::marker {
+  content: none;
+}
+
+.rfq26 .rh-steps > li::before {
+  content: attr(data-n);
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background-color: var(--rh-primary-fixed);
+  color: var(--rh-primary);
+  font-family: var(--rh-font-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rfq26 .rh-step-t {
+  grid-column: 2;
+  margin: 0.25rem 0 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  color: var(--rh-on-surface);
+}
+
+.rfq26 .rh-step-b {
+  grid-column: 2;
+  margin-top: 0.3rem;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--rh-secondary);
+}
+
+.rfq26 .rh-step-b > * {
+  margin-bottom: 0.5rem;
+}
+
+.rfq26 .rh-step-b > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Process flow ---------- */
+
+.rfq26 .rh-flow {
+  margin: 0 0 1.75rem;
+  padding: 1.5rem 1.625rem 1.625rem;
+  border: 1px solid var(--rh-card-border);
+  border-radius: var(--rh-radius-xl);
+  background-color: var(--rh-surface-low);
+  /* Faint dot grid, as on a diagram board. */
+  background-image: radial-gradient(rgba(73, 62, 229, 0.13) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.rfq26 .rh-flow-label {
+  margin: 0 0 1rem;
+  font-family: var(--rh-font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rh-primary);
+}
+
+.rfq26 .rh-flow-steps {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.75rem 2.25rem;
+  margin: 0;
+  padding: 0;
+}
+
+.rfq26 .rh-flow-steps > li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0.6875rem 0.875rem;
+  border: 1px solid var(--rh-card-border);
+  border-radius: var(--rh-radius-md);
+  background-color: var(--rh-surface-lowest);
+  box-shadow: var(--rh-shadow-sm);
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.rfq26 .rh-flow-steps > li::marker {
+  content: none;
+}
+
+/* Arrow to the next stage, in the gap between them. */
+.rfq26 .rh-flow-steps > li:not(:last-child)::after {
+  content: '\2192';
+  position: absolute;
+  right: -1.625rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rh-primary);
+  font-size: 1rem;
+}
+
+/* The last stage is where the data ends up. */
+.rfq26 .rh-flow-steps > li:last-child {
+  border-color: rgba(73, 62, 229, 0.3);
+  background-color: #eeefff;
+  font-weight: 600;
+}
+
+.rfq26 .rh-flow-n {
+  font-family: var(--rh-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rh-primary);
+}
+
+.rfq26 .rh-flow-t {
+  color: var(--rh-on-surface);
+}
+
+/* ---------- Card grid ---------- */
+
+.rfq26 .rh-cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  gap: 0.875rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+}
+
+.rfq26 .rh-cards > li {
+  position: relative;
+  margin: 0;
+  padding: 1.25rem 1.25rem 1.375rem;
+  border: 1px solid var(--rh-card-border);
+  border-radius: var(--rh-radius-xl);
+  background-color: var(--rh-surface-lowest);
+  box-shadow: var(--rh-shadow-sm);
+  overflow: hidden;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--rh-secondary);
+}
+
+.rfq26 .rh-cards > li::marker {
+  content: none;
+}
+
+/* Soft disc in the top-right corner, as on the number cards. */
+.rfq26 .rh-cards > li::after {
+  content: '';
+  position: absolute;
+  top: -2.75rem;
+  right: -2.25rem;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  background-color: rgba(73, 62, 229, 0.06);
+  pointer-events: none;
+}
+
+.rfq26 .rh-cards-ic {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-bottom: 0.875rem;
+  border-radius: var(--rh-radius-md);
+  background-color: var(--rh-primary-fixed);
+  color: var(--rh-primary);
+}
+
+.rfq26 .rh-cards .rh-feature-title {
+  margin-bottom: 0.375rem;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+/* ---------- Framed tables ---------- */
+
+.rfq26 .rh-table {
+  margin: 0 0 1.75rem;
+  border: 1px solid var(--rh-card-border);
+  border-radius: var(--rh-radius-xl);
+  background-color: var(--rh-surface-lowest);
+  box-shadow: var(--rh-shadow-sm);
+  overflow-x: auto;
+}
+
+.rfq26 .rh-table table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  overflow: visible;
+  border-collapse: collapse;
+  font-size: 0.97rem;
+  line-height: 1.6;
+}
+
+.rfq26 .rh-table th,
+.rfq26 .rh-table td {
+  padding: 0.9375rem 1.125rem;
+  border: none;
+  border-bottom: 1px solid var(--rh-card-border);
+  min-width: 8.5rem;
+}
+
+.rfq26 .rh-table tr:last-child > td {
+  border-bottom: none;
+}
+
+.rfq26 .rh-table thead th {
+  background-color: var(--rh-surface-low);
+  font-family: var(--rh-font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--rh-on-surface);
+}
+
+.rfq26 .rh-table tbody tr:nth-child(even) td {
+  background: none;
+}
+
+.rfq26 .rh-table td:first-child {
+  font-weight: 600;
+  color: var(--rh-on-surface);
+}
+
+.rfq26 .rh-table tbody tr.rh-row-ours td {
+  background-color: #eeefff;
+}
+
+.rfq26 .rh-table tbody tr.rh-row-ours td:first-child {
+  box-shadow: inset 3px 0 0 var(--rh-primary);
+}
+
+/* On its own line under the name. Not display: table, which would take the
+   table's collapsed borders and drop the badge's padding. */
+.rfq26 .rh-table .rh-badge {
+  display: flex;
+  margin-top: 0.5rem;
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .rfq26 .rh-item-head {
+    flex-wrap: wrap;
+    padding: 1.125rem 1.125rem 0;
+  }
+
+  /* The badge drops under the title, lined up with it. */
+  .rfq26 .rh-item-head .rh-badge {
+    margin-left: 3.125rem;
+  }
+
+  .rfq26 .rh-item-title {
+    font-size: 1.15rem;
+  }
+
+  .rfq26 .rh-item-body {
+    padding: 0.875rem 1.125rem 1.25rem;
+  }
+
+  .rfq26 .rh-item-foot {
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.875rem 1.125rem;
+  }
+
+  .rfq26 .rh-facts {
+    padding: 0.25rem 1.125rem;
+  }
+
+  .rfq26 .rh-fact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .rfq26 .rh-steps > li {
+    column-gap: 0.875rem;
+    padding: 1rem 1.125rem;
+  }
+
+  .rfq26 .rh-flow {
+    padding: 1.25rem 1.125rem;
+  }
+
+  /* Stages stack, with the arrow pointing down between them. */
+  .rfq26 .rh-flow-steps {
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .rfq26 .rh-flow-steps > li:not(:last-child)::after {
+    content: '\2193';
+    right: auto;
+    left: 1.125rem;
+    top: auto;
+    bottom: -1.5rem;
+    transform: none;
+  }
+}
+
+/* ---------- "Star Software for this" inside the article ---------- */
+
+.rfq26 .rh-inline-promo {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0 0 2.5rem;
+  padding: 1.75rem 1.875rem;
+  border: 1px solid rgba(73, 62, 229, 0.22);
+  border-radius: var(--rh-radius-xl);
+  background: linear-gradient(115deg, #eeefff 0%, #f5f4ff 55%, #ffffff 100%);
+  overflow: hidden;
+}
+
+/* Soft glow behind the button side. */
+.rfq26 .rh-inline-promo::after {
+  content: '';
+  position: absolute;
+  top: -4rem;
+  right: 6rem;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(73, 62, 229, 0.1), transparent 70%);
+  pointer-events: none;
+}
+
+.rfq26 .rh-inline-promo > * {
+  position: relative;
+  z-index: 1;
+}
+
+.rfq26 .rh-inline-promo-ic {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid rgba(73, 62, 229, 0.2);
+  border-radius: var(--rh-radius-lg);
+  background-color: var(--rh-surface-lowest);
+  color: var(--rh-primary);
+}
+
+.rfq26 .rh-inline-promo-kicker {
+  margin: 0 0 0.375rem;
+  font-family: var(--rh-font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rh-primary);
+}
+
+.rfq26 .rh-inline-promo-title {
+  margin: 0 0 0.375rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--rh-on-surface);
+}
+
+.rfq26 .rh-inline-promo-desc {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--rh-secondary);
+}
+
+.rfq26 .resource-hub-page .rh-inline-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8125rem 1.25rem;
+  border: 1px solid rgba(7, 28, 50, 0.12);
+  border-radius: var(--rh-radius-full);
+  background-color: var(--rh-surface-lowest);
+  color: var(--rh-on-surface);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: var(--rh-shadow-sm);
+  transition: border-color 0.15s ease, gap 0.15s ease;
+}
+
+.rfq26 .resource-hub-page .rh-inline-promo-cta:hover {
+  border-color: var(--rh-primary);
+  gap: 0.75rem;
+}
+
+@media (max-width: 720px) {
+  .rfq26 .rh-inline-promo {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 1.375rem 1.25rem;
+  }
+
+  .rfq26 .resource-hub-page .rh-inline-promo-cta {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+}
+
+/* ---------- Keep reading ---------- */
+
+/* Three related posts at the foot of the article column, above "Explore
+   more resources". The column is narrower than the hub, so the cards are a
+   little tighter: three across on wide screens, a swipe row on tablets, and
+   the hub's compact rows on phones. */
+.rfq26 .rh-keep {
+  margin-top: 3rem;
+}
+
+.rfq26 .rh-keep-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.rfq26 .rh-keep-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--rh-on-surface);
+}
+
+.rfq26 .resource-hub-page .rh-keep-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--rh-primary);
+  font-size: 16px;
+  font-weight: 700;
+  transition: gap 0.15s ease;
+}
+
+.rfq26 .resource-hub-page .rh-keep-more:hover {
+  gap: 0.625rem;
+}
+
+.rfq26 .rh-keep .rh-article-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.rfq26 .rh-keep .rh-card-body {
+  padding: 1.125rem 1.125rem 1.25rem;
+}
+
+/* Compact cards: no summary, a shorter image, and titles capped at three
+   lines so one long title doesn't stretch the whole row. */
+.rfq26 .rh-keep .rh-card-media {
+  aspect-ratio: 16 / 9;
+}
+
+.rfq26 .rh-keep .rh-card-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.rfq26 .rh-keep .rh-card-desc {
+  display: none;
+}
+
+.rfq26 .rh-keep .rh-card-footer {
+  margin-top: 0.875rem;
+  padding-top: 0;
+}
+
+/* The title is the link; dropping "Read guide" keeps the date on one line. */
+.rfq26 .rh-keep .rh-card-link {
+  display: none;
+}
+
+/* Tablets: too narrow for three, so they swipe. */
+@media (min-width: 640px) and (max-width: 899px) {
+  .rfq26 .rh-keep .rh-article-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78%, 18rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--rh-gutter));
+    padding: 0.25rem var(--rh-gutter) 1rem;
+    scroll-padding-inline: var(--rh-gutter);
+    scrollbar-width: none;
+  }
+
+  .rfq26 .rh-keep .rh-article-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rfq26 .rh-keep .rh-article-grid > * {
+    scroll-snap-align: start;
+  }
+}
+
+/* Phones: the library's compact rows (ResourceResponsive.css), one column. */
+@media (max-width: 639px) {
+  .rfq26 .rh-keep {
+    margin-top: 2.5rem;
+  }
+
+  .rfq26 .rh-keep-title {
+    font-size: 26px;
+  }
+
+  .rfq26 .rh-keep .rh-article-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .rfq26 .rh-keep .rh-card-body {
+    padding: 0.875rem 1rem;
+  }
+
+  .rfq26 .rh-keep .rh-card-title {
+    font-size: 16px;
+    line-height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rfq26 .resource-hub-page .rh-inline-promo-cta,
+  .rfq26 .resource-hub-page .rh-keep-more {
+    transition: none;
+  }
+}
+
+/* ---------- Cover image ---------- */
+
+/* The post's featured image at the top of the article column, framed like
+   the cards. The tint shows while the image loads. */
+.rfq26 .rh-article-cover {
+  margin: 0 0 2rem;
+  border: 1px solid var(--rh-card-border);
+  border-radius: var(--rh-radius-xl);
+  background: linear-gradient(135deg, var(--rh-primary-fixed) 0%, var(--rh-tertiary-fixed) 100%);
+  box-shadow: var(--rh-shadow-sm);
+  overflow: hidden;
+}
+
+.rfq26 .rh-article-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .rfq26 .rh-article-cover {
+    margin-bottom: 1.5rem;
+    border-radius: var(--rh-radius-lg);
+  }
+}
+
+/* ---------- Tidied editor leftovers ---------- */
+
+/* A typed line of dashes, as a quiet divider. */
+.rfq26 .rh-divider {
+  width: 100%;
+  height: 1px;
+  margin: 2.25rem 0;
+  border: none;
+  background-color: var(--rh-card-border);
+}
+
+/* A table's title row, as its caption above the frame's header. */
+.rfq26 .rh-table caption {
+  caption-side: top;
+  padding: 1rem 1.125rem 0.75rem;
+  border-bottom: 1px solid var(--rh-card-border);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--rh-on-surface);
+}
+
+/* ---------- Images in posts ---------- */
+
+/* One size rule for every post: an image with a large rendition fills the
+   column, framed like the cover; a small one stays its own size, centred. */
+.rfq26 .rh-figure {
+  margin: 2rem 0;
+}
+
+.rfq26 .rh-article-html img.rh-img-full,
+.rfq26 .rh-article-html img.rh-img-small {
+  margin: 1.75rem auto;
+  border: 1px solid var(--rh-card-border);
+  box-shadow: var(--rh-shadow-sm);
+  background-color: var(--rh-surface-low);
+}
+
+.rfq26 .rh-article-html img.rh-img-full {
+  width: 100%;
+  height: auto;
+  border-radius: var(--rh-radius-xl);
+}
+
+.rfq26 .rh-article-html img.rh-img-small {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--rh-radius-lg);
+}
+
+.rfq26 .rh-figure img.rh-img-full,
+.rfq26 .rh-figure img.rh-img-small {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Article page finishing: sections, one rhythm for every block, the share
+   block, the closing call to action.
+   ========================================================================== */
+
+/* ---------- Sections ---------- */
+
+.rfq26 .rh-article-section {
+  margin: 0 0 2.5rem;
+  padding: 0 0 2rem;
+  border-bottom: 1px solid var(--rh-card-border);
+}
+
+/* A section's last block adds no space of its own below the text, and its
+   first adds none under the title: the section sets those gaps, so they're
+   the same whatever the section ends or starts with. */
+.rfq26 .rh-article-section > .rh-article-html > :last-child {
+  margin-bottom: 0;
+}
+
+.rfq26 .rh-article-section > .rh-article-html > :first-child {
+  margin-top: 0;
+}
+
+/* A list's last item adds no margin under the list (the list sets it). */
+.rfq26 .rh-article-html li:last-child {
+  margin-bottom: 0;
+}
+
+/* The last section ends the article; the share block's line follows. */
+.rfq26 .rh-article-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.rfq26 .rh-article-section-title {
+  margin: 0 0 1.75rem;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--rh-on-surface);
+}
+
+.rfq26 .rh-article-section > .rh-article-html {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #3c4257;
+}
+
+/* ---------- One rhythm for every block ---------- */
+
+/* Every block in the text has the same space above as below; a
+   paragraph's own bottom margin folds into it, so text never sits closer
+   to a block on one side than the other. Blocks inside cards and callouts
+   keep their own tighter spacing. */
+.rfq26 .rh-article-html > .rh-callout,
+.rfq26 .rh-article-html > .rh-stats,
+.rfq26 .rh-article-html > .rh-feature-list,
+.rfq26 .rh-article-html > .rh-cards,
+.rfq26 .rh-article-html > .rh-facts,
+.rfq26 .rh-article-html > .rh-steps,
+.rfq26 .rh-article-html > .rh-item,
+.rfq26 .rh-article-html > .rh-flow,
+.rfq26 .rh-article-html > .rh-table,
+.rfq26 .rh-article-html > .rh-pullquote,
+.rfq26 .rh-article-html > blockquote {
+  margin-top: 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.rfq26 .rh-article-html > blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Share and feedback ---------- */
+
+.rfq26 .rh-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rh-card-border);
+}
+
+.rfq26 .rh-share-label {
+  margin: 0 0 0.75rem;
+  font-family: var(--rh-font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rh-secondary);
+}
+
+.rfq26 .rh-share-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.rfq26 .rh-share-btn,
+.rfq26 .rh-helpful-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--rh-card-border);
+  background-color: var(--rh-surface-lowest);
+  box-shadow: var(--rh-shadow-sm);
+  color: var(--rh-on-surface);
+  font-family: var(--rh-font);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.rfq26 .rh-share-btn {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: var(--rh-radius-md);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.rfq26 .rh-share-in {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.rfq26 .rh-helpful-btn {
+  min-width: 4.5rem;
+  height: 2.75rem;
+  padding: 0 1.125rem;
+  border-radius: var(--rh-radius-full);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.rfq26 .rh-share-btn:hover,
+.rfq26 .rh-helpful-btn:hover {
+  border-color: var(--rh-primary);
+  color: var(--rh-primary);
+}
+
+.rfq26 .rh-share-btn:focus-visible,
+.rfq26 .rh-helpful-btn:focus-visible {
+  outline: 2px solid var(--rh-primary);
+  outline-offset: 2px;
+}
+
+.rfq26 .rh-helpful-btn--yes {
+  border-color: var(--rh-primary);
+  background-color: var(--rh-primary-fixed);
+  color: var(--rh-primary);
+}
+
+.rfq26 .rh-helpful-btn--no {
+  border-color: var(--rh-outline);
+  background-color: var(--rh-surface-low);
+  color: var(--rh-on-surface);
+}
+
+/* ---------- Closing call to action ---------- */
+
+.rfq26 .rh-article-cta {
+  position: relative;
+  margin-top: 3rem;
+  padding: 2.25rem 2.25rem 2.5rem;
+  border: 1px solid rgba(73, 62, 229, 0.22);
+  border-radius: var(--rh-radius-xl);
+  background: linear-gradient(120deg, #eeefff 0%, #f5f4ff 55%, #ffffff 100%);
+  overflow: hidden;
+}
+
+/* The brand ribbon along its top edge, as on the hub's closing panel. */
+.rfq26 .rh-article-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rh-primary), var(--rh-primary-hover), var(--rh-tertiary));
+}
+
+.rfq26 .rh-article-cta-kicker {
+  margin: 0 0 0.625rem;
+  font-family: var(--rh-font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rh-primary);
+}
+
+.rfq26 .rh-article-cta-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--rh-on-surface);
+}
+
+.rfq26 .rh-article-cta-text {
+  max-width: 36rem;
+  margin: 0 0 1.5rem;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--rh-secondary);
+}
+
+.rfq26 .rh-article-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.rfq26 .rh-article-cta-actions .rh-btn-secondary {
+  border: 1px solid rgba(7, 28, 50, 0.12);
+}
+
+.rfq26 #rh-explore:focus {
+  outline: none;
+}
+
+/* ---------- Footer line ---------- */
+
+.rfq26 .rh-article-foot-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+  font-size: 14px;
+  color: var(--rh-secondary);
+}
+
+.rfq26 .rh-article-foot-meta strong {
+  color: var(--rh-on-surface);
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  .rfq26 .rh-article-section {
+    margin-bottom: 2rem;
+    padding-bottom: 1.75rem;
+  }
+
+  .rfq26 .rh-article-section-title {
+    margin-bottom: 1.25rem;
+    font-size: 1.6rem;
+  }
+
+  .rfq26 .rh-share {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rfq26 .rh-article-cta {
+    margin-top: 2.5rem;
+    padding: 1.75rem 1.25rem 2rem;
+  }
+
+  .rfq26 .rh-article-cta-title {
+    font-size: 1.35rem;
+  }
+
+  .rfq26 .rh-article-cta-actions > * {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rfq26 .rh-share-btn,
+  .rfq26 .rh-helpful-btn {
+    transition: none;
+  }
+}

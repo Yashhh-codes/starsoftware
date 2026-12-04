@@ -142,6 +142,7 @@
 
 .rh-stat-value {
   margin: 0;
+  font-family: var(--font-display);
   font-size: 44px;
   font-weight: 700;
   line-height: 1.05;
@@ -260,6 +261,59 @@
 
 :where(.rh-article-html) a:hover {
   text-decoration-color: currentColor;
+}
+
+/* Post links stand out from the text. Scoped to the article page so it wins
+   over the hub's ".resource-hub-page a { color: inherit }". */
+.resource-hub-page .rh-article-html a:not(.rh-post-cta) {
+  color: var(--rh-primary, #493ee5);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(73, 62, 229, 0.35);
+  text-underline-offset: 3px;
+}
+
+.resource-hub-page .rh-article-html a:not(.rh-post-cta):hover {
+  color: #3a30c9;
+  text-decoration-color: currentColor;
+}
+
+/* A contact or demo link in a post: a button on its own line. */
+.rh-article-html .rh-post-cta-row > strong {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.resource-hub-page .rh-article-html a.rh-post-cta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 0;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--rh-primary, #493ee5);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -12px rgba(73, 62, 229, 0.7);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.resource-hub-page .rh-article-html a.rh-post-cta::after {
+  content: "\2192";
+}
+
+.resource-hub-page .rh-article-html a.rh-post-cta:hover {
+  background: #3a30c9;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.resource-hub-page .rh-article-html a.rh-post-cta:focus-visible {
+  outline: 2px solid var(--rh-primary, #493ee5);
+  outline-offset: 3px;
 }
 
 :where(.rh-article-html) img {

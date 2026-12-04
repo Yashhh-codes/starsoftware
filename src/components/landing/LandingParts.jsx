@@ -1,27 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { useInView, usePrefersReducedMotion } from '../../hooks/useMotion';
-import PageFaq, { textToHtml } from '../PageFaq';
 
 // What the product landing pages (/mtr-automation, /coa-automation) have in
 // common: the same sections in the same design language, each filled from
 // the page's own copy file. Styles: src/pages/MtrLanding.css.
 
 export const pad2 = (n) => String(n).padStart(2, '0');
-
-export function useDocumentMeta(title, description) {
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = title;
-    const meta = document.querySelector('meta[name="description"]');
-    const previous = meta?.getAttribute('content');
-    if (meta) meta.setAttribute('content', description);
-    return () => {
-      document.title = previousTitle;
-      if (meta && previous != null) meta.setAttribute('content', previous);
-    };
-  }, [title, description]);
-}
 
 export function Eyebrow({ children, dark = false }) {
   return <p className={`mt-eyebrow${dark ? ' mt-eyebrow--dark' : ''}`}>{children}</p>;
@@ -87,7 +72,7 @@ export function PartnerStrip({ items, running = false }) {
               {[0, 1].map((copy) =>
                 items.map((item) => (
                   <li key={`${copy}-${item.name}`} className="mt-partner" aria-hidden={copy ? true : undefined}>
-                    <Brand item={item} eager />
+                    <Brand item={item} />
                   </li>
                 ))
               )}
@@ -167,15 +152,6 @@ export function ProofOffer({ copy, href }) {
       </div>
     </section>
   );
-}
-
-// ----------------------------------------------------------------- FAQ
-
-// The page's FAQ in the shared design (src/components/PageFaq.jsx): its
-// questions, and the help card linking to the full FAQ in Resources.
-export function FaqSection({ copy }) {
-  const items = copy.items.map((item, i) => ({ id: `q${i}`, question: item.q, html: textToHtml(item.a) }));
-  return <PageFaq items={items} topicLabel={copy.topic} heading={copy.title} lede={copy.lede} moreHref={copy.more} />;
 }
 
 // ----------------------------------------------------------- Final CTA

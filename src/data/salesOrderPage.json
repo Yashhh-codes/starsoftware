@@ -1,0 +1,438 @@
+{
+  "title": "Sales Order Automation for Manufacturers & Distributors | Star Software",
+  "hero": {
+    "crumbs": [["Home", "/"], ["Solutions", null], ["Sales order automation", null]],
+    "eyebrow": "Star AI Bots for Sales & Customer Service",
+    "title": "Sales order automation for manufacturers and distributors",
+    "lead": "Customer POs arrive as PDFs, spreadsheets, scans and emails. Star AI Bots read every one, map it to your items, check price, stock and credit, and create the sales order in your ERP. Your team only handles the lines that need a decision.",
+    "ctas": [["Book a demo →", "demo"], ["Send us 10 real POs", "sample"]],
+    "feed": {
+      "label": "A live order desk. A PDF purchase order is ingested, extracted, validated and created as a sales order; an Excel order is held for a price difference; a revised PO is detected and the existing sales order updated; an order status email is answered automatically.",
+      "bar": "orders@ inbox · Star order desk",
+      "live": "Live",
+      "items": [
+        { "time": "08:02", "title": "PO 4500-1187 · Ridgeway Pumps", "sub": "PDF · 14 lines", "steps": [["Ingested", "mute"], ["Extracted · SKUs mapped", "ac"], ["Price · stock · credit ✓", "ac"], ["✓ SO-55902 created", "ok"]] },
+        { "time": "08:05", "title": "Order sheet · Kestrel HVAC", "sub": "Excel · 38 lines", "steps": [["Ingested", "mute"], ["Extracted · SKUs mapped", "ac"], ["Held · 1 price line", "warn"]] },
+        { "time": "08:11", "title": "RE: PO 77120 · Bellmont Industrial", "sub": "Forwarded chain · revision 2", "steps": [["Ingested", "mute"], ["Change detected · 3 lines", "ac"], ["✓ SO-55790 updated", "ok"]] },
+        { "time": "08:14", "title": "Where is my order? · Northfield Fab", "sub": "Email body · PO 4500-1102", "steps": [["Order status", "mute"], ["✓ Reply sent · ships Thu", "ok"]] },
+        { "time": "08:16", "title": "PO 9931 · Ashford Controls", "sub": "Scanned PDF · 6 lines", "steps": [["Ingested", "mute"], ["✓ SO-55903 created", "ok"]] }
+      ],
+      "sum": [["Orders in", "4", ""], ["Touchless", "3", "ok"], ["Held for review", "1", "warn"]],
+      "caption": "Every order in the inbox, handled. One goes to a person."
+    }
+  },
+  "stats": {
+    "answer": "<strong>In short:</strong> Star is AI order entry for manufacturers and distributors. It turns customer purchase orders in any format into validated sales orders in SAP, Infor, Dynamics 365, Acumatica or NetSuite, handles change orders and acknowledgements, and keeps Salesforce or HubSpot up to date.",
+    "items": [
+      ["10M+", "documents processed by Star AI Bots"],
+      ["80%+", "of documents handled with minimal manual touch"],
+      ["98%", "target field-extraction accuracy"],
+      ["0", "templates to build for a new customer's PO layout"]
+    ]
+  },
+  "define": {
+    "eyebrow": "Definition",
+    "heading": "What is sales order automation?",
+    "paras": [
+      "Sales order automation is the use of AI to turn incoming customer purchase orders into sales orders in your ERP without manual data entry. The software reads the PO in whatever format it arrives, matches each line to your items, checks it against your prices, stock, dates and credit rules, and creates the order. People review only the exceptions.",
+      "For most manufacturers, EDI covers only part of the order book. The rest arrives by email as PDFs, spreadsheets and scans, and someone re-types it. That is where order errors, late acknowledgements and slow customer service start."
+    ],
+    "takeawaysTitle": "Key takeaways",
+    "takeaways": [
+      "POs in any format become sales orders without re-keying.",
+      "Customer part numbers are mapped to your SKUs, and the bot learns from every correction.",
+      "Price, quantity, UOM, ship date and credit are checked on every line.",
+      "Revised POs update the existing order instead of creating a duplicate.",
+      "Acknowledgements go out with promise dates, and the CRM updates itself.",
+      "Works with SAP, Infor, Dynamics 365, Acumatica, NetSuite and metals ERPs."
+    ]
+  },
+  "how": {
+    "eyebrow": "How AI order entry works",
+    "heading": "How do you automate order entry from customer POs?",
+    "lede": "<strong>Short answer:</strong> capture every PO from the orders inbox, read and map each line, validate it against your ERP and rules, create the sales order, then confirm with the customer. Star AI Bots run all five steps and stop only when a line needs a person.",
+    "steps": [
+      { "title": "Capture", "text": "Shared inboxes, portals and uploads. PDF, Excel, Word, scans and email body text.", "href": "#how-it-works" },
+      { "title": "Read & map", "text": "Header and line data extracted. Customer part numbers mapped to your SKUs.", "href": "#sku-mapping" },
+      { "title": "Validate", "text": "Price list or contract, quantity and UOM, stock and lead time, credit.", "href": "#validation" },
+      { "title": "Create the order", "text": "Clean orders written to the ERP. Exceptions held with the reason.", "href": "#validation" },
+      { "title": "Confirm & sync", "text": "Acknowledgement with promise dates. Deal updated in the CRM.", "href": "#acknowledgements" }
+    ]
+  },
+  "mapping": {
+    "eyebrow": "Customer part number mapping",
+    "heading": "How does AI match customer part numbers to your SKUs?",
+    "lede": "<strong>Short answer:</strong> the bot uses your cross-reference tables, item descriptions and order history to find the right SKU for every line and scores its confidence. Confident matches flow through. Uncertain ones go to a rep, and the rep's answer becomes a rule for that customer.",
+    "checks": [
+      "Reads customer part numbers, old revisions and free-text descriptions",
+      "Handles units of measure: cases, packs, feet, pounds, each",
+      "Never guesses: below your confidence threshold, it asks",
+      "Every correction is saved per customer, so the next order maps itself"
+    ],
+    "anim": {
+      "label": "Four customer order lines are matched to internal SKUs with confidence scores. Three match automatically; one valve body line is uncertain, a rep picks the SKU, and the bot saves the mapping as a rule for that customer.",
+      "bar": "SKU mapping · Ridgeway Pumps",
+      "live": "Matching",
+      "rows": [
+        { "src": "HEX BOLT 1/2-13 X 2 ZP", "dst": "HB-1213-200-Z", "meta": "99% · item description", "conf": 99 },
+        { "src": "BRKT-7741 REV D", "dst": "7741-B · Rev D", "meta": "97% · customer cross-ref", "conf": 97 },
+        { "src": "GASKET 4IN 150# SPW", "dst": "GK-04-150-SW", "meta": "94% · order history", "conf": 94 },
+        { "src": "VALVE BODY CF8M 2IN", "dst": "2 possible SKUs", "meta": "71% · asking rep", "conf": 71, "confirm": ["VB-200-316", "✓ Confirmed by rep"] }
+      ],
+      "rule": "<b>Rule saved:</b> Ridgeway Pumps \"VALVE BODY CF8M 2IN\" = VB-200-316. Next time it maps automatically.",
+      "caption": "Confident matches flow. Uncertain ones are asked once."
+    }
+  },
+  "validation": {
+    "eyebrow": "PO to sales order",
+    "heading": "How does PO to sales order automation catch errors before they reach the ERP?",
+    "lede": "<strong>Short answer:</strong> every PO line is checked against your ERP and your rules before an order is created. Price against the price list or contract, quantity and UOM, ship date against stock and lead time, ship-to, duplicates and credit. A line that fails is held with the reason, and the rest of the order keeps moving.",
+    "table": {
+      "head": ["Your rule", "What the bot does"],
+      "rows": [
+        ["Price within 2% or $250 of contract", "Passes automatically"],
+        ["Price outside tolerance", "Holds the line, shows both prices"],
+        ["Customer over credit limit", "Routes to credit before release"],
+        ["Same PO number seen before", "Flags as a possible duplicate"],
+        ["Ship date inside lead time", "Proposes a split or a new date"]
+      ]
+    },
+    "note": "Reading is separate from approving: the bot never writes a mismatched line to your ERP without a person deciding.",
+    "anim": {
+      "label": "Customer PO-88231 is checked line by line. One unit price is above contract tolerance, the rep chooses to use the contract price, and sales order SO-55821 is created in the ERP.",
+      "bar": "Order bot · PO validation",
+      "live": "Checking",
+      "po": "PO-88231",
+      "vs": "vs",
+      "against": "ERP & contract",
+      "customer": "Kestrel HVAC",
+      "checks": [
+        ["Customer & ship-to", "Match", true],
+        ["Items mapped", "38 / 38", true],
+        ["Quantities & UOM", "12 cases → 144 ea", true],
+        ["Unit price · HB-1213", "PO $0.68 · contract $0.62", false],
+        ["Requested ship date", "In stock · ships 11/18", true],
+        ["Credit & duplicates", "Within limit · new PO", true]
+      ],
+      "exc": { "title": "1 line needs review", "detail": "· 9.7% over contract, tolerance 2%", "btns": ["Accept PO price", "Use contract price", "Ask buyer"], "pick": 1 },
+      "done": "✓ SO-55821 created in ERP · 38 lines",
+      "caption": "Only the one out-of-policy line goes to a person."
+    }
+  },
+  "changes": {
+    "eyebrow": "PO change orders",
+    "heading": "The PO changed. Your sales order already knows.",
+    "lede": "<strong>How are revised POs and cancellations handled?</strong> The bot recognizes a revised PO as a change to an open order, not a new order. It compares the revision with the sales order line by line, shows exactly what moved, checks whether stock and capacity can absorb it, and updates the order after approval.",
+    "checks": [
+      "Detects revisions in the same email thread or by PO number",
+      "Shows changed quantities, dates and prices, plus added and cancelled lines",
+      "Checks stock, capacity and lead time for pulled-in dates",
+      "Prevents duplicate orders from re-sent POs",
+      "Sends a revised acknowledgement automatically"
+    ],
+    "anim": {
+      "label": "Revision 2 of PO 77120 is compared with open sales order SO-55790. A quantity increase, an earlier ship date, a cancelled line and a new line are highlighted, the order is updated without a duplicate, and a revised acknowledgement is sent.",
+      "bar": "Change order bot",
+      "live": "Comparing",
+      "banner": "PO 77120 · revision 2",
+      "from": "Bellmont Industrial",
+      "match": "Matches SO-55790",
+      "head": ["Line", "Item", "Was", "Now", ""],
+      "rows": [
+        { "line": "2", "item": "HB-1213-200-Z", "was": "400 ea", "now": "550 ea", "kind": "chg", "tag": "Stock ✓", "tagKind": "ok" },
+        { "line": "4", "item": "7741-B", "was": "ship 12/04", "now": "ship 11/27", "kind": "chg", "tag": "Capacity ✓", "tagKind": "ok" },
+        { "line": "6", "item": "VB-200-316", "was": "20 ea", "now": "Cancelled", "kind": "del", "tag": "Released", "tagKind": "bad" },
+        { "line": "7", "item": "GK-04-150-SW", "was": "—", "now": "+200 ea", "kind": "add", "tag": "Added", "tagKind": "ok" }
+      ],
+      "same": ["1,3,5", "No change"],
+      "rules": ["Duplicate order prevented", "Approved by order desk"],
+      "done": "✓ SO-55790 updated · revised acknowledgement sent",
+      "caption": "Revision 2 updates the open order instead of creating a new one."
+    }
+  },
+  "ack": {
+    "eyebrow": "Order acknowledgements",
+    "heading": "Can't make the date? Offer the split before they call.",
+    "lede": "<strong>How does automated order acknowledgement work?</strong> Once the sales order is created, the bot emails the buyer a confirmation with prices and promise dates. If stock can't cover a line by the requested date, it proposes a split shipment or an approved substitute, so the customer hears it from you first.",
+    "checks": [
+      "Promise dates from live stock, open production and lead times",
+      "Split shipments and backorders with a date for each part",
+      "Substitutes only where your rules allow them",
+      "Sent in the customer's original email thread"
+    ],
+    "anim": {
+      "label": "An order acknowledgement is built. One line ships in full, one line is split into a partial shipment and a backorder with two dates, one line uses an approved substitute, and the acknowledgement is sent to the buyer.",
+      "bar": "Acknowledgement bot · SO-55902",
+      "live": "Drafting",
+      "lines": [
+        { "title": "HB-1213-200-Z · 1,200 ea", "sub": "Requested 11/18", "tag": "✓ Ships 11/18", "tagKind": "ok", "parts": [] },
+        { "title": "7741-B · 500 ea", "sub": "Requested 11/18 · 320 available", "tag": "Split", "tagKind": "warn", "parts": [["320 ea", "· ships 11/18"], ["180 ea", "· ships 12/02"]] },
+        { "title": "GK-04-150-SW · 200 ea", "sub": "Out of stock · approved equivalent on file", "tag": "Substitute", "tagKind": "ac", "parts": [["→ GK-04-150-SWX", "· same spec · ships 11/18"]] }
+      ],
+      "sent": ["Acknowledgement sent", "· in buyer's thread"],
+      "sentPill": "Promise dates in ERP",
+      "caption": "Promise dates, splits and substitutes, confirmed in one email."
+    }
+  },
+  "inbox": {
+    "eyebrow": "Shared inbox triage",
+    "heading": "Every email in the orders inbox, sorted before your first coffee",
+    "lede": "<strong>Short answer:</strong> the bot reads every message in the shared sales or customer service inbox and sorts it: new POs to the order desk, revisions to change orders, \"where is my order?\" emails answered from ERP and shipping data, and RFQs, invoice questions and complaints routed to the right team.",
+    "checks": [
+      "Order status replies from ERP and carrier tracking",
+      "RFQs handed to the <a href=\"/rfq-to-quote\">RFQ to quote bot</a>",
+      "Invoice disputes to AR, complaints and returns to quality",
+      "Nothing sits unread in a shared mailbox"
+    ],
+    "anim": {
+      "label": "Six emails in a shared inbox are each labeled and routed: new PO to the order desk, PO revision to change orders, order status answered automatically, RFQ to the quote bot, invoice question to accounts receivable and a complaint to quality.",
+      "bar": "sales@ shared inbox",
+      "live": "Sorting",
+      "mails": [
+        { "title": "PO 4500-1190 attached", "sub": "Ridgeway Pumps · 2 attachments", "tag": "New PO", "tagKind": "ac", "route": "→ Order desk", "routeKind": "mute" },
+        { "title": "RE: PO 77120 – updated qty", "sub": "Bellmont Industrial", "tag": "PO change", "tagKind": "warn", "route": "→ Change bot", "routeKind": "mute" },
+        { "title": "Status of our order?", "sub": "Northfield Fab · PO 4500-1102", "tag": "Order status", "tagKind": "ok", "route": "✓ Answered", "routeKind": "ok" },
+        { "title": "Quote request – 3 drawings", "sub": "Ashford Controls", "tag": "RFQ", "tagKind": "ac", "route": "→ Quote bot", "routeKind": "mute" },
+        { "title": "Invoice 88213 short-paid?", "sub": "Kestrel HVAC · AP team", "tag": "Billing", "tagKind": "mute", "route": "→ AR", "routeKind": "mute" },
+        { "title": "Damaged on arrival – photos", "sub": "Ridgeway Pumps", "tag": "Complaint", "tagKind": "bad", "route": "→ Quality", "routeKind": "mute" }
+      ],
+      "sum": [["Sorted", "6", ""], ["Answered automatically", "1", "ok"], ["Unread left", "0", ""]],
+      "caption": "Orders, changes, status questions and the rest, routed."
+    }
+  },
+  "crm": {
+    "eyebrow": "Salesforce & HubSpot",
+    "heading": "Can order automation update Salesforce or HubSpot?",
+    "lede": "<strong>Yes.</strong> When a PO arrives, the bot finds the account and the open deal, attaches the PO, and moves the stage as the order is booked, acknowledged, shipped and invoiced. Sales sees order status in the CRM without asking customer service.",
+    "table": {
+      "head": ["Event", "CRM update"],
+      "rows": [
+        ["PO received", "PO attached to the deal, amount checked against quote"],
+        ["Order booked", "SO number, Closed won, close date"],
+        ["Acknowledged", "Promise dates, any splits or substitutes"],
+        ["Shipped / invoiced", "Tracking and invoice number on the account"],
+        ["PO changed", "Amount and lines updated, task for the rep"]
+      ]
+    },
+    "anim": {
+      "label": "A CRM deal for Ridgeway Pumps moves from quote sent through PO received, closed won, shipped and invoiced, as the bot logs each order event, in Salesforce or HubSpot.",
+      "bar": "CRM sync",
+      "live": "Synced",
+      "systems": ["Salesforce", "HubSpot"],
+      "deal": "Ridgeway Pumps — Q4 replenishment",
+      "meta": "Owner: Inside sales · Source: PO inbox",
+      "stages": ["Quote sent", "PO in", "Closed won", "Shipped", "Invoiced"],
+      "fields": [["Amount", "$48,260"], ["PO", "4500-1187"], ["Order", "SO-55902"]],
+      "feed": [["PO matched to quote · amount ✓", "08:02"], ["SO-55902 booked in ERP", "08:03"], ["Shipped · tracking added", "Tue"], ["Invoice INV-30418 posted", "Tue"]],
+      "caption": "The deal follows the order, without anyone updating it."
+    }
+  },
+  "industries": {
+    "eyebrow": "Industries",
+    "heading": "Order automation for every kind of manufacturer",
+    "lede": "Every industry writes POs differently. Star AI Bots learn your customers' language: part numbers, units, specs and terms.",
+    "items": [
+      { "tagline": "Discrete & make-to-order", "title": "General manufacturing", "text": "Industrial equipment, components, machined and fabricated parts.", "points": ["Drawing numbers and revisions on every line", "Configured items and options", "Work order request for make-to-order lines"] },
+      { "tagline": "MRO, fasteners, fluid power", "title": "Industrial distribution", "text": "High line counts, thousands of SKUs and many small customers.", "points": ["Customer descriptions to SKU", "Case, pack and each conversions", "Substitutes and backorders"], "link": ["Distributor use cases →", "#distributors"] },
+      { "tagline": "Service centers & mills", "title": "Metals & steel", "text": "Grade, form, size and processing in shorthand.", "points": ["Weight and per-cwt pricing", "Cut-to-length and processing lines", "Cert and MTR requirements noted on the order"], "link": ["Metals & steel use cases →", "#metals-steel"] },
+      { "tagline": "Resins, coatings, chemicals", "title": "Chemicals & plastics", "text": "Bulk, drum and tote orders with blanket releases.", "points": ["Blanket PO releases tracked", "Unit and container conversions", "COA requirements captured"] },
+      { "tagline": "API, excipients, CDMO", "title": "Pharma & life sciences", "text": "Orders tied to specs, lots and quality agreements.", "points": ["Customer spec and grade checks", "Lot and shelf-life requirements", "COA sent with the shipment"] },
+      { "tagline": "Electrical, HVAC, plumbing", "title": "Building products", "text": "Job-based orders from contractors and distributors.", "points": ["Job name and ship-to per release", "Partial shipments to site", "Price agreement by project"] }
+    ]
+  },
+  "distributors": {
+    "eyebrow": "For distributors",
+    "heading": "Order automation for industrial distributors and wholesalers",
+    "lede": "<strong>Short answer:</strong> distributors get hundreds of orders a day with high line counts, customer descriptions instead of your part numbers, mixed units and customer-specific pricing. Star AI Bots enter all of it, apply each customer's contract, handle backorders and substitutes, and raise the drop-ship PO to your vendor, so your inside sales team stops being a typing pool.",
+    "checksLabel": "What the bot handles",
+    "checks": [
+      "Order sheets with hundreds of lines, read in one pass",
+      "Customer descriptions and manufacturer part numbers mapped to your SKUs",
+      "Case, pack, box and each conversions on every line",
+      "Customer contract and price agreement applied automatically",
+      "Ship-complete or ship-partial, per customer preference",
+      "Drop-ship lines turned into vendor POs"
+    ],
+    "anim": {
+      "label": "A 62-line distributor order sheet is processed. Cases are converted to each, one line is split into a shipment and a backorder, one out-of-stock item gets an approved substitute, a non-stock line becomes a drop-ship vendor PO, contract pricing is applied and the sales order is created.",
+      "bar": "Distributor order bot · Kestrel HVAC",
+      "live": "Processing",
+      "banner": "Order sheet.xlsx",
+      "bannerSub": "· 62 lines · 3 branches",
+      "contract": "Contract C-2291",
+      "lines": [
+        { "title": "\"FILTER 20X25X1 MERV8\" · 3 CS", "sub": "→ FLT-20251-M8 · 3 cs = 36 ea", "tag": "✓ In stock", "tagKind": "ok" },
+        { "title": "\"Cu elbow 3/4 90\" · 50 ea", "sub": "→ CU-ELB-075-90 · 18 on hand", "tag": "Ship 18 · B/O 32", "tagKind": "warn" },
+        { "title": "\"Thermostat prog. 24V\" · 10 ea", "sub": "→ TSTAT-24P out of stock", "tag": "Sub: TSTAT-24P2", "tagKind": "ac" },
+        { "title": "\"Coil kit RTU-5T\" · 2 ea", "sub": "Non-stock · vendor ships direct", "tag": "Drop-ship PO VP-11873", "tagKind": "ac" }
+      ],
+      "rules": ["+ 58 lines mapped", "Contract pricing 62/62 ✓", "Ship-partial allowed"],
+      "done": "✓ SO-55931 created · 1 backorder · 1 vendor PO · ack sent",
+      "caption": "One spreadsheet: a sales order, a backorder and a vendor PO."
+    },
+    "useCasesTitle": "Distributor use cases",
+    "useCases": [
+      { "title": "High-volume counter & email orders", "text": "Hundreds of small orders a day from contractors and plants, entered without a person keying each one." },
+      { "title": "Customer description → SKU", "text": "\"3/4 copper 90\" or a manufacturer part number becomes your SKU, learned per customer." },
+      { "title": "Contract & price agreements", "text": "Customer-specific pricing, quantity breaks and quote numbers on the PO checked on every line." },
+      { "title": "Backorders & substitutes", "text": "Partial shipments, backorder dates and approved equivalents confirmed to the customer." },
+      { "title": "Drop-ship & special orders", "text": "Non-stock lines become purchase orders to the vendor, linked to the customer's sales order." },
+      { "title": "Blanket POs & releases", "text": "Releases tracked against the blanket, with remaining quantity and price expiry flagged." }
+    ]
+  },
+  "metals": {
+    "eyebrow": "For metals & steel",
+    "heading": "Order automation for steel service centers and metal distributors",
+    "lede": "<strong>Short answer:</strong> metals POs are written in shorthand: grade, form, size, processing and cert requirements on one line. Star AI Bots turn that line into a sales order line with the right item, theoretical weight, per-cwt or per-foot price, processing charges and certification requirements, and check it against the quote and your stock by location.",
+    "checksLabel": "What the bot handles",
+    "checks": [
+      "Understands ASTM, ASME, API, AMS and EN grades and common shorthand",
+      "Calculates theoretical weight; prices per cwt, per foot, per piece or per ton",
+      "Adds cut-to-length, slitting, sawing, burning and shearing lines",
+      "Applies scrap and alloy surcharges from your tables",
+      "Captures MTR, cert level and domestic-melt requirements on the order",
+      "Works with INVEX, Stratix and eSTELPLAN as well as SAP, Infor and Dynamics"
+    ],
+    "anim": {
+      "label": "A steel PO line in shorthand for A36 hot-rolled plate with burning to drawing is parsed into grade, form, size, quantity and processing. Theoretical weight is calculated, the price is checked against the quote, a heat with an MTR on file is allocated, and the sales order line is created.",
+      "bar": "Metals order bot · PO 6612",
+      "live": "Parsing",
+      "raw": "ln 3: 24 pcs A36 HR plt 3/8 x 48 x 96, burn per dwg 7741, MTRs req, need 11/21",
+      "fields": [
+        ["Grade", "ASTM A36 · hot rolled", false],
+        ["Form · size", "Plate · 0.375\" × 48\" × 96\"", false],
+        ["Quantity", "24 pcs", false],
+        ["Processing", "Burn to drawing 7741", false],
+        ["Theoretical weight", "11,761 lb", true],
+        ["Price vs quote Q-4410", "$58.50 / cwt ✓", true],
+        ["Stock", "31 pcs · Yard 2", false],
+        ["Heat allocated", "H48213 · MTR on file ✓", false]
+      ],
+      "sent": ["SO line created", "· burn job requested · ships 11/21"],
+      "sentPill": "Cert pack linked",
+      "caption": "One shorthand PO line → priced, processed, cert-ready."
+    },
+    "useCasesTitle": "Metals & steel use cases",
+    "useCases": [
+      { "title": "Shorthand to sales order", "text": "\"A572-50 plt 1/2 x 96 x 240 CTL\" becomes the right item, size and processing line." },
+      { "title": "Weight-based pricing", "text": "Theoretical weight and per-cwt, per-foot or per-ton pricing checked against the quote." },
+      { "title": "Processing & toll orders", "text": "Cutting, slitting, burning and saw lines added, with the job request sent to the floor." },
+      { "title": "Cert & spec requirements", "text": "MTR, cert level, domestic-melt and customer spec clauses captured before the order is accepted." },
+      { "title": "Surcharges & price moves", "text": "Scrap and alloy surcharges applied, and orders flagged when the quote has expired." },
+      { "title": "Heat-level traceability", "text": "Heats with matching certs allocated, linking the order to <a href=\"/mtr-automation-material-test-certificate-automation\">MTR verification</a>." }
+    ],
+    "quote": {
+      "text": "“In our business, the test certificate is the value of our product, so maintaining traceability is critical.”",
+      "cite": "John Consolino, Director of Purchasing, American Piping Products"
+    }
+  },
+  "compare": {
+    "eyebrow": "Comparison",
+    "heading": "Manual order entry vs EDI vs OCR vs Star AI Bots",
+    "head": ["", "Manual entry", "EDI", "Template OCR", "Star AI Bots"],
+    "rows": [
+      ["Email, PDF, Excel and scanned POs", "Re-typed", "Not covered", "One template per layout", "Any layout, no templates"],
+      ["Customer part number → SKU", "From memory", "Pre-agreed codes", "No", "Mapped and learned per customer"],
+      ["Price, stock and credit checks", "Spot checks", "Basic", "No", "Every line, your rules"],
+      ["Revised POs and cancellations", "Often missed", "860 if supported", "Creates duplicates", "Compared to the open order"],
+      ["Acknowledgement with promise dates", "When someone has time", "855 if supported", "No", "Sent automatically"],
+      ["Onboarding a new customer", "—", "Weeks of mapping", "New template", "First order works"]
+    ],
+    "marks": [
+      ["bad", "bad", "mid", "ok"],
+      ["bad", "mid", "bad", "ok"],
+      ["mid", "mid", "bad", "ok"],
+      ["bad", "mid", "bad", "ok"],
+      ["bad", "mid", "bad", "ok"],
+      ["none", "bad", "mid", "ok"]
+    ]
+  },
+  "integrations": {
+    "eyebrow": "Integrations",
+    "heading": "Which ERP and CRM systems does Star connect to?",
+    "lede": "<strong>Short answer:</strong> SAP, Infor, Microsoft Dynamics 365, Acumatica, Oracle NetSuite and metals ERPs such as INVEX, Stratix and eSTELPLAN, plus Salesforce and HubSpot. Your systems don't need another database. They need better data. Star connects through APIs, file exchange, or RPA where no API exists.",
+    "anim": {
+      "label": "One Star order bot posts the same sales order into SAP, Infor, Microsoft Dynamics 365, Acumatica, Oracle NetSuite and INVEX, one after another.",
+      "bar": "Order bot · ERP connectors",
+      "live": "Posting",
+      "order": "SO-55902",
+      "orderSub": "Ridgeway Pumps · 14 lines · $48,260",
+      "orderPill": "Validated ✓",
+      "erps": [["SAP", "S/4HANA · Business One"], ["Infor", "CloudSuite · SyteLine"], ["Dynamics 365", "Business Central · F&O"], ["Acumatica", "Distribution · Manufacturing"], ["Oracle NetSuite", "Sales orders · Items"], ["INVEX", "Metals order entry"]],
+      "posted": "✓ Posted",
+      "caption": "One order bot, the ERP you already run."
+    },
+    "groups": [
+      {
+        "title": "ERP systems",
+        "tiles": [
+          { "name": "SAP", "sub": "S/4HANA · ECC · Business One", "logo": "/home/img/systems/sap.svg", "alt": "SAP logo" },
+          { "name": "Infor", "sub": "CloudSuite Industrial · SyteLine · LN", "logo": "/home/img/systems/infor.png", "alt": "Infor logo" },
+          { "name": "Dynamics 365", "sub": "Business Central · Finance & Operations", "logo": "/home/img/systems/dynamics365.svg", "alt": "Microsoft Dynamics 365 logo" },
+          { "name": "Acumatica", "sub": "Distribution · Manufacturing editions" },
+          { "name": "NetSuite", "sub": "Oracle NetSuite", "logo": "/home/img/systems/netsuite.png", "alt": "Oracle NetSuite logo" },
+          { "name": "INVEX", "sub": "Metals ERP", "logo": "/home/img/systems/invex.png", "alt": "INVEX logo" },
+          { "name": "Stratix", "sub": "Metals ERP" },
+          { "name": "eSTELPLAN", "sub": "Metals ERP" },
+          { "name": "+ Your ERP", "sub": "API, file exchange or RPA", "more": true }
+        ]
+      },
+      {
+        "title": "CRM & inbox",
+        "tiles": [
+          { "name": "Salesforce", "sub": "Sales Cloud", "logo": "/home/img/systems/salesforce.svg", "alt": "Salesforce logo" },
+          { "name": "HubSpot", "sub": "Sales Hub", "logo": "/home/img/systems/hubspot.svg", "alt": "HubSpot logo" },
+          { "name": "Outlook", "sub": "Shared inboxes" }
+        ]
+      }
+    ],
+    "trust": "Trusted by teams at Nucor Skyline, American Piping Products, Mitsubishi Electric, Coilplus, Friedman Steel, United Performance Metals and Flack Global Metals."
+  },
+  "control": {
+    "eyebrow": "Control",
+    "heading": "Governed like any system that writes business records",
+    "items": [
+      { "title": "Your rules, in writing", "text": "Price tolerances, credit limits, substitution rules and approval routes are set by your team and visible to everyone. The bot follows them; it doesn't invent them." },
+      { "title": "Confidence before autonomy", "text": "Lines below your confidence threshold stop and ask. As corrections become rules, more orders pass on their own." },
+      { "title": "Every field traceable", "text": "Each value on the sales order links back to the line on the PO it came from, with who approved what and when." }
+    ]
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "heading": "Sales order automation questions, answered",
+    "topics": ["The basics", "Orders & exceptions", "Industries & systems"],
+    "items": [
+      { "id": "what-is", "topic": "The basics", "question": "What is sales order automation?", "html": "<p>Sales order automation is software that turns incoming customer purchase orders into sales orders in your ERP without manual data entry. AI reads the PO in whatever format it arrives, matches each line to your items, checks price, quantity, dates and credit, and creates the order. People only review the lines that break a rule.</p>" },
+      { "id": "how-works", "topic": "The basics", "question": "How does AI order entry work?", "html": "<p>Star AI Bots watch your orders inbox, read each PO and its attachments, map customer part numbers to your SKUs, validate every line against your ERP data and business rules, create the sales order, send the order acknowledgement and update the CRM. Low-confidence or out-of-policy lines are held for review instead of guessed.</p>" },
+      { "id": "formats", "topic": "The basics", "question": "What purchase order formats can Star read?", "html": "<p>PDFs, scanned and faxed POs, Excel and CSV order sheets, Word files, orders typed in the email body, forwarded email chains and customer portal downloads. No templates are needed, so a new customer's layout works on the first order.</p>" },
+      { "id": "mapping", "topic": "Orders & exceptions", "question": "How does it map customer part numbers to our internal SKUs?", "html": "<p>The bot uses your customer cross-reference tables, item descriptions and past orders to find the right SKU and gives each match a confidence score. When a rep corrects a match, it is saved as a rule for that customer, so the same line maps automatically next time.</p>" },
+      { "id": "price", "topic": "Orders & exceptions", "question": "What happens when the PO price doesn't match our price list or contract?", "html": "<p>The line is held, not posted. The rep sees the PO price, the list or contract price and the difference, and chooses to accept the PO price, use your price or ask the buyer. You set the tolerance, for example a percentage or dollar amount, below which small differences pass automatically.</p>" },
+      { "id": "revised", "topic": "Orders & exceptions", "question": "What happens when a customer sends a revised PO or cancels a line?", "html": "<p>The bot recognizes the revision as a change to an existing order, not a new one. It compares the revised PO with the open sales order line by line, shows what changed in quantity, date, price or lines added and cancelled, checks stock and capacity for the change, then updates the sales order and sends a revised acknowledgement after approval.</p>" },
+      { "id": "split", "topic": "Orders & exceptions", "question": "Can it split orders and handle backorders or substitutes?", "html": "<p>Yes. When stock can't cover a line by the requested date, the bot proposes a split shipment with promise dates for each part, or an approved substitute where your rules allow it, and records the result in the ERP and the acknowledgement.</p>" },
+      { "id": "distributors", "topic": "Industries & systems", "question": "Does sales order automation work for distributors with high line counts?", "html": "<p>Yes. Star AI Bots read order sheets with hundreds of lines in one pass, map customer descriptions and manufacturer part numbers to your SKUs, convert cases and packs to each, apply each customer's contract pricing, handle backorders and approved substitutes, and turn drop-ship lines into vendor purchase orders.</p>" },
+      { "id": "metals", "topic": "Industries & systems", "question": "Can AI order entry handle metals and steel orders?", "html": "<p>Yes. The bots read metals shorthand for grade, form, size and processing, calculate theoretical weight, check per-cwt, per-foot or per-piece pricing against the quote, add cutting, slitting or burning lines, apply surcharges, and capture MTR and certification requirements on the sales order. They work with metals ERPs such as INVEX, Stratix and eSTELPLAN.</p>" },
+      { "id": "erp", "topic": "Industries & systems", "question": "Which ERP systems does Star connect to?", "html": "<p>SAP (S/4HANA, ECC and Business One), Infor (CloudSuite Industrial, SyteLine and LN), Microsoft Dynamics 365 (Business Central and Finance and Operations), Acumatica, Oracle NetSuite, and metals ERPs such as INVEX, Stratix and eSTELPLAN. Star connects through APIs, file exchange, or RPA where no API exists.</p>" },
+      { "id": "crm", "topic": "Industries & systems", "question": "Does Star update Salesforce or HubSpot?", "html": "<p>Yes. The bot logs each PO and sales order on the matching account and deal in Salesforce or HubSpot, attaches the documents and moves the deal stage, so sales sees order status without asking customer service.</p>" },
+      { "id": "ack", "topic": "Orders & exceptions", "question": "Can it send order acknowledgements and answer order status emails?", "html": "<p>Yes. After the sales order is created, the bot emails an acknowledgement with confirmed prices and promise dates. It can also answer routine order status questions from ERP and shipping data and pass anything unusual to the right person.</p>" },
+      { "id": "edi", "topic": "The basics", "question": "Is Star a replacement for EDI?", "html": "<p>No. Customers already on EDI can stay on it. Star handles the orders EDI doesn't cover: the POs that still arrive as email, PDF, spreadsheet or scan, which for most manufacturers is a large share of order volume.</p>" },
+      { "id": "ocr", "topic": "The basics", "question": "How is AI order entry different from OCR or RPA?", "html": "<p>OCR turns a document into text and usually needs a template per layout. RPA clicks through screens but can't understand a PO. Star's bots understand the order, apply your pricing, stock and credit rules, explain why a line was held, and learn from corrections.</p>" },
+      { "id": "team", "topic": "The basics", "question": "Will order automation replace our customer service team?", "html": "<p>No. It removes the re-typing and checking. Your customer service and inside sales team keeps control of exceptions, pricing decisions and customer conversations, and spends more time on them.</p>" },
+      { "id": "start", "topic": "The basics", "question": "How do we get started?", "html": "<p>Start by sending a sample of your real POs. Star runs them through the bots and shows the sales orders, exceptions and acknowledgements they would produce, before anything connects to your live ERP.</p>" }
+    ]
+  },
+  "related": {
+    "eyebrow": "More Star AI Bots",
+    "heading": "Before and after the order",
+    "items": [
+      { "title": "RFQ to quote →", "text": "Read drawings and price RFQs with your rules.", "href": "/rfq-to-quote" },
+      { "title": "MTR verification →", "text": "Check mill test reports against spec and PO.", "href": "/mtr-automation-material-test-certificate-automation" },
+      { "title": "COA verification →", "text": "Check certificates of analysis against spec.", "href": "/coa-automation" },
+      { "title": "Cash application →", "text": "Match remittances to open invoices.", "href": "/cash-application" }
+    ]
+  },
+  "demo": {
+    "heading": "Send us 10 real POs. See the sales orders they become.",
+    "text": "Pick your messiest customer orders. We'll run them through Star AI Bots and show you the sales orders, the exceptions and the acknowledgements, before anything touches your ERP.",
+    "ctas": [["Book a demo →", "demo"], ["Send sample POs", "sample"]]
+  }
+}

@@ -1,0 +1,2 @@
+The photos in this folder (ap-*.webp) are AI-generated (fal.ai, openai/gpt-image-2.5 edit, low quality)
+for the AP automation page. They show no real people, customers or brands.

@@ -38,7 +38,7 @@ export const X_STORY = {
   wasUnit: 'min',
   now: 'seconds',
   sub: 'Processing time per MTR, before and after Star.',
-  href: '/resources/stories/upm-case-study',
+  href: '/our-casestudies/upm-case-study/',
   quote: 'Extracting, validating, standardizing and retrieving MTR data had become a substantial manual workload. Star took it off the team’s desk.',
 };
 
@@ -48,8 +48,8 @@ export const X_RESOURCES = {
   items: [
     { kind: 'Buyer’s guide', title: 'MTR and COA automation buyer’s guide', text: 'What to look for, what to ask vendors and how to compare them.', cta: 'Download PDF', href: '/home/downloads/star-mtr-coa-buyers-guide.pdf', download: true, tone: 'violet' },
     { kind: 'Assessment', title: 'MTR readiness assessment', text: 'Score how ready your certificate process is for automation.', cta: 'Download PDF', href: '/home/downloads/star-mtr-coa-readiness-assessment.pdf', download: true, tone: 'teal' },
-    { kind: 'Customer story', title: 'Flack Global Metals automates MTC processing', text: 'How a metals supplier took certificate entry off its team’s desk.', cta: 'Read the story', href: '/resources/stories/flack-global-metals-boosts-efficiency-with-automated-mtc-processing', tone: 'navy', stat: ['93%', 'less processing time'] },
-    { kind: 'Case study', title: 'Basic Metals', text: 'Certificate processing at a growing metals distributor.', cta: 'Read the case study', href: '/resources/stories/basic-metals-case-study', tone: 'amber' },
+    { kind: 'Customer story', title: 'Flack Global Metals automates MTC processing', text: 'How a metals supplier took certificate entry off its team’s desk.', cta: 'Read the story', href: '/our-story/flack-global-metals-boosts-efficiency-with-automated-mtc-processing/', tone: 'navy', stat: ['93%', 'less processing time'] },
+    { kind: 'Case study', title: 'Basic Metals', text: 'Certificate processing at a growing metals distributor.', cta: 'Read the case study', href: '/our-casestudies/basic-metals-case-study/', tone: 'amber' },
   ],
 };
 

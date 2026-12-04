@@ -1,0 +1,258 @@
+{
+  "title": "Procurement Automation & Supplier Management for Manufacturers | Star Software",
+  "hero": {
+    "kicker": "PROCUREMENT & SUPPLIER MANAGEMENT AUTOMATION",
+    "title": ["Catch supplier problems ", "before they disrupt purchases, receiving, or production."],
+    "lead": "Turn supplier emails, PO acknowledgements, packing lists, MTRs and COAs into checked purchasing workflows. Flag price increases, short shipments, late confirmations and missing certificates early—so buyers spend less time chasing paperwork and more time keeping supply on track.",
+    "ctas": [["See a procurement workflow →", "#flow"], ["Review a sample supplier document", "/#contact"]],
+    "proof": [["Earlier", "visibility into supplier changes"], ["Fewer", "manual checks and follow-ups"], ["Buyer-led", "exception approvals"]],
+    "photoAlt": "A procurement lead meeting a supplier's representative across a table with sample machined parts, steel coils in the warehouse behind",
+    "dash": {
+      "label": "Animated preview of the Star supply chain workspace",
+      "title": "Supply chain inbox",
+      "live": "Sample workflow",
+      "side": [["Sample docs", 1412], ["PO acks", 128], ["Packing lists", 342], ["MTRs", 516], ["COAs", 74], ["Invoices", 290], ["Remittances", 62]],
+      "kpis": [["Sample view", "Demo"], ["Lots requiring review", "6"], ["PO changes flagged", "11"], ["Example ERP updates", 1229]],
+      "agent": "Star AI",
+      "reading": "Reading…",
+      "feed": [
+        ["MTR · Heat HN-51209", "Ridgeline Steel", "bad", "Hold · yield low"],
+        ["PO ack · PO 88213", "Ridgeline Steel", "warn", "Price +3.6%"],
+        ["Packing list · BOL 55102", "Great Lakes Coil", "ok", "Matched 25/25"],
+        ["COA · Lot 7714-B", "Apex Chemical", "ok", "Within spec"],
+        ["Invoice · INV 30917", "Ridgeline Steel", "ok", "3-way matched"],
+        ["MTR · Heat 4T8812", "Keystone Tube", "ok", "Released to ERP"],
+        ["Packing list · BOL 55140", "Midwest Plate", "bad", "Short 1 coil"],
+        ["Remittance · $42,180", "Northgate Structures", "ok", "Applied · 2 invoices"],
+        ["PO ack · PO 88240", "Keystone Tube", "ok", "Confirmed as ordered"],
+        ["Customer PO · 6611", "Delta Tank Works", "ok", "Sales order created"]
+      ],
+      "alerts": [
+        { "cls": "bad", "chip": "Lot held", "b": "Heat HN-51209", "text": " · Yield 33.1 ksi, ASTM A36 needs 36 min. 3 open orders flagged." },
+        { "cls": "warn", "chip": "Buyer review", "b": "PO 88213", "text": " · supplier confirmed $1,285/t against $1,240/t ordered." }
+      ]
+    }
+  },
+  "strip": { "b": "Built for purchasing teams in document-heavy supply chains.", "text": " Start with one supplier workflow; connect additional checks as your team proves value." },
+  "documents": {
+    "kicker": "What Star reads",
+    "heading": "One supplier transaction. Multiple documents. One clear answer.",
+    "lede": "A purchase order alone does not tell you whether the supplier confirmed the right price, shipped the right quantity or supplied acceptable material. Star connects the documents that answer those questions.",
+    "rows": [
+      ["Mill test reports", "Certificates of analysis", "PO acknowledgements", "Packing lists", "Bills of lading", "ASNs", "Supplier invoices", "Freight bills"],
+      ["Customer POs", "RFQs & drawings", "Sales order confirmations", "Remittances", "Supplier W-9s", "ISO certificates", "Insurance COIs", "PMI reports"]
+    ]
+  },
+  "flow": {
+    "kicker": "The Star workflow",
+    "title": ["See how one supplier exception affects ", "the entire purchase."],
+    "lede": "Explore four illustrative scenarios: an out-of-spec steel heat, a failed chemical COA, an under-confirmed wholesale order and a delayed manufacturing part. See how the issue is connected to POs, inventory and affected orders—not buried in an inbox.",
+    "noteB": "Interactive examples with fictional companies, values and timings.",
+    "note": " These demonstrate configured workflows, not measured customer outcomes or automatically executed production actions.",
+    "tracing": "Tracing",
+    "running": "Running",
+    "laneIn": "Inbound · supplier → your stock",
+    "laneOut": "Outbound · your stock → customer",
+    "inbound": [["user", "Supplier onboarding"], ["ack", "PO acknowledgement"], ["truck", "Receiving match"], ["cert", "Quality docs"], ["match", "3-way match"], ["pay", "Pay supplier"]],
+    "outbound": [["rfq", "RFQ"], ["quote", "Quote"], ["so", "Sales order"], ["ship", "Ship"], ["inv", "Invoice"], ["cash", "Cash application"]],
+    "stats": ["Caught", "Orders affected", "Value protected"],
+    "ordersTitle": "Open orders using this ",
+    "logTitle": "Activity log",
+    "waiting": "Waiting",
+    "notRequired": ": not required for this item",
+    "scenarios": [
+      {
+        "tab": "Steel service centre", "sub": "Heat number", "tag": "HEAT HN-51209 · A36 PLATE", "unit": "heat",
+        "storyB": "A mill cert fails at receiving.", "story": " Star holds the lot and finds every customer order that was going to ship from it.",
+        "q": "MTR check", "shipLbl": "Ship + MTR pack", "state": ["bad", "Lot on hold"],
+        "inb": [["ok", "Ridgeline Steel"], ["ok", "Confirmed as ordered"], ["ok", "25/25 coils"], ["bad", "Yield 33.1 ksi ✗"], ["block", ""], ["block", "On hold"]],
+        "outb": "block",
+        "logs": [["✗ Yield 33.1 ksi is below the 36 ksi minimum (ASTM A36)", "r"], ["→ Lot 77140 moved to blocked stock in the ERP", "y"]],
+        "orders": [["SO-4471", "Ridgeline Fabrication", "bad", "Stopped"], ["SO-4480", "Northgate Structures", "bad", "Stopped"], ["SO-4502", "Delta Tank Works", "bad", "Stopped"]],
+        "tail": ["✉ Mill notified · replacement heat requested", "y"],
+        "result": ["4 min after receipt", "3 shipments", "$86,400", "Value stopped at the dock"]
+      },
+      {
+        "tab": "Pharma & chemicals", "sub": "Batch / lot", "tag": "BATCH 7714-B · PARACETAMOL API", "unit": "batch",
+        "storyB": "The supplier's COA says \"pass\". Your spec says it doesn't.", "story": " Star quarantines the batch before production uses it.",
+        "q": "COA check", "shipLbl": "Ship + COA", "state": ["bad", "Batch quarantined"],
+        "inb": [["ok", "Apex Chemical"], ["ok", "Confirmed as ordered"], ["ok", "40 drums"], ["bad", "Water 0.62% (max 0.50%) ✗"], ["block", ""], ["block", "On hold"]],
+        "outb": "block",
+        "logs": [["✗ Water (KF) 0.62% exceeds internal spec ≤ 0.50%", "r"], ["→ Batch 7714-B set to quarantine in the ERP and QMS", "y"]],
+        "orders": [["WO-2231", "Tablet line 2 · production", "bad", "Paused"], ["SO-9120", "Meridian Health", "warn", "Re-sourced"], ["SO-9134", "Coastline Pharmacy Supply", "warn", "Re-sourced"]],
+        "tail": ["✉ Supplier asked for a retest and an alternate lot", "y"],
+        "result": ["Before production", "1 work order, 2 sales orders", "$142,000", "Batch value protected"]
+      },
+      {
+        "tab": "Wholesale distribution", "sub": "SKU", "tag": "SKU 40-2215 · 2″ PVC ELBOW × 1,200", "unit": "SKU",
+        "storyB": "No certificate needed here.", "story": " The supplier confirms fewer units at a higher price. Star catches it 11 days before delivery, protects your margin and re-promises only the order that is short.",
+        "q": "Quality docs", "shipLbl": "Ship + ASN", "state": ["warn", "Buyer accepted · re-promised"],
+        "inb": [["ok", "Keystone Supply"], ["warn", "900 of 1,200 · price +8%"], ["ok", "900/900 cartons"], ["skip", "Not required"], ["ok", "Billed at agreed price"], ["ok", "Scheduled"]],
+        "outb": [["ok", "Harbor Plumbing"], ["ok", "$11,880"], ["ok", "SO-7712"], ["ok", "ASN sent"], ["ok", "INV 8841"], ["ok", "Applied ✓"]],
+        "logs": [["! Ack shows 900 of 1,200 units at $4.32, PO price $4.00", "y"], ["→ Buyer counter-offered · supplier honoured $4.00", "g"]],
+        "orders": [["SO-7712", "Harbor Plumbing", "ok", "Covered"], ["SO-7720", "Westside Builders Supply", "ok", "Covered"], ["SO-7731", "Prime Mechanical", "warn", "Re-promised Dec 2"]],
+        "tail": ["✉ Prime Mechanical told about the new date", "y"],
+        "result": ["11 days early", "1 re-promised, 2 covered", "$9,480", "Margin protected"]
+      },
+      {
+        "tab": "General manufacturing", "sub": "Part number", "tag": "PART BRK-220 · MACHINED BRACKET", "unit": "part",
+        "storyB": "A supplier quietly pushes its ship date by two weeks.", "story": " Star links the new date to the work orders and customer orders that depend on that part, and alerts the planner.",
+        "q": "Inspection report", "shipLbl": "Ship", "state": ["warn", "Delivery slip · planner alerted"],
+        "inb": [["ok", "Precision Castings"], ["warn", "Ship date Nov 18 → Dec 2"], ["block", "Due Dec 2"], ["block", ""], ["block", ""], ["block", ""]],
+        "outb": "partial",
+        "partial": [["ok", "Atlas Pumps"], ["ok", "$48,900"], ["ok", "SO-3307"], ["block", "Expedite"], ["block", ""], ["block", ""]],
+        "logs": [["! Supplier confirmed Dec 2. The PO asked for Nov 18", "y"], ["→ 2 work orders and 2 customer orders depend on BRK-220", "y"]],
+        "orders": [["WO-5512", "Assembly line B", "warn", "Rescheduled"], ["SO-3307", "Atlas Pumps", "bad", "At risk · expedite"], ["SO-3318", "Vertex HVAC", "ok", "Covered from stock"]],
+        "tail": ["✉ Expedite request sent · alternate supplier quoted", "y"],
+        "result": ["14 days early", "3 orders", "$212,500", "Orders protected"]
+      }
+    ]
+  },
+  "how": {
+    "kicker": "How it works",
+    "title": ["From supplier document to ", "buyer-ready decision."],
+    "lede": "Your team does not need another inbox. Star organizes incoming supplier data, compares it with agreed purchasing rules, explains exceptions and prepares approved information for your ERP.",
+    "stages": [
+      { "title": "1. Collect supplier data", "text": "Bring together PO acknowledgements, packing lists, shipment documents and certificates from email, portals or scans." },
+      { "title": "2. Compare to the PO", "text": "Match supplier-confirmed quantities, unit prices, promised dates, item attributes and relevant specifications." },
+      { "title": "3. Resolve exceptions", "text": "Give buyers or quality reviewers the exact difference, affected records and source evidence, with a controlled decision." },
+      { "title": "4. Update records", "text": "Prepare or synchronize approved changes with connected systems, subject to integration scope and customer policies." }
+    ],
+    "collect": {
+      "title": "Incoming documents", "chip": "Reading",
+      "sources": [["mail", "purchasing@", "14 new"], ["globe", "Supplier portal", "6 new"], ["camera", "Receiving dock", "9 new"]],
+      "layer": "Star AI extraction layer",
+      "fields": [["Heat no.", "HN-51209"], ["Grade", "A36"], ["Yield", "33.1 ksi"], ["PO", "88213"]]
+    },
+    "compare": {
+      "title": "Rules for Ridgeline Steel", "chip": "5 active",
+      "rules": [
+        ["Confirmed price within ", "±2%", " of PO line", "warn", "+3.6% · review"],
+        ["Ship quantity matches PO ", "±1 coil", "", "ok", "Pass"],
+        ["Yield strength ≥ ", "ASTM A36 · 36 ksi", "", "bad", "Fail · hold lot"],
+        ["Heat number on MTR = heat on tag", "", "", "ok", "Pass"],
+        ["Customer spec ", "Ridgeline Fab · no weld repair", "", "ok", "Pass"]
+      ]
+    },
+    "resolve": {
+      "title": "Waiting on you", "chip": "1 exception",
+      "doc": "PO acknowledgement · PO 88213", "assigned": "Assigned to: Buyer, flat-rolled",
+      "head": ["Line", "Ordered", "Confirmed", "Diff"],
+      "rows": [["A36 plate ½″ × 96″", "$1,240/t", "$1,285/t", "+3.6%"], ["Ship date", "Nov 18", "Nov 18", "—"]],
+      "reject": "Reject", "accept": "Accept change", "stamp": "✓ Accepted · logged"
+    },
+    "sync": {
+      "title": "Sync", "chip": "Connected",
+      "from": ["Star", "validated data"], "to": ["Your ERP", "Integration example"],
+      "log": [
+        ["DEMO /receipts  lot 77140 → blocked stock", "y"],
+        ["DEMO /po/88213  line 1 price $1,285 (approved: buyer)", "g"],
+        ["DEMO /ap/invoices INV 30917  3-way ✓", "g"],
+        ["DEMO /sales-orders SO-4502 from customer PO 6611", "g"],
+        ["DEMO /cash  remit $42,180 → INV 7781, 7790", "g"],
+        ["AUDIT  14 decisions logged · 0 errors", ""]
+      ]
+    }
+  },
+  "tasks": {
+    "kicker": "Star AI Bots for supply chain",
+    "heading": "Six high-friction procurement tasks you can simplify.",
+    "lede": "Start where supplier delays or document errors cost the most. Each workflow connects the source evidence to the buyer’s decision instead of just extracting text.",
+    "more": "See how it works →",
+    "items": [
+      { "id": "onboard", "tag": "Inbound", "title": "Supplier onboarding", "text": "Avoid approving suppliers with missing or expired qualification documents. Collect required forms, identify gaps and route renewals to the right owner.",
+        "checks": [["W-9 / tax form", "ok", "Verified"], ["Bank letter", "", ""], ["ISO 9001 cert", "warn", "Expires in 21d"]] },
+      { "id": "ack", "tag": "Inbound", "title": "PO acknowledgement verification", "text": "Catch price increases, short confirmations and revised delivery dates before they surprise purchasing or production planning.",
+        "minis": [["PO price", "$1,240/t", ""], ["Confirmed", "$1,285/t", "flash"], ["Ship date", "Nov 18 ✓", ""]], "pop": ["warn", "+3.6% → buyer"] },
+      { "id": "receive", "tag": "Receiving", "title": "Receiving discrepancy checks", "text": "Compare packing lists, bills of lading and purchase orders so shortages and unexpected quantities are documented before receipt is finalized.",
+        "head": ["Packing list vs PO", "BOL 55140"],
+        "rows": [["coil", "Coils", "25 / 25", "✓ Match", ""], ["drum", "Drums", "40 / 40", "✓ Match", ""], ["box", "Cartons", "46 / 48", "Short 2", "short"], ["bar", "Bar stock", "12 / 12", "✓ Match", ""]],
+        "foot": "→ Claim drafted for 2 cartons" },
+      { "id": "mtr", "tag": "Quality", "title": "MTR / material compliance checks", "text": "Identify missing heat references or reported test values outside selected standards and customer specifications before material is released for use.",
+        "line": "A36 min 36 ksi", "heats": ["HN-51207", "HN-51209", "HN-51211"], "pop": ["bad", "Hold"] },
+      { "id": "coa", "tag": "Quality", "title": "COA / lot verification", "text": "Compare supplier-reported lot results against your approved internal specification, and route exceptions for quality review.",
+        "minis": [["Assay", "99.6% ✓", ""], ["Water (KF)", "0.62%", "flash"], ["Spec limit", "≤ 0.50%", ""]], "pop": ["bad", "Supplier says pass · we don't"] },
+      { "id": "match", "tag": "Finance", "title": "Invoice-to-PO exception resolution", "text": "Send buyers the price or quantity discrepancies affecting 3-way match, rather than repeatedly researching invoices after they arrive.",
+        "three": ["PO", "GRN", "INV"], "pop": ["ok", "Matched · queued to pay"] }
+    ]
+  },
+  "roi": {
+    "kicker": "Illustrative ROI model",
+    "heading": "What could fewer manual touches mean for your team?",
+    "example": {
+      "title": "Example: 2,000 supplier documents per month",
+      "text": "Assume each document takes 8 minutes to manually review today, the assisted workflow saves 5 minutes on average, and fully loaded labor costs $35/hour.",
+      "stats": [["167 hours", "illustrative handling time freed per month"], ["$5,833", "illustrative monthly labor capacity value"], ["$70,000", "illustrative annual capacity value"]],
+      "note": "Formula: 2,000 × 5 minutes ÷ 60 × $35/hour. This is not a customer result, cash savings guarantee or ROI after software and implementation costs."
+    },
+    "calc": {
+      "title": "Adjust the assumptions",
+      "volume": "Documents / month", "minutes": "Minutes saved / document", "rate": "Fully loaded hourly cost",
+      "result": "Illustrative annual labor capacity value",
+      "note": "Use your actual document volumes and review times to estimate a baseline. Account for exception rates, quality approvals and software costs separately."
+    }
+  },
+  "industries": {
+    "kicker": "Built for your industry",
+    "heading": "Where supplier-document exceptions cause operational delays",
+    "items": [
+      { "tab": "Steel service centres", "title": "Steel service centres", "text": "Steel buyers need to know when a mill changes price or ship date—and whether incoming heats are supported by acceptable certificates.",
+        "points": ["Compare mill confirmations with PO price and delivery dates", "Identify MTR exceptions for quality review", "Link supplier documents to the correct heat and receipt"],
+        "docs": ["Mill PO acks", "Mill test reports", "Packing lists", "Bills of lading", "Mill invoices", "Customer POs"] },
+      { "tab": "Metal manufacturing", "title": "Metal & steel manufacturing", "text": "Manufacturers need reliable component delivery and clear visibility when a missing supplier document affects a production plan.",
+        "points": ["Find late confirmations and material shortfalls", "Link certificates and inspection requirements to received material", "Show which planned orders may be affected by a supplier exception"],
+        "docs": ["Raw material MTRs", "Drawings & RFQs", "Supplier POs", "Outside processing certs", "Invoices", "Remittances"] },
+      { "tab": "Pipes, valves & fittings", "title": "Pipes, valves & fittings", "text": "Technical purchasing teams need documentation matched to the correct item, heat, size and customer requirement.",
+        "points": ["Compare supplier confirmations at the PO-line level", "Check required material and inspection documents", "Prepare a complete document trail for review"],
+        "docs": ["MTRs (EN 10204 3.1)", "PMI reports", "PO acks", "Packing lists", "Customer POs", "Invoices"] },
+      { "tab": "Pharma & chemicals", "title": "Pharma & chemicals", "text": "Chemical and life-sciences buyers need supplier COAs and qualification records checked against their controlled specifications.",
+        "points": ["Surface missing or expired supplier documents", "Compare COA results with approved specifications", "Route out-of-limit lots to authorized quality personnel"],
+        "docs": ["COAs", "SDS", "Supplier qualification", "PO acks", "Invoices", "Remittances"] },
+      { "tab": "Wholesale distribution", "title": "Wholesale distribution", "text": "Distributors need fewer supplier emails and fewer surprises when acknowledgements and deliveries do not match orders.",
+        "points": ["Catch supplier price and delivery-date changes", "Identify quantity discrepancies before receiving", "Create a buyer-readable exception list instead of another spreadsheet"],
+        "docs": ["Customer POs", "Vendor acks", "ASNs", "Bills of lading", "Vendor invoices", "Remittances"] }
+    ]
+  },
+  "cases": {
+    "kicker": "Real-world problems, illustrated",
+    "heading": "A customer-reported result and two illustrative procurement workflows",
+    "items": [
+      { "chip": "Customer-reported outcome", "title": "Dover Tubular Alloys — MTR review", "text": "Dover Tubular Alloys reports that Star Software helped reduce inbound MTR checking from hours to minutes and identify errors in supplier reports.",
+        "link": ["Read the published customer account →", "/our-story/dover-tubular-alloys-cuts-mtr-processing-time-by-90-using-star-document-automation/"] },
+      { "chip": "Material nonconformance", "title": "A heat certificate reports a value outside the customer-selected acceptance limit.", "text": "Quality reviews the source evidence and the affected receipt before material is made available.",
+        "link": ["Explore the workflow →", "#flow"] },
+      { "chip": "Late supplier confirmation", "title": "A critical component is confirmed 14 days later than requested.", "text": "Purchasing and planning see the affected orders and can request expediting or an alternative source.",
+        "link": ["Explore the workflow →", "#flow"] }
+    ]
+  },
+  "governance": {
+    "kicker": "Governance",
+    "heading": "Keep control over supplier decisions, exceptions and evidence.",
+    "items": [
+      ["Human approval gates", "Price changes, short deliveries and specification exceptions can be held for buyer or quality review."],
+      ["Evidence on every exception", "Review extracted fields alongside the original supplier document and the rule that raised the flag."],
+      ["Traceable decisions", "Record the reviewer, decision, reason and linked purchase/receipt records when configured."],
+      ["Team-based responsibility", "Route commercial variances to procurement and material nonconformance to authorized quality personnel."],
+      ["Document retention controls", "Define retention and access requirements during implementation to align with your policies."],
+      ["Supplier performance visibility", "Track frequent exceptions, late acknowledgements, missing documents and resolution time by supplier."]
+    ]
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "heading": "Procurement automation: common questions",
+    "items": [
+      ["What is procurement and supplier management automation?", "It is the use of software to connect supplier onboarding, purchase order acknowledgements, shipping documents, quality certificates and receiving records to purchase orders, specifications and ERP data. Routine matches can be processed faster while exceptions go to the responsible buyer or quality reviewer."],
+      ["How does Star Software help procurement teams reduce manual work?", "Star Software reads supplier emails and documents, extracts line items, checks price, quantity, delivery dates and required certificates against purchasing rules, and routes discrepancies for review. This reduces repetitive data entry and back-and-forth chasing."],
+      ["Can Star Software check supplier COAs and MTRs?", "The workflow can compare reported certificate values to selected material or product specifications and surface missing fields or out-of-range results with source evidence. Final material disposition follows the customer’s approved quality process."],
+      ["Does Star Software replace our ERP or QMS?", "No. Star Software is designed as a document and workflow automation layer alongside existing ERP and quality systems. Available integration methods and write-back capabilities are confirmed during scoping."],
+      ["How do we estimate ROI for procurement automation?", "Measure monthly document volume, average manual minutes per document, fully loaded labor cost, expected reduction in handling time, and implementation costs. Additional avoided costs from errors or delays should only be counted when supported by evidence."],
+      ["Can buyers keep approval control?", "Yes, workflows can be configured so price changes, short deliveries, missing certificates and specification exceptions require review before approval or downstream updates."]
+    ]
+  },
+  "cta": {
+    "heading": "See what one supplier-document exception costs your team",
+    "lede": "Bring a purchase order and a supplier acknowledgement, packing list, MTR or COA. We’ll map the manual checks, demonstrate the exception workflow and estimate the time your team could save.",
+    "ctas": [["Request a procurement workflow review →", "DEMO"], ["Discuss a sample document", "/#contact"]],
+    "docs": ["Purchase order", "Supplier acknowledgement", "Packing list", "MTR", "COA"]
+  }
+}

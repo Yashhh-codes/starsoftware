@@ -1,7 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Mail, Upload } from 'lucide-react';
 import { BOOKING_URL } from '../../data/coaLanding';
 import { C_CONTACT } from '../../data/coaX';
+import { CF7_TALK_TO_US } from '../../data/leadForms';
+import { sendLead } from '../../utils/leads';
+import { trackLead } from '../../utils/tracking';
+
+// The extraction demo above (Try.jsx) hands over a file the visitor drops
+// there, so the form starts with it.
+export const OWN_FILE_EVENT = 'star:coa-own-file';
 
 const MAX_BYTES = 10 * 1024 * 1024;
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -10,9 +17,11 @@ const FIELDS = [
   { name: 'email', label: 'Work email', autoComplete: 'email', type: 'email', placeholder: 'jane@company.com' },
 ];
 
-// The sample form. The site has no form service, so sending opens the
-// visitor's email app addressed to the team with the details filled in,
-// and says to attach the file there, rather than claiming it was sent.
+// The sample form. The site has no file-upload service, so sending opens the
+// visitor's email app addressed to the team with the details filled in, and
+// says to attach the file there, rather than claiming it was sent. The
+// details also reach the team's WordPress form (src/utils/leads.js), so the
+// lead isn't lost if the email is never sent.
 function SampleForm() {
   const d = C_CONTACT;
   const [values, setValues] = useState({ name: '', email: '', remarks: '', doctype: d.doctype });
@@ -20,7 +29,13 @@ function SampleForm() {
   const [invalid, setInvalid] = useState({});
   const [error, setError] = useState('');
   const [dragging, setDragging] = useState(false);
-  const [opened, setOpened] = useState(false);
+  const [opened, setOpened] = useState(''); // the email link, once sent
+
+  useEffect(() => {
+    const take = (event) => setFile(event.detail);
+    window.addEventListener(OWN_FILE_EVENT, take);
+    return () => window.removeEventListener(OWN_FILE_EVENT, take);
+  }, []);
 
   const onChange = (e) => setValues((v) => ({ ...v, [e.target.name]: e.target.value }));
 
@@ -53,8 +68,23 @@ function SampleForm() {
     const lines = [`Name: ${values.name.trim()}`, `Work email: ${values.email.trim()}`, `Automation type: ${values.doctype}`];
     if (values.remarks.trim()) lines.push(`Remarks: ${values.remarks.trim()}`);
     lines.push('', `Attached: ${file.name}`);
-    window.location.href = `mailto:${d.mail}?subject=${encodeURIComponent(`Sample for a walkthrough: ${values.doctype}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
-    setOpened(true);
+    // Not awaited: the email app has to open while the click still counts as
+    // the visitor's.
+    sendLead(CF7_TALK_TO_US, {
+      name: values.name.trim(),
+      email: values.email.trim(),
+      message: values.remarks.trim(),
+      label: 'Send a sample document (COA page)',
+      details: [
+        ['Automation type', values.doctype],
+        ['Document', `${file.name} (the visitor was asked to email it to ${d.mail})`],
+      ],
+    }).then(({ sent, test }) => {
+      if (sent && !test) trackLead('sample');
+    });
+    const href = `mailto:${d.mail}?subject=${encodeURIComponent(`Sample for a walkthrough: ${values.doctype}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
+    window.location.href = href;
+    setOpened(href);
   };
 
   if (opened) {
@@ -65,8 +95,17 @@ function SampleForm() {
             <Mail size={22} aria-hidden="true" />
           </span>
           <h3>Attach your file and send</h3>
+          {/* Wording from the Star team (Aurindam, Nov 27), as on the site's other sample forms. */}
           <p>
-            Your email app has opened with your details, addressed to <b>{d.mail}</b>. Attach <b>{file.name}</b> and send it, and we’ll email <b>{values.email}</b> to set up your walkthrough.
+            Your email app should now have a draft ready for <a href={`mailto:${d.mail}`}>{d.mail}</a>. Just attach <b>{file.name}</b> and send it over.
+            Once we receive it, <b>we’ll email you at {values.email.trim()}</b> to book your walkthrough.
+          </p>
+          <p>
+            Nothing popped up?{' '}
+            <b>
+              <a href={opened}>Try again</a>
+            </b>{' '}
+            or email <a href={`mailto:${d.mail}`}>{d.mail}</a> directly.
           </p>
         </div>
       </div>

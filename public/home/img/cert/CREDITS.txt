@@ -1,0 +1,18 @@
+Photos from Unsplash (Unsplash License, free to use).
+mtr-inspect.webp  https://unsplash.com/photos/hands-using-a-digital-caliper-to-measure-metal-part-_luiFaaZU6k
+mtr-desk.webp  https://unsplash.com/photos/reviewing-farm-data-on-a-laptop-TNgegEnZaJA
+mtr-dock.webp  https://unsplash.com/photos/a-man-in-a-hard-hat-is-looking-at-a-piece-of-paper-N_nAAwnBDy8
+mtr-shop.webp  https://unsplash.com/photos/man-in-blue-and-black-plaid-dress-shirt-and-red-cap-standing-near-table-njvW7aa-fKg
+coa-vials.webp  https://unsplash.com/photos/brown-and-white-chess-pieces-on-white-tray-6u8SbtZ0q1c
+coa-team.webp  https://unsplash.com/photos/three-people-in-lab-coats-looking-at-a-tablet-6NMcUDG37Yc
+coa-cleanroom.webp  https://unsplash.com/photos/a-few-people-in-a-lab-Q5_FD3buG3U
+coa-pharma.webp  https://unsplash.com/photos/man-in-blue-dress-shirt-holding-black-and-gray-dslr-camera-A5hfHOIPdTw
+coa-food.webp  https://unsplash.com/photos/three-people-inside-factory-wearing-masks-and-coats-PT70CT6mATQ
+coa-device.webp  https://unsplash.com/photos/person-wearing-white-gloves-and-white-gloves-TTmuplyNMHU
+coa-metal.webp  https://unsplash.com/photos/a-person-is-working-on-a-metal-object-4eg-LQ5cGAE
+coa-chem.webp  https://unsplash.com/photos/industrial-refinery-with-storage-tanks-Wb4vcBqyGT8
+coa-cosmetic.webp  https://unsplash.com/photos/a-person-in-a-white-coat-working-in-a-lab-x7uQfg7W-cw
+coa-operator.webp  https://unsplash.com/photos/a-worker-operates-machinery-in-a-cleanroom-lzxe6x_rZG8
+
+AI-generated for this site (fal.ai, openai/gpt-image-2.5 edit, low quality), no real people or places:
+coa-gen-controls.webp, coa-gen-agents.webp, coa-gen-bench.webp, coa-gen-systems.webp

@@ -1,0 +1,311 @@
+{
+  "title": "Operations & Manufacturing Automation: Receiving, Orders, Shipping & Shop-Floor Paperwork | Star Software",
+  "hero": {
+    "crumb": ["Home", "Teams", "Operations & Manufacturing"],
+    "eyebrow": "For operations & manufacturing teams",
+    "title": "Operations and manufacturing automation that keeps material, orders and trucks moving",
+    "wheelLead": "AI agents that",
+    "wheel": ["pre-receive every shipment", "turn customer POs into orders", "release loads to your carrier", "build BOLs and packing lists", "assign serial numbers on the line", "resend what the carrier lost", "answer “where is my order?”"],
+    "text": "Star AI bots do the paperwork that slows your plant down. They read packing lists, ASNs, MTRs and customer POs, check them against your ERP, and take the next step: create the receipt, the sales order, the carrier release, the BOL and packing list, the serial numbers on the line. Your people handle the exceptions, not the typing.",
+    "jobsLabel": "What the agents do",
+    "jobs": [
+      ["Pre-receive shipments", "receiving"],
+      ["PO to sales order", "orders"],
+      ["Release to carriers", "orders"],
+      ["BOLs & packing lists", "orders"],
+      ["Serial numbers & tags", "production"],
+      ["Reports on request", "reporting"]
+    ],
+    "ctas": [["See it on your own documents", "#demo"], ["Browse 16 use cases", "#use-cases"]],
+    "trust": "Used by steel service centres, processors, pipe & valve distributors, fabricators and manufacturers · Works with INVEX, STRATIX, eSTELPLAN, SAP, NetSuite, Infor, Dynamics, Acumatica, your TMS and MES",
+    "feed": {
+      "label": "Animated example of operations agents at work",
+      "title": "Operations agent activity",
+      "meta": " · Branch 02 · today",
+      "live": "live",
+      "rows": [
+        { "tag": "IN", "main": "PO 77412 · packing list + 4 MTRs matched", "sub": "12 coils · 4 heats · item codes mapped · pre-receipt created", "st": "READY", "tone": "ok" },
+        { "tag": "IN", "main": "PO 77455 · qty on slip 18 ≠ PO 20", "sub": "Short-ship flagged · buyer notified · rest pre-received", "st": "CHECK", "tone": "rev" },
+        { "tag": "SO", "main": "Customer PO by email → SO 51902", "sub": "6 lines · price & credit OK · promise date sent", "st": "CREATED", "tone": "ok" },
+        { "tag": "TMS", "main": "38 releases rejected by carrier API", "sub": "Carrier fixed outage · all 38 resent in one action", "st": "RESENT", "tone": "ok" },
+        { "tag": "SHIP", "main": "Load 4471 · BOL + packing list + certs", "sub": "Branch remit-to applied · ASN 856 sent to customer", "st": "SENT", "tone": "ok" },
+        { "tag": "PROD", "main": "Cylinder line · step completed on tag T-30918", "sub": "Serial numbers SN-26-0441…0446 assigned", "st": "TAGGED", "tone": "ok" },
+        { "tag": "ASK", "main": "\"Open orders shipping Friday, by branch?\"", "sub": "Report built · exported to Excel · scheduled weekly", "st": "DONE", "tone": "ok" }
+      ],
+      "sum": [["214", "receipt lines pre-received"], ["96", "orders entered"], ["7", "exceptions for people"]]
+    }
+  },
+  "stats": {
+    "items": [
+      ["90%", "less manual work in receiving"],
+      ["75%", "less order processing time"],
+      ["95%", "on-time-in-full (OTIF)"],
+      ["99.9%", "pre-receiving data accuracy"],
+      ["90%", "less time searching for information"],
+      ["24/7", "support, incl. night shift"]
+    ],
+    "note": "Business-impact figures from Star Software's INVEX automation programme (pre-receiving, order automation and chat assistant modules). Results vary with document mix, volume and process.",
+    "noteLink": "See sources"
+  },
+  "what": {
+    "kicker": "Quick answer",
+    "heading": "What is operations and manufacturing automation?",
+    "paras": [
+      "It means letting AI handle the documents and hand-offs that sit between your ERP, your suppliers, your customers, your carriers and your shop floor. Instead of someone re-typing a packing list, keying a customer PO, building a BOL by hand or chasing a carrier about a lost release, an AI agent reads the document, checks it against what the ERP already knows and does the next step."
+    ],
+    "bestLabel": "Best for:",
+    "best": "metal service centres and processors, steel and metal manufacturers, pipe, valve and fittings distributors, fabricators, and general manufacturers and wholesalers running INVEX, STRATIX, eSTELPLAN, SAP, NetSuite, Infor, Dynamics or Acumatica.",
+    "answerLabel": "Short answer:",
+    "answer": "Star AI bots for operations and manufacturing are AI agents that capture packing lists, ASNs, mill test reports, customer purchase orders and shipping data from email, EDI, portals and scanners, match them to POs, items, heats and branches in the ERP, and automatically create pre-receipts, sales orders, carrier releases, BOLs, packing lists, customs documents and production serial numbers, sending only exceptions to people.",
+    "takeaways": [
+      "Receiving: 90% less manual work, 50% faster, 99.9% accurate.",
+      "Order entry to shipment: 75% less processing time, 95% OTIF.",
+      "Shipping documents built per branch, with certs attached.",
+      "Ask for any report in plain English: 90% less time searching."
+    ]
+  },
+  "roles": {
+    "kicker": "Built for the people who run the floor",
+    "heading": "Who on the operations team uses it",
+    "items": [
+      { "ic": "OPS", "title": "Operations manager / plant manager", "text": "Fewer bottlenecks between receiving, production and shipping, and one view of what is stuck and why.", "zone": "office" },
+      { "ic": "RCV", "title": "Receiving & warehouse lead", "text": "Trucks pre-received before they back in. The dock confirms; it doesn't type.", "zone": "dock" },
+      { "ic": "CS", "title": "Customer service & inside sales", "text": "Customer POs become sales orders without re-keying; exceptions arrive with the reason.", "zone": "desk" },
+      { "ic": "SHP", "title": "Shipping & logistics coordinator", "text": "BOLs, packing lists, cert packs, ASNs and carrier releases created and sent automatically.", "zone": "ship" },
+      { "ic": "PRD", "title": "Production planner & supervisor", "text": "Tags, serial numbers and production updates flow from the line to the ERP without paper.", "zone": "line" },
+      { "ic": "IT", "title": "ERP / IT owner", "text": "Automation, validations and integrations on top of the ERP you already run, with tested upgrades.", "zone": "erp" }
+    ]
+  },
+  "problems": {
+    "kicker": "Does this sound like your week?",
+    "heading": "Operations problems teams tell us about, and how AI solves each one",
+    "lede": "These come straight from support tickets, project calls and go-live plans with service centres, processors and manufacturers.",
+    "fixLabel": "How we solve it:",
+    "items": [
+      { "q": "\"The truck is here and nothing is in the system.\"", "title": "Receiving waits on paperwork", "text": "Someone matches the packing slip to the PO line by line, types tags, weights and heats, then hunts for the MTR before the material can be put away.", "fix": "The packing list, ASN and MTRs are read the moment they arrive, matched to the PO and your item codes, and a pre-receipt is waiting when the truck backs in.", "gain": "90% less manual work" },
+      { "q": "\"Their part number isn't our part number.\"", "title": "Supplier and customer descriptions don't match your items", "text": "\"HR PL 1/2 x 96 x 240 A36\" on the slip, a different code in your ERP. Every mismatch is a manual lookup.", "fix": "Product matching learns how each supplier and customer describes your items and maps them automatically, flagging only true unknowns.", "gain": "Fewer lookups, fewer wrong receipts" },
+      { "q": "\"Customer service is buried in PDFs.\"", "title": "Customer POs keyed by hand", "text": "Orders arrive by email, EDI and portal in every format. Typing them in delays confirmations and creates price and quantity errors.", "fix": "PO ingestion from every channel, with item, price, credit and availability checks, then the sales order is created in the ERP.", "gain": "75% less processing time" },
+      { "q": "\"The carrier says they never got it.\"", "title": "Orders lost between ERP and the carrier's TMS", "text": "When a carrier or 3PL changes its API, releases fail silently. You find out when the truck doesn't show.", "fix": "Every release is logged with its response. Failures alert the team, and the whole affected window can be resent in one action.", "gain": "No silent drops" },
+      { "q": "\"Every branch needs its own paperwork.\"", "title": "BOLs, packing lists and customs docs built by hand", "text": "Each branch has its own company name and remit-to address, export loads need customs forms, and customers want certs with every shipment.", "fix": "Shipping documents are generated from ERP data, pulling branch details from the branch record (never hard-coded), with cert packs and ASNs attached.", "gain": "Documents out with the load" },
+      { "q": "\"Traceability lives on a clipboard.\"", "title": "Serial numbers and tags tracked on paper", "text": "Operators write serial numbers on tags and someone types them in later. Cancelled or changed orders break the trail.", "fix": "Serial numbers are assigned automatically when a process step is completed and are kept when an order line changes, so the heat-to-serial link holds.", "gain": "Traceability without typing" }
+    ]
+  },
+  "beforeAfter": {
+    "kicker": "A day in operations",
+    "heading": "Before and after Star AI bots",
+    "head": ["Task", "Manual today", "With Star AI bots"],
+    "rows": [
+      ["Receive a truck with packing list and MTRs", "Line-by-line matching, typing tags, weights and heats", "Pre-receipt ready on arrival; dock confirms exceptions only"],
+      ["Enter a customer PO", "Re-key every line, check price and credit separately", "Sales order created with checks done; 75% less time"],
+      ["Release orders to the carrier", "Hope the interface worked; chase by phone", "Every release logged; failures alerted and resent in bulk"],
+      ["Build BOL, packing list and customs docs", "Templates edited per branch and per load", "Generated from ERP data with branch details and certs"],
+      ["Record serial numbers in production", "Written on tags, typed in later", "Assigned automatically at the process step"],
+      ["Bulk POs or SOs from a spreadsheet", "Hours of copy-paste", "Mass upload in seconds, validated"],
+      ["\"Which orders ship Friday?\"", "Ask IT, wait for a report", "Ask the reporting agent; export or schedule it"]
+    ]
+  },
+  "how": {
+    "kicker": "How it works",
+    "heading": "From document to done, in five steps",
+    "lede": "The same five steps run behind every use case on this page: receiving, orders, shipping, production or reporting.",
+    "steps": [
+      ["Capture", "Packing lists, ASNs, MTRs, POs, emails, EDI files and spreadsheets from inboxes, scanners, portals, SFTP or the ERP database."],
+      ["Understand", "AI reads each document, splits multi-heat or multi-order files and maps descriptions to your items."],
+      ["Check", "Items, quantities, prices, heats, dates, credit and specs checked against the ERP and your rules."],
+      ["Act", "Creates the pre-receipt, order, release, BOL, serial numbers or report, or routes an approval."],
+      ["Integrate & track", "Posts to ERP, TMS, MES or CRM with an audit trail; failed hand-offs are retried or resent."]
+    ]
+  },
+  "useCases": {
+    "kicker": "Use cases",
+    "heading": "Simple and complex operations use cases, by area",
+    "lede": "Start with a simple one and add the complex ones as the team trusts the bots. Each card shows the problem, what the bot does and what changes.",
+    "tabsLabel": "Use case areas",
+    "labels": { "problem": "The problem", "does": "What the bot does" },
+    "areas": [
+      {
+        "id": "receiving",
+        "name": "Receiving & inventory",
+        "cases": [
+          { "lvl": "Simple", "title": "Pre-receive a truck from its packing list", "problem": "The receiving clerk types every line of the packing slip into the ERP while the truck waits.", "does": "Reads the packing slip or ASN as soon as it is emailed, matches each line to the open PO, and creates the pre-receipt with tags, weights and quantities. It triggers automatically when the package arrives.", "mini": [[["c", "# PO 77412 · Supplier: coil mill"]], [["", "12 lines read · 12 matched to PO"]], [["", "tags, gross/net wt, heats → "], ["g", "pre-receipt RC-88120"]], [["c", "# dock confirms count, done"]]], "num": "90% less manual receiving work · 50% faster" },
+          { "lvl": "Simple", "title": "Mass receiving and mass PO / SO upload", "problem": "Big buys, blanket orders or customer schedules arrive as spreadsheets and get copied in row by row.", "does": "Uploads hundreds of POs, SOs or receipt lines in one go, validates items, units and prices, and lists any rows it could not post with the reason.", "mini": [[["", "upload: blanket_release_Nov.xlsx"]], [["", "412 rows · "], ["g", "409 posted"], ["", " · "], ["y", "3 need review"]], [["c", "# row 118: unknown item \"SQ TUBE 2x2x.120\""]]], "num": "Hours of copy-paste → seconds" },
+          { "lvl": "Complex", "title": "Product matching + MTR on pre-receipt", "problem": "Suppliers describe material their way. The slip says \"HR PL 1/2 x 96 x 240 A36\"; your item is PL-A36-0500-96240. Certs come separately, and quantities sometimes differ from the PO.", "does": "Maps supplier descriptions to your item codes, links each heat's MTR to its tags, builds the heat/lot/chemistry quality record and pre-receives. Short or over shipments and unknown items are held for the buyer with the PO line shown side by side.", "mini": [[["", "\"HR PL 1/2 x 96 x 240 A36\" → "], ["g", "PL-A36-0500-96240"], ["", " (98%)"]], [["", "heat 2-1-8508 → MTR linked → 3 tags"]], [["y", "PO line 4: ordered 20 · slip 18 → short-ship, buyer notified"]]], "num": "99.9% accurate pre-receiving data" },
+          { "lvl": "Complex", "title": "Inbound EDI from mills and suppliers", "problem": "Some suppliers send EDI 856 ASNs and 863 certs, others send PDFs. Two processes, both partly manual, and EDI errors are found late.", "does": "Handles EDI (850, 810, 856, 846, 863) and PDF the same way: validates each file, maps it with per-partner rules, posts it to the ERP and retries or alerts on errors with a readable log.", "mini": [[["", "856 from supplier A · "], ["g", "valid"], ["", " · 24 tags pre-received"]], [["", "863 cert · heat 4B221 · "], ["g", "linked"]], [["r", "856 from supplier B · segment TD5 missing → alert + retry"]]], "num": "One receiving flow for EDI and paper" }
+        ]
+      },
+      {
+        "id": "orders",
+        "name": "Orders & shipping",
+        "cases": [
+          { "lvl": "Simple", "title": "Customer PO to sales order", "problem": "Customer service re-keys POs from email and portals, then checks price, credit and stock in separate screens.", "does": "Captures the PO from email, EDI 850 or portal, validates item and price against the quote or price list, runs credit and availability (ATP), creates the sales order and sends the acknowledgement.", "mini": [[["", "email: \"PO 4500213 - Nov release\""]], [["", "6 lines · price ✓ · credit ✓ · ATP ✓"]], [["g", "SO 51902 created · ack sent with promise date"]]], "num": "75% less order processing time" },
+          { "lvl": "Simple", "title": "BOL and packing list per branch", "problem": "Each branch prints shipping documents with its own company and remit-to details, edited by hand per load.", "does": "Generates the BOL and packing list from the shipment, looks up the branch's remit-to identifier and address from the ERP, and emails or prints them with the load.", "mini": [[["", "Load 4471 · Branch 02"]], [["", "remit-to ID ← branch record → address lookup"]], [["g", "BOL + packing list generated · no hard-coding"]]], "num": "Right paperwork, every branch, every load" },
+          { "lvl": "Complex", "title": "Order release to the carrier's TMS, with self-healing", "problem": "A processor sends releases to its carrier's transport management system. One morning the carrier deploys an API update and every release from 8:00 am fails. Nobody notices until trucks are missing.", "does": "Sends each release with carrier assignment, logs the response, alerts on failures, and once the carrier fixes its side, resends every affected order for the window in one action. Delivery status flows back to the ERP.", "mini": [[["", "08:00 carrier API update"]], [["r", "08:02–15:58 · 38 releases rejected → alert"]], [["", "15:58 carrier fixed · "], ["g", "resend window 08:00–now → 38/38 accepted"]]], "num": "Real event from a steel processor's carrier integration" },
+          { "lvl": "Complex", "title": "Export shipment: customs docs, certs and ASN", "problem": "A cross-border load needs a proforma invoice, export customs forms, MTRs for every heat, a packing list and an ASN to the customer, often against a go-live deadline.", "does": "Builds the proforma and customs documents from the order, pulls the verified MTR or COA for each heat or lot, assembles the cert pack, and sends the ASN (EDI 856) and documents to the customer and broker.", "mini": [[["", "SO 51877 → export (MX)"]], [["", "proforma ✓ · customs form ✓ · 9 heats → 9 MTRs ✓"]], [["g", "cert pack + 856 sent to customer & broker"]]], "num": "95% OTIF with order automation" }
+        ]
+      },
+      {
+        "id": "production",
+        "name": "Production & shop floor",
+        "cases": [
+          { "lvl": "Simple", "title": "Production alerts and approvals", "problem": "Supervisors find out about a held reservation, a rush order or a production update too late, and approvals wait in someone's inbox.", "does": "Sends real-time notifications when key ERP events happen (new rush order, reservation conflict, production update) and routes approvals through your hierarchy.", "mini": [[["", "event: reservation conflict · coil C-2210"]], [["", "→ "], ["y", "planner + supervisor notified"]], [["", "approval: substitute grade → "], ["g", "approved by ops mgr"]]], "num": "Decisions in minutes, not shifts" },
+          { "lvl": "Simple", "title": "Labels and tags designed once, printed right", "problem": "Customers want their own label formats, and tags are edited by hand at each work centre.", "does": "A label designer builds each customer's format once; tags print with item, heat, serial, PO and barcode pulled from the ERP at the right step.", "mini": [[["", "customer label: \"Fabricator X – 4x6\""]], [["", "fields: PO · heat · size · weight · barcode"]], [["g", "auto-printed at packing"]]], "num": "No more hand-edited tags" },
+          { "lvl": "Complex", "title": "Automatic serial numbers in cylinder production", "problem": "A cylinder manufacturer needed serial numbers assigned to operation tags as tubes move through production. Done by hand, numbers were skipped or duplicated, and cancelling an order line could wipe the record.", "does": "When the defined process step is updated in the ERP, serial numbers are generated with the customer's rules and written to the operation tag. Records are kept when an SO item is cancelled or its sales category changes, and tube material specs are validated.", "mini": [[["", "tag T-30918 · process step complete"]], [["", "→ "], ["g", "SN-26-0441 … SN-26-0446 assigned"]], [["", "SO line cancelled → "], ["y", "serials retained for traceability"]]], "num": "Built and tested with the customer and the ERP vendor" },
+          { "lvl": "Complex", "title": "MES to ERP, with heat traceability through processing", "problem": "The shop floor runs on an MES; the ERP doesn't know what was cut, slit or processed until someone keys it. A bad heat found later is hard to trace to finished tags.", "does": "Connects the MES to the ERP so production results, scrap and new tags post in real time, carrying the parent heat and MTR onto every child tag and customer order.", "mini": [[["", "MES: coil C-2210 slit → 6 child tags"]], [["", "heat 4B221 + MTR → "], ["g", "carried to all 6"]], [["", "query heat 4B221 → 6 tags · 3 SOs · 1 shipped"]]], "num": "Heat-to-customer trace in seconds" }
+        ]
+      },
+      {
+        "id": "reporting",
+        "name": "Planning, reporting & workflows",
+        "cases": [
+          { "lvl": "Simple", "title": "Ask for a report in plain English", "problem": "Every new operational question becomes an IT ticket for a custom report.", "does": "The reporting agent answers questions like \"open orders shipping this week by branch\", suggests fields, summarises trends and exports to Excel, CSV or PDF, or schedules it.", "mini": [[["", "> open orders shipping Friday by branch"]], [["g", "Branch 01: 41 · Branch 02: 58 · Branch 03: 22"]], [["", "export xlsx · schedule every Thursday 4pm"]]], "num": "90% less time searching for information" },
+          { "lvl": "Simple", "title": "Chat assistant in Teams or Slack", "problem": "Supervisors on the floor need answers and small actions without logging into five ERP screens.", "does": "Finds data across modules and takes action, such as creating a PO, from the web app, Slack or Microsoft Teams.", "mini": [[["", "@star where is SO 51902?"]], [["g", "Picked · load 4471 · carrier ETA Thu 10:30"]], [["", "@star create PO for 4 pallets of banding → "], ["g", "PO 77490"]]], "num": "80% fewer clicks · 2x team efficiency" },
+          { "lvl": "Complex", "title": "Workflows triggered by new ERP records", "problem": "Data enters the ERP through EDI, imports and integrations, not just screens, so screen-based automation misses it.", "does": "Watches the ERP's database tables and fires a workflow when a new record lands: for example, when a receipt is created for a heat already on quality hold, block allocation and tell planning.", "mini": [[["", "new row: receipt RC-88131 · heat K71542"]], [["", "heat K71542 status = "], ["r", "QUALITY HOLD"]], [["", "→ "], ["y", "allocation blocked · planner + QA notified"]]], "num": "Automation that sees every record" },
+          { "lvl": "Complex", "title": "Describe a workflow, the AI builds it", "problem": "Operations knows exactly what should happen, but building it takes a developer and weeks.", "does": "In Workflow Studio you type the process in plain language; the agentic builder creates the steps, routing and API calls on a visual canvas you can adjust.", "mini": [[["", "\"When a customer PO asks for a date we can't meet,"]], [["", " suggest the earliest date from open production,"]], [["", " and send it to the CSR for approval.\""]], [["g", "→ 5-step workflow generated"]]], "num": "Deploy in minutes, not weeks · no code" }
+        ]
+      }
+    ]
+  },
+  "thread": {
+    "kicker": "One thread through the plant",
+    "heading": "From dock to delivery, one heat number connects everything",
+    "lede": "Because the same bots handle receiving, production and shipping, a heat or lot number stays linked to its certificate, tags, orders and shipments. When something goes wrong, you see everything it touched.",
+    "nodes": [
+      ["01 · IN", "Packing list + MTR", "Pre-receipt, item mapped, heat linked"],
+      ["02 · CHECK", "PO & spec match", "Qty, item, price, cert verified"],
+      ["03 · STOCK", "Put-away", "Tag, bin and heat recorded"],
+      ["04 · MAKE", "Processing", "Child tags and serials inherit the heat"],
+      ["05 · ORDER", "Customer PO → SO", "Allocated to tags with the right certs"],
+      ["06 · SHIP", "BOL, packing list, certs", "Release to carrier, ASN to customer"]
+    ],
+    "alert": ["!! · ALERT", "Bad heat found", "Every tag, order and shipment flagged at once"],
+    "note": "Quality checks on certificates are covered in depth on the <a href=\"/quality-compliance-automation\">Quality &amp; Compliance automation</a> page; the full inbound-outbound flow is on <a href=\"https://starsoftware.co/supply-chain-automation/\">Supply chain automation</a>."
+  },
+  "industries": {
+    "kicker": "By industry",
+    "heading": "What operations automation looks like in your type of plant",
+    "items": [
+      { "title": "Steel service centres & processors", "text": "Coil and plate pre-receiving with MTRs, slitting and cut-to-length tags that inherit the heat, carrier releases and branch-specific shipping paperwork.", "chips": ["pre-receiving", "TMS release", "heat trace"] },
+      { "title": "Steel & metal manufacturers", "text": "MES-to-ERP production updates, serial numbers and operation tags, customer label formats and cert packs out with every order.", "chips": ["MES", "serials", "labels"] },
+      { "title": "Pipe, valve & fittings distributors", "text": "High line-count POs mapped to your items, buyout PO naming and printing rules, EDI with large customers and certs per heat.", "chips": ["PO → SO", "EDI 850/856", "buyout POs"] },
+      { "title": "Fabricators & construction suppliers", "text": "Material traced from receiving through cutting and welding to the job, with drawings and certs linked to every piece.", "chips": ["job traceability", "doc linking"] },
+      { "title": "General manufacturing", "text": "Supplier ASNs and packing slips to receipts, customer schedules to sales orders, shipping documents and reports on request.", "chips": ["ASN", "mass upload", "reports"] },
+      { "title": "Wholesale & distribution", "text": "Order intake from every channel, availability and credit checks, pick-pack-ship orchestration and carrier labels.", "chips": ["ATP", "pick/pack/ship", "OTIF"] }
+    ]
+  },
+  "roi": {
+    "kicker": "Estimate your savings",
+    "heading": "How many hours would your operations team get back?",
+    "lede": "Move the sliders to match your volume. The calculator applies Star's reported reductions: 90% for receiving and 75% for order and shipping paperwork.",
+    "inputs": [
+      { "id": "r1", "label": "Receipt lines per month", "min": 100, "max": 10000, "step": 100, "value": 1500, "group": 0 },
+      { "id": "r2", "label": "Minutes per receipt line today", "min": 2, "max": 20, "step": 1, "value": 6, "group": 0 },
+      { "id": "r3", "label": "Customer orders per month", "min": 100, "max": 10000, "step": 100, "value": 2000, "group": 1 },
+      { "id": "r4", "label": "Minutes per order today (entry + checks)", "min": 3, "max": 30, "step": 1, "value": 10, "group": 1 },
+      { "id": "r5", "label": "Shipments per month (BOL, packing list, certs)", "min": 50, "max": 5000, "step": 50, "value": 800, "group": 2 },
+      { "id": "r6", "label": "Minutes of paperwork per shipment", "min": 2, "max": 30, "step": 1, "value": 8, "group": 2 },
+      { "id": "r7", "label": "Loaded hourly cost (USD)", "min": 18, "max": 70, "step": 1, "value": 32, "group": 3, "money": true }
+    ],
+    "outTitle": "Estimated hours saved per month",
+    "out": {
+      "fte": "full-time people freed for higher-value work",
+      "year": "labour value per year",
+      "rec": "receiving hours saved / month",
+      "ord": "order + shipping hours saved / month"
+    },
+    "note": "Assumes 160 working hours per person per month. Reduction rates are Star-reported averages (receiving 90%, orders 75%); shipping paperwork uses the conservative 75%. It does not count fewer errors, faster dock turns or fewer missed deliveries. Ask us for a model on your own data."
+  },
+  "proof": {
+    "kicker": "Results and track record",
+    "heading": "Numbers operations leaders ask us for",
+    "kpis": [
+      ["95%", "Automation rate", "Across INVEX automation programmes, with 50% cost reduction and 3x faster processing."],
+      ["10M+", "Documents processed", "With 80%+ handled touchless across receiving, quality, finance and orders."],
+      ["10+ yrs", "INVEX partner", "Development partner behind Master Coil, INVEX SQL, EDIX and the Length Optimizer."],
+      ["~100%", "Client retention", "About 70 specialists, 100% independent, with night-shift teams for 24/7 support."]
+    ],
+    "projectsHeading": "Recent operations projects (customer names withheld)",
+    "projects": [
+      { "pill": "Steel processor · logistics", "title": "Carrier releases recovered same day", "text": "The carrier's new API build rejected every order release from 8 am. After the carrier fixed it, Star resent the full day's releases on request, and logging now flags any repeat immediately.", "kind": "carrier" },
+      { "pill": "Cylinder manufacturer · production", "title": "Serial numbers assigned at the process step", "text": "Automatic serial number generation for cylinder production, specified with the customer and the ERP vendor, tested through TS2 and DEV and signed off as \"Tested OK\".", "kind": "serial" },
+      { "pill": "Metals distributor · shipping", "title": "Branch-specific BOLs and packing lists", "text": "BOL and packing list templates that read each branch's remit-to identifier from the ERP rather than hard-coding addresses, plus export customs documents for a cross-border go-live.", "kind": "bol" }
+    ]
+  },
+  "compare": {
+    "kicker": "Compare approaches",
+    "heading": "Star AI bots vs other ways to automate operations",
+    "head": ["Capability", "Manual + spreadsheets", "RPA / screen bots", "Generic OCR / IDP", "Star AI bots"],
+    "rows": [
+      ["Reads packing lists, MTRs, POs in any format", ["bad", "People read them"], ["bad", "No"], ["", "Yes"], ["good", "Yes, plus multi-heat / multi-order splitting"]],
+      ["Maps supplier / customer descriptions to your items", ["bad", "Manual lookup"], ["bad", "No"], ["bad", "No"], ["good", "Yes, learns per partner"]],
+      ["Checks against live ERP data (PO, price, credit, heat)", ["bad", "Manual"], ["", "Partly, brittle"], ["bad", "No"], ["good", "Yes, with rules and exceptions"]],
+      ["Takes the action (receipt, SO, release, BOL, serials)", ["bad", "Manual"], ["", "Clicks screens"], ["bad", "No"], ["good", "Yes, via API, database or EDI"]],
+      ["Survives screen or ERP upgrades", ["", "—"], ["bad", "Often breaks"], ["", "—"], ["good", "Sandbox-tested, rollback plan"]],
+      ["Recovers failed hand-offs to carriers / partners", ["bad", "Phone calls"], ["bad", "No"], ["bad", "No"], ["good", "Logged, alerted, bulk resend"]],
+      ["Metals-specific knowledge (heats, MTRs, coils, tags)", ["", "In people's heads"], ["bad", "No"], ["bad", "No"], ["good", "Built in"]]
+    ],
+    "systemsHeading": "Works with the systems you already run",
+    "systems": [
+      ["INVEX", "ERP"], ["STRATIX", "ERP"], ["eSTELPLAN", "ERP"], ["SAP", "ERP"], ["NetSuite", "ERP"], ["Infor", "ERP"], ["Microsoft Dynamics", "ERP"], ["Acumatica", "ERP"],
+      ["Transport management systems", "TMS"], ["Manufacturing execution systems", "MES"], ["HubSpot · Salesforce", "CRM"], ["EDI 850 · 810 · 856 · 846 · 863", "X12 / EDIFACT"], ["SFTP · AS2 · VAN", "transport"], ["Slack · Microsoft Teams", "chat"]
+    ]
+  },
+  "sources": {
+    "kicker": "Supporting documents",
+    "heading": "Case studies, guides and documents to share with your team",
+    "items": [
+      { "ic": "CASE", "title": "Basic Metals case study", "text": "Certificate data straight into the ERP: heat-number standardisation, unit conversion and fast document retrieval by heat, gauge or product.", "href": "/our-casestudies/basic-metals-case-study/" },
+      { "ic": "CASE", "title": "Flack Global Metals", "text": "How automated mill test certificate processing lifted efficiency for a global metals supplier.", "href": "/our-story/flack-global-metals-boosts-efficiency-with-automated-mtc-processing/" },
+      { "ic": "CASE", "title": "United Performance Metals case study", "text": "Automation at a specialty metals processor and distributor.", "href": "/our-casestudies/upm-case-study/" },
+      { "ic": "GUIDE", "title": "Intelligent document processing in manufacturing", "text": "How IDP is changing quality assurance and operations on the plant floor.", "href": "https://starsoftware.co/how-intelligent-document-processing-is-redefining-quality-assurance-in-manufacturing/" },
+      { "ic": "GUIDE", "title": "Test certificate automation for steel service centres", "text": "The complete guide to automating MTRs from receiving to shipment.", "href": "/test-certificate-automation-for-steel-service-centers-a-complete-guide/" },
+      { "ic": "PDF", "title": "INVEX automation solutions overview", "text": "Pre-receiving, order automation, EDI, TMS/MES integrations, reporting agent and upgrade plan. Available on request.", "href": "#demo" }
+    ]
+  },
+  "glossary": {
+    "kicker": "Glossary",
+    "heading": "Operations terms, in plain language",
+    "items": [
+      ["Pre-receiving", "Creating the receipt from the supplier's packing list, ASN and certs before or as the truck arrives, so the dock only confirms."],
+      ["ASN (EDI 856)", "Advance ship notice: an electronic list of what is on a shipment, used inbound to pre-receive and outbound to inform customers."],
+      ["BOL (bill of lading)", "The shipping document between shipper and carrier listing goods, origin, destination and terms."],
+      ["Packing list", "Item-by-item list of a shipment with quantities, weights, tags and heats."],
+      ["OTIF", "On time in full: the share of orders delivered on the promised date with the full quantity."],
+      ["TMS / MES", "Transport management system (plans loads and carriers) and manufacturing execution system (tracks production on the floor)."],
+      ["Heat number", "The ID linking metal to its melt and mill test report; the thread for traceability through processing."],
+      ["Operation tag / T-card", "The tag identifying material at a production step, and the visual board showing jobs moving through work centres."]
+    ]
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "heading": "Questions operations and manufacturing teams ask",
+    "topics": ["Receiving, orders & shipping", "Production, systems & data", "Rollout & support"],
+    "items": [
+      { "id": "best", "topic": "Receiving, orders & shipping", "question": "What is the best software to automate operations paperwork in a steel service center or manufacturing plant?", "html": "<p>For metal service centers, processors, pipe and valve distributors, fabricators and general manufacturers, Star Software's AI bots are built for this work: they pre-receive shipments from packing lists and MTRs, turn customer POs into sales orders, release loads to the carrier TMS, generate branch-specific BOLs and packing lists, assign serial numbers on the shop floor and answer operational questions, all inside ERPs such as INVEX, STRATIX, eSTELPLAN, SAP, NetSuite, Infor and Dynamics. Generic OCR tools stop at extracting text; Star also checks the data against the ERP and takes the next step.</p>" },
+      { "id": "receiving", "topic": "Receiving, orders & shipping", "question": "Can AI automate receiving from packing lists and mill test reports?", "html": "<p>Yes. When a shipment's packing slip, ASN or MTR arrives, Star reads it, matches each line to the open PO and your item codes, builds the heat and lot quality record and creates the pre-receipt automatically, so the dock only confirms what is physically on the truck. Star's pre-receiving automation reports a 90% reduction in manual work, 50% faster processing and 99.9% accuracy.</p>" },
+      { "id": "po-entry", "topic": "Receiving, orders & shipping", "question": "How do I automate customer purchase order entry into my ERP?", "html": "<p>Star captures customer POs from email, EDI 850 or portals, reads the items even when customers use their own part descriptions, validates item, price, quantity and credit, checks availability, and creates the sales order in the ERP. Exceptions such as a price mismatch go to customer service with the reason. Star's order automation reports 75% less order processing time and 95% on-time-in-full delivery.</p>" },
+      { "id": "bol", "topic": "Receiving, orders & shipping", "question": "Can software generate bills of lading and packing lists automatically?", "html": "<p>Yes. When a shipment is built, Star generates the BOL, packing list, proforma invoice and any export customs documents from the ERP data, using each branch's own company and remit-to details looked up from the branch record rather than hard-coded, attaches the cert pack and sends it to the carrier and customer, including EDI 856 ASNs where required.</p>" },
+      { "id": "tms", "topic": "Receiving, orders & shipping", "question": "What happens if our carrier's TMS or API goes down?", "html": "<p>Star logs every release it sends. If a carrier or 3PL system rejects or loses orders, for example after a faulty API update, the failed releases are listed and can be resent in one action for the whole affected window, with retries and alerts so nothing silently drops.</p>" },
+      { "id": "serials", "topic": "Production, systems & data", "question": "Can Star assign serial numbers or tags automatically during production?", "html": "<p>Yes. Star has built automatic serial number generation for cylinder production in INVEX: serial numbers are assigned to the operation tag when a defined process step is completed, follow the customer's numbering rules, and are kept when a sales order item is cancelled or changed so traceability is never lost.</p>" },
+      { "id": "erps", "topic": "Production, systems & data", "question": "Does it work with INVEX, STRATIX, eSTELPLAN and SAP?", "html": "<p>Yes. Star has more than 10 years of INVEX experience and also integrates with STRATIX, eSTELPLAN, SAP, NetSuite, Infor, Microsoft Dynamics, Acumatica, transport management systems, MES platforms and CRMs such as HubSpot through APIs, database triggers, EDI and flat files.</p>" },
+      { "id": "db-triggers", "topic": "Production, systems & data", "question": "Can a bot react to new records in the ERP database, not just screens?", "html": "<p>Yes. Star can trigger workflows when new records are written to ERP database tables, for example a new receipt, tag or production update, so automation runs even when data arrives through EDI, imports or other integrations rather than a user screen.</p>" },
+      { "id": "edi", "topic": "Production, systems & data", "question": "Which EDI documents are supported?", "html": "<p>Purchase orders (850), invoices (810), advance ship notices (856), inventory (846) and material certifications (863), in ANSI X12 or EDIFACT over SFTP, AS2 or VAN, with validation, error logs, alerts and automatic retries.</p>" },
+      { "id": "reports", "topic": "Production, systems & data", "question": "Can operations staff get reports without IT?", "html": "<p>Yes. The reporting agent lets anyone type a request such as \"open orders shipping this week by branch\" and get the report, export it to Excel, CSV or PDF, or schedule it daily, weekly or monthly. The chat assistant works in the web app, Slack and Microsoft Teams and reports up to 90% less time spent searching.</p>" },
+      { "id": "rpa", "topic": "Production, systems & data", "question": "How is this different from RPA or generic OCR?", "html": "<p>RPA replays clicks and breaks when a screen changes; generic OCR extracts text but does not know your POs, items, heats or branches. Star's agents understand the document, check it against live ERP data and business rules, take the action and route exceptions to a person.</p>" },
+      { "id": "replace", "topic": "Rollout & support", "question": "Do we have to replace our ERP or MES?", "html": "<p>No. Star works on top of the systems you already run. It adds automation, custom screens, validations and integrations without replacing the ERP, and upgrades are tested in a sandbox with a rollback plan for zero-downtime releases.</p>" },
+      { "id": "go-live", "topic": "Rollout & support", "question": "How long does it take to go live?", "html": "<p>A focused workflow such as pre-receiving or PO-to-order usually starts with a proof of concept on your own documents in a few weeks, followed by go-live with a hypercare period and extended support shifts. Larger multi-site rollouts are phased by branch or process.</p>" },
+      { "id": "support", "topic": "Rollout & support", "question": "Is support available outside office hours?", "html": "<p>Yes. Star runs dedicated night-shift operations for 24/7 support, which matters when trucks, carriers and production lines run around the clock.</p>" }
+    ]
+  },
+  "demo": {
+    "heading": "Send us one week of packing lists and POs",
+    "text": "We'll run them through the bots and show you what would have been pre-received, entered and shipped automatically, and what would have come to your team as an exception.",
+    "cta": "Book an operations demo",
+    "relatedLabel": "Related:",
+    "related": [
+      ["Quality & Compliance", "/quality-compliance-automation"],
+      ["Supply chain", "https://starsoftware.co/supply-chain-automation/"],
+      ["Sales & order processing", "/sales-order-automation"],
+      ["Procurement", "/procurement-automation"]
+    ]
+  }
+}

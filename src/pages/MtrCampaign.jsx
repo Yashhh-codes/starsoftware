@@ -14,7 +14,7 @@ import Standards from '../components/mtr-campaign/Standards';
 import En10204 from '../components/mtr-campaign/En10204';
 import Agents from '../components/mtr-campaign/Agents';
 import Integrations from '../components/mtr-campaign/Integrations';
-import CampaignFaq from '../components/mtr-campaign/CampaignFaq';
+import FaqSection from '../components/FaqSection';
 import { IconSprite } from '../components/mtr-campaign/icons';
 import {
   AGENTS,
@@ -92,7 +92,7 @@ export default function MtrCampaign() {
         <Standards sectors={SECTORS} segments={SEGMENTS} cert={CERT} />
         <En10204 en={EN10204} />
         <Agents agents={AGENTS} />
-        <CampaignFaq faq={FAQ} />
+        <FaqSection page only={FAQ.topics} sectionId="faqs" helpHref={FAQ.help} lede={FAQ.lede} />
         <SendMtr send={SEND} />
       </main>
       <CampaignFooter company={COMPANY} />

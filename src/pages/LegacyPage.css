@@ -1,0 +1,35 @@
+/* The site's FAQ (PageFaq) in place of a Star team page's own FAQ section
+   (LegacyPage's faq option). The page's element rules reach into it (the AP
+   page's 17px body type and its h2 and h3 rules, which outrank the FAQ's
+   own classes), so these put back what the FAQ has on the Resources page:
+   the title's sizes are Faq.css's, the questions take the browser's h3 size. */
+[data-page-faq] {
+  scroll-margin-top: calc(var(--nav-height, 72px) * var(--nav-zoom, 1) + 64px);
+}
+
+[data-page-faq] .rx-faqs {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+[data-page-faq] .rx-faqs .rx-faqs-title {
+  font-size: 26px;
+  line-height: 34px;
+  letter-spacing: -0.015em;
+  text-wrap: wrap;
+}
+
+@media (min-width: 768px) {
+  [data-page-faq] .rx-faqs .rx-faqs-title {
+    font-size: 38px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+}
+
+[data-page-faq] .rx-faqs .rx-faq-q {
+  font-size: revert;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-wrap: inherit;
+}
