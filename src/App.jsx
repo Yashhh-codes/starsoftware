@@ -6,6 +6,7 @@ import { RouteMeta } from './utils/pageMeta';
 import DemoDialog from './components/demo/DemoDialog';
 import TestModeNote from './components/TestModeNote';
 import FloatingTalk from './components/FloatingTalk';
+import CookieConsent from './components/CookieConsent';
 
 // Every page is loaded when visited, so each one brings only its own code and
 // styles. The prerender (scripts/prerender.mjs) links the page's own files in
@@ -270,6 +271,7 @@ export default function App() {
       </Routes>
       {/* "Talk to us", floating on every page but /contact (client, Nov 20). */}
       <FloatingTalk />
+      <CookieConsent />
     </div>
   );
 }

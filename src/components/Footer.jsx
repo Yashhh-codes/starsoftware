@@ -4,6 +4,7 @@ import { DEMO_PATH } from '../data/demo';
 import './Footer.css';
 // The same black logo as the header (client, Nov 19).
 import LOGO from '../assets/star-software-logo.png';
+import { openCookieSettings } from '../utils/consent';
 
 const PHONE = '+1 (254) 326-1661';
 const MAIL = 'info@starsoftware.co';
@@ -157,7 +158,12 @@ export default function Footer() {
 
         <div className="ft-bottom">
           <p>© 2012–{new Date().getFullYear()} Star Software. All rights reserved.</p>
-          <Link to="/privacy-policy">Privacy policy</Link>
+          <span className="ft-legal">
+            <Link to="/privacy-policy">Privacy policy</Link>
+            <button type="button" className="ft-cookies" onClick={openCookieSettings}>
+              Cookie settings
+            </button>
+          </span>
         </div>
       </div>
     </footer>

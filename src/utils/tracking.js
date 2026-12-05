@@ -9,9 +9,13 @@ import {
   META_PIXEL_ID,
   RB2B_KEY,
 } from '../data/tracking';
+import { CONSENT_EVENT, readConsent } from './consent';
 
 // Loads the Star team's tracking tags (src/data/tracking.js), only on the
-// live domain. The tags follow page changes inside the app themselves: GA4
+// live domain, and only as far as the visitor's cookie choice allows
+// (src/utils/consent.js). Google's tag loads straight away in consent mode:
+// until the visitor accepts, it sets no cookies and sends only cookieless
+// pings. Every other tag waits for consent. The tags follow page changes inside the app themselves: GA4
 // through its "page changes based on browser history" setting, Clarity and
 // the Meta pixel by watching the address.
 
@@ -33,6 +37,15 @@ function startGoogle() {
     // eslint-disable-next-line prefer-rest-params
     window.dataLayer.push(arguments);
   };
+  // Everything denied until the visitor chooses (Google Consent Mode v2).
+  window.gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    wait_for_update: 500,
+  });
+  window.gtag('set', 'ads_data_redaction', true);
   window.gtag('js', new Date());
   window.gtag('config', GA4_ID);
   window.gtag('config', GOOGLE_ADS_ID);
@@ -109,20 +122,49 @@ function startRb2b() {
 }
 
 let started = false;
+const running = new Set();
+
+function run(name, step) {
+  if (running.has(name)) return;
+  running.add(name);
+  try {
+    step();
+  } catch (error) {
+    // One tag failing must not stop the others or the page.
+    console.warn(`The ${name} tag could not start.`, error);
+  }
+}
+
+// Applies a cookie choice: updates Google's consent and starts the tags it
+// allows. Tags already running stay until the page reloads (the cookie
+// banner reloads the page when consent is taken back).
+function applyConsent(consent) {
+  if (!consent) return;
+  const grant = (on) => (on ? 'granted' : 'denied');
+  window.gtag?.('consent', 'update', {
+    analytics_storage: grant(consent.analytics),
+    ad_storage: grant(consent.marketing),
+    ad_user_data: grant(consent.marketing),
+    ad_personalization: grant(consent.marketing),
+  });
+  if (consent.analytics) {
+    CLARITY_IDS.forEach((id) => run(`Clarity ${id}`, () => startClarity(id)));
+  }
+  if (consent.marketing) {
+    run('Meta pixel', startMetaPixel);
+    run('LinkedIn', startLinkedIn);
+    run('Factors', startFactors);
+    run('RB2B', startRb2b);
+  }
+}
 
 // Called once, when the app starts (src/main.jsx).
 export function startTracking() {
   if (started || !onLiveSite()) return;
   started = true;
-  const steps = [startGoogle, ...CLARITY_IDS.map((id) => () => startClarity(id)), startMetaPixel, startLinkedIn, startFactors, startRb2b];
-  for (const step of steps) {
-    try {
-      step();
-    } catch (error) {
-      // One tag failing must not stop the others or the page.
-      console.warn('A tracking tag could not start.', error);
-    }
-  }
+  run('Google', startGoogle);
+  applyConsent(readConsent());
+  window.addEventListener(CONSENT_EVENT, (event) => applyConsent(event.detail));
 }
 
 // A demo request or contact message that reached HubSpot: the Google Ads

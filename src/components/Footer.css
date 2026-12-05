@@ -297,6 +297,31 @@
   color: #493ee5;
 }
 
+.ft-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+}
+
+.ft-cookies {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ft-cookies:hover {
+  color: #493ee5;
+}
+
+.ft-cookies:focus-visible {
+  outline: 2px solid #493ee5;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 @media (max-width: 1100px) {
   .ft-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
