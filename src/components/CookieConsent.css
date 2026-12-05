@@ -23,18 +23,21 @@
   right: calc(24px + env(safe-area-inset-right, 0px));
   bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   z-index: 45;
-  width: min(400px, calc(100vw - 48px));
+  width: min(360px, calc(100vw - 48px));
   overflow: hidden;
-  padding: 22px;
-  border: 1px solid rgba(10, 16, 29, 0.08);
-  border-radius: 20px;
-  background: #fff;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 16px;
+  /* Slightly see-through, with the page blurred behind it. */
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
   box-shadow:
     0 1px 2px rgba(10, 16, 29, 0.05),
     0 12px 24px -12px rgba(10, 16, 29, 0.14),
     0 40px 80px -32px rgba(73, 62, 229, 0.35);
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.5;
   animation: cc-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -49,8 +52,8 @@
 
 .cc-banner-head {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
   align-items: start;
 }
 
@@ -65,8 +68,8 @@
 }
 
 .cc-banner h2 {
-  margin: 1px 0 4px;
-  font-size: 16px;
+  margin: 0 0 3px;
+  font-size: 14.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.35;
@@ -91,6 +94,23 @@
   text-decoration-color: currentColor;
 }
 
+.cc-banner .cc-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.cc-banner .cc-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.cc-banner .cc-btn {
+  min-height: 36px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
 .cc-gpc {
   display: flex;
   align-items: center;
@@ -112,7 +132,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  margin-top: 18px;
+  margin-top: 14px;
 }
 
 .cc-btn {
@@ -120,7 +140,7 @@
   padding: 0 16px;
   border: 1px solid #dcdfe8;
   border-radius: 11px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.85);
   font: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -391,7 +411,7 @@
     right: 12px;
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
     width: auto;
-    padding: 20px 18px 18px;
+    padding: 16px;
   }
 
   .cc-dialog-head {
