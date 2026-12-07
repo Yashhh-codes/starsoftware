@@ -501,10 +501,13 @@
     ]
   },
   "demo": {
+    "kicker": "See it on your own POs",
     "heading": "Send us 10 real POs. See the sales orders they become.",
     "text": "Pick your messiest customer orders. We'll run them through Star AI Bots and show you the sales orders, the exceptions and the acknowledgements, before anything touches your ERP.",
-    "steps": [["Pick 10 real POs", "Your messiest customer orders, in whatever format they arrived."], ["We run them through Star", "Star AI Bots read, map and check every line against your items, prices and rules."], ["See the results", "The sales orders, the exceptions and the acknowledgements, before anything touches your ERP."]],
-    "photos": {"main": {"src": "/cashapp/img/ca-demo.webp", "alt": "Three colleagues going through results on a laptop at a table in a plant office", "tag": "We walk your team through the results"}, "inset": {"src": "/home/img/photos/paper-stack.webp", "alt": "A stack of printed purchase orders and order forms", "tag": "Your 10 messiest POs"}},
-    "ctas": [["Book a demo →", "demo"], ["Send sample POs", "sample"]]
+    "photo": "/cashapp/img/ca-demo.webp",
+    "ctas": [["Book a demo →", "demo"], ["Email us", "email"]],
+    "fields": [{"label": "Name", "name": "name", "type": "text", "options": []}, {"label": "Work email", "name": "email", "type": "email", "options": []}, {"label": "Company", "name": "company", "type": "text", "options": []}, {"label": "ERP", "name": "erp", "type": "select", "options": ["SAP", "Infor", "Dynamics 365", "Acumatica", "NetSuite", "INVEX", "Stratix", "eSTELPLAN", "Other"]}, {"label": "How POs arrive", "name": "format", "type": "select", "options": ["PDF attachments", "Excel spreadsheets", "Scans and faxes", "Typed in the email", "A mix of these"]}],
+    "drop": "Drop a sample PO here or click to upload (PDF, Excel, scan or email)",
+    "submit": "Send sample"
   }
 }

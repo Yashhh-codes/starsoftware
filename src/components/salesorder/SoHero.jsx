@@ -1,7 +1,7 @@
 import React from 'react';
 import { TRAILS } from '../Breadcrumb';
 import ProductHero, { HeroChip, HeroDesk } from '../product-hero/ProductHero';
-import { DEMO_PATH, SAMPLE_URL } from '../../data/demo';
+import { DEMO_PATH } from '../../data/demo';
 
 // The sales order page's opening, in the site's one product hero (matched
 // to the Star team's procurement hero): the product name as the headline
@@ -11,7 +11,7 @@ import { DEMO_PATH, SAMPLE_URL } from '../../data/demo';
 // extracted, checked, created, held or answered) in the panel under it,
 // with two of its outcomes as chips.
 
-export const ctaHref = (k) => (k === 'demo' ? DEMO_PATH : SAMPLE_URL);
+export const ctaHref = (k) => (k === 'demo' ? DEMO_PATH : '#sample');
 
 const NAME = 'Sales order automation';
 const ACCENT = 'Sales order';
