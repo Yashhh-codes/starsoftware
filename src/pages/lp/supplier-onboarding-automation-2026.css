@@ -2370,3 +2370,7 @@
   .lp-supplier-onboarding-automation-2026 .hx2 .sod-flow, .lp-supplier-onboarding-automation-2026 .hx2 .sod-flow--a { display: none; }
 }
 .lp-supplier-onboarding-automation-2026 .hx2 .sod { max-width: none; }
+
+/* The hero starts just under the site navbar, as on the COA page (Yash,
+   Dec 4: no empty band under the navbar on any product page). */
+.lp-supplier-onboarding-automation-2026 section.hero { padding-top: calc(var(--nav-height, 72px) + 28px); }

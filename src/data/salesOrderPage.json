@@ -28,6 +28,12 @@
       ["80%+", "of documents handled with minimal manual touch"],
       ["98%", "target field-extraction accuracy"],
       ["0", "templates to build for a new customer's PO layout"]
+    ],
+    "tiles": [
+      { "kind": "formats", "k": "Any PO format", "title": "However your customers send it", "text": "PDF, Excel, scanned paper, a table pasted into an email, or EDI. Star reads them all the same way.", "items": ["PDF", "XLSX", "SCAN", "EMAIL", "EDI"] },
+      { "kind": "erp", "k": "Your ERP", "title": "Orders land where they belong", "text": "Sales orders are written straight into the ERP you run today. No new system for your team to learn.", "items": ["SAP S/4HANA", "Infor", "Dynamics 365", "Acumatica", "NetSuite"] },
+      { "kind": "zero", "k": "Setup per customer", "title": "No templates to build", "text": "A new customer with a new PO layout is read on day one. There is nothing to map or train first.", "big": "0", "unit": "templates" },
+      { "kind": "people", "k": "Your team", "title": "People make the calls", "text": "Clean orders go through on their own. Your reps see only the lines that need a decision, with the reason.", "flow": [["38", "lines in"], ["37", "booked"], ["1", "to a rep"]] }
     ]
   },
   "define": {
@@ -45,7 +51,13 @@
       "Revised POs update the existing order instead of creating a duplicate.",
       "Acknowledgements go out with promise dates, and the CRM updates itself.",
       "Works with SAP, Infor, Dynamics 365, Acumatica, NetSuite and metals ERPs."
-    ]
+    ],
+    "whyTitle": "Why it matters",
+    "whoTitle": "Who it is for",
+    "who": "Order desk, customer service and inside sales teams who receive purchase orders by email, and the operations and finance leaders who depend on those orders being right the first time.",
+    "mixTitle": "Where 1,000 purchase orders a month come from",
+    "mix": [["EDI", "EDI feed", 250], ["PDF", "PDF attachments", 350], ["XLSX", "Spreadsheets", 200], ["SCAN", "Scans and faxes", 100], ["EMAIL", "Typed in the email", 100]],
+    "mixNote": "An example order book. Your mix will differ; what matters is how much of it is typed by hand today."
   },
   "how": {
     "eyebrow": "How AI order entry works",
@@ -57,6 +69,20 @@
       { "title": "Validate", "text": "Price list or contract, quantity and UOM, stock and lead time, credit.", "href": "#validation" },
       { "title": "Create the order", "text": "Clean orders written to the ERP. Exceptions held with the reason.", "href": "#validation" },
       { "title": "Confirm & sync", "text": "Acknowledgement with promise dates. Deal updated in the CRM.", "href": "#acknowledgements" }
+    ],
+    "po": ["PO-88231", "Kestrel HVAC", "38 lines"],
+    "details": [
+      { "time": "0:00", "text": "A buyer emails a PO to your orders inbox, the same way they always have. Star watches that inbox, plus any portal or upload folder you use, and picks the PO up the moment it lands, whether it is a PDF, a spreadsheet, a Word file, a scan or a table typed into the email itself.", "bot": "Pulls the attachment or email body and logs who sent it and when.", "you": "Nothing changes for your customers. They keep sending POs the way they do today." },
+      { "time": "0:06", "text": "Star reads the header and every line: PO number, ship-to, dates, quantities, prices and the customer's own part numbers. Each customer part number is matched to your SKU using your cross-reference tables, item descriptions and order history.", "bot": "Extracts every field and scores how confident each SKU match is.", "you": "A rep confirms any match below your threshold, once. The answer is remembered." },
+      { "time": "0:19", "text": "Before anything touches the ERP, each line is checked against your rules: price against the price list or contract, quantity and unit of measure, stock and lead time against the requested date, ship-to, duplicate POs and customer credit.", "bot": "Runs every check on every line and records the result.", "you": "Lines that fail are held with the reason, such as \"PO price $0.68, contract $0.62.\"" },
+      { "time": "0:31", "text": "Clean lines are written to your ERP as a sales order, with the customer PO number attached for reference. If one line is held, the rest of the order still goes through, so a single price question doesn't stall 37 good lines.", "bot": "Creates the sales order in SAP, Infor, Dynamics 365, Acumatica or NetSuite.", "you": "The rep sees the held line with the evidence and decides: accept, correct or call the buyer." },
+      { "time": "0:38", "text": "Star sends the buyer an order acknowledgement with your promise dates, and flags any line that will ship late or split. The matching deal in Salesforce or HubSpot is updated with the order number, amount and stage, so sales sees it without asking.", "bot": "Sends the acknowledgement and updates the CRM deal.", "you": "Customer service starts from a confirmed order, not a pile of PDFs." }
+    ],
+    "timing": "Example timing for one 38-line PO. Actual times depend on the PO and your ERP.",
+    "notes": [
+      ["No new inbox", "Star works from the mailboxes, portals and folders you already use. Buyers aren't asked to change anything."],
+      ["Exceptions, not every line", "Your team stops reviewing clean orders line by line and spends its time on the few lines that need judgment."],
+      ["Every step on record", "Each PO keeps a trail: what was read, what was checked, who approved what, and when it reached the ERP."]
     ]
   },
   "mapping": {
@@ -81,7 +107,16 @@
       ],
       "rule": "<b>Rule saved:</b> Ridgeway Pumps \"VALVE BODY CF8M 2IN\" = VB-200-316. Next time it maps automatically.",
       "caption": "Confident matches flow. Uncertain ones are asked once."
-    }
+    },
+    "why": "Customers rarely order by your part number. They use their own numbers, old revisions, catalog numbers from years ago, or a short description typed by a buyer in a hurry. Translating those into the right SKU is the slowest part of order entry and the source of most wrong shipments.",
+    "threshold": 90,
+    "options": [["VB-200-316", "2 in · CF8M (316)"], ["VB-200-304", "2 in · CF8 (304)"]],
+    "sources": [
+      ["customer cross-ref", "Cross-reference", "Your cross-reference tables", "If you already keep a customer-part to SKU list in the ERP or a spreadsheet, Star uses it first. Those matches are exact."],
+      ["item description", "Description", "Item descriptions", "When there is no cross-reference, Star compares the buyer's description, size, material and finish with your item master."],
+      ["order history", "History", "What they ordered before", "Past orders from the same customer show which SKU they meant last time, so repeat items match with high confidence."]
+    ],
+    "boardCaption": "Example lines from one PO. You choose the threshold; 90% is a common starting point."
   },
   "validation": {
     "eyebrow": "PO to sales order",
@@ -117,7 +152,18 @@
       "exc": { "title": "1 line needs review", "detail": "· 9.7% over contract, tolerance 2%", "btns": ["Accept PO price", "Use contract price", "Ask buyer"], "pick": 1 },
       "done": "✓ SO-55821 created in ERP · 38 lines",
       "caption": "Only the one out-of-policy line goes to a person."
-    }
+    },
+    "why": "An order entered wrong costs more than one entered late. A wrong price becomes a disputed invoice, a wrong item becomes a return, and a promise date you can't meet becomes a call from an unhappy buyer. Star checks every line against the same rules your best order desk rep uses, before anything is written to the ERP, so problems are caught while they are still easy to fix.",
+    "ticket": { "title": "Inspection ticket", "price": [["PO price", "$0.68"], ["Contract", "$0.62"], ["Difference", "+9.7%"], ["Tolerance", "2%"]], "decide": "Rep decides", "stamp": ["Released to ERP", "SO-55821 · 38 lines"] },
+    "rulesTitle": "Your rules, applied to every line",
+    "ruleNotes": [
+      "Most lines land here. Small rounding differences never reach a person.",
+      "The rep sees the PO price, the contract price and the difference side by side, and decides in one click.",
+      "The order is created but not released until credit approves, so nothing ships against an overdue account.",
+      "A resent PO or a forwarded copy is caught before it becomes a second order.",
+      "Instead of accepting a date you can't meet, the bot offers what you can ship and when."
+    ],
+    "rulesNote": "You set the tolerances. Every decision is logged with who made it and why."
   },
   "changes": {
     "eyebrow": "PO change orders",
@@ -148,7 +194,29 @@
       "rules": ["Duplicate order prevented", "Approved by order desk"],
       "done": "✓ SO-55790 updated · revised acknowledgement sent",
       "caption": "Revision 2 updates the open order instead of creating a new one."
-    }
+    },
+    "why": "Buyers change orders all the time: a bigger quantity, an earlier date, a line they no longer need. When the revision arrives as a fresh PDF, it is easy to key it in as a brand-new order and ship twice, or to miss the change and ship the old quantity. Either way you spend weeks on credits and phone calls. Star treats every revision as a change to the order you already have.",
+    "po": {
+      "title": "Purchase order",
+      "head": ["#", "Item", "Qty", "Ship"],
+      "lines": [
+        { "line": "1", "item": "HN-1213-Z", "qty": "1,000 ea", "ship": "12/04" },
+        { "line": "2", "item": "HB-1213-200-Z", "qty": "400 ea", "ship": "12/04", "change": "qty", "now": "550 ea", "note": "+150 ea · in stock" },
+        { "line": "3", "item": "FW-1200-Z", "qty": "2,000 ea", "ship": "12/04" },
+        { "line": "4", "item": "7741-B", "qty": "60 ea", "ship": "12/04", "change": "ship", "now": "11/27", "note": "Pulled in · capacity OK" },
+        { "line": "5", "item": "LW-1200-Z", "qty": "1,000 ea", "ship": "12/04" },
+        { "line": "6", "item": "VB-200-316", "qty": "20 ea", "ship": "12/11", "change": "cancel", "now": "Cancelled", "note": "20 ea back to stock" },
+        { "line": "7", "item": "GK-04-150-SW", "qty": "200 ea", "ship": "12/04", "change": "add", "note": "Added · contract price" }
+      ]
+    },
+    "history": [
+      ["Nov 2", "Revision 1 received", "Sales order SO-55790 created."],
+      ["Nov 14", "Revision 2 received", "Matched to SO-55790 by PO number and email thread."],
+      ["Nov 14", "4 changes checked", "Stock and capacity confirmed, approved by the order desk."],
+      ["Nov 14", "SO-55790 updated", "Revised acknowledgement sent to the buyer."]
+    ],
+    "dup": ["Not created", "A second sales order for PO 77120"],
+    "checksTitle": "What the bot does with every revision"
   },
   "ack": {
     "eyebrow": "Order acknowledgements",
@@ -172,7 +240,36 @@
       "sent": ["Acknowledgement sent", "· in buyer's thread"],
       "sentPill": "Promise dates in ERP",
       "caption": "Promise dates, splits and substitutes, confirmed in one email."
-    }
+    },
+    "why": "Most buyers don't mind a split shipment or an approved substitute. What they mind is finding out on the day the truck doesn't come. An acknowledgement sent the same day the PO arrives, with a date for every line, turns a short order into a planned one and keeps your customer service team off the phone.",
+    "plan": {
+      "title": "Ship plan for SO-55902",
+      "start": "Nov 14",
+      "ticks": [[0, "Nov 14"], [4, "Nov 18"], [9, "Nov 23"], [16, "Nov 30"], [18, "Dec 2"]],
+      "span": 20,
+      "received": 0,
+      "requested": 4,
+      "lanes": [
+        { "item": "HB-1213-200-Z", "qty": "1,200 ea", "ships": [[4, "1,200 ea", "Nov 18", "ok"]], "note": "On time" },
+        { "item": "7741-B", "qty": "500 ea", "ships": [[4, "320 ea", "Nov 18", "ok"], [18, "180 ea", "Dec 2", "warn"]], "note": "Split: backorder for the rest" },
+        { "item": "GK-04-150-SW", "qty": "200 ea", "ships": [[4, "200 ea · GK-04-150-SWX", "Nov 18", "ac"]], "note": "Approved substitute, same spec" }
+      ]
+    },
+    "email": {
+      "to": "Purchasing, Ridgeway Pumps",
+      "subject": "Order confirmation: PO 4500-1187 (our order SO-55902)",
+      "hello": "Hello Ridgeway Pumps team,",
+      "intro": "Thank you for PO 4500-1187. Here is what we can ship, and when:",
+      "lines": [
+        "<b>HB-1213-200-Z, 1,200 ea:</b> ships Nov 18, as requested.",
+        "<b>7741-B, 500 ea:</b> 320 ea ship Nov 18. The remaining 180 ea ship Dec 2.",
+        "<b>GK-04-150-SW, 200 ea:</b> out of stock. We'll ship the approved equivalent, GK-04-150-SWX (same spec), on Nov 18."
+      ],
+      "outro": "If any of this doesn't work for you, reply to this email and we'll sort it out.",
+      "sign": "Your order desk",
+      "foot": "Sent in your buyer's original thread · promise dates written to the ERP"
+    },
+    "checksTitle": "Every acknowledgement"
   },
   "inbox": {
     "eyebrow": "Shared inbox triage",
@@ -198,7 +295,18 @@
       ],
       "sum": [["Sorted", "6", ""], ["Answered automatically", "1", "ok"], ["Unread left", "0", ""]],
       "caption": "Orders, changes, status questions and the rest, routed."
-    }
+    },
+    "why": "A shared orders inbox mixes everything: new POs, revisions, \"where is my order?\" emails, quote requests, billing questions and complaints. Sorted by hand, the urgent ones wait behind the routine ones. Star reads each message as it arrives and puts it in front of the right team, or answers it.",
+    "trays": [
+      ["doc", "Order desk", "New POs are read, checked and created as sales orders. Reps see only the exceptions."],
+      ["layers", "Change orders", "Revisions are matched to the open order and compared line by line."],
+      ["check", "Answered automatically", "Order status replies from ERP and carrier tracking, sent in minutes."],
+      ["route", "Quote bot", "RFQs handed to the <a href=\"/rfq-to-quote\">RFQ to quote bot</a>, drawings and all."],
+      ["list", "Accounts receivable", "Invoice disputes go to AR with the invoice number picked out."],
+      ["alert", "Quality", "Complaints and returns go to quality with the customer's photos."]
+    ],
+    "unread": "unread",
+    "allClear": "Nothing sits unread in a shared mailbox"
   },
   "crm": {
     "eyebrow": "Salesforce & HubSpot",
@@ -225,12 +333,40 @@
       "fields": [["Amount", "$48,260"], ["PO", "4500-1187"], ["Order", "SO-55902"]],
       "feed": [["PO matched to quote · amount ✓", "08:02"], ["SO-55902 booked in ERP", "08:03"], ["Shipped · tracking added", "Tue"], ["Invoice INV-30418 posted", "Tue"]],
       "caption": "The deal follows the order, without anyone updating it."
-    }
+    },
+    "details": [
+      "The bot finds the account and the open deal, attaches the PO and checks the amount against the quote, so a price mismatch shows up before the order is booked.",
+      "The deal moves to Closed won with the sales order number and close date, so the forecast is right the same morning.",
+      "Promise dates, splits and substitutes are logged on the deal, so the rep knows exactly what the customer was told.",
+      "Tracking and invoice numbers land on the account, so \"did it ship?\" is answered without a call to customer service.",
+      "The amount and lines are updated and the rep gets a task, so a revised order never surprises sales."
+    ],
+    "why": "Sales lives in the CRM; orders live in the ERP. When the two don't talk, reps phone customer service to ask whether an order shipped, and forecasts show deals as open long after the PO arrived. Star writes each order event to the deal as it happens."
   },
   "industries": {
     "eyebrow": "Industries",
     "heading": "Order automation for every kind of manufacturer",
     "lede": "Every industry writes POs differently. Star AI Bots learn your customers' language: part numbers, units, specs and terms.",
+    "wrote": "As the buyer wrote it",
+    "reads": "What Star reads",
+    "note": "Example lines. Star learns your customers' own shorthand from their past orders.",
+    "hardTitle": "Why it's hard by hand",
+    "hard": [
+      "Buyers order by their own drawing numbers and revisions, so the same part arrives under different names, and a wrong revision means scrap.",
+      "Hundreds of small orders a day, each in its own format, with descriptions instead of part numbers and packs instead of eaches.",
+      "Every buyer abbreviates differently, and a misread gauge, finish or cut length becomes material you can't sell.",
+      "Releases against blanket orders arrive by email, and quantities switch between drums, totes, pounds and gallons.",
+      "Every order carries spec, grade and lot requirements that have to be met before it ships, not checked after.",
+      "Contractors order by job and release, ship to the site, and expect the project price on every line."
+    ],
+    "samples": [
+      { "line": [["PN 44-1902 REV C", 0], ["BRACKET WELDMT", 1], ["QTY 12", 2], ["SHIP 12/04", 3]], "reads": [["Item and revision", "44-1902, revision C"], ["Description", "Bracket weldment"], ["Quantity", "12 each"], ["Requested date", "December 4"]] },
+      { "line": [["SHCS 1/4-20 X 1 ZP", 0], ["10 BX/100", 1], ["SUB OK", 2], ["SHIP COMPL", 3]], "reads": [["Your SKU", "SHCS-2520-100-Z, socket head cap screw"], ["Quantity", "1,000 each (10 boxes of 100)"], ["Substitutes", "Allowed if an approved equivalent is in stock"], ["Shipping", "Ship complete: hold until every line is ready"]] },
+      { "line": [["304 SS", 0], ["SHT 16GA", 1], ["48X120 2B", 2], ["CTL 48X96", 3], ["4,000#", 4]], "reads": [["Grade", "304 stainless"], ["Form and gauge", "Sheet, 16 gauge"], ["Size and finish", "48 × 120 in, 2B finish"], ["Processing", "Cut to length, 48 × 96 in"], ["Quantity", "4,000 lb, priced per cwt"]] },
+      { "line": [["REL 7 / BPO 2291", 0], ["ACRYLIC RESIN AR-40", 1], ["4 TOTES", 2], ["COA REQ", 3]], "reads": [["Blanket release", "Release 7 against blanket PO 2291"], ["Item", "AR-40 acrylic resin"], ["Quantity", "4 totes, converted to your stocking unit"], ["Documents", "COA to ship with the order"]] },
+      { "line": [["MCC PH102 NF", 0], ["25 KG DRUMS X 8", 1], ["MIN 18 MO SHELF", 2], ["COA W/ SHIPMENT", 3]], "reads": [["Item and grade", "Microcrystalline cellulose PH-102, NF"], ["Quantity", "200 kg in 8 drums of 25 kg"], ["Lot rule", "At least 18 months of shelf life left"], ["Documents", "COA sent with the shipment"]] },
+      { "line": [["JOB: RIVERSIDE MED CTR", 0], ["REL 3", 1], ["SHIP TO SITE", 2], ["1/2 EMT 10FT X 300", 3]], "reads": [["Job", "Riverside Medical Center"], ["Release", "Release 3 under the project price"], ["Ship-to", "The job site, not the branch"], ["Item and quantity", "½ in EMT conduit, 300 lengths of 10 ft"]] }
+    ],
     "items": [
       { "tagline": "Discrete & make-to-order", "title": "General manufacturing", "text": "Industrial equipment, components, machined and fabricated parts.", "points": ["Drawing numbers and revisions on every line", "Configured items and options", "Work order request for make-to-order lines"] },
       { "tagline": "MRO, fasteners, fluid power", "title": "Industrial distribution", "text": "High line counts, thousands of SKUs and many small customers.", "points": ["Customer descriptions to SKU", "Case, pack and each conversions", "Substitutes and backorders"], "link": ["Distributor use cases →", "#distributors"] },
@@ -270,6 +406,17 @@
       "done": "✓ SO-55931 created · 1 backorder · 1 vendor PO · ack sent",
       "caption": "One spreadsheet: a sales order, a backorder and a vendor PO."
     },
+    "sheetTitle": "Their order sheet",
+    "plainRows": ["\"FILTER 16X20X1 MERV8\" · 6 CS", "\"PVC 1-1/2 COUPLING\" · 40 ea", "\"Cap tube 1/4 x 50ft\" · 4 rolls", "\"Condensate pump 115V\" · 3 ea"],
+    "mapped": "Mapped",
+    "moreRows": "+ 54 more lines, all mapped",
+    "outTitle": "What Star turns it into",
+    "outcomes": [
+      ["so", "Sales order SO-55931", "In-stock lines entered at the customer's contract price, cases converted to eaches.", "FLT-20251-M8 · 3 cs = 36 ea"],
+      ["bo", "Backorder", "What's on hand ships now; the rest is backordered with a date the customer can plan on.", "CU-ELB-075-90 · ship 18, 32 on backorder"],
+      ["sub", "Approved substitute", "The out-of-stock item is swapped for its approved equivalent, and the customer is told why.", "TSTAT-24P → TSTAT-24P2"],
+      ["vpo", "Vendor PO VP-11873", "The non-stock line goes to the vendor as a drop-ship PO, linked to the customer's order.", "Coil kit RTU-5T · 2 ea, shipped direct"]
+    ],
     "useCasesTitle": "Distributor use cases",
     "useCases": [
       { "title": "High-volume counter & email orders", "text": "Hundreds of small orders a day from contractors and plants, entered without a person keying each one." },
@@ -312,6 +459,13 @@
       "sentPill": "Cert pack linked",
       "caption": "One shorthand PO line → priced, processed, cert-ready."
     },
+    "panels": [{"k": "1 · Read", "title": "The line, as the buyer wrote it", "checks": [0, 4]}, {"k": "2 · Calculate", "title": "Weight and price, worked out", "checks": [1, 3]}, {"k": "3 · Ready", "title": "Stock, heat and cert, lined up", "checks": [2, 5]}],
+    "parts": [["Grade", "A36 hot rolled"], ["Form", "Plate"], ["Size", "3/8 × 48 × 96 in"], ["Quantity", "24 pieces"], ["Processing", "Burn to drawing 7741"], ["Certs", "MTRs required"], ["Needed by", "Nov 21"]],
+    "math": [["Volume per piece", "0.375 × 48 × 96 in", "1,728 in³"], ["Weight per piece", "× 0.2836 lb/in³ (steel)", "490.1 lb"], ["Order weight", "× 24 pieces", "11,761 lb"], ["Material price", "117.61 cwt × $58.50", "$6,880.42"]],
+    "partsNote": "7 fields read from one line of shorthand",
+    "mathNote": "Price matches quote Q-4410",
+    "ready": [["Stock", "31 pcs at Yard 2 · 24 allocated"], ["Heat", "H48213 · MTR on file"], ["Processing", "Burn job sent to the floor"], ["Ship date", "Nov 21, as requested"]],
+    "readyDone": "SO line created · cert pack linked",
     "useCasesTitle": "Metals & steel use cases",
     "useCases": [
       { "title": "Shorthand to sales order", "text": "\"A572-50 plt 1/2 x 96 x 240 CTL\" becomes the right item, size and processing line." },
@@ -329,6 +483,10 @@
   "compare": {
     "eyebrow": "Comparison",
     "heading": "Manual order entry vs EDI vs OCR vs Star AI Bots",
+    "lede": "<strong>Short answer:</strong> manual entry handles any format but is slow and error-prone. EDI is fast but only works for customers who can send it. Template OCR reads documents but needs a new template for every layout. Star AI Bots read any PO, check every line against your rules and handle the changes and acknowledgements that come after.",
+    "meter": ["of 6 covered", "partly covered"],
+    "bottomTitle": "The bottom line",
+    "bottom": "Keep EDI for the large customers who already send it. Star covers the rest of the order book: the PDFs, spreadsheets, scans and emails that EDI never reaches and that someone on your team types in today.",
     "head": ["", "Manual entry", "EDI", "Template OCR", "Star AI Bots"],
     "rows": [
       ["Email, PDF, Excel and scanned POs", "Re-typed", "Not covered", "One template per layout", "Any layout, no templates"],
@@ -386,11 +544,24 @@
         ]
       }
     ],
+    "hub": ["Star order bot", "SO-55902 · validated"],
+    "waysTitle": "How Star connects",
+    "ways": [["layers", "API", "Where your ERP has an API, Star writes the sales order through it, so every order passes the ERP's own checks."], ["doc", "File exchange", "Where your ERP imports files, Star drops a structured order file into the import folder, on a schedule or as each order is ready."], ["user", "Screen automation (RPA)", "Where there's no API and no import, Star enters the order in the ERP screens, the way your team does today."]],
+    "crmTitle": "CRM and inbox",
+    "trustLogos": [["/home/img/color/nucor-skyline.png", "Nucor Skyline"], ["/home/img/color/american-piping-products.png", "American Piping Products"], ["/home/img/color/mitsubishi-electric.svg", "Mitsubishi Electric"], ["/home/img/color/coilplus.png", "Coilplus"]],
     "trust": "Trusted by teams at Nucor Skyline, American Piping Products, Mitsubishi Electric, Coilplus, Friedman Steel, United Performance Metals and Flack Global Metals."
   },
   "control": {
     "eyebrow": "Control",
     "heading": "Governed like any system that writes business records",
+    "console": "Order desk controls",
+    "rulesTitle": "Your rules",
+    "rules": [["Price tolerance", "2% or $250 of contract"], ["Customer over credit limit", "Route to credit"], ["Substitutes", "Approved list only"], ["Approval route", "Order desk"]],
+    "threshold": ["Confidence threshold", 90, "Lines below this ask a rep"],
+    "auditTitle": "Audit trail · SO-55902",
+    "audit": [["08:02", "PO 4500-1187 received from Ridgeway Pumps", "orders@ inbox"], ["08:02", "Line 3 mapped to GK-04-150-SW", "94% match, from order history"], ["08:03", "Line 4 held: PO price above contract", "Rule: price tolerance"], ["08:04", "Contract price applied to line 4", "Approved by the order desk"], ["08:05", "SO-55902 written to the ERP", "14 lines, PO attached"]],
+    "secTitle": "Security, independently audited",
+    "badges": [["/home/img/compliance/soc2.webp", "SOC 2 Type II"], ["/home/img/compliance/iso27001.webp", "ISO 27001"], ["/home/img/compliance/gdpr.webp", "GDPR"], ["/home/img/compliance/hipaa.webp", "HIPAA"]],
     "items": [
       { "title": "Your rules, in writing", "text": "Price tolerances, credit limits, substitution rules and approval routes are set by your team and visible to everyone. The bot follows them; it doesn't invent them." },
       { "title": "Confidence before autonomy", "text": "Lines below your confidence threshold stop and ask. As corrections become rules, more orders pass on their own." },
@@ -423,6 +594,11 @@
   "related": {
     "eyebrow": "More Star AI Bots",
     "heading": "Before and after the order",
+    "lede": "A sales order sits in the middle of a longer path: the quote before it, the certificates that ship with it and the payment that closes it. Star AI Bots handle each step, and they share the same customer and order data.",
+    "here": {"stage": "You are here", "title": "Sales order automation", "text": "Customer POs in any format become validated sales orders in your ERP.", "note": "It also sends the acknowledgement and keeps the CRM deal up to date.", "photo": "/home/img/photos/voice-ap-office.webp", "alt": "An order desk rep reviewing a purchase order at a laptop"},
+    "stages": ["Before the order", "When it ships", "When it ships", "When it's paid"],
+    "links": ["The quoted prices become the contract each PO line is checked against.", "Mill test reports are checked against the grade and spec on the order before the steel ships.", "Each certificate of analysis is checked against the customer's spec before product ships.", "The customer's payment is matched to the invoice for this order."],
+    "photos": [["/home/img/photos/rfq-drawing-markup.webp", "An estimator marking up part drawings for a quote"], ["/mtr/img/mtr-seg-mill.webp", "Hot steel on a rolling line at a mill"], ["/home/img/photos/pharma-lab.webp", "Two lab technicians in cleanroom suits reviewing results"], ["/cashapp/img/ca-match.webp", "An accounts receivable specialist matching payments to invoices"]],
     "items": [
       { "title": "RFQ to quote →", "text": "Read drawings and price RFQs with your rules.", "href": "/rfq-to-quote" },
       { "title": "MTR verification →", "text": "Check mill test reports against spec and PO.", "href": "/mtr-automation-material-test-certificate-automation" },
@@ -433,6 +609,13 @@
   "demo": {
     "heading": "Send us 10 real POs. See the sales orders they become.",
     "text": "Pick your messiest customer orders. We'll run them through Star AI Bots and show you the sales orders, the exceptions and the acknowledgements, before anything touches your ERP.",
+    "steps": [["Pick 10 real POs", "Your messiest customer orders, in whatever format they arrived."], ["We run them through Star", "Star AI Bots read, map and check every line against your items, prices and rules."], ["See the results", "The sales orders, the exceptions and the acknowledgements, before anything touches your ERP."]],
+    "inTitle": "Your 10 POs",
+    "outTitle": "10 sales orders",
+    "pos": [["PDF", "Ridgeway Pumps", "SO-55931", "14 lines"], ["XLSX", "Kestrel HVAC", "SO-55932", "1 line held: price"], ["SCAN", "Northfield Fab", "SO-55933", "6 lines"], ["EMAIL", "Ashford Controls", "SO-55934", "3 lines"], ["PDF", "Bellmont Industrial", "SO-55935", "22 lines"], ["XLSX", "Harlow Supply", "SO-55936", "41 lines"], ["PDF", "Summit Fluid Power", "SO-55937", "9 lines"], ["SCAN", "Granite Fab Works", "SO-55938", "5 lines"], ["EMAIL", "Lakeside Electric", "SO-55939", "2 lines"], ["PDF", "Pinecrest Controls", "SO-55940", "11 lines"]],
+    "held": 1,
+    "summary": ["9 ready to post", "1 held with the reason", "10 acknowledgements drafted"],
+    "note": "Example run. Your POs, your items, your prices.",
     "ctas": [["Book a demo →", "demo"], ["Send sample POs", "sample"]]
   }
 }

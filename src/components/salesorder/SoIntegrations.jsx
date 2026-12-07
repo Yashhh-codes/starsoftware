@@ -1,61 +1,96 @@
 import React, { useRef } from 'react';
 import Icon from '../home/Icon';
 import useLoop from '../coa/useLoop';
-import { Chip, Head, Tabs, Win } from './parts';
+import { Head, Html } from './parts';
 
-// Integrations. On the left, the Star team's one validated order posting
-// into each ERP in turn; on the right, the systems themselves behind two
-// tabs (ERP, CRM and inbox), with the vendors' logos where the site has
-// them and the name set in type where it doesn't.
+// Integrations as a hub. The Star order bot sits in the middle with the
+// Star team's validated order; the ERPs they list sit on the rim, with
+// their logos where the site has them. The order posts to each ERP in
+// turn: its spoke lights up and the ERP gets a tick. Beside it, the three
+// ways Star connects (from the Star team's answer) and the CRM and inbox
+// systems; below, the customers, by logo where the site has one.
+
+const ring = (i, n) => {
+  const a = (-90 + (360 / n) * i) * (Math.PI / 180);
+  return { x: 50 + 38 * Math.cos(a), y: 50 + 37 * Math.sin(a) };
+};
+
+function Logo({ t }) {
+  return (
+    <span className="so-hub-logo">
+      {t.logo ? <img src={t.logo} alt={t.alt} loading="lazy" /> : <b>{t.name}</b>}
+    </span>
+  );
+}
 
 export default function SoIntegrations({ integrations }) {
   const ref = useRef(null);
   const { anim, groups } = integrations;
-  const [n] = useLoop(ref, anim.erps.length * 2, { gap: 800, hold: 3400 });
+  const erps = groups[0].tiles.filter((t) => !t.more);
+  const more = groups[0].tiles.find((t) => t.more);
+  const [n] = useLoop(ref, erps.length * 2, { gap: 700, hold: 3400 });
   const now = Math.floor((n - 1) / 2);
-  const posted = (i) => (i < now || (i === now && n % 2 === 0));
+  const posted = (i) => i < now || (i === now && n % 2 === 0);
+  const spots = erps.map((_, i) => ring(i, erps.length));
 
   return (
     <section className="sec so-int" id="integrations">
       <div className="wrap">
         <Head kicker={integrations.eyebrow} heading={integrations.heading} lede={integrations.lede} />
-        <div className="so-split is-top">
-          <Win ref={ref} bar={anim.bar} live={anim.live} label={`Animation: ${anim.label}`} caption={anim.caption}>
-            <div className="so-hub-src">
-              <span><b>{anim.order}</b><small>{anim.orderSub}</small></span>
-              <Chip kind="ac">{anim.orderPill}</Chip>
+        <div className="so-int-grid">
+          <figure ref={ref} className="so-hub" role="group" aria-label={anim.label}>
+            <svg className="so-hub-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              {spots.map(({ x, y }, i) => (
+                <line key={erps[i].name} x1="50" y1="50" x2={x} y2={y} className={i === now ? 'is-now' : posted(i) ? 'is-posted' : undefined} />
+              ))}
+            </svg>
+            <div className="so-hub-core">
+              <img src="/home/img/favicon-star.png" alt="" width="30" height="30" />
+              <b>{integrations.hub[0]}</b>
+              <small>{integrations.hub[1]}</small>
             </div>
-            <div className="so-hub-pipe"><i key={now} /></div>
-            <ul className="so-erps">
-              {anim.erps.map(([name, sub], i) => (
-                <li key={name} className={`${i === now ? 'is-now' : ''}${posted(i) ? ' is-posted' : ''}`}>
-                  <b>{name}</b>
-                  <small>{sub}</small>
-                  <Chip kind="ok" className={posted(i) ? 'is-on' : 'is-wait'}>{anim.posted}</Chip>
+            <ul className="so-hub-nodes">
+              {erps.map((t, i) => (
+                <li
+                  key={t.name}
+                  className={`so-hub-node${i === now ? ' is-now' : ''}${posted(i) ? ' is-posted' : ''}`}
+                  style={{ '--x': `${spots[i].x}%`, '--y': `${spots[i].y}%` }}
+                >
+                  <Logo t={t} />
+                  {t.logo && <span className="sr-only">{t.name}</span>}
+                  <small>{t.sub}</small>
+                  <em aria-hidden="true"><Icon name="check" /></em>
                 </li>
               ))}
             </ul>
-          </Win>
+            {more && <p className="so-hub-more">{more.name}: {more.sub}</p>}
+          </figure>
 
-          <div>
-            <Tabs id="so-int" listClass="is-pill" labels={groups.map((g) => g.title)}>
-              {groups.map((g) => (
-                <ul key={g.title} className="so-logos">
-                  {g.tiles.map((t) => (
-                    <li key={t.name} className={t.more ? 'is-more' : undefined}>
-                      <span className="so-logo-box">
-                        {t.logo ? <img src={t.logo} alt={t.alt} loading="lazy" /> : <span className="so-logo-wm">{t.more ? <Icon name="plus" /> : null}{t.name.replace(/^\+\s*/, '')}</span>}
-                      </span>
-                      <b className={t.logo ? undefined : 'sr-only'}>{t.name}</b>
-                      <small>{t.sub}</small>
-                    </li>
-                  ))}
-                </ul>
+          <div className="so-int-side">
+            <h3>{integrations.waysTitle}</h3>
+            <ul className="so-ways">
+              {integrations.ways.map(([icon, title, text]) => (
+                <li key={title}><Icon name={icon} /><b>{title}</b><p>{text}</p></li>
               ))}
-            </Tabs>
+            </ul>
+            <h3>{integrations.crmTitle}</h3>
+            <ul className="so-crm-logos">
+              {groups[1].tiles.map((t) => (
+                <li key={t.name}>
+                  <Logo t={t} />
+                  {t.logo && <span className="sr-only">{t.name}</span>}
+                  <small>{t.sub}</small>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-        <p className="so-trust">{integrations.trust}</p>
+        <div className="so-trust">
+          <ul aria-label="Customers">
+            {integrations.trustLogos.map(([src, name]) => <li key={name}><img src={src} alt={name} loading="lazy" /></li>)}
+          </ul>
+          <Html html={integrations.trust} />
+        </div>
       </div>
     </section>
   );

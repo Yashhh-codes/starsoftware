@@ -1,73 +1,84 @@
 import React, { useRef } from 'react';
 import Icon from '../home/Icon';
 import useLoop from '../coa/useLoop';
-import { Chip, Head, Tabs, Win } from './parts';
+import { Head, Html } from './parts';
 
-// PO to sales order: the checks before anything reaches the ERP. One
-// window with two views: the Star team's live check of PO-88231 (one price
-// line out of tolerance goes to a person, then the order is created), and
-// their table of rules and what the bot does with each.
+// PO to sales order: the checks before anything reaches the ERP. The Star
+// team's live check of PO-88231 is drawn as an inspection ticket: each
+// check is stamped PASS or HOLD, the price line opens to show PO against
+// contract, the rep decides, and a "Released to ERP" stamp lands. Beside
+// it, their rules as a rule book; under the ticket, why this matters.
 
-// Steps: six checks land (1-6), the exception opens (7), the rep picks (8),
-// the order is created (9).
-function Live({ anim }) {
+const RULE_ICON = ['check', 'alert', 'shield', 'layers', 'clock'];
+
+// Steps: six checks land (1-6), the rep is asked (7), the rep picks (8),
+// the order is released (9).
+function Ticket({ anim, ticket }) {
   const ref = useRef(null);
-  const [n] = useLoop(ref, 9, { gap: 750, gaps: [750, 750, 750, 750, 750, 1100, 1500, 1300], hold: 4200 });
+  const [n] = useLoop(ref, 9, { gap: 750, gaps: [750, 750, 750, 1200, 750, 1100, 1500, 1300], hold: 4600 });
   return (
-    <Win ref={ref} className="so-val-win" bar={anim.bar} live={anim.live} label={`Animation: ${anim.label}`}>
-      <div className="so-val-top">
-        <b>{anim.po} <span>{anim.vs}</span> {anim.against}</b>
-        <Chip>{anim.customer}</Chip>
-      </div>
-      <ul className="so-val-checks">
-        {anim.checks.map(([l, r, ok], i) => (
-          <li key={l} className={`${n > i ? 'is-in' : ''}${ok ? '' : ' is-warn'}`}>
-            <span>{l}</span>
-            <em>{r}</em>
-            <Chip kind={ok ? 'ok' : 'warn'}>{ok ? <Icon name="check" /> : '!'}</Chip>
-          </li>
-        ))}
-      </ul>
-      <div className="so-val-end">
-        <div className={`so-exc${n >= 7 && n < 9 ? ' is-in' : ''}`}>
-          <p><b>{anim.exc.title}</b> <span>{anim.exc.detail}</span></p>
-          <p className="so-exc-btns">
-            {anim.exc.btns.map((b, i) => <span key={b} className={n >= 8 && i === anim.exc.pick ? 'is-pick' : undefined}>{b}</span>)}
-          </p>
+    <figure ref={ref} className="so-tk">
+      <div className="so-tk-paper" role="img" aria-label={`Animation: ${anim.label}`}>
+        <div className="so-tk-head" aria-hidden="true">
+          <span>{ticket.title}</span>
+          <b>{anim.po}</b>
+          <small>{anim.customer} · checked against {anim.against}</small>
         </div>
-        <p className={`so-done${n >= 9 ? ' is-in' : ''}`}>{anim.done}</p>
+        <ol className="so-tk-rows" aria-hidden="true">
+          {anim.checks.map(([label, value, ok], i) => (
+            <li key={label} className={`${n > i ? 'is-in' : ''}${ok ? '' : ' is-hold'}`}>
+              <span>{label}</span>
+              <em>{value}</em>
+              <b className="so-tk-mark">{ok ? 'PASS' : 'HOLD'}</b>
+              {!ok && (
+                <dl className="so-tk-diff">
+                  {ticket.price.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+                </dl>
+              )}
+            </li>
+          ))}
+        </ol>
+        <div className={`so-tk-decide${n >= 7 ? ' is-in' : ''}`} aria-hidden="true">
+          <b>{ticket.decide}:</b>
+          {anim.exc.btns.map((b, i) => <span key={b} className={n >= 8 && i === anim.exc.pick ? 'is-pick' : undefined}>{b}</span>)}
+        </div>
+        <p className={`so-tk-stamp${n >= 9 ? ' is-in' : ''}`} aria-hidden="true">
+          {ticket.stamp[0]}
+          <small>{ticket.stamp[1]}</small>
+        </p>
       </div>
-    </Win>
+      <figcaption>{anim.caption}</figcaption>
+    </figure>
   );
 }
 
 export default function SoValidate({ validation }) {
-  const { anim, table } = validation;
+  const { anim, table, ticket } = validation;
   return (
     <section className="sec so-val" id="validation">
-      <div className="wrap so-split is-rev">
-        <div>
-          <Head kicker={validation.eyebrow} heading={validation.heading} lede={validation.lede} />
-          <p className="so-note"><Icon name="shield" /><span>{validation.note}</span></p>
-        </div>
-        <div className="so-val-side">
-          <Tabs id="so-val" listClass="is-pill" labels={['Live check', 'Your rules']}>
-            <Live anim={anim} />
-            <div className="so-rules">
-              <table>
-                <thead><tr><th scope="col">{table.head[0]}</th><th scope="col">{table.head[1]}</th></tr></thead>
-                <tbody>
-                  {table.rows.map(([a, b], i) => (
-                    <tr key={a}>
-                      <td>{a}</td>
-                      <td><span className={`so-rule-mark is-${i === 0 ? 'ok' : 'warn'}`}><Icon name={i === 0 ? 'check' : 'alert'} /></span>{b}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Tabs>
-          <p className="so-cap">{anim.caption}</p>
+      <div className="wrap">
+        <Head kicker={validation.eyebrow} heading={validation.heading} lede={validation.lede} />
+        <div className="so-val-grid">
+          <div>
+            <Ticket anim={anim} ticket={ticket} />
+            <blockquote className="so-pull"><p>{validation.why}</p></blockquote>
+          </div>
+          <div className="so-book2">
+            <h3>{validation.rulesTitle}</h3>
+            <ol aria-label={`${table.head[0]} and ${table.head[1].toLowerCase()}`}>
+              {table.rows.map(([rule, action], i) => (
+                <li key={rule} className={i === 0 ? 'is-pass' : undefined}>
+                  <Icon name={RULE_ICON[i]} />
+                  <p>
+                    <b>{rule}</b>
+                    <i>{action}.</i> {validation.ruleNotes[i]}
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <Html as="small" html={validation.rulesNote} />
+            <p className="so-note"><Icon name="shield" /><span>{validation.note}</span></p>
+          </div>
         </div>
       </div>
     </section>

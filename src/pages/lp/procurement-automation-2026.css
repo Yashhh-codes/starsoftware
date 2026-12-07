@@ -5026,7 +5026,9 @@
    ========================================================================== */
 .lp-procurement-automation-2026 .hero .wrap {
   grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important;
-  align-items: center !important;
+  /* Both columns from the top, so the breadcrumb sits just under the navbar
+     (Yash, Dec 4); centred, the shorter copy column started 88px lower. */
+  align-items: start !important;
   gap: clamp(32px, 4vw, 64px) !important;
 }
 
@@ -5824,3 +5826,8 @@
 .lp-procurement-automation-2026 .crumbs a:hover {
   color: #493ee5;
 }
+
+/* The hero starts just under the site navbar, as on the COA page: the
+   page's own top padding left an empty band under ours (Yash, Dec 4). The
+   columns start from the top in the hero rule above. */
+.lp-procurement-automation-2026 section.hero { padding-top: calc(var(--nav-height, 72px) + 28px); }

@@ -3,9 +3,10 @@ import Icon from '../home/Icon';
 import { Head } from './parts';
 
 // Salesforce and HubSpot. The Star team's table of order events becomes a
-// picker: choose an event on the left and the drawn deal on the right
-// moves to that point, with the CRM update it gets written beside the
-// stage bar. A switch shows the same deal in Salesforce or HubSpot.
+// picker: choose an event on the left (it opens to say what is written and
+// why sales cares) and the drawn deal on the right moves to that point,
+// with the CRM update it gets written beside the stage bar. A switch shows
+// the same deal in Salesforce or HubSpot. Under the events, why it matters.
 
 // For each event (in the table's order): the deal stage it reaches, how
 // many of the activity lines are logged by then, and how many fields are
@@ -55,9 +56,11 @@ export default function SoCrm({ crm }) {
                   <span className="so-crm-no">{String(i + 1).padStart(2, '0')}</span>
                   <b>{e}</b>
                   <Icon name="arr" />
+                  <span className={`so-crm-det${i === ev ? ' is-open' : ''}`}>{crm.details[i]}</span>
                 </button>
               ))}
             </div>
+            <p className="so-crm-why">{crm.why}</p>
           </div>
 
           <figure className="so-crm-fig">

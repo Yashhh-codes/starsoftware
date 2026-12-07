@@ -1,72 +1,77 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import Icon from '../home/Icon';
-import { Head, Tabs } from './parts';
+import useLoop from '../coa/useLoop';
+import { Head } from './parts';
 
-// Governance: the Star team's three principles behind tabs, each with its
-// own small drawing: the rules written down, the confidence threshold that
-// decides when the bot stops and asks, and a sales order field traced back
-// to the PO line it came from.
+// Governance. On the left, the Star team's three principles, all of them
+// readable. On the right, the order desk's own controls: the rules (01) with the confidence
+// threshold (02), and the audit trail of one order (03), whose entries
+// appear one by one, each naming the rule or source behind it. Below, the
+// security standards the site lists.
 
-function Rules() {
-  return (
-    <ul className="so-gov-rules" aria-hidden="true">
-      <li><span>Price tolerance</span><b>2% · $250</b></li>
-      <li><span>Credit limit</span><b>Route to credit</b></li>
-      <li><span>Substitutes</span><b>Approved list</b></li>
-      <li><span>Approval route</span><b>Order desk</b></li>
-    </ul>
-  );
-}
+const Tag = ({ n }) => <span className="so-gov-tag" aria-hidden="true">{String(n).padStart(2, '0')}</span>;
 
-function Confidence() {
-  const lines = [99, 97, 94, 71];
-  return (
-    <div className="so-gov-conf" aria-hidden="true">
-      <div className="so-gov-thr"><span>Threshold</span></div>
-      {lines.map((v) => (
-        <p key={v} className={v < 85 ? 'is-low' : undefined}>
-          <i style={{ width: `${v}%` }} />
-          <b>{v}%</b>
-          <span>{v < 85 ? 'asks' : 'passes'}</span>
-        </p>
-      ))}
-    </div>
-  );
-}
-
-function Trace() {
-  return (
-    <div className="so-gov-trace" aria-hidden="true">
-      <div className="so-gov-doc"><small>PO 4500-1187 · line 3</small><b>GASKET 4IN 150# SPW · 200</b></div>
-      <svg viewBox="0 0 40 60" preserveAspectRatio="none"><path d="M20 0 V60" /></svg>
-      <div className="so-gov-doc is-so"><small>SO-55902 · line 3</small><b>GK-04-150-SW · 200 ea</b><em><Icon name="user" />Order desk · 08:03</em></div>
-    </div>
-  );
-}
-
-const SCENES = [Rules, Confidence, Trace];
-
+// Steps: the five audit entries in turn (1-5).
 export default function SoControl({ control }) {
+  const ref = useRef(null);
+  const [n] = useLoop(ref, control.audit.length, { gap: 900, hold: 4600 });
+  const [tLabel, tValue, tNote] = control.threshold;
+
   return (
     <section className="sec so-gov" id="control">
       <div className="wrap">
         <Head kicker={control.eyebrow} heading={control.heading} />
-        <Tabs id="so-gov" className="so-gov-tabs" listClass="is-cards" labels={control.items.map((it, i) => (
-          <><span className="so-gov-no">{String(i + 1).padStart(2, '0')}</span>{it.title}</>
-        ))}>
-          {control.items.map((it, i) => {
-            const Scene = SCENES[i];
-            return (
-              <div key={it.title} className="so-gov-panel">
-                <div>
+        <div className="so-gov-grid">
+          <div className="so-gov-left">
+            <ol className="so-gov-list">
+              {control.items.map((it, i) => (
+                <li key={it.title}>
+                  <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   <h3>{it.title}</h3>
                   <p>{it.text}</p>
-                </div>
-                <Scene />
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <figure ref={ref} className="so-console">
+            <p className="so-console-bar"><Icon name="shield" />{control.console}</p>
+            <div className="so-panes">
+            <div className="so-pane">
+              <p className="so-pane-h"><Tag n={1} />{control.rulesTitle}</p>
+              <ul className="so-rules-set">
+                {control.rules.map(([k, v]) => <li key={k}><span>{k}</span><b>{v}</b></li>)}
+              </ul>
+              <div className="so-slider" style={{ '--v': `${tValue}%` }}>
+                <span><Tag n={2} /> {tLabel}</span>
+                <b>{tValue}%</b>
+                <i aria-hidden="true" />
+                <small>{tNote}</small>
               </div>
-            );
-          })}
-        </Tabs>
+            </div>
+            <div className="so-pane">
+              <p className="so-pane-h"><Tag n={3} />{control.auditTitle}</p>
+              <ol className="so-audit">
+                {control.audit.map(([time, what, why], i) => (
+                  <li key={what} className={`${n > i ? 'is-in' : ''}${why.startsWith('Rule') ? ' is-rule' : ''}${i === control.audit.length - 1 ? ' is-ok' : ''}`}>
+                    <time>{time}</time>
+                    <b>{what}</b>
+                    <small>{why}</small>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            </div>
+          </figure>
+        </div>
+        <div className="so-gov-sec">
+          <p>{control.secTitle}</p>
+          <ul>
+            {control.badges.map(([src, name]) => (
+              <li key={name}><img src={src} alt="" width="44" height="44" loading="lazy" /><small>{name}</small></li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

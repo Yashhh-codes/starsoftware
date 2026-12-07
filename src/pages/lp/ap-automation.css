@@ -4314,3 +4314,8 @@ html:has(.ap-x) {
   .ap-page.ap-x .hero .page-crumbs .crumbs ol,
   .ap-page.ap-x .hero .page-kicker { justify-content: center; }
 }
+
+/* The hero starts just under the site navbar, as on the COA page: the
+   page's own top padding (its navbar plus a large gap) left an empty band
+   under ours (Yash, Dec 4). */
+.ap-page.ap-x section.hero { padding-top: calc(var(--nav-height, 72px) + 28px); }

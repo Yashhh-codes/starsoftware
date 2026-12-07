@@ -1,59 +1,94 @@
 import React, { useRef } from 'react';
+import Icon from '../home/Icon';
 import useLoop from '../coa/useLoop';
-import { Chip, Head, Win } from './parts';
+import { Checks, Head } from './parts';
 
-// PO change orders, as a before-and-after. The heading and answer sit
-// across the top; below, the Star team's revision 2 of PO 77120 is laid
-// over the open order: what each line was, what it is now, and the check
-// behind each change. Beside it, the five things the bot does, each one
-// lighting as the comparison reaches it.
+// PO change orders. Revision 2 of the Star team's PO 77120 is drawn as a
+// printed PO marked up in red pen: a "Rev 2" stamp, then each change in
+// turn (old value struck through, new value written beside it, a note in
+// the margin), a cancelled line ruled out and a new line written in.
+// Beside it, the heading, why revisions go wrong, and what the bot does;
+// under the PO, the sales order's own history in a row: revision 1 created
+// it, revision 2 was matched, checked and updated it, and the duplicate
+// order that would have been keyed in is never created.
 
-// Steps: banner (1), four changed lines (2-5), unchanged lines (6), rules (7), done (8).
-// Which of the five claims each step shows.
-const CLAIM_AT = [1, 2, 3, 7, 8];
+// Steps: stamp (1), the four changes (2-5), unchanged lines noted (6),
+// checked and approved (7), order updated, duplicate blocked (8).
+const HISTORY_AT = [0, 1, 7, 8];
+
+function Cell({ row, field }) {
+  const changed = row.change === field;
+  return (
+    <span className="so-po-val">
+      {changed ? <><s>{row[field]}</s><ins>{row.now}</ins></> : row[field]}
+    </span>
+  );
+}
 
 export default function SoChanges({ changes }) {
   const ref = useRef(null);
-  const [n] = useLoop(ref, 8, { gap: 1000, hold: 4400 });
-  const { anim } = changes;
-  const lit = CLAIM_AT.reduce((at, s, i) => (n >= s ? i : at), -1);
+  const [n] = useLoop(ref, 8, { gap: 1000, hold: 4600 });
+  const { anim, po } = changes;
+  let k = 0;
 
   return (
     <section className="sec so-chg" id="change-orders">
       <div className="wrap">
-        <Head className="so-head-row" kicker={changes.eyebrow} heading={changes.heading} lede={changes.lede} />
         <div className="so-chg-grid">
-          <Win ref={ref} bar={anim.bar} live={anim.live} label={`Animation: ${anim.label}`} caption={anim.caption}>
-            <div className={`so-chg-banner${n >= 1 ? ' is-in' : ''}`}>
-              <span><b>{anim.banner}</b> · {anim.from}</span>
-              <Chip kind="ac">{anim.match}</Chip>
-            </div>
-            <div className="so-diff">
-              <div className="so-diff-h">{anim.head.map((h, i) => <span key={i}>{h}</span>)}</div>
-              {anim.rows.map((r, i) => (
-                <div key={r.line} className={`so-diff-r${n >= i + 2 ? ' is-in' : ''}`}>
-                  <span className="so-diff-ln">{r.line}</span>
-                  <span className="so-diff-item">{r.item}</span>
-                  <span className="so-diff-was">{r.was}</span>
-                  <span className={`so-diff-now is-${r.kind}`}>{r.now}</span>
-                  <span><Chip kind={r.tagKind}>{r.tag}</Chip></span>
+          <div className="so-chg-lead">
+            <Head kicker={changes.eyebrow} heading={changes.heading} lede={changes.lede} />
+            <p className="so-chg-why">{changes.why}</p>
+            <h3>{changes.checksTitle}</h3>
+            <Checks items={changes.checks} />
+          </div>
+          <div>
+          <figure ref={ref} className="so-po">
+            <div className="so-po-paper" role="img" aria-label={`Animation: ${anim.label}`}>
+              <div className="so-po-head" aria-hidden="true">
+                <div>
+                  <span>{po.title}</span>
+                  <b>PO 77120</b>
+                  <small>{anim.from}</small>
                 </div>
-              ))}
-              <div className={`so-diff-r is-same${n >= 6 ? ' is-in' : ''}`}>
-                <span className="so-diff-ln">{anim.same[0]}</span>
-                <span className="so-diff-item">{anim.same[1]}</span>
+                <b className={`so-po-rev${n >= 1 ? ' is-in' : ''}`}>REV 2</b>
               </div>
+              <ol className="so-po-rows" aria-hidden="true">
+                <li className="so-po-row is-head">{po.head.map((h) => <span key={h}>{h}</span>)}</li>
+                {po.lines.map((row) => {
+                  const step = row.change ? (k += 1) + 1 : 0;
+                  const marked = row.change && n >= step;
+                  const cls = ['so-po-row', marked && 'is-marked', row.change === 'cancel' && 'is-cancel', row.change === 'add' && 'is-add'].filter(Boolean).join(' ');
+                  return (
+                    <li key={row.line} className={cls}>
+                      <span>{row.line}</span>
+                      <span>{row.item}</span>
+                      <Cell row={row} field="qty" />
+                      <Cell row={row} field="ship" />
+                      {row.note && <em className="so-po-note">{row.note}</em>}
+                    </li>
+                  );
+                })}
+              </ol>
+              <p className={`so-po-same${n >= 6 ? ' is-in' : ''}`} aria-hidden="true">Lines {anim.same[0]}: {anim.same[1].toLowerCase()}</p>
             </div>
-            <p className={`so-chg-rules${n >= 7 ? ' is-in' : ''}`}>{anim.rules.map((r) => <Chip key={r}>{r}</Chip>)}</p>
-            <p className={`so-done${n >= 8 ? ' is-in' : ''}`}>{anim.done}</p>
-          </Win>
-          <ol className="so-claims">
-            {changes.checks.map((c, i) => (
-              <li key={c} className={i === lit ? 'is-lit' : i < lit ? 'is-past' : undefined}>
-                <span>{i + 1}</span>{c}
-              </li>
-            ))}
-          </ol>
+            <figcaption>{anim.caption}</figcaption>
+          </figure>
+
+            <ol className="so-hist" aria-label="Sales order SO-55790, history">
+              {changes.history.map(([when, what, detail], i) => (
+                <li key={what} className={n >= HISTORY_AT[i] ? 'is-in' : undefined}>
+                  <time>{when}</time>
+                  <i aria-hidden="true" />
+                  <p><b>{what}</b>{detail}</p>
+                </li>
+              ))}
+            </ol>
+            <p className={`so-dup${n >= 8 ? ' is-in' : ''}`}>
+              <Icon name="x" />
+              <span className="sr-only">{anim.rules[0]}: </span>
+              <span><b>{changes.dup[0]}</b><s>{changes.dup[1]}</s></span>
+            </p>
+          </div>
         </div>
       </div>
     </section>

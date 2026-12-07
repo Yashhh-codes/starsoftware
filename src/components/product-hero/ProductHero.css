@@ -39,19 +39,19 @@
   background: radial-gradient(640px 440px at 90% 6%, rgba(99, 91, 255, 0.16), transparent 70%);
 }
 
-/* the first screen under the navbar, copy and window centred in it */
+/* The first screen under the navbar: copy and window side by side, both from
+   the top, so the breadcrumb sits just under the navbar as on the COA page
+   (Yash, Dec 4: centring them in a full-height box left an empty band). */
 .ph-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(32px, 4vw, 64px);
-  align-items: center;
+  align-items: start;
   box-sizing: border-box;
-  min-height: calc(min(100svh, 1000px) - var(--nav-height));
 }
 /* Top and bottom room under the navbar. Written this specifically because
-   the page's `.home-page .wrap { padding: 0 … }` otherwise resets it to 0,
-   which put the top chip against the navbar (Yash, Dec 3). */
-.home-page .ph .ph-grid { padding-top: 56px; padding-bottom: 40px; }
+   the page's `.home-page .wrap { padding: 0 … }` otherwise resets it to 0. */
+.home-page .ph .ph-grid { padding-top: 28px; padding-bottom: 40px; }
 .ph-copy { min-width: 0; }
 .ph-crumbs { margin-bottom: 18px; }
 
@@ -122,9 +122,9 @@
 
 /* the window: one white app window, sized to its content; at most two chips
    on its corners */
-/* Room above the window for its top chip, so the chip sits clear of the
-   navbar and of the window's title bar (Yash, Dec 3). */
-.ph-visual { position: relative; min-width: 0; padding: 78px 0 46px; }
+/* Just enough room above the window for its top chip to overlap the window's
+   top-right corner, clear of the navbar and of the LIVE badge (Yash, Dec 4). */
+.ph-visual { position: relative; min-width: 0; padding: 40px 0 46px; }
 .ph-win, .ph-card { position: relative; margin: 0; overflow: hidden; border-radius: 20px; background: #ffffff; box-shadow: 0 0 0 1px var(--ph-ln), 0 60px 110px -50px rgba(7, 28, 50, 0.45); }
 .ph-win-bar { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 12px 18px; border-bottom: 1px solid var(--ph-ln); background: #fbfbff; }
 .ph-dots { display: inline-flex; flex: none; gap: 6px; }
@@ -184,7 +184,7 @@
 @keyframes ph-up { from { opacity: 0; transform: translateY(6px); } }
 
 .ph-chip { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; max-width: 290px; margin: 0; padding: 10px 14px 10px 10px; border-radius: 14px; background: #ffffff; box-shadow: 0 0 0 1px var(--ph-ln), 0 24px 44px -20px rgba(7, 28, 50, 0.5); }
-.ph-chip.is-top { top: 8px; right: 28px; }
+.ph-chip.is-top { top: 0; right: 28px; }
 .ph-chip.is-bottom { bottom: 0; left: -24px; }
 .ph-chip > span:first-child { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 9px; color: #ffffff; background: #12b76a; }
 .ph-chip.is-warn > span:first-child { background: #f59e0b; }

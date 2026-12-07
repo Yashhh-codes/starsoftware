@@ -2913,3 +2913,12 @@
     align-content: space-evenly;
   }
 }
+
+/* Where the hero stacks (1100px and below), the time-to-quote card sits
+   above the animated panel, off screen while the panel's animation waits:
+   shown at once instead of fading in at the animation's last step, so it is
+   never an empty block (Yash, Dec 4). */
+@media (max-width: 1100px) {
+  .rfq26 .rq-cert .rq-hero-sum,
+  .rfq26 .rq-cert .rq-hero-sum .rfw-wins li { opacity: 1; transform: none; }
+}
