@@ -62,7 +62,7 @@
   "how": {
     "eyebrow": "How AI order entry works",
     "heading": "How do you automate order entry from customer POs?",
-    "lede": "<strong>Short answer:</strong> capture every PO from the orders inbox, read and map each line, validate it against your ERP and rules, create the sales order, then confirm with the customer. Star AI Bots run all five steps and stop only when a line needs a person.",
+    "lede": "Capture every PO from the orders inbox, read and map each line, validate it against your ERP and rules, create the sales order, then confirm with the customer. Star AI Bots run all five steps and stop only when a line needs a person.",
     "steps": [
       { "title": "Capture", "text": "Shared inboxes, portals and uploads. PDF, Excel, Word, scans and email body text.", "href": "#how-it-works" },
       { "title": "Read & map", "text": "Header and line data extracted. Customer part numbers mapped to your SKUs.", "href": "#sku-mapping" },
@@ -88,7 +88,7 @@
   "mapping": {
     "eyebrow": "Customer part number mapping",
     "heading": "How does AI match customer part numbers to your SKUs?",
-    "lede": "<strong>Short answer:</strong> the bot uses your cross-reference tables, item descriptions and order history to find the right SKU for every line and scores its confidence. Confident matches flow through. Uncertain ones go to a rep, and the rep's answer becomes a rule for that customer.",
+    "lede": "The bot uses your cross-reference tables, item descriptions and order history to find the right SKU for every line and scores its confidence. Confident matches flow through. Uncertain ones go to a rep, and the rep's answer becomes a rule for that customer.",
     "checks": [
       "Reads customer part numbers, old revisions and free-text descriptions",
       "Handles units of measure: cases, packs, feet, pounds, each",
@@ -121,7 +121,7 @@
   "validation": {
     "eyebrow": "PO to sales order",
     "heading": "How does PO to sales order automation catch errors before they reach the ERP?",
-    "lede": "<strong>Short answer:</strong> every PO line is checked against your ERP and your rules before an order is created. Price against the price list or contract, quantity and UOM, ship date against stock and lead time, ship-to, duplicates and credit. A line that fails is held with the reason, and the rest of the order keeps moving.",
+    "lede": "Every PO line is checked against your ERP and your rules before an order is created. Price against the price list or contract, quantity and UOM, ship date against stock and lead time, ship-to, duplicates and credit. A line that fails is held with the reason, and the rest of the order keeps moving.",
     "table": {
       "head": ["Your rule", "What the bot does"],
       "rows": [
@@ -274,7 +274,7 @@
   "inbox": {
     "eyebrow": "Shared inbox triage",
     "heading": "Every email in the orders inbox, sorted before your first coffee",
-    "lede": "<strong>Short answer:</strong> the bot reads every message in the shared sales or customer service inbox and sorts it: new POs to the order desk, revisions to change orders, \"where is my order?\" emails answered from ERP and shipping data, and RFQs, invoice questions and complaints routed to the right team.",
+    "lede": "The bot reads every message in the shared sales or customer service inbox and sorts it: new POs to the order desk, revisions to change orders, \"where is my order?\" emails answered from ERP and shipping data, and RFQs, invoice questions and complaints routed to the right team.",
     "checks": [
       "Order status replies from ERP and carrier tracking",
       "RFQs handed to the <a href=\"/rfq-to-quote\">RFQ to quote bot</a>",
@@ -379,7 +379,7 @@
   "distributors": {
     "eyebrow": "For distributors",
     "heading": "Order automation for industrial distributors and wholesalers",
-    "lede": "<strong>Short answer:</strong> distributors get hundreds of orders a day with high line counts, customer descriptions instead of your part numbers, mixed units and customer-specific pricing. Star AI Bots enter all of it, apply each customer's contract, handle backorders and substitutes, and raise the drop-ship PO to your vendor, so your inside sales team stops being a typing pool.",
+    "lede": "Distributors get hundreds of orders a day with high line counts, customer descriptions instead of your part numbers, mixed units and customer-specific pricing. Star AI Bots enter all of it, apply each customer's contract, handle backorders and substitutes, and raise the drop-ship PO to your vendor, so your inside sales team stops being a typing pool.",
     "checksLabel": "What the bot handles",
     "checks": [
       "Order sheets with hundreds of lines, read in one pass",
@@ -430,7 +430,7 @@
   "metals": {
     "eyebrow": "For metals & steel",
     "heading": "Order automation for steel service centers and metal distributors",
-    "lede": "<strong>Short answer:</strong> metals POs are written in shorthand: grade, form, size, processing and cert requirements on one line. Star AI Bots turn that line into a sales order line with the right item, theoretical weight, per-cwt or per-foot price, processing charges and certification requirements, and check it against the quote and your stock by location.",
+    "lede": "Metals POs are written in shorthand: grade, form, size, processing and cert requirements on one line. Star AI Bots turn that line into a sales order line with the right item, theoretical weight, per-cwt or per-foot price, processing charges and certification requirements, and check it against the quote and your stock by location.",
     "checksLabel": "What the bot handles",
     "checks": [
       "Understands ASTM, ASME, API, AMS and EN grades and common shorthand",
@@ -483,7 +483,7 @@
   "compare": {
     "eyebrow": "Comparison",
     "heading": "Manual order entry vs EDI vs OCR vs Star AI Bots",
-    "lede": "<strong>Short answer:</strong> manual entry handles any format but is slow and error-prone. EDI is fast but only works for customers who can send it. Template OCR reads documents but needs a new template for every layout. Star AI Bots read any PO, check every line against your rules and handle the changes and acknowledgements that come after.",
+    "lede": "Manual entry handles any format but is slow and error-prone. EDI is fast but only works for customers who can send it. Template OCR reads documents but needs a new template for every layout. Star AI Bots read any PO, check every line against your rules and handle the changes and acknowledgements that come after.",
     "meter": ["of 6 covered", "partly covered"],
     "bottomTitle": "The bottom line",
     "bottom": "Keep EDI for the large customers who already send it. Star covers the rest of the order book: the PDFs, spreadsheets, scans and emails that EDI never reaches and that someone on your team types in today.",
@@ -508,7 +508,7 @@
   "integrations": {
     "eyebrow": "Integrations",
     "heading": "Which ERP and CRM systems does Star connect to?",
-    "lede": "<strong>Short answer:</strong> SAP, Infor, Microsoft Dynamics 365, Acumatica, Oracle NetSuite and metals ERPs such as INVEX, Stratix and eSTELPLAN, plus Salesforce and HubSpot. Your systems don't need another database. They need better data. Star connects through APIs, file exchange, or RPA where no API exists.",
+    "lede": "SAP, Infor, Microsoft Dynamics 365, Acumatica, Oracle NetSuite and metals ERPs such as INVEX, Stratix and eSTELPLAN, plus Salesforce and HubSpot. Your systems don't need another database. They need better data. Star connects through APIs, file exchange, or RPA where no API exists.",
     "anim": {
       "label": "One Star order bot posts the same sales order into SAP, Infor, Microsoft Dynamics 365, Acumatica, Oracle NetSuite and INVEX, one after another.",
       "bar": "Order bot · ERP connectors",
