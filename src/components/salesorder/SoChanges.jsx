@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import Icon from '../home/Icon';
-import useLoop from '../coa/useLoop';
+import { useFinalLoop } from './ssr';
 import { Checks, Head } from './parts';
 
 // PO change orders. Revision 2 of the Star team's PO 77120 is drawn as a
@@ -27,7 +27,7 @@ function Cell({ row, field }) {
 
 export default function SoChanges({ changes }) {
   const ref = useRef(null);
-  const [n] = useLoop(ref, 8, { gap: 1000, hold: 4600 });
+  const [n] = useFinalLoop(ref, 8, { gap: 1000, hold: 4600 });
   const { anim, po } = changes;
   let k = 0;
 

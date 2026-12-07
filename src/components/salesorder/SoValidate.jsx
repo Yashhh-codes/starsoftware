@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import Icon from '../home/Icon';
-import useLoop from '../coa/useLoop';
+import { useFinalLoop } from './ssr';
 import { Head, Html } from './parts';
 
 // PO to sales order: the checks before anything reaches the ERP. The Star
@@ -15,7 +15,7 @@ const RULE_ICON = ['check', 'alert', 'shield', 'layers', 'clock'];
 // the order is released (9).
 function Ticket({ anim, ticket }) {
   const ref = useRef(null);
-  const [n] = useLoop(ref, 9, { gap: 750, gaps: [750, 750, 750, 1200, 750, 1100, 1500, 1300], hold: 4600 });
+  const [n] = useFinalLoop(ref, 9, { gap: 750, gaps: [750, 750, 750, 1200, 750, 1100, 1500, 1300], hold: 4600 });
   return (
     <figure ref={ref} className="so-tk">
       <div className="so-tk-paper" role="img" aria-label={`Animation: ${anim.label}`}>

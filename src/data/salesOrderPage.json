@@ -6,20 +6,7 @@
     "title": "Sales order automation for manufacturers and distributors",
     "lead": "Customer POs arrive as PDFs, spreadsheets, scans and emails. Star AI Bots read every one, map it to your items, check price, stock and credit, and create the sales order in your ERP. Your team only handles the lines that need a decision.",
     "ctas": [["Book a demo →", "demo"], ["Send us 10 real POs", "sample"]],
-    "feed": {
-      "label": "A live order desk. A PDF purchase order is ingested, extracted, validated and created as a sales order; an Excel order is held for a price difference; a revised PO is detected and the existing sales order updated; an order status email is answered automatically.",
-      "bar": "orders@ inbox · Star order desk",
-      "live": "Live",
-      "items": [
-        { "time": "08:02", "title": "PO 4500-1187 · Ridgeway Pumps", "sub": "PDF · 14 lines", "steps": [["Ingested", "mute"], ["Extracted · SKUs mapped", "ac"], ["Price · stock · credit ✓", "ac"], ["✓ SO-55902 created", "ok"]] },
-        { "time": "08:05", "title": "Order sheet · Kestrel HVAC", "sub": "Excel · 38 lines", "steps": [["Ingested", "mute"], ["Extracted · SKUs mapped", "ac"], ["Held · 1 price line", "warn"]] },
-        { "time": "08:11", "title": "RE: PO 77120 · Bellmont Industrial", "sub": "Forwarded chain · revision 2", "steps": [["Ingested", "mute"], ["Change detected · 3 lines", "ac"], ["✓ SO-55790 updated", "ok"]] },
-        { "time": "08:14", "title": "Where is my order? · Northfield Fab", "sub": "Email body · PO 4500-1102", "steps": [["Order status", "mute"], ["✓ Reply sent · ships Thu", "ok"]] },
-        { "time": "08:16", "title": "PO 9931 · Ashford Controls", "sub": "Scanned PDF · 6 lines", "steps": [["Ingested", "mute"], ["✓ SO-55903 created", "ok"]] }
-      ],
-      "sum": [["Orders in", "4", ""], ["Touchless", "3", "ok"], ["Held for review", "1", "warn"]],
-      "caption": "Every order in the inbox, handled. One goes to a person."
-    }
+    "visual": {"label": "Animation: a customer PDF purchase order from Ridgeway Pumps is read line by line, and each line appears in the SAP sales order in your item numbers and units. Price, stock and credit pass, sales order SO-55902 is created and an acknowledgement is drafted for the buyer.", "po": {"fmt": "PDF", "title": "Purchase order", "no": "PO 4500-1187", "from": "Ridgeway Pumps", "meta": "Ship by Dec 12 · 14 lines", "lines": [["RP-2210", "IMPELLER 6\" CI", "12 EA"], ["RP-0418", "MECH SEAL KIT 1-1/4\"", "24 EA"], ["RP-5502", "HEX BOLT 3/8-16 X 2 ZP", "2 BX"], ["RP-7731", "GASKET SET 6\" PUMP", "12 EA"]]}, "erp": {"title": "SAP S/4HANA · Create sales order", "filling": "Filling", "posted": "Posted", "head": [["Sold-to", "Ridgeway Pumps · C-10442"], ["Customer ref.", "PO 4500-1187"], ["Req. delivery", "Dec 12"]], "cols": ["Item", "Material", "Qty", "Net price"], "lines": [["10", "IMP-600-CI", "12 EA", "$184.00", ""], ["20", "MSK-125", "24 EA", "$46.50", ""], ["30", "HB-3816-200Z", "400 EA", "$0.38", "2 BX × 200"], ["40", "GKS-600", "12 EA", "$22.10", ""]], "checks": ["Price matches contract", "Stock available", "Credit OK"], "pending": "Creating the sales order…", "done": "SO-55902 created", "doneNote": "14 lines · acknowledgement drafted"}, "caption": "Every line read, checked and booked in your ERP."}
   },
   "stats": {
     "answer": "Star is AI order entry for manufacturers and distributors. It turns customer purchase orders in any format into validated sales orders in SAP, Infor, Dynamics 365, Acumatica or NetSuite, handles change orders and acknowledgements, and keeps Salesforce or HubSpot up to date.",

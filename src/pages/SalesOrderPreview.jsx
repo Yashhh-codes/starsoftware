@@ -42,7 +42,7 @@ export default function SalesOrderPreview() {
       <SoCompare compare={P.compare} />
       <SoIntegrations integrations={P.integrations} />
       <SoControl control={P.control} />
-      <PageFaq faq={P.faq} topics={P.faq.topics} label="sales order automation" />
+      <PageFaq faq={P.faq} topics={P.faq.topics} label="sales order automation" allInHtml />
       <SoDemo demo={P.demo} />
     </CertPage>
   );

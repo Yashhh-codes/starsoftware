@@ -252,7 +252,10 @@ function SmartLink({ href, className, children }) {
 // questions in order when not given). topic is the topic to show (it's
 // applied again whenever it or resetKey changes); links are extra
 // [label, href] links under "Talk to our team". page renders the section
-// with its own spacing and width, for pages other than Resources.
+// with its own spacing and width, for pages other than Resources. allInHtml
+// (off unless a page asks): the build also writes every question and answer
+// not shown at first into the page's HTML file, hidden, so crawlers and AI
+// tools read them all; in the browser nothing changes.
 export default function Faq({
   groups,
   allTab = false,
@@ -267,6 +270,7 @@ export default function Faq({
   sectionId = 'faq',
   page = false,
   className = '',
+  allInHtml = false,
 }) {
   const baseId = useId();
   const tabsRef = useRef(null);
@@ -389,6 +393,16 @@ export default function Faq({
             <ChevronDown size={16} aria-hidden="true" className={expanded ? 'rx-chevron--up' : undefined} />
           </button>
         )}
+        {allInHtml && import.meta.env.SSR && (
+          <div hidden>
+            {[...new Set(tabs.flatMap((t) => t.items))].filter((faq) => !shown.includes(faq)).map((faq) => (
+              <div key={faq.id}>
+                <h3>{faq.question}</h3>
+                <div dangerouslySetInnerHTML={{ __html: faq.html }} />
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -415,7 +429,7 @@ const asTopic = (label) => label[0].toUpperCase() + label.slice(1);
 // pairs (first match wins); questions that match none go to the last
 // topic. Without topics, every question sits under the one topic `label`.
 // label also names the subject in the default line under the heading.
-export function PageFaq({ faq, topics, label, lede, sectionId = 'faq', helpHref, className }) {
+export function PageFaq({ faq, topics, label, lede, sectionId = 'faq', helpHref, className, allInHtml = false }) {
   const groups = useMemo(() => {
     if (!topics) return [{ id: 't0', label: asTopic(label), items: faq.items }];
     const named = topics.map((t, i) => ({ id: `t${i}`, label: Array.isArray(t) ? t[0] : t, items: [] }));
@@ -437,6 +451,7 @@ export function PageFaq({ faq, topics, label, lede, sectionId = 'faq', helpHref,
       sectionId={sectionId}
       helpHref={helpHref}
       className={className}
+      allInHtml={allInHtml}
     />
   );
 }

@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { Database, FileText, History, Sparkles, UserRound } from 'lucide-react';
 import Icon from '../home/Icon';
-import useLoop from '../coa/useLoop';
+import { useFinalLoop } from './ssr';
 import { Checks, Head, Html } from './parts';
 
 // Customer part number mapping, drawn as a matching board: Ridgeway Pumps'
@@ -18,7 +18,7 @@ const sourceOf = (row) => row.meta.split(' · ')[1];
 // rule is saved (6).
 export default function SoMapping({ mapping }) {
   const ref = useRef(null);
-  const [n] = useLoop(ref, 6, { gap: 1100, hold: 4200 });
+  const [n] = useFinalLoop(ref, 6, { gap: 1100, hold: 4200 });
   const { anim, threshold } = mapping;
   const asked = n >= 5;
   const answered = n >= 6;

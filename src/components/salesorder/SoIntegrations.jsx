@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import Icon from '../home/Icon';
-import useLoop from '../coa/useLoop';
+import { useFinalLoop } from './ssr';
 import { Head, Html } from './parts';
 
 // Integrations as a hub. The Star order bot sits in the middle with the
@@ -28,7 +28,7 @@ export default function SoIntegrations({ integrations }) {
   const { anim, groups } = integrations;
   const erps = groups[0].tiles.filter((t) => !t.more);
   const more = groups[0].tiles.find((t) => t.more);
-  const [n] = useLoop(ref, erps.length * 2, { gap: 700, hold: 3400 });
+  const [n] = useFinalLoop(ref, erps.length * 2, { gap: 700, hold: 3400 });
   const now = Math.floor((n - 1) / 2);
   const posted = (i) => i < now || (i === now && n % 2 === 0);
   const spots = erps.map((_, i) => ring(i, erps.length));

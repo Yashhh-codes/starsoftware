@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import Icon from '../home/Icon';
-import useLoop from '../coa/useLoop';
+import { useFinalLoop } from './ssr';
 import { Head } from './parts';
 
 // Governance. On the left, the Star team's three principles, all of them
@@ -14,7 +14,7 @@ const Tag = ({ n }) => <span className="so-gov-tag" aria-hidden="true">{String(n
 // Steps: the five audit entries in turn (1-5).
 export default function SoControl({ control }) {
   const ref = useRef(null);
-  const [n] = useLoop(ref, control.audit.length, { gap: 900, hold: 4600 });
+  const [n] = useFinalLoop(ref, control.audit.length, { gap: 900, hold: 4600 });
   const [tLabel, tValue, tNote] = control.threshold;
 
   return (

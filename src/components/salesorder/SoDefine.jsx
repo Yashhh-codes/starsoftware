@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import useLoop from '../coa/useLoop';
+import { useFinalLoop } from './ssr';
 import { Head } from './parts';
 
 // What sales order automation is: the definition beside why it matters and
@@ -11,7 +11,7 @@ const fmt = (n) => n.toLocaleString('en-US');
 
 function OrderBook({ define }) {
   const ref = useRef(null);
-  const [n] = useLoop(ref, 1, { hold: 4200 });
+  const [n] = useFinalLoop(ref, 1, { hold: 4200 });
   const { mix } = define;
   const total = mix.reduce((sum, [, , v]) => sum + v, 0);
   const edi = mix.find(([k]) => k === 'EDI')[2];

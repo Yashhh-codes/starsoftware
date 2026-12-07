@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import Icon from '../home/Icon';
-import useLoop from '../coa/useLoop';
+import { useFinalLoop } from './ssr';
 import { Checks, Head, Html } from './parts';
 
 // Order acknowledgements. The Star team's SO-55902 is drawn as a ship plan:
@@ -14,7 +14,7 @@ const KIND = ['is-ok', 'is-split', 'is-sub'];
 
 export default function SoAck({ ack }) {
   const ref = useRef(null);
-  const [n] = useLoop(ref, 4, { gap: 1100, hold: 4800 });
+  const [n] = useFinalLoop(ref, 4, { gap: 1100, hold: 4800 });
   const { anim, plan, email } = ack;
   const vars = { '--span': plan.span, '--req': plan.requested };
 

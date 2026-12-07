@@ -3,6 +3,7 @@ import Icon from '../home/Icon';
 import AutoplayToggle, { LiveNote } from '../AutoplayToggle';
 import { useAutoSteps } from '../../hooks/useAutoSteps';
 import { Head } from './parts';
+import { SERVER } from './ssr';
 
 // How AI order entry works: the Star team's five steps as a pipeline, told
 // as one example PO's trip from the inbox to the ERP, with the time each
@@ -105,8 +106,24 @@ export default function SoHow({ how }) {
   const refs = useRef([]);
   const play = useAutoSteps(ref, { count: how.steps.length, setAt });
   const pick = (i) => play.pick(i, `Step ${i + 1} of ${how.steps.length}: ${how.steps[i].title}. ${how.steps[i].text}`);
-  const s = how.steps[at];
   const d = how.details[at];
+  // One step's words: which step, what happens, who does what, and a link.
+  const copy = (i) => {
+    const st = how.steps[i];
+    const di = how.details[i];
+    return (
+      <div className="so-pipe-copy" key={i}>
+        <p className="so-pipe-step">Step {i + 1} of {how.steps.length} · {di.time}</p>
+        <h3>{st.title}</h3>
+        <p>{di.text}</p>
+        <dl className="so-pipe-who">
+          <div><dt><Icon name="pulse" />Star does</dt><dd>{di.bot}</dd></div>
+          <div className="is-you"><dt><Icon name="user" />Your team</dt><dd>{di.you}</dd></div>
+        </dl>
+        {st.href !== '#how-it-works' && <a className="so-link" href={st.href}>See this step in detail<Icon name="arr" /></a>}
+      </div>
+    );
+  };
   const [po, customer, lines] = how.po;
   const key = (e) => {
     const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
@@ -150,18 +167,14 @@ export default function SoHow({ how }) {
             ))}
           </div>
           <div className="so-pipe-panel" id="so-how-p" role="tabpanel" aria-labelledby={`so-how-t${at}`}>
-            <div className="so-pipe-copy" key={at}>
-              <p className="so-pipe-step">Step {at + 1} of {how.steps.length} · {d.time}</p>
-              <h3>{s.title}</h3>
-              <p>{d.text}</p>
-              <dl className="so-pipe-who">
-                <div><dt><Icon name="pulse" />Star does</dt><dd>{d.bot}</dd></div>
-                <div className="is-you"><dt><Icon name="user" />Your team</dt><dd>{d.you}</dd></div>
-              </dl>
-              {s.href !== '#how-it-works' && <a className="so-link" href={s.href}>See this step in detail<Icon name="arr" /></a>}
-            </div>
+            {copy(at)}
             <div className="so-pipe-scene" key={`v${at}`} aria-hidden="true"><Scene i={at} /></div>
           </div>
+          {SERVER && (
+            <div hidden>
+              {how.steps.map((st, i) => i !== at && <div key={st.title}>{copy(i)}<div aria-hidden="true"><Scene i={i} /></div></div>)}
+            </div>
+          )}
           <p className="so-how-foot">{how.timing}</p>
         </div>
         {play.auto && <AutoplayToggle className="so-auto" stopped={play.stopped} onToggle={play.toggle} />}

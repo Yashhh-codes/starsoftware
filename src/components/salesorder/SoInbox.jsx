@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import Icon from '../home/Icon';
-import useLoop from '../coa/useLoop';
+import { useFinalLoop } from './ssr';
 import { Head, Html } from './parts';
 
 // Shared inbox triage, drawn as a sorting board. On the left, the Star
@@ -12,7 +12,7 @@ import { Head, Html } from './parts';
 // Steps: the six emails are sorted (1-6), all clear (7).
 export default function SoInbox({ inbox }) {
   const ref = useRef(null);
-  const [n] = useLoop(ref, 7, { gap: 950, hold: 4400 });
+  const [n] = useFinalLoop(ref, 7, { gap: 950, hold: 4400 });
   const { anim, trays } = inbox;
   const unread = Math.max(0, anim.mails.length - n);
 
