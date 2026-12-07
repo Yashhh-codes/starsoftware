@@ -274,7 +274,6 @@
   "inbox": {
     "eyebrow": "Shared inbox triage",
     "heading": "Every email in the orders inbox, sorted before your first coffee",
-    "lede": "The bot reads every message in the shared sales or customer service inbox and sorts it: new POs to the order desk, revisions to change orders, \"where is my order?\" emails answered from ERP and shipping data, and RFQs, invoice questions and complaints routed to the right team.",
     "checks": [
       "Order status replies from ERP and carrier tracking",
       "RFQs handed to the <a href=\"/rfq-to-quote\">RFQ to quote bot</a>",
@@ -369,116 +368,12 @@
     ],
     "items": [
       { "tagline": "Discrete & make-to-order", "title": "General manufacturing", "text": "Industrial equipment, components, machined and fabricated parts.", "points": ["Drawing numbers and revisions on every line", "Configured items and options", "Work order request for make-to-order lines"] },
-      { "tagline": "MRO, fasteners, fluid power", "title": "Industrial distribution", "text": "High line counts, thousands of SKUs and many small customers.", "points": ["Customer descriptions to SKU", "Case, pack and each conversions", "Substitutes and backorders"], "link": ["Distributor use cases →", "#distributors"] },
-      { "tagline": "Service centers & mills", "title": "Metals & steel", "text": "Grade, form, size and processing in shorthand.", "points": ["Weight and per-cwt pricing", "Cut-to-length and processing lines", "Cert and MTR requirements noted on the order"], "link": ["Metals & steel use cases →", "#metals-steel"] },
+      { "tagline": "MRO, fasteners, fluid power", "title": "Industrial distribution", "text": "High line counts, thousands of SKUs and many small customers.", "points": ["Customer descriptions to SKU", "Case, pack and each conversions", "Substitutes and backorders"] },
+      { "tagline": "Service centers & mills", "title": "Metals & steel", "text": "Grade, form, size and processing in shorthand.", "points": ["Weight and per-cwt pricing", "Cut-to-length and processing lines", "Cert and MTR requirements noted on the order"] },
       { "tagline": "Resins, coatings, chemicals", "title": "Chemicals & plastics", "text": "Bulk, drum and tote orders with blanket releases.", "points": ["Blanket PO releases tracked", "Unit and container conversions", "COA requirements captured"] },
       { "tagline": "API, excipients, CDMO", "title": "Pharma & life sciences", "text": "Orders tied to specs, lots and quality agreements.", "points": ["Customer spec and grade checks", "Lot and shelf-life requirements", "COA sent with the shipment"] },
       { "tagline": "Electrical, HVAC, plumbing", "title": "Building products", "text": "Job-based orders from contractors and distributors.", "points": ["Job name and ship-to per release", "Partial shipments to site", "Price agreement by project"] }
     ]
-  },
-  "distributors": {
-    "eyebrow": "For distributors",
-    "heading": "Order automation for industrial distributors and wholesalers",
-    "lede": "Distributors get hundreds of orders a day with high line counts, customer descriptions instead of your part numbers, mixed units and customer-specific pricing. Star AI Bots enter all of it, apply each customer's contract, handle backorders and substitutes, and raise the drop-ship PO to your vendor, so your inside sales team stops being a typing pool.",
-    "checksLabel": "What the bot handles",
-    "checks": [
-      "Order sheets with hundreds of lines, read in one pass",
-      "Customer descriptions and manufacturer part numbers mapped to your SKUs",
-      "Case, pack, box and each conversions on every line",
-      "Customer contract and price agreement applied automatically",
-      "Ship-complete or ship-partial, per customer preference",
-      "Drop-ship lines turned into vendor POs"
-    ],
-    "anim": {
-      "label": "A 62-line distributor order sheet is processed. Cases are converted to each, one line is split into a shipment and a backorder, one out-of-stock item gets an approved substitute, a non-stock line becomes a drop-ship vendor PO, contract pricing is applied and the sales order is created.",
-      "bar": "Distributor order bot · Kestrel HVAC",
-      "live": "Processing",
-      "banner": "Order sheet.xlsx",
-      "bannerSub": "· 62 lines · 3 branches",
-      "contract": "Contract C-2291",
-      "lines": [
-        { "title": "\"FILTER 20X25X1 MERV8\" · 3 CS", "sub": "→ FLT-20251-M8 · 3 cs = 36 ea", "tag": "✓ In stock", "tagKind": "ok" },
-        { "title": "\"Cu elbow 3/4 90\" · 50 ea", "sub": "→ CU-ELB-075-90 · 18 on hand", "tag": "Ship 18 · B/O 32", "tagKind": "warn" },
-        { "title": "\"Thermostat prog. 24V\" · 10 ea", "sub": "→ TSTAT-24P out of stock", "tag": "Sub: TSTAT-24P2", "tagKind": "ac" },
-        { "title": "\"Coil kit RTU-5T\" · 2 ea", "sub": "Non-stock · vendor ships direct", "tag": "Drop-ship PO VP-11873", "tagKind": "ac" }
-      ],
-      "rules": ["+ 58 lines mapped", "Contract pricing 62/62 ✓", "Ship-partial allowed"],
-      "done": "✓ SO-55931 created · 1 backorder · 1 vendor PO · ack sent",
-      "caption": "One spreadsheet: a sales order, a backorder and a vendor PO."
-    },
-    "sheetTitle": "Their order sheet",
-    "plainRows": ["\"FILTER 16X20X1 MERV8\" · 6 CS", "\"PVC 1-1/2 COUPLING\" · 40 ea", "\"Cap tube 1/4 x 50ft\" · 4 rolls", "\"Condensate pump 115V\" · 3 ea"],
-    "mapped": "Mapped",
-    "moreRows": "+ 54 more lines, all mapped",
-    "outTitle": "What Star turns it into",
-    "outcomes": [
-      ["so", "Sales order SO-55931", "In-stock lines entered at the customer's contract price, cases converted to eaches.", "FLT-20251-M8 · 3 cs = 36 ea"],
-      ["bo", "Backorder", "What's on hand ships now; the rest is backordered with a date the customer can plan on.", "CU-ELB-075-90 · ship 18, 32 on backorder"],
-      ["sub", "Approved substitute", "The out-of-stock item is swapped for its approved equivalent, and the customer is told why.", "TSTAT-24P → TSTAT-24P2"],
-      ["vpo", "Vendor PO VP-11873", "The non-stock line goes to the vendor as a drop-ship PO, linked to the customer's order.", "Coil kit RTU-5T · 2 ea, shipped direct"]
-    ],
-    "useCasesTitle": "Distributor use cases",
-    "useCases": [
-      { "title": "High-volume counter & email orders", "text": "Hundreds of small orders a day from contractors and plants, entered without a person keying each one." },
-      { "title": "Customer description → SKU", "text": "\"3/4 copper 90\" or a manufacturer part number becomes your SKU, learned per customer." },
-      { "title": "Contract & price agreements", "text": "Customer-specific pricing, quantity breaks and quote numbers on the PO checked on every line." },
-      { "title": "Backorders & substitutes", "text": "Partial shipments, backorder dates and approved equivalents confirmed to the customer." },
-      { "title": "Drop-ship & special orders", "text": "Non-stock lines become purchase orders to the vendor, linked to the customer's sales order." },
-      { "title": "Blanket POs & releases", "text": "Releases tracked against the blanket, with remaining quantity and price expiry flagged." }
-    ]
-  },
-  "metals": {
-    "eyebrow": "For metals & steel",
-    "heading": "Order automation for steel service centers and metal distributors",
-    "lede": "Metals POs are written in shorthand: grade, form, size, processing and cert requirements on one line. Star AI Bots turn that line into a sales order line with the right item, theoretical weight, per-cwt or per-foot price, processing charges and certification requirements, and check it against the quote and your stock by location.",
-    "checksLabel": "What the bot handles",
-    "checks": [
-      "Understands ASTM, ASME, API, AMS and EN grades and common shorthand",
-      "Calculates theoretical weight; prices per cwt, per foot, per piece or per ton",
-      "Adds cut-to-length, slitting, sawing, burning and shearing lines",
-      "Applies scrap and alloy surcharges from your tables",
-      "Captures MTR, cert level and domestic-melt requirements on the order",
-      "Works with INVEX, Stratix and eSTELPLAN as well as SAP, Infor and Dynamics"
-    ],
-    "anim": {
-      "label": "A steel PO line in shorthand for A36 hot-rolled plate with burning to drawing is parsed into grade, form, size, quantity and processing. Theoretical weight is calculated, the price is checked against the quote, a heat with an MTR on file is allocated, and the sales order line is created.",
-      "bar": "Metals order bot · PO 6612",
-      "live": "Parsing",
-      "raw": "ln 3: 24 pcs A36 HR plt 3/8 x 48 x 96, burn per dwg 7741, MTRs req, need 11/21",
-      "fields": [
-        ["Grade", "ASTM A36 · hot rolled", false],
-        ["Form · size", "Plate · 0.375\" × 48\" × 96\"", false],
-        ["Quantity", "24 pcs", false],
-        ["Processing", "Burn to drawing 7741", false],
-        ["Theoretical weight", "11,761 lb", true],
-        ["Price vs quote Q-4410", "$58.50 / cwt ✓", true],
-        ["Stock", "31 pcs · Yard 2", false],
-        ["Heat allocated", "H48213 · MTR on file ✓", false]
-      ],
-      "sent": ["SO line created", "· burn job requested · ships 11/21"],
-      "sentPill": "Cert pack linked",
-      "caption": "One shorthand PO line → priced, processed, cert-ready."
-    },
-    "panels": [{"k": "1 · Read", "title": "The line, as the buyer wrote it", "checks": [0, 4]}, {"k": "2 · Calculate", "title": "Weight and price, worked out", "checks": [1, 3]}, {"k": "3 · Ready", "title": "Stock, heat and cert, lined up", "checks": [2, 5]}],
-    "parts": [["Grade", "A36 hot rolled"], ["Form", "Plate"], ["Size", "3/8 × 48 × 96 in"], ["Quantity", "24 pieces"], ["Processing", "Burn to drawing 7741"], ["Certs", "MTRs required"], ["Needed by", "Nov 21"]],
-    "math": [["Volume per piece", "0.375 × 48 × 96 in", "1,728 in³"], ["Weight per piece", "× 0.2836 lb/in³ (steel)", "490.1 lb"], ["Order weight", "× 24 pieces", "11,761 lb"], ["Material price", "117.61 cwt × $58.50", "$6,880.42"]],
-    "partsNote": "7 fields read from one line of shorthand",
-    "mathNote": "Price matches quote Q-4410",
-    "ready": [["Stock", "31 pcs at Yard 2 · 24 allocated"], ["Heat", "H48213 · MTR on file"], ["Processing", "Burn job sent to the floor"], ["Ship date", "Nov 21, as requested"]],
-    "readyDone": "SO line created · cert pack linked",
-    "useCasesTitle": "Metals & steel use cases",
-    "useCases": [
-      { "title": "Shorthand to sales order", "text": "\"A572-50 plt 1/2 x 96 x 240 CTL\" becomes the right item, size and processing line." },
-      { "title": "Weight-based pricing", "text": "Theoretical weight and per-cwt, per-foot or per-ton pricing checked against the quote." },
-      { "title": "Processing & toll orders", "text": "Cutting, slitting, burning and saw lines added, with the job request sent to the floor." },
-      { "title": "Cert & spec requirements", "text": "MTR, cert level, domestic-melt and customer spec clauses captured before the order is accepted." },
-      { "title": "Surcharges & price moves", "text": "Scrap and alloy surcharges applied, and orders flagged when the quote has expired." },
-      { "title": "Heat-level traceability", "text": "Heats with matching certs allocated, linking the order to <a href=\"/mtr-automation-material-test-certificate-automation\">MTR verification</a>." }
-    ],
-    "quote": {
-      "text": "“In our business, the test certificate is the value of our product, so maintaining traceability is critical.”",
-      "cite": "John Consolino, Director of Purchasing, American Piping Products"
-    }
   },
   "compare": {
     "eyebrow": "Comparison",

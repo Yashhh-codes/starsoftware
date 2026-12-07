@@ -12,8 +12,6 @@ import SoAck from '../components/salesorder/SoAck';
 import SoInbox from '../components/salesorder/SoInbox';
 import SoCrm from '../components/salesorder/SoCrm';
 import SoIndustries from '../components/salesorder/SoIndustries';
-import SoDistributors from '../components/salesorder/SoDistributors';
-import SoMetals from '../components/salesorder/SoMetals';
 import SoCompare from '../components/salesorder/SoCompare';
 import SoIntegrations from '../components/salesorder/SoIntegrations';
 import SoControl from '../components/salesorder/SoControl';
@@ -42,8 +40,6 @@ export default function SalesOrderPreview() {
       <SoInbox inbox={P.inbox} />
       <SoCrm crm={P.crm} />
       <SoIndustries industries={P.industries} />
-      <SoDistributors d={P.distributors} />
-      <SoMetals m={P.metals} />
       <SoCompare compare={P.compare} />
       <SoIntegrations integrations={P.integrations} />
       <SoControl control={P.control} />
