@@ -1,9 +1,9 @@
 import React, { useRef } from 'react';
 import useLoop from '../coa/useLoop';
-import { Checks, Head } from './parts';
+import { Head } from './parts';
 
-// What sales order automation is: the definition and the Star team's key
-// takeaways, beside why it matters and who it is for; then an example order
+// What sales order automation is: the definition beside why it matters and
+// who it is for; then an example order
 // book drawn as a bar. Today only the EDI slice reaches the ERP by itself
 // and the rest is typed by hand; with Star the whole bar arrives as orders.
 
@@ -73,10 +73,6 @@ export default function SoDefine({ define }) {
             <h3>{define.whoTitle}</h3>
             <p>{define.who}</p>
           </aside>
-        </div>
-        <div className="so-def-take">
-          <h3>{define.takeawaysTitle}</h3>
-          <Checks items={define.takeaways} />
         </div>
         <OrderBook define={define} />
       </div>

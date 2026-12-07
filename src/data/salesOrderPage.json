@@ -42,15 +42,6 @@
       "Sales order automation is the use of AI to turn incoming customer purchase orders into sales orders in your ERP without manual data entry. The software reads the PO in whatever format it arrives, matches each line to your items, checks it against your prices, stock, dates and credit rules, and creates the order. People review only the exceptions.",
       "For most manufacturers, EDI covers only part of the order book. The rest arrives by email as PDFs, spreadsheets and scans, and someone re-types it. That is where order errors, late acknowledgements and slow customer service start."
     ],
-    "takeawaysTitle": "Key takeaways",
-    "takeaways": [
-      "POs in any format become sales orders without re-keying.",
-      "Customer part numbers are mapped to your SKUs, and the bot learns from every correction.",
-      "Price, quantity, UOM, ship date and credit are checked on every line.",
-      "Revised POs update the existing order instead of creating a duplicate.",
-      "Acknowledgements go out with promise dates, and the CRM updates itself.",
-      "Works with SAP, Infor, Dynamics 365, Acumatica, NetSuite and metals ERPs."
-    ],
     "whyTitle": "Why it matters",
     "whoTitle": "Who it is for",
     "who": "Order desk, customer service and inside sales teams who receive purchase orders by email, and the operations and finance leaders who depend on those orders being right the first time.",
@@ -485,29 +476,20 @@
       { "id": "start", "topic": "The basics", "question": "How do we get started?", "html": "<p>Start by sending a sample of your real POs. Star runs them through the bots and shows the sales orders, exceptions and acknowledgements they would produce, before anything connects to your live ERP.</p>" }
     ]
   },
-  "related": {
-    "eyebrow": "More Star AI Bots",
-    "heading": "Before and after the order",
-    "lede": "A sales order sits in the middle of a longer path: the quote before it, the certificates that ship with it and the payment that closes it. Star AI Bots handle each step, and they share the same customer and order data.",
-    "here": {"stage": "You are here", "title": "Sales order automation", "text": "Customer POs in any format become validated sales orders in your ERP.", "note": "It also sends the acknowledgement and keeps the CRM deal up to date.", "photo": "/home/img/photos/voice-ap-office.webp", "alt": "An order desk rep reviewing a purchase order at a laptop"},
-    "stages": ["Before the order", "When it ships", "When it ships", "When it's paid"],
-    "links": ["The quoted prices become the contract each PO line is checked against.", "Mill test reports are checked against the grade and spec on the order before the steel ships.", "Each certificate of analysis is checked against the customer's spec before product ships.", "The customer's payment is matched to the invoice for this order."],
-    "photos": [["/home/img/photos/rfq-drawing-markup.webp", "An estimator marking up part drawings for a quote"], ["/mtr/img/mtr-seg-mill.webp", "Hot steel on a rolling line at a mill"], ["/home/img/photos/pharma-lab.webp", "Two lab technicians in cleanroom suits reviewing results"], ["/cashapp/img/ca-match.webp", "An accounts receivable specialist matching payments to invoices"]],
-    "items": [
-      { "title": "RFQ to quote →", "text": "Read drawings and price RFQs with your rules.", "href": "/rfq-to-quote" },
-      { "title": "MTR verification →", "text": "Check mill test reports against spec and PO.", "href": "/mtr-automation-material-test-certificate-automation" },
-      { "title": "COA verification →", "text": "Check certificates of analysis against spec.", "href": "/coa-automation" },
-      { "title": "Cash application →", "text": "Match remittances to open invoices.", "href": "/cash-application" }
-    ]
-  },
   "demo": {
-    "kicker": "See it on your own POs",
-    "heading": "Send us 10 real POs. See the sales orders they become.",
+    "eyebrow": "Try it on your POs",
+    "heading": "Send us real POs.",
+    "accent": "See the sales orders they become.",
     "text": "Pick your messiest customer orders. We'll run them through Star AI Bots and show you the sales orders, the exceptions and the acknowledgements, before anything touches your ERP.",
-    "photo": "/cashapp/img/ca-demo.webp",
-    "ctas": [["Book a demo →", "demo"], ["Email us", "email"]],
-    "fields": [{"label": "Name", "name": "name", "type": "text", "options": []}, {"label": "Work email", "name": "email", "type": "email", "options": []}, {"label": "Company", "name": "company", "type": "text", "options": []}, {"label": "ERP", "name": "erp", "type": "select", "options": ["SAP", "Infor", "Dynamics 365", "Acumatica", "NetSuite", "INVEX", "Stratix", "eSTELPLAN", "Other"]}, {"label": "How POs arrive", "name": "format", "type": "select", "options": ["PDF attachments", "Excel spreadsheets", "Scans and faxes", "Typed in the email", "A mix of these"]}],
-    "drop": "Drop a sample PO here or click to upload (PDF, Excel, scan or email)",
-    "submit": "Send sample"
+    "steps": [["Send 10 POs", "Your messiest ones, as your customers sent them"], ["We run them through Star", "Read, mapped and checked against your items, prices and rules"], ["You get a walkthrough", "30 minutes, on your own POs"]],
+    "alt": "Prefer a live walkthrough? Request a demo",
+    "card": ["Send your POs", "Up to 10 customer POs, in the formats your customers sent them."],
+    "mail": "info@starsoftware.co",
+    "doctype": "Sales orders (customer POs)",
+    "doctypes": ["Sales orders (customer POs)", "RFQ or drawing", "Mill test report (MTR)", "Certificate of analysis (COA)", "Invoice", "Other"],
+    "drop": "Drop your PO here or ",
+    "formats": "PDF, Excel, PNG, JPG or TIFF, up to 10 MB",
+    "submit": "Send sample",
+    "note": "Your files are used only to prepare your walkthrough."
   }
 }

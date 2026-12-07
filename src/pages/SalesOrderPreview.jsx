@@ -15,7 +15,6 @@ import SoIndustries from '../components/salesorder/SoIndustries';
 import SoCompare from '../components/salesorder/SoCompare';
 import SoIntegrations from '../components/salesorder/SoIntegrations';
 import SoControl from '../components/salesorder/SoControl';
-import SoRelated from '../components/salesorder/SoRelated';
 import SoDemo from '../components/salesorder/SoDemo';
 import P from '../data/salesOrderPage.json';
 import './SalesOrderPreview.css';
@@ -44,7 +43,6 @@ export default function SalesOrderPreview() {
       <SoIntegrations integrations={P.integrations} />
       <SoControl control={P.control} />
       <PageFaq faq={P.faq} topics={P.faq.topics} label="sales order automation" />
-      <SoRelated related={P.related} />
       <SoDemo demo={P.demo} />
     </CertPage>
   );
