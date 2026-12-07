@@ -504,12 +504,7 @@
     "heading": "Send us 10 real POs. See the sales orders they become.",
     "text": "Pick your messiest customer orders. We'll run them through Star AI Bots and show you the sales orders, the exceptions and the acknowledgements, before anything touches your ERP.",
     "steps": [["Pick 10 real POs", "Your messiest customer orders, in whatever format they arrived."], ["We run them through Star", "Star AI Bots read, map and check every line against your items, prices and rules."], ["See the results", "The sales orders, the exceptions and the acknowledgements, before anything touches your ERP."]],
-    "inTitle": "Your 10 POs",
-    "outTitle": "10 sales orders",
-    "pos": [["PDF", "Ridgeway Pumps", "SO-55931", "14 lines"], ["XLSX", "Kestrel HVAC", "SO-55932", "1 line held: price"], ["SCAN", "Northfield Fab", "SO-55933", "6 lines"], ["EMAIL", "Ashford Controls", "SO-55934", "3 lines"], ["PDF", "Bellmont Industrial", "SO-55935", "22 lines"], ["XLSX", "Harlow Supply", "SO-55936", "41 lines"], ["PDF", "Summit Fluid Power", "SO-55937", "9 lines"], ["SCAN", "Granite Fab Works", "SO-55938", "5 lines"], ["EMAIL", "Lakeside Electric", "SO-55939", "2 lines"], ["PDF", "Pinecrest Controls", "SO-55940", "11 lines"]],
-    "held": 1,
-    "summary": ["9 ready to post", "1 held with the reason", "10 acknowledgements drafted"],
-    "note": "Example run. Your POs, your items, your prices.",
+    "photos": {"main": {"src": "/cashapp/img/ca-demo.webp", "alt": "Three colleagues going through results on a laptop at a table in a plant office", "tag": "We walk your team through the results"}, "inset": {"src": "/home/img/photos/paper-stack.webp", "alt": "A stack of printed purchase orders and order forms", "tag": "Your 10 messiest POs"}},
     "ctas": [["Book a demo →", "demo"], ["Send sample POs", "sample"]]
   }
 }
