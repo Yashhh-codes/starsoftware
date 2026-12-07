@@ -22,7 +22,7 @@
     }
   },
   "stats": {
-    "answer": "<strong>In short:</strong> Star is AI order entry for manufacturers and distributors. It turns customer purchase orders in any format into validated sales orders in SAP, Infor, Dynamics 365, Acumatica or NetSuite, handles change orders and acknowledgements, and keeps Salesforce or HubSpot up to date.",
+    "answer": "Star is AI order entry for manufacturers and distributors. It turns customer purchase orders in any format into validated sales orders in SAP, Infor, Dynamics 365, Acumatica or NetSuite, handles change orders and acknowledgements, and keeps Salesforce or HubSpot up to date.",
     "items": [
       ["10M+", "documents processed by Star AI Bots"],
       ["80%+", "of documents handled with minimal manual touch"],
@@ -37,7 +37,6 @@
     ]
   },
   "define": {
-    "eyebrow": "Definition",
     "heading": "What is sales order automation?",
     "paras": [
       "Sales order automation is the use of AI to turn incoming customer purchase orders into sales orders in your ERP without manual data entry. The software reads the PO in whatever format it arrives, matches each line to your items, checks it against your prices, stock, dates and credit rules, and creates the order. People review only the exceptions.",
@@ -61,7 +60,7 @@
   },
   "how": {
     "eyebrow": "How AI order entry works",
-    "heading": "How do you automate order entry from customer POs?",
+    "heading": "How Star AI automates order entry from customer POs",
     "lede": "Capture every PO from the orders inbox, read and map each line, validate it against your ERP and rules, create the sales order, then confirm with the customer. Star AI Bots run all five steps and stop only when a line needs a person.",
     "steps": [
       { "title": "Capture", "text": "Shared inboxes, portals and uploads. PDF, Excel, Word, scans and email body text.", "href": "#how-it-works" },
@@ -87,7 +86,7 @@
   },
   "mapping": {
     "eyebrow": "Customer part number mapping",
-    "heading": "How does AI match customer part numbers to your SKUs?",
+    "heading": "How Star's AI matches customer part numbers to your SKUs",
     "lede": "The bot uses your cross-reference tables, item descriptions and order history to find the right SKU for every line and scores its confidence. Confident matches flow through. Uncertain ones go to a rep, and the rep's answer becomes a rule for that customer.",
     "checks": [
       "Reads customer part numbers, old revisions and free-text descriptions",
@@ -220,8 +219,8 @@
   },
   "ack": {
     "eyebrow": "Order acknowledgements",
-    "heading": "Can't make the date? Offer the split before they call.",
-    "lede": "<strong>How does automated order acknowledgement work?</strong> Once the sales order is created, the bot emails the buyer a confirmation with prices and promise dates. If stock can't cover a line by the requested date, it proposes a split shipment or an approved substitute, so the customer hears it from you first.",
+    "heading": "How automated order acknowledgement works",
+    "lede": "Once the sales order is created, the bot emails the buyer a confirmation with prices and promise dates. If stock can't cover a line by the requested date, it proposes a split shipment or an approved substitute, so the customer hears it from you first.",
     "checks": [
       "Promise dates from live stock, open production and lead times",
       "Split shipments and backorders with a date for each part",
