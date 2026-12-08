@@ -1,10 +1,11 @@
 import React from 'react';
-import { Database } from 'lucide-react';
+import { Check, Database, X } from 'lucide-react';
 import { Html } from './parts';
 
 // Under the hero: the Star team's one-paragraph answer as an easy lead,
 // then four facts, each with its own small picture (the PO formats, the
-// ERPs, a zero, and how a PO's lines split between the bot and a rep).
+// ERPs, the setup steps Star skips, and how a PO's lines split between the
+// bot and a rep).
 
 function Tile({ t }) {
   return (
@@ -16,8 +17,11 @@ function Tile({ t }) {
         {t.kind === 'erp' && (
           <ul className="so-gl-erp">{t.items.map((x) => <li key={x}><Database size={12} />{x}</li>)}</ul>
         )}
-        {t.kind === 'zero' && (
-          <p className="so-gl-zero"><b>{t.big}</b><small>{t.unit}</small></p>
+        {t.kind === 'setup' && (
+          <div className="so-gl-setup">
+            <ul>{t.skipped.map((x) => <li key={x}><X size={11} strokeWidth={3} />{x}</li>)}</ul>
+            <p><span><Check size={17} strokeWidth={3} /></span>{t.ready}</p>
+          </div>
         )}
         {t.kind === 'people' && (
           <ol className="so-gl-flow">

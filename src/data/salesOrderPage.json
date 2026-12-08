@@ -9,7 +9,7 @@
     "visual": {"label": "Animation: a customer PDF purchase order from Ridgeway Pumps is read line by line, and each line appears in the SAP sales order in your item numbers and units. Price, stock and credit pass, sales order SO-55902 is created and an acknowledgement is drafted for the buyer.", "po": {"fmt": "PDF", "title": "Purchase order", "no": "PO 4500-1187", "from": "Ridgeway Pumps", "meta": "Ship by Dec 12 · 14 lines", "lines": [["RP-2210", "IMPELLER 6\" CI", "12 EA"], ["RP-0418", "MECH SEAL KIT 1-1/4\"", "24 EA"], ["RP-5502", "HEX BOLT 3/8-16 X 2 ZP", "2 BX"], ["RP-7731", "GASKET SET 6\" PUMP", "12 EA"]]}, "erp": {"title": "SAP S/4HANA · Create sales order", "filling": "Filling", "posted": "Posted", "head": [["Sold-to", "Ridgeway Pumps · C-10442"], ["Customer ref.", "PO 4500-1187"], ["Req. delivery", "Dec 12"]], "cols": ["Item", "Material", "Qty", "Net price"], "lines": [["10", "IMP-600-CI", "12 EA", "$184.00", ""], ["20", "MSK-125", "24 EA", "$46.50", ""], ["30", "HB-3816-200Z", "400 EA", "$0.38", "2 BX × 200"], ["40", "GKS-600", "12 EA", "$22.10", ""]], "checks": ["Price matches contract", "Stock available", "Credit OK"], "pending": "Creating the sales order…", "done": "SO-55902 created", "doneNote": "14 lines · acknowledgement drafted"}, "caption": "Every line read, checked and booked in your ERP."}
   },
   "stats": {
-    "answer": "Star is AI order entry for manufacturers and distributors. It turns customer purchase orders in any format into validated sales orders in SAP, Infor, Dynamics 365, Acumatica or NetSuite, handles change orders and acknowledgements, and keeps Salesforce or HubSpot up to date.",
+    "answer": "Star's AI order entry for manufacturers and distributors turns customer purchase orders in any format into validated sales orders in SAP, Infor, Dynamics 365, Acumatica or NetSuite, handles change orders and acknowledgements, and keeps Salesforce or HubSpot up to date.",
     "items": [
       ["10M+", "documents processed by Star AI Bots"],
       ["80%+", "of documents handled with minimal manual touch"],
@@ -19,7 +19,7 @@
     "tiles": [
       { "kind": "formats", "k": "Any PO format", "title": "However your customers send it", "text": "PDF, Excel, scanned paper, a table pasted into an email, or EDI. Star reads them all the same way.", "items": ["PDF", "XLSX", "SCAN", "EMAIL", "EDI"] },
       { "kind": "erp", "k": "Your ERP", "title": "Orders land where they belong", "text": "Sales orders are written straight into the ERP you run today. No new system for your team to learn.", "items": ["SAP S/4HANA", "Infor", "Dynamics 365", "Acumatica", "NetSuite"] },
-      { "kind": "zero", "k": "Setup per customer", "title": "No templates to build", "text": "A new customer with a new PO layout is read on day one. There is nothing to map or train first.", "big": "0", "unit": "templates" },
+      { "kind": "setup", "k": "Setup per customer", "title": "No templates to build", "text": "A new customer with a new PO layout is read on day one. There is nothing to map or train first.", "skipped": ["Templates", "Field mapping", "Training"], "ready": "Read on day one" },
       { "kind": "people", "k": "Your team", "title": "People make the calls", "text": "Clean orders go through on their own. Your reps see only the lines that need a decision, with the reason.", "flow": [["38", "lines in"], ["37", "booked"], ["1", "to a rep"]] }
     ]
   },
@@ -31,10 +31,7 @@
     ],
     "whyTitle": "Why it matters",
     "whoTitle": "Who it is for",
-    "who": "Order desk, customer service and inside sales teams who receive purchase orders by email, and the operations and finance leaders who depend on those orders being right the first time.",
-    "mixTitle": "Where 1,000 purchase orders a month come from",
-    "mix": [["EDI", "EDI feed", 250], ["PDF", "PDF attachments", 350], ["XLSX", "Spreadsheets", 200], ["SCAN", "Scans and faxes", 100], ["EMAIL", "Typed in the email", 100]],
-    "mixNote": "An example order book. Your mix will differ; what matters is how much of it is typed by hand today."
+    "who": "Order desk, customer service and inside sales teams who receive purchase orders by email, and the operations and finance leaders who depend on those orders being right the first time."
   },
   "how": {
     "eyebrow": "How AI order entry works",
@@ -144,8 +141,8 @@
   },
   "changes": {
     "eyebrow": "PO change orders",
-    "heading": "The PO changed. Your sales order already knows.",
-    "lede": "<strong>How are revised POs and cancellations handled?</strong> The bot recognizes a revised PO as a change to an open order, not a new order. It compares the revision with the sales order line by line, shows exactly what moved, checks whether stock and capacity can absorb it, and updates the order after approval.",
+    "heading": "How revised POs and cancellations are handled",
+    "lede": "The bot recognizes a revised PO as a change to an open order, not a new order. It compares the revision with the sales order line by line, shows exactly what moved, checks whether stock and capacity can absorb it, and updates the order after approval.",
     "checks": [
       "Detects revisions in the same email thread or by PO number",
       "Shows changed quantities, dates and prices, plus added and cancelled lines",
@@ -231,20 +228,6 @@
         { "item": "7741-B", "qty": "500 ea", "ships": [[4, "320 ea", "Nov 18", "ok"], [18, "180 ea", "Dec 2", "warn"]], "note": "Split: backorder for the rest" },
         { "item": "GK-04-150-SW", "qty": "200 ea", "ships": [[4, "200 ea · GK-04-150-SWX", "Nov 18", "ac"]], "note": "Approved substitute, same spec" }
       ]
-    },
-    "email": {
-      "to": "Purchasing, Ridgeway Pumps",
-      "subject": "Order confirmation: PO 4500-1187 (our order SO-55902)",
-      "hello": "Hello Ridgeway Pumps team,",
-      "intro": "Thank you for PO 4500-1187. Here is what we can ship, and when:",
-      "lines": [
-        "<b>HB-1213-200-Z, 1,200 ea:</b> ships Nov 18, as requested.",
-        "<b>7741-B, 500 ea:</b> 320 ea ship Nov 18. The remaining 180 ea ship Dec 2.",
-        "<b>GK-04-150-SW, 200 ea:</b> out of stock. We'll ship the approved equivalent, GK-04-150-SWX (same spec), on Nov 18."
-      ],
-      "outro": "If any of this doesn't work for you, reply to this email and we'll sort it out.",
-      "sign": "Your order desk",
-      "foot": "Sent in your buyer's original thread · promise dates written to the ERP"
     },
     "checksTitle": "Every acknowledgement"
   },
@@ -357,8 +340,6 @@
     "heading": "Manual order entry vs EDI vs OCR vs Star AI Bots",
     "lede": "Manual entry handles any format but is slow and error-prone. EDI is fast but only works for customers who can send it. Template OCR reads documents but needs a new template for every layout. Star AI Bots read any PO, check every line against your rules and handle the changes and acknowledgements that come after.",
     "meter": ["of 6 covered", "partly covered"],
-    "bottomTitle": "The bottom line",
-    "bottom": "Keep EDI for the large customers who already send it. Star covers the rest of the order book: the PDFs, spreadsheets, scans and emails that EDI never reaches and that someone on your team types in today.",
     "head": ["", "Manual entry", "EDI", "Template OCR", "Star AI Bots"],
     "rows": [
       ["Email, PDF, Excel and scanned POs", "Re-typed", "Not covered", "One template per layout", "Any layout, no templates"],

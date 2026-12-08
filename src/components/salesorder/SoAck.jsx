@@ -1,21 +1,20 @@
 import React, { useRef } from 'react';
-import Icon from '../home/Icon';
 import { useFinalLoop } from './ssr';
-import { Checks, Head, Html } from './parts';
+import { Checks, Head } from './parts';
 
 // Order acknowledgements. The Star team's SO-55902 is drawn as a ship plan:
 // a date line from the day the PO arrived, a dashed line at the requested
 // date, and each order line's shipments placed on it (one on time, one
 // split with a backorder, one swapped for an approved substitute). Under
-// it, the email the buyer actually receives, beside why this matters.
+// it, a photo of the warehouse beside why this matters and what the bot does.
 
-// Steps: the three lines are planned (1-3), the email is sent (4).
+// Steps: the three lines are planned (1-3).
 const KIND = ['is-ok', 'is-split', 'is-sub'];
 
 export default function SoAck({ ack }) {
   const ref = useRef(null);
-  const [n] = useFinalLoop(ref, 4, { gap: 1100, hold: 4800 });
-  const { anim, plan, email } = ack;
+  const [n] = useFinalLoop(ref, 3, { gap: 1100, hold: 4800 });
+  const { anim, plan } = ack;
   const vars = { '--span': plan.span, '--req': plan.requested };
 
   return (
@@ -67,22 +66,8 @@ export default function SoAck({ ack }) {
         </figure>
 
         <div className="so-ack-grid">
-          <figure className="so-mail">
-            <div className="so-mail-meta">
-              <span><b>To</b>{email.to}</span>
-              <span><b>Subject</b>{email.subject}</span>
-            </div>
-            <div className="so-mail-body">
-              <p>{email.hello}</p>
-              <p>{email.intro}</p>
-              <ul>{email.lines.map((l) => <Html as="li" key={l} html={l} />)}</ul>
-              <p>{email.outro}</p>
-              <p className="so-mail-sign">{email.sign}</p>
-            </div>
-            <figcaption className={`so-mail-foot${n >= 4 ? ' is-in' : ''}`}><Icon name="check" />{email.foot}</figcaption>
-          </figure>
+          <img className="so-ack-photo" src="/home/img/photos/worker-tablet.webp" alt="Warehouse worker checking stock on a tablet" width="1400" height="788" loading="lazy" />
           <div className="so-ack-side">
-            <img className="so-photo" src="/home/img/photos/worker-tablet.webp" alt="Warehouse worker checking stock on a tablet" width="1400" height="788" loading="lazy" />
             <p className="so-ack-why">{ack.why}</p>
             <h3>{ack.checksTitle}</h3>
             <Checks items={ack.checks} />

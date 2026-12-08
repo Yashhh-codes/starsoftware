@@ -6,8 +6,7 @@ import { Head } from './parts';
 // Bots, six rows, each cell with a mark (falls short, partly, does it).
 // Each column's heading carries a coverage meter, one segment per row in
 // the colour of its mark, with the count, so the result reads before the
-// rows do. Under the table, the bottom line on where EDI still fits. On a
-// phone the Star column stays and a switch picks which one to set it
+// rows do. On a phone the Star column stays and a switch picks which one to set it
 // against, so the table never scrolls sideways.
 
 const MARK = { ok: 'check', mid: 'alert', bad: 'x' };
@@ -72,10 +71,6 @@ export default function SoCompare({ compare }) {
               ))}
             </tbody>
           </table>
-        </div>
-        <div className="so-cmp-bottom">
-          <Icon name="route" />
-          <p><b>{compare.bottomTitle}</b>{compare.bottom}</p>
         </div>
       </div>
     </section>
