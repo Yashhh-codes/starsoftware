@@ -5,15 +5,16 @@ import MfHero from '../components/metalfab/MfHero';
 import IxHook from '../components/industry/IxHook';
 import MfLadder from '../components/metalfab/MfLadder';
 import MfBinder from '../components/metalfab/MfBinder';
-import IxFeatures from '../components/industry/IxFeatures';
-import IxStats from '../components/industry/IxStats';
-import IxPains from '../components/industry/IxPains';
-import IxBots from '../components/industry/IxBots';
-import IxSteps from '../components/industry/IxSteps';
-import IxRoi from '../components/industry/IxRoi';
-import IxProof from '../components/industry/IxProof';
-import IxErps from '../components/industry/IxErps';
-import IxCompare from '../components/industry/IxCompare';
+import MfStats from '../components/metalfab/MfStats';
+import MfPains from '../components/metalfab/MfPains';
+import MfLeaks from '../components/metalfab/MfLeaks';
+import MfFloor from '../components/metalfab/MfFloor';
+import MfBots from '../components/metalfab/MfBots';
+import MfSteps from '../components/metalfab/MfSteps';
+import MfRoi from '../components/metalfab/MfRoi';
+import MfProof from '../components/metalfab/MfProof';
+import MfErps from '../components/metalfab/MfErps';
+import MfCompare from '../components/metalfab/MfCompare';
 import IxDemo from '../components/industry/IxDemo';
 import { PageFaq } from '../components/faq/Faq';
 import IxClosing from '../components/industry/IxClosing';
@@ -37,14 +38,14 @@ function IndustryFaq({ s }) {
 
 const SECTIONS = {
   ladder: MfLadder,
-  stats: IxStats,
-  pains: IxPains,
-  bots: IxBots,
-  steps: IxSteps,
-  roi: IxRoi,
-  proof: IxProof,
-  erps: IxErps,
-  compare: IxCompare,
+  stats: MfStats,
+  pains: MfPains,
+  bots: MfBots,
+  steps: MfSteps,
+  roi: MfRoi,
+  proof: MfProof,
+  erps: MfErps,
+  compare: MfCompare,
   demo: IxDemo,
   faq: IndustryFaq,
   closing: IxClosing,
@@ -64,7 +65,8 @@ export default function MetalFabPreview() {
       const variant = FEATURE_VARIANTS[features % FEATURE_VARIANTS.length];
       features += 1;
       if (variant === 'binder') return <MfBinder key={key} s={s} band={band} />;
-      return <IxFeatures key={key} s={s} variant={variant} band={band} />;
+      if (variant === 'ledger') return <MfLeaks key={key} s={s} band={band} />;
+      return <MfFloor key={key} s={s} band={band} />;
     }
     const Section = SECTIONS[s.type];
     return Section ? <Section key={key} s={s} band={band} slug={SLUG} /> : null;
