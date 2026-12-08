@@ -129,6 +129,12 @@
 /* Where the headline sits on one line (1061-1407px) the copy is shorter, so
    the order window drops its header row (the PO above already names the
    customer and the PO) and its rows tighten, to end level with the copy. */
+/* The narrowest four-card row: the ERP names drop their icon so all five fit. */
+@media (min-width: 1101px) and (max-width: 1240px) {
+  .so-x .so-gls .so-gl-erp li { padding: 4px 7px; }
+  .so-x .so-gls .so-gl-erp li svg { display: none; }
+}
+
 @media (min-width: 1061px) and (max-width: 1407px) {
   .so-x .so-hv-head { display: none; }
   .so-x .so-hv-th, .so-x .so-hv-table li { padding-top: 5px; padding-bottom: 5px; }
@@ -148,10 +154,9 @@
 .so-x .so-gl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .so-x .so-gl-chips span { padding: 5px 9px; border: 1px solid var(--so-acc-l); border-radius: 7px; background: #ffffff; font-family: var(--rh-font-mono); font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--so-acc); }
 .so-x .so-gl-chips span:last-child { border-style: dashed; color: var(--rh-secondary); }
-.so-x .so-gl-erp { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 8px; width: 100%; }
-.so-x .so-gl-erp li { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 7px; background: #ffffff; font-size: 12px; font-weight: 600; color: var(--rh-on-surface); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.so-x .so-gl-erp { list-style: none; display: flex; flex-wrap: wrap; align-content: center; gap: 4px 5px; width: 100%; }
+.so-x .so-gl-erp li { flex: none; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 7px; background: #ffffff; font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--rh-on-surface); white-space: nowrap; }
 .so-x .so-gl-erp li svg { flex: none; color: var(--so-acc); }
-.so-x .so-gl-erp li:last-child { grid-column: 1 / -1; justify-self: start; }
 .so-x .so-gl-setup { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; }
 .so-x .so-gl-setup ul { list-style: none; display: grid; gap: 4px; min-width: 0; }
 .so-x .so-gl-setup li { display: flex; align-items: center; gap: 5px; min-width: 0; padding: 3px 7px; border-radius: 7px; background: #ffffff; font-size: 11.5px; font-weight: 600; line-height: 1.35; color: #8a97aa; text-decoration: line-through; text-decoration-color: rgba(229, 72, 77, 0.55); white-space: nowrap; }
@@ -256,6 +261,10 @@
 .so-x .so-how-stage .so-pipe-panel { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); min-height: 400px; margin-top: 4px; border: 0; border-top: 1px solid var(--rh-line); border-radius: 0; box-shadow: none; }
 .so-x .so-how-stage .so-pipe-panel { align-items: stretch; }
 .so-x .so-how-stage .so-pipe-copy { align-self: center; }
+.so-x .so-pipe-cell { display: grid; min-width: 0; }
+.so-x .so-pipe-cell > * { grid-area: 1 / 1; min-width: 0; }
+.so-x .so-pipe-sizer { visibility: hidden; pointer-events: none; }
+.so-x .so-pipe-sizer, .so-x .so-pipe-sizer .so-pipe-copy, .so-x .so-pipe-sizer * { animation: none !important; }
 .so-x .so-pipe-copy > p:not(.so-pipe-step) { font-size: 16.5px; line-height: 1.7; text-wrap: pretty; }
 .so-x .so-pipe-who { display: grid; gap: 10px; margin-top: 20px; }
 .so-x .so-pipe-who > div { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 12px 14px; border-radius: 12px; background: var(--so-acc-t); }
@@ -346,7 +355,8 @@
 .so-x .so-tk-rows em { font-family: var(--rh-font-mono); font-size: 12.5px; font-style: normal; font-weight: 600; color: var(--rh-on-surface); text-align: right; }
 .so-x .so-tk-mark { justify-self: end; padding: 3px 7px; border: 2px solid currentColor; border-radius: 6px; font-family: var(--rh-font-mono); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; transform: rotate(-4deg); color: var(--so-ok); }
 .so-x .so-tk-rows > li.is-hold .so-tk-mark { color: var(--so-warn); transform: rotate(3deg); }
-.so-x .so-tk-rows > li.is-hold.is-in { margin: 4px -12px; padding: 12px; border: 0; border-radius: 12px; background: #fff4e2; }
+.so-x .so-tk-rows > li.is-hold { margin: 4px -12px; padding: 12px; border-bottom-color: transparent; border-radius: 12px; transition: opacity 0.4s ease, background-color 0.4s ease; }
+.so-x .so-tk-rows > li.is-hold.is-in { background: #fff4e2; }
 .so-x .so-tk-diff { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 4px 0 0; }
 .so-x .so-tk-diff div { padding: 8px 10px; border-radius: 9px; background: #ffffff; box-shadow: 0 0 0 1px #f6d7a8; }
 .so-x .so-tk-diff dt { font-size: 11px; color: var(--rh-secondary); }
@@ -357,7 +367,7 @@
 .so-x .so-tk-decide > b { margin-right: 4px; font-size: 13px; color: var(--rh-secondary); }
 .so-x .so-tk-decide > span { padding: 7px 12px; border: 1px solid var(--rh-card-border); border-radius: 9px; background: #ffffff; font-size: 13px; font-weight: 600; color: var(--rh-on-surface); transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
 .so-x .so-tk-decide > span.is-pick { border-color: var(--so-acc); background: var(--so-acc); color: #ffffff; }
-.so-x .so-tk-stamp { position: absolute; right: 22px; bottom: 54px; display: grid; justify-items: center; gap: 2px; padding: 10px 16px; border: 3px solid var(--so-ok); border-radius: 10px; font-family: var(--rh-font-mono); font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--so-ok); background: rgba(255, 255, 255, 0.9); opacity: 0; transform: rotate(-8deg) scale(1.6); transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1); pointer-events: none; }
+.so-x .so-tk-stamp { position: relative; display: grid; width: max-content; max-width: 100%; margin: 20px 8px 6px auto; justify-items: center; gap: 2px; padding: 10px 16px; border: 3px solid var(--so-ok); border-radius: 10px; font-family: var(--rh-font-mono); font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--so-ok); background: rgba(255, 255, 255, 0.9); opacity: 0; transform: rotate(-8deg) scale(1.6); transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 1.4, 0.4, 1); pointer-events: none; }
 .so-x .so-tk-stamp small { font-size: 11px; letter-spacing: 0.04em; text-transform: none; }
 .so-x .so-tk-stamp.is-in { opacity: 1; transform: rotate(-8deg) scale(1); }
 .so-x .so-tk figcaption { margin-top: 14px; font-size: 13.5px; color: var(--rh-secondary); text-align: center; }
@@ -499,7 +509,7 @@
 .so-x .so-tray-top b { font-size: 15px; line-height: 1.3; color: var(--rh-on-surface); }
 .so-x .so-tray p { margin: 10px 0 12px; font-size: 14px; line-height: 1.55; color: var(--rh-body); }
 .so-x .so-tray p a { color: var(--so-acc); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.so-x .so-tray-slot { margin-top: auto; padding: 8px 10px; border: 1.5px dashed var(--rh-line); border-radius: 10px; font-size: 12.5px; line-height: 1.35; color: var(--rh-secondary); transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease; }
+.so-x .so-tray-slot { display: flex; flex-direction: column; justify-content: center; min-height: 54px; margin-top: auto; padding: 8px 10px; border: 1.5px dashed var(--rh-line); border-radius: 10px; font-size: 12.5px; line-height: 1.35; color: var(--rh-secondary); transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease; }
 .so-x .so-tray-slot b { display: block; font-weight: 600; color: inherit; }
 .so-x .so-tray.is-hit .so-tray-slot { border-style: solid; border-color: transparent; color: var(--rh-on-surface); background: var(--so-acc-t); }
 .so-x .so-tray.is-auto.is-hit .so-tray-slot { color: var(--so-ok); background: rgba(14, 138, 95, 0.08); }
@@ -754,6 +764,9 @@
 
 /* ---------- responsive ---------- */
 @media (max-width: 1100px) {
+  /* the threshold label gets its own line above 50% and 100%, which it would cover on a narrow scale */
+  .so-x .so-mb-scale { height: 40px; }
+  .so-x .so-mb-scale i.is-t { bottom: 21px; }
   .so-x .so-gls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .so-x .so-map-intro .so-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .so-x .so-ibx { grid-template-columns: minmax(0, 1fr); }
@@ -781,6 +794,10 @@
 }
 
 @media (max-width: 760px) {
+  /* a comfortable tap target for the step link */
+  .so-x .so-pipe-copy .so-link { min-height: 40px; }
+  /* the order's result wraps to two lines on phones: hold that height before it lands */
+  .so-x .so-hv-done { min-height: 61px; align-content: center; }
   .so-x .so-gls { grid-template-columns: minmax(0, 1fr); }
   .so-x .so-map-cols { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .so-x .so-how-bar { padding: 12px 16px; }
@@ -868,7 +885,7 @@
   .so-x .so-tk-rows em { grid-column: 1; grid-row: 2; text-align: left; }
   .so-x .so-tk-mark { grid-column: 2; grid-row: 1 / span 2; }
   .so-x .so-tk-diff { grid-template-columns: 1fr 1fr; }
-  .so-x .so-tk-stamp { right: 12px; bottom: 60px; font-size: 13px; }
+  .so-x .so-tk-stamp { margin: 18px auto 6px; font-size: 13px; }
   .so-x .so-po-paper { padding: 20px 14px 18px; background-image: none; }
   .so-x .so-po-head { padding-left: 0; }
   .so-x .so-po-row { grid-template-columns: 26px minmax(0, 1.3fr) minmax(0, 1fr) 52px; gap: 6px; font-size: 12px; }
@@ -883,7 +900,7 @@
   .so-x .so-crm-events button svg { display: none; }
   .so-x .so-deal-bar { flex-wrap: wrap; }
   .so-x .so-deal-sys { order: 3; margin-right: 0; }
-  .so-x .so-stages li { padding: 7px 2px 7px 9px; font-size: 9.5px; }
+  .so-x .so-stages li { display: grid; place-items: center; padding: 6px 2px 6px 9px; font-size: 10.5px; line-height: 1.2; }
   .so-x .so-deal-fields div { padding: 6px 8px; }
   .so-x .so-deal-fields dd { font-size: 12.5px; }
   .so-x .so-cmp-pick { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; padding: 4px; border-radius: 999px; background: var(--rh-surface-container); }
@@ -902,11 +919,31 @@
    Star column was cut off. Each row becomes the task on its own line with
    the two answers side by side under it. */
 @media (max-width: 480px) {
+  /* small phones: the PO's descriptions wrap instead of being cut */
+  .so-x .so-hv-po-lines li { grid-template-columns: auto minmax(0, 1fr) auto 18px; gap: 8px; align-items: start; }
+  .so-x .so-hv-po-lines code { white-space: nowrap; }
+  /* the order's material numbers get the room they need */
+  .so-x .so-hv-th, .so-x .so-hv-table li { grid-template-columns: 28px minmax(0, 1.6fr) minmax(0, 1fr) 58px 18px; gap: 5px; padding-left: 9px; padding-right: 9px; }
+  .so-x .so-hv-th { font-size: 10px; letter-spacing: 0.02em; }
+  .so-x .so-hv-th span { white-space: nowrap; }
+  .so-x .so-hv-table li b { font-size: 11.5px; }
+  .so-x .so-hv-po-lines li span { white-space: normal; overflow: visible; line-height: 1.35; }
+  .so-x .so-hv-po-lines li em, .so-x .so-hv-po-lines li i { margin-top: 1px; }
   .so-x .so-cmp-t, .so-x .so-cmp-t thead, .so-x .so-cmp-t tbody { display: block; }
   .so-x .so-cmp-t tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .so-x .so-cmp-t thead th:first-child { display: none; }
   .so-x .so-cmp-t tbody th { grid-column: 1 / -1; width: auto; padding-bottom: 8px; }
   .so-x .so-cmp-t tbody td { border-top: 0; }
+}
+
+/* The smallest phones (under 360px): the industry tabs drop their photos and
+   the order drops its item numbers, so every name fits. */
+@media (max-width: 359px) {
+  .so-x .so-ind-tabs button { grid-template-columns: minmax(0, 1fr); padding: 8px 10px; }
+  .so-x .so-ind-tabs button img { display: none; }
+  .so-x .so-ind-tabs button b { font-size: 13.5px; }
+  .so-x .so-hv-th > span:first-child, .so-x .so-hv-table li > span:first-child { display: none; }
+  .so-x .so-hv-th, .so-x .so-hv-table li { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 58px 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

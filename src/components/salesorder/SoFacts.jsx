@@ -40,8 +40,10 @@ function Tile({ t }) {
 
 export default function SoFacts({ stats }) {
   return (
-    <section className="so-facts" aria-label="Sales order automation in short">
+    <section className="so-facts" aria-labelledby="so-facts-h">
       <div className="wrap">
+        {/* Read by screen readers and search engines, so the four cards' headings sit under an h2. */}
+        <h2 className="sr-only" id="so-facts-h">Sales order automation at a glance</h2>
         <Html className="so-facts-answer" html={stats.answer} />
         <ul className="so-gls">
           {stats.tiles.map((t) => <Tile key={t.kind} t={t} />)}

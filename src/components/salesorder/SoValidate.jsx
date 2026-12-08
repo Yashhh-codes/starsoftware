@@ -6,7 +6,7 @@ import { Head, Html } from './parts';
 // PO to sales order: the checks before anything reaches the ERP. The Star
 // team's live check of PO-88231 is drawn as an inspection ticket: each
 // check is stamped PASS or HOLD, the price line opens to show PO against
-// contract, the rep decides, and a "Released to ERP" stamp lands. Beside
+// contract, the rep decides, and a "Released to ERP" stamp lands under the decision, in its own space so it covers no line. Beside
 // it, their rules as a rule book; under the ticket, why this matters.
 
 const RULE_ICON = ['check', 'alert', 'shield', 'layers', 'clock'];

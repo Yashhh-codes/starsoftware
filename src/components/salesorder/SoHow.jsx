@@ -3,7 +3,6 @@ import Icon from '../home/Icon';
 import AutoplayToggle, { LiveNote } from '../AutoplayToggle';
 import { useAutoSteps } from '../../hooks/useAutoSteps';
 import { Head } from './parts';
-import { SERVER } from './ssr';
 
 // How AI order entry works: the Star team's five steps as a pipeline, told
 // as one example PO's trip from the inbox to the ERP, with the time each
@@ -166,15 +165,20 @@ export default function SoHow({ how }) {
               </button>
             ))}
           </div>
+          {/* Each half is one cell with every step stacked in it: the steps not
+              shown are invisible and only hold the cell at the tallest step's
+              height, so the section never changes height as the steps play.
+              They also carry every step's words in the page's HTML file. */}
           <div className="so-pipe-panel" id="so-how-p" role="tabpanel" aria-labelledby={`so-how-t${at}`}>
-            {copy(at)}
-            <div className="so-pipe-scene" key={`v${at}`} aria-hidden="true"><Scene i={at} /></div>
-          </div>
-          {SERVER && (
-            <div hidden>
-              {how.steps.map((st, i) => i !== at && <div key={st.title}>{copy(i)}<div aria-hidden="true"><Scene i={i} /></div></div>)}
+            <div className="so-pipe-cell">
+              {how.steps.map((st, i) => i !== at && <div key={st.title} className="so-pipe-sizer" aria-hidden="true">{copy(i)}</div>)}
+              {copy(at)}
             </div>
-          )}
+            <div className="so-pipe-cell">
+              {how.steps.map((st, i) => i !== at && <div key={st.title} className="so-pipe-scene so-pipe-sizer" aria-hidden="true"><Scene i={i} /></div>)}
+              <div className="so-pipe-scene" key={`v${at}`} aria-hidden="true"><Scene i={at} /></div>
+            </div>
+          </div>
           <p className="so-how-foot">{how.timing}</p>
         </div>
         {play.auto && <AutoplayToggle className="so-auto" stopped={play.stopped} onToggle={play.toggle} />}
