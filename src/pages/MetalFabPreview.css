@@ -89,8 +89,8 @@
 .mf-x .mf-step.is-now .mf-step-ex { transform: translateY(-3px); box-shadow: 0 10px 20px -12px rgba(43, 34, 135, 0.5), 0 0 0 1px rgba(73, 62, 229, 0.18); }
 
 /* where most OCR tools stop: a dashed barrier after step one */
-.mf-x .mf-stop { position: absolute; top: 0; bottom: 0; right: -9px; z-index: 2; width: 0; margin: 0; border-right: 2px dashed #b8bfd0; }
-.mf-x .mf-stop span { position: absolute; top: 0; right: 10px; width: max-content; max-width: 210px; font-size: 11.5px; font-weight: 700; line-height: 1.35; letter-spacing: 0.08em; text-align: right; text-transform: uppercase; color: #7a8599; }
+.mf-x .mf-stop { position: absolute; top: 0; bottom: 0; right: -9px; z-index: 2; width: 0; margin: 0; border-right: 2px dashed #f2b766; }
+.mf-x .mf-stop span { position: absolute; top: 0; right: 10px; width: max-content; max-width: 210px; font-size: 11.5px; font-weight: 700; line-height: 1.35; letter-spacing: 0.08em; text-align: right; text-transform: uppercase; color: #b54708; }
 
 .mf-x .mf-step-txt { margin: 18px 0 0; font-size: 15px; line-height: 1.6; color: var(--rh-body); }
 
@@ -115,7 +115,7 @@
   .mf-x .mf-step-rise { position: static; gap: 10px; padding-top: 0; }
   .mf-x .mf-step-rise::after { display: none; }
   .mf-x .mf-step-block { order: -1; width: calc(58% + var(--i) * 14%); height: auto; padding: 12px 14px; border-radius: 12px; }
-  .mf-x .mf-stop { top: auto; right: 0; bottom: 24px; left: 0; width: auto; height: 0; border-right: 0; border-top: 2px dashed #b8bfd0; }
+  .mf-x .mf-stop { top: auto; right: 0; bottom: 24px; left: 0; width: auto; height: 0; border-right: 0; border-top: 2px dashed #f2b766; }
   .mf-x .mf-stop span { top: -9px; right: 0; max-width: none; padding-left: 10px; background: var(--ix-band); }
   .mf-x .mf-step-txt { margin-top: 10px; }
   .mf-x .mf-lad-ctrl { align-items: flex-start; margin-top: 32px; padding: 14px 16px; }
