@@ -38,12 +38,9 @@
 }
 @keyframes mf-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-/* phones: the spreadsheet sketch's column letters at the 10.5px minimum, and
-   the [1] [2] [3] source links get a 40px tap area (same look) */
+/* phones: the spreadsheet sketch's column letters at the 10.5px minimum */
 @media (max-width: 720px) {
   .mf-x .ix-doc-cols { font-size: 10.5px; }
-  .mf-x sup a[href^="#src"] { position: relative; }
-  .mf-x sup a[href^="#src"]::after { content: ''; position: absolute; inset: -12px -12px; }
 }
 
 /* ---------- section 3: the staircase (how the bots think) ---------- */

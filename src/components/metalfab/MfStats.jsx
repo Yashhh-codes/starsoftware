@@ -3,6 +3,10 @@ import { Head, Html } from '../industry/parts';
 import { useInView, usePrefersReducedMotion } from '../../hooks/useHomeMotion';
 import { SERVER } from '../salesorder/ssr';
 
+// the [1] [2] [3] source markers are left off here (the sources stay listed
+// at the foot of the page)
+const NOTE = /<sup>.*?<\/sup>/g;
+
 // "The fabrication math" as one data sheet: each of the Star team's three
 // figures in a row with its line and source, and between them the figure
 // drawn from its own numbers (nothing added): the win-to-bid ratio and the
@@ -80,7 +84,7 @@ export default function MfStats({ s, band = false }) {
               <li key={x.n} className="mf-st-row">
                 <b className="mf-st-n">{x.n}</b>
                 <div className="mf-st-draw">{Draw && <Draw on={on} />}</div>
-                <Html className="mf-st-txt" html={x.text} />
+                <Html className="mf-st-txt" html={x.text.replace(NOTE, '')} />
               </li>
             );
           })}
