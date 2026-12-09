@@ -1,7 +1,7 @@
 import React from 'react';
 import CertPage from '../components/certs/CertPage';
 import { THEMES } from '../components/industry/themes';
-import MfHero from '../components/metalfab/MfHero';
+import IxHero from '../components/industry/IxHero';
 import IxHook from '../components/industry/IxHook';
 import MfLadder from '../components/metalfab/MfLadder';
 import MfBinder from '../components/metalfab/MfBinder';
@@ -26,14 +26,16 @@ import './MetalFabPreview.css';
 // The metal fabrication page, redesigned on its own (the other five
 // industry pages keep the shared template in IndustryPreview.jsx). Its words
 // are the Star team's, read from the same industryPages.json entry and never
-// changed here: only the design is new. Sections not yet redesigned still
-// render with the shared industry components.
+// changed here: only the design is new. The hero is the shared industry
+// hero, as on the live page; sections not yet redesigned also still render
+// with the shared industry components.
 
 const SLUG = 'metal-fabrication';
 const PAGE = PAGES[SLUG];
 
 function IndustryFaq({ s }) {
-  return <PageFaq faq={s} label="Metal fabrication" />;
+  // allInHtml: the questions behind "Show all" are in the page's HTML too
+  return <PageFaq faq={s} label="Metal fabrication" allInHtml />;
 }
 
 const SECTIONS = {
@@ -75,7 +77,7 @@ export default function MetalFabPreview() {
   return (
     <CertPage title={title} className="ind-x mf-x">
       <div className="ix-page">
-        <MfHero hero={PAGE.hero} theme={THEMES[SLUG]} crumb="Metal Fabrication" />
+        <IxHero hero={PAGE.hero} theme={THEMES[SLUG]} crumb="Metal Fabrication" />
         <IxHook hook={PAGE.hook} strip={PAGE.strip} />
         {body}
       </div>
