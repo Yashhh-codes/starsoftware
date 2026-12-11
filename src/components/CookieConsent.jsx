@@ -1,14 +1,19 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChartColumn, Cookie, Lock, Megaphone, ShieldCheck, X } from 'lucide-react';
-import { SETTINGS_EVENT, gpcOn, readConsent, saveConsent } from '../utils/consent';
+import { SETTINGS_EVENT, defaultConsent, gpcOn, readConsent, saveConsent } from '../utils/consent';
+import { getRegion } from '../utils/region';
 import { onLiveSite } from '../utils/tracking';
 import './CookieConsent.css';
 
 // The cookie banner and its preferences. The banner asks on the first
-// visit (and once a year); "Accept all" and "Reject all" are equally easy.
-// The footer's "Cookie settings" opens the preferences again. It renders
-// only in the browser, so the prerendered pages carry no banner.
+// visit (and once a year), only in the countries that require consent
+// before optional cookies (the EU, the rest of the EEA, the UK and
+// Switzerland, src/utils/region.js); "Accept all" and "Reject all" are
+// equally easy there. Elsewhere the tags run by default and nothing is
+// asked. Everyone can open the preferences from "Cookie settings" in the
+// footer. It renders only in the browser, so the prerendered pages carry no
+// banner.
 
 const GROUPS = [
   {
@@ -37,14 +42,33 @@ export default function CookieConsent() {
   const [ready, setReady] = useState(false);
   const [banner, setBanner] = useState(false);
   const [choice, setChoice] = useState({ analytics: false, marketing: false });
+  // What applies before any choice: nothing optional where consent comes
+  // first, the site's tags elsewhere.
+  const [fallback, setFallback] = useState({ analytics: false, marketing: false });
   const dialog = useRef(null);
   const gpc = ready && gpcOn();
 
   useEffect(() => {
+    let live = true;
     const saved = readConsent();
     setReady(true);
-    if (saved) setChoice(saved);
-    else setBanner(true);
+    if (saved) {
+      setChoice(saved);
+      return undefined;
+    }
+    getRegion().then(({ optIn }) => {
+      if (!live) return;
+      if (optIn) {
+        setBanner(true);
+      } else {
+        const implied = defaultConsent();
+        setFallback(implied);
+        setChoice(implied);
+      }
+    });
+    return () => {
+      live = false;
+    };
   }, []);
 
   // While the banner shows, the floating "Talk to us" button (same corner)
@@ -55,9 +79,9 @@ export default function CookieConsent() {
   }, [banner]);
 
   const openSettings = useCallback(() => {
-    setChoice(readConsent() || { analytics: false, marketing: false });
+    setChoice(readConsent() || fallback);
     dialog.current?.showModal();
-  }, []);
+  }, [fallback]);
 
   useEffect(() => {
     window.addEventListener(SETTINGS_EVENT, openSettings);
@@ -67,7 +91,7 @@ export default function CookieConsent() {
   const closeSettings = () => dialog.current?.close();
 
   const decide = (next) => {
-    const before = readConsent();
+    const before = readConsent() || fallback;
     saveConsent(next);
     setChoice(next);
     setBanner(false);
@@ -117,7 +141,7 @@ export default function CookieConsent() {
         </section>
       )}
 
-      <dialog ref={dialog} className="cc-dialog" aria-labelledby="cc-dialog-title" onCancel={() => setChoice(readConsent() || choice)}>
+      <dialog ref={dialog} className="cc-dialog" aria-labelledby="cc-dialog-title" onCancel={() => setChoice(readConsent() || fallback)}>
         <form
           method="dialog"
           onSubmit={(event) => {

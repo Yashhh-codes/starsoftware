@@ -9,13 +9,22 @@ import {
   META_PIXEL_ID,
   RB2B_KEY,
 } from '../data/tracking';
-import { CONSENT_EVENT, readConsent } from './consent';
+import { CONSENT_EVENT, defaultConsent, gpcOn, readConsent } from './consent';
+import { OPT_IN_COUNTRIES, getRegion } from './region';
 
 // Loads the Star team's tracking tags (src/data/tracking.js), only on the
 // live domain, and only as far as the visitor's cookie choice allows
-// (src/utils/consent.js). Google's tag loads straight away in consent mode:
-// until the visitor accepts, it sets no cookies and sends only cookieless
-// pings. Every other tag waits for consent. The tags follow page changes inside the app themselves: GA4
+// (src/utils/consent.js).
+//
+// Where the visitor is decides the starting point (src/utils/region.js):
+// - In the EU, the rest of the EEA, the UK and Switzerland, nothing optional
+//   runs until the visitor accepts: Google's tag loads in consent mode (no
+//   cookies, only cookieless pings) and every other tag waits.
+// - Everywhere else the tags run from the first page, as on the old site,
+//   unless the visitor has switched them off in "Cookie settings" (or the
+//   browser sends Global Privacy Control, which keeps marketing off).
+// Google's tag gets both rules as consent-mode defaults by region and works
+// out the visitor's country itself, so Analytics never waits. The tags follow page changes inside the app themselves: GA4
 // through its "page changes based on browser history" setting, Clarity and
 // the Meta pixel by watching the address.
 
@@ -37,13 +46,24 @@ function startGoogle() {
     // eslint-disable-next-line prefer-rest-params
     window.dataLayer.push(arguments);
   };
-  // Everything denied until the visitor chooses (Google Consent Mode v2).
+  // Google Consent Mode v2 defaults by region: everything denied in the
+  // countries that require consent first, until the visitor chooses...
   window.gtag('consent', 'default', {
     ad_storage: 'denied',
     ad_user_data: 'denied',
     ad_personalization: 'denied',
     analytics_storage: 'denied',
+    region: OPT_IN_COUNTRIES,
     wait_for_update: 500,
+  });
+  // ...and granted everywhere else (marketing off when the browser sends
+  // Global Privacy Control). A saved choice overrides both (applyConsent).
+  const ads = gpcOn() ? 'denied' : 'granted';
+  window.gtag('consent', 'default', {
+    ad_storage: ads,
+    ad_user_data: ads,
+    ad_personalization: ads,
+    analytics_storage: 'granted',
   });
   window.gtag('set', 'ads_data_redaction', true);
   window.gtag('js', new Date());
@@ -138,15 +158,19 @@ function run(name, step) {
 // Applies a cookie choice: updates Google's consent and starts the tags it
 // allows. Tags already running stay until the page reloads (the cookie
 // banner reloads the page when consent is taken back).
-function applyConsent(consent) {
+// A region's default (no saved choice) leaves Google to its own region
+// defaults and only starts the other tags.
+function applyConsent(consent, { google = true } = {}) {
   if (!consent) return;
   const grant = (on) => (on ? 'granted' : 'denied');
-  window.gtag?.('consent', 'update', {
-    analytics_storage: grant(consent.analytics),
-    ad_storage: grant(consent.marketing),
-    ad_user_data: grant(consent.marketing),
-    ad_personalization: grant(consent.marketing),
-  });
+  if (google) {
+    window.gtag?.('consent', 'update', {
+      analytics_storage: grant(consent.analytics),
+      ad_storage: grant(consent.marketing),
+      ad_user_data: grant(consent.marketing),
+      ad_personalization: grant(consent.marketing),
+    });
+  }
   if (consent.analytics) {
     CLARITY_IDS.forEach((id) => run(`Clarity ${id}`, () => startClarity(id)));
   }
@@ -163,7 +187,16 @@ export function startTracking() {
   if (started || !onLiveSite()) return;
   started = true;
   run('Google', startGoogle);
-  applyConsent(readConsent());
+  const saved = readConsent();
+  if (saved) {
+    applyConsent(saved);
+  } else {
+    // No choice yet: outside the consent-first countries the tags start
+    // straight away; inside them they wait for the banner.
+    getRegion().then(({ optIn }) => {
+      if (!optIn && !readConsent()) applyConsent(defaultConsent(), { google: false });
+    });
+  }
   window.addEventListener(CONSENT_EVENT, (event) => applyConsent(event.detail));
 }
 

@@ -6,7 +6,9 @@
 // - marketing: Google Ads, Meta pixel, LinkedIn Insight, Factors.ai, RB2B
 //
 // src/utils/tracking.js starts the tags a choice allows;
-// src/components/CookieConsent.jsx asks for it.
+// src/components/CookieConsent.jsx asks for it, in the countries that
+// require consent first (src/utils/region.js). Elsewhere nothing is asked:
+// the tags run by default and "Cookie settings" in the footer turns them off.
 
 const KEY = 'star-cookie-consent';
 const VERSION = 1;
@@ -18,6 +20,11 @@ export const SETTINGS_EVENT = 'star:cookie-settings';
 // The browser's Global Privacy Control signal: an opt-out of selling or
 // sharing personal data (California), so marketing stays off by default.
 export const gpcOn = () => typeof navigator !== 'undefined' && navigator.globalPrivacyControl === true;
+
+// Outside the countries that require consent first (src/utils/region.js),
+// the site's tags run unless the visitor switches them off: analytics on,
+// and marketing on unless the browser sends Global Privacy Control.
+export const defaultConsent = () => ({ analytics: true, marketing: !gpcOn() });
 
 // The saved choice, or null when the visitor hasn't chosen (or it expired).
 export function readConsent() {
