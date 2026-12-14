@@ -69,6 +69,7 @@ export const workflow = {
 export const demo = {
   title: 'Live MTR extraction demo',
   short: 'MTR',
+  live: true, // a visitor's own MTR is read for real (CertDemo → LiveRead)
   docTitle: 'Mill test certificate',
   note: 'Star’s model is trained on mill test reports and test certificates, so most MTRs are read without a general-purpose LLM, which keeps processing fast and low cost.',
   samples: [

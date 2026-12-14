@@ -2,13 +2,14 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Icon from '../home/Icon';
 import { SampleForm } from '../home/SampleSection';
 import { useInView, usePrefersReducedMotion } from '../../hooks/useHomeMotion';
+import LiveRead, { liveTooBig } from './LiveRead';
 
-// Front end only. The demo plays back a sample result. A visitor's own file
-// isn't read here: dropping one opens the "Send a sample" form beside it,
-// with the file and document type filled in, so the team gets the request
-// (the Star team's interim arrangement, Nov 27, until the live extraction
-// journey is built). Connect it to Star's extraction API before it shows
-// real output for a visitor's file.
+// The samples play back a stored result. A visitor's own file:
+// - with demo.live (the MTR page) is read for real by LiveRead, through
+//   /api/mtr-extract, after a work email; the "Send a sample" form stays as
+//   the fallback ("Send it to our team");
+// - otherwise (COA) opens the "Send a sample" form beside it, with the file
+//   and document type filled in, so the team gets the request.
 // Sample rows: [label, value, limit, confidence, 'ok' | 'review'].
 //
 // Every pick (sample button, Choose, drop, Run again) starts a run: the panel
@@ -84,6 +85,9 @@ export default function CertDemo({ demo }) {
   const reduce = usePrefersReducedMotion();
   const [pick, setPick] = useState(0);
   const [upload, setUpload] = useState(null); // { name, type, size, file } of the visitor's file
+  const [own, setOwn] = useState(null); // the visitor's file being read live (demo.live)
+  const [ownPhase, setOwnPhase] = useState('');
+  const fileRef = useRef(null);
   const [error, setError] = useState('');
   const [run, setRun] = useState(0); // 0 = the finished sample shown on load
   const [elapsed, setElapsed] = useState(Infinity);
@@ -117,6 +121,7 @@ export default function CertDemo({ demo }) {
   const start = useCallback((i, { scroll = true } = {}) => {
     setPick(i);
     setUpload(null);
+    setOwn(null);
     setError('');
     setElapsed(reduce ? Infinity : 0);
     setRun((r) => r + 1);
@@ -143,8 +148,8 @@ export default function CertDemo({ demo }) {
   // (the send form is showing). With reduced motion the finished result
   // simply stays.
   useEffect(() => {
-    if (onScreen && !reduce && run === 0 && !upload) start(0, { scroll: false });
-  }, [onScreen, reduce, run, upload, start]);
+    if (onScreen && !reduce && run === 0 && !upload && !own) start(0, { scroll: false });
+  }, [onScreen, reduce, run, upload, own, start]);
 
   const takeFile = (file) => {
     if (!file) return;
@@ -159,7 +164,18 @@ export default function CertDemo({ demo }) {
       return;
     }
     setError('');
-    setUpload({ name: file.name, type, size: file.size, file });
+    if (demo.live) {
+      if (liveTooBig(file)) {
+        setError(`${file.name} is ${sizeLabel(file.size)}. Live reading takes PDFs up to 3 MB; send a single page, or send it to our team below.`);
+        setUpload({ name: file.name, type, size: file.size, file });
+        setOwn(null);
+      } else {
+        setUpload(null);
+        setOwn(file);
+      }
+    } else {
+      setUpload({ name: file.name, type, size: file.size, file });
+    }
     showRight();
   };
 
@@ -178,17 +194,18 @@ export default function CertDemo({ demo }) {
     <div className="md">
       <div className="md-head">
         <h3>{demo.title}</h3>
-        <span className="md-badge"><i />Demo mode</span>
+        <span className={`md-badge${own && (ownPhase === 'reading' || ownPhase === 'done') ? ' is-live' : ''}`}><i />{own && (ownPhase === 'reading' || ownPhase === 'done') ? 'Live extraction' : 'Demo mode'}</span>
       </div>
       <div className="md-grid">
         <div className="md-left">
           <label
-            className={`md-drop${dragging ? ' is-drag' : ''}${upload ? ' has-file' : ''}`}
+            className={`md-drop${dragging ? ' is-drag' : ''}${upload || own ? ' has-file' : ''}`}
             onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
             onDragLeave={() => setDragging(false)}
             onDrop={onDrop}
           >
             <input
+              ref={fileRef}
               type="file"
               accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
               aria-describedby="md-drop-hint"
@@ -197,14 +214,14 @@ export default function CertDemo({ demo }) {
             <span className="md-drop-ic"><Icon name="upload" /></span>
             <b>Drop your {demo.short} here</b>
             <small id="md-drop-hint">PDF, JPG or PNG, up to 10 MB</small>
-            {upload && <span className="md-drop-file"><Icon name="doc" />{upload.name}</span>}
-            <span className="btn btn-primary">{upload ? 'Choose another file' : `Choose ${demo.short}`}</span>
+            {(own || upload) && <span className="md-drop-file"><Icon name="doc" />{(own || upload).name}</span>}
+            <span className="btn btn-primary">{upload || own ? 'Choose another file' : `Choose ${demo.short}`}</span>
           </label>
           {error && <p className="md-drop-err" role="alert">{error}</p>}
           <p className="md-or">Or try a sample</p>
           <div className="md-samples">
             {demo.samples.map((s, i) => {
-              const on = pick === i && !upload;
+              const on = pick === i && !upload && !own;
               return (
                 <button key={s.file} type="button" aria-pressed={on} className={on ? 'is-on' : undefined} onClick={() => start(i)}>
                   <Icon name={on ? 'check' : 'doc'} />{s.file}
@@ -212,10 +229,15 @@ export default function CertDemo({ demo }) {
               );
             })}
           </div>
-          {upload ? (
+          {own ? (
             <p className="md-note">
-              The demo reads the sample certificates only. Send <b>{upload.name}</b> to our team and we&rsquo;ll walk you through
-              what Star finds on your own {demo.short}.
+              Star reads <b>{own.name}</b> live. The samples above are illustrations.
+            </p>
+          ) : upload ? (
+            <p className="md-note">
+              {demo.live
+                ? <>Send <b>{upload.name}</b> to our team and we&rsquo;ll walk you through what Star finds on your own {demo.short}.</>
+                : <>The demo reads the sample certificates only. Send <b>{upload.name}</b> to our team and we&rsquo;ll walk you through what Star finds on your own {demo.short}.</>}
             </p>
           ) : (
             demo.note && <p className="md-note">{demo.note}</p>
@@ -223,7 +245,16 @@ export default function CertDemo({ demo }) {
         </div>
 
         <div className="md-right" ref={rightRef}>
-          {upload ? (
+          {own ? (
+            <LiveRead
+              key={`${own.name}-${own.size}-${own.lastModified}`}
+              demo={demo}
+              file={own}
+              onPhase={setOwnPhase}
+              onSend={() => { setUpload({ name: own.name, type: own.type, size: own.size, file: own }); setOwn(null); }}
+              onAnother={() => fileRef.current?.click()}
+            />
+          ) : upload ? (
             <div className="md-send">
               <SampleForm key={`${upload.name}-${upload.size}`} doctype={DOCTYPE[demo.short] || ''} file={upload.file} />
             </div>
