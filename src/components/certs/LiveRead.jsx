@@ -13,18 +13,28 @@ import { MAX_FILE_BYTES, checkWorkEmail } from '../../../server/mtrExtract.js';
 
 const API_URL = '/api/mtr-extract/'; // trailing slash: the site adds one to every address
 const EMAIL_KEY = 'star-mtr-work-email';
+const EMAIL_DAYS = 30; // a work email is remembered for a month, then asked again
 const IMG_EDGE = 2400; // longest side an image is sent at
 const SLOW_S = 45; // a read usually takes 30 to 60 seconds
 const REVIEW_BELOW = 80; // confidence (%) under which a value goes to review
 
 class UserError extends Error {}
 
+// Stored as { email, at }. Anything older than EMAIL_DAYS, or in the old
+// plain-string form, is cleared so the visitor is asked again.
 const readStored = () => {
   try {
-    return localStorage.getItem(EMAIL_KEY) || '';
+    const saved = JSON.parse(localStorage.getItem(EMAIL_KEY) || 'null');
+    if (saved?.email && Date.now() - saved.at < EMAIL_DAYS * 864e5) return saved.email;
+    localStorage.removeItem(EMAIL_KEY);
   } catch {
-    return '';
+    try {
+      localStorage.removeItem(EMAIL_KEY);
+    } catch {
+      // No storage at all.
+    }
   }
+  return '';
 };
 
 export const kindOf = (file) =>
@@ -181,7 +191,7 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
     setEmailError('');
     setEmail(who.email);
     try {
-      localStorage.setItem(EMAIL_KEY, who.email);
+      localStorage.setItem(EMAIL_KEY, JSON.stringify({ email: who.email, at: Date.now() }));
     } catch {
       // No storage: they'll be asked again next time.
     }
