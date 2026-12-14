@@ -217,6 +217,8 @@
 @keyframes md-own-scan { from { transform: translateY(0); } to { transform: translateY(357px); } }
 .cert-page .md-own-slow { margin-top: 10px; font-size: 13px; color: var(--rh-secondary); }
 .cert-page .md-result--live .md-fields { align-self: start; }
+.cert-page .md-result--live .md-own-view { align-self: start; height: 460px; }
+.cert-page .md-result--live .md-own-view object, .cert-page .md-result--live .md-own-view img { height: 100%; min-height: 0; }
 @media (max-width: 720px) {
   .cert-page .md-gate-row { flex-direction: column; }
   .cert-page .md-gate-row input { flex: none; }
