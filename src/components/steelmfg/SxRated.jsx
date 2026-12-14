@@ -22,6 +22,13 @@ function Figure({ n }) {
   return m ? <><small>{m[1]}</small> {m[2]}</> : n;
 }
 
+// Customer logos by the name the page uses; a name without a logo yet is
+// shown as the name alone.
+const LOGO = {
+  'Triple-S Steel': '/home/img/color/triple-s-steel.png',
+  Mitsubishi: '/home/img/color/mitsubishi-electric.svg',
+};
+
 const R = 46;
 const C = 2 * Math.PI * R;
 
@@ -45,7 +52,16 @@ export default function SxRated({ s, band = false }) {
               <p>{s.lead.text}</p>
             </div>
             <ul className="sx-rated-names">
-              {s.lead.names.map((x, i) => <li key={x} style={{ '--i': i }}>{x}</li>)}
+              {s.lead.names.map((x, i) => (
+                <li key={x} className={LOGO[x] ? undefined : 'no-logo'} style={{ '--i': i }}>
+                  {LOGO[x] && (
+                    <span className="sx-rated-logo">
+                      <img src={LOGO[x]} alt="" width="120" height="40" loading="lazy" decoding="async" />
+                    </span>
+                  )}
+                  <span className="sx-rated-name">{x}</span>
+                </li>
+              ))}
             </ul>
           </div>
 

@@ -11,7 +11,7 @@ import SxFlow from '../components/steelmfg/SxFlow';
 import SxCalc from '../components/steelmfg/SxCalc';
 import SxRated from '../components/steelmfg/SxRated';
 import SxErps from '../components/steelmfg/SxErps';
-import IxCompare from '../components/industry/IxCompare';
+import SxVersus from '../components/steelmfg/SxVersus';
 import IxDemo from '../components/industry/IxDemo';
 import { PageFaq } from '../components/faq/Faq';
 import IxClosing from '../components/industry/IxClosing';
@@ -45,7 +45,7 @@ const SECTIONS = {
   roi: SxCalc,
   proof: SxRated,
   erps: SxErps,
-  compare: IxCompare,
+  compare: SxVersus,
   demo: IxDemo,
   faq: IndustryFaq,
   closing: IxClosing,
