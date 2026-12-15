@@ -62,6 +62,7 @@ const MetalFabPreview = page('./pages/MetalFabPreview.jsx');
 const MetalServicePreview = page('./pages/MetalServicePreview.jsx');
 // The steel and metal manufacturing page, redesigned on its own (Dec 2026).
 const SteelMfgPreview = page('./pages/SteelMfgPreview.jsx');
+const PharmaPreview = page('./pages/PharmaPreview.jsx');
 // The Star team's book-a-demo flow and career page (Nov 2026).
 const BookDemo = page('./pages/BookDemo.jsx');
 const DemoThankYou = page('./pages/DemoThankYou.jsx');
@@ -261,6 +262,7 @@ export default function App() {
         <Route path="/industries/metal-fabrication" element={later(<MetalFabPreview />)} />
         <Route path="/industries/metal-service-centers" element={later(<MetalServicePreview />)} />
         <Route path="/industries/steel-metal-manufacturing" element={later(<SteelMfgPreview />)} />
+        <Route path="/industries/pharmaceutical-manufacturing" element={later(<PharmaPreview />)} />
         <Route path="/industries/:slug" element={later(<IndustryPreview />)} />
         <Route path="/preview/industries/:slug" element={<PreviewIndustry />} />
         <Route path="/supplier-onboarding" element={<Navigate to="/supplier-onboarding-automation" replace />} />
