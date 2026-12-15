@@ -3,8 +3,9 @@ import Icon from '../home/Icon';
 import { MAX_FILE_BYTES, checkWorkEmail } from '../../../server/mtrExtract.js';
 
 // The visitor's own MTR, read for real. Used by CertDemo on the MTR page
-// (demo.live). After a work email (personal addresses aren't accepted,
-// remembered in this browser), the file goes to /api/mtr-extract
+// (demo.live). After a work email (personal addresses aren't accepted),
+// confirmed with a 6-digit code sent to it (server/mtrApi.js) and then
+// remembered in this browser for 30 days, the file goes to /api/mtr-extract
 // (server/mtrExtract.js), which sends it to Star's extraction service and
 // answers with the certificate fields, the chemistry and the mechanical
 // results, each with its confidence where the service gives one. They are
@@ -13,28 +14,44 @@ import { MAX_FILE_BYTES, checkWorkEmail } from '../../../server/mtrExtract.js';
 
 const API_URL = '/api/mtr-extract/'; // trailing slash: the site adds one to every address
 const EMAIL_KEY = 'star-mtr-work-email';
-const EMAIL_DAYS = 30; // a work email is remembered for a month, then asked again
+const EMAIL_DAYS = 30; // a confirmed work email is remembered for a month, then asked again
+const RESEND_S = 30; // wait before another code can be sent
 const IMG_EDGE = 2400; // longest side an image is sent at
 const SLOW_S = 45; // a read usually takes 30 to 60 seconds
 const REVIEW_BELOW = 80; // confidence (%) under which a value goes to review
 
 class UserError extends Error {}
 
-// Stored as { email, at }. Anything older than EMAIL_DAYS, or in the old
-// plain-string form, is cleared so the visitor is asked again.
+// Stored as { email, at, pass }: pass is the server's proof that the code
+// was entered ('' when the server asks for no code). Anything older than
+// EMAIL_DAYS, or in an older form, is cleared so the visitor is asked again.
+const forget = () => {
+  try {
+    localStorage.removeItem(EMAIL_KEY);
+  } catch {
+    // No storage at all.
+  }
+};
 const readStored = () => {
   try {
     const saved = JSON.parse(localStorage.getItem(EMAIL_KEY) || 'null');
-    if (saved?.email && Date.now() - saved.at < EMAIL_DAYS * 864e5) return saved.email;
-    localStorage.removeItem(EMAIL_KEY);
+    if (saved?.email && typeof saved.pass === 'string' && Date.now() - saved.at < EMAIL_DAYS * 864e5) return saved;
   } catch {
-    try {
-      localStorage.removeItem(EMAIL_KEY);
-    } catch {
-      // No storage at all.
-    }
+    // Unreadable: cleared below.
   }
-  return '';
+  forget();
+  return null;
+};
+const store = (email, pass) => {
+  try {
+    localStorage.setItem(EMAIL_KEY, JSON.stringify({ email, at: Date.now(), pass }));
+  } catch {
+    // No storage: they'll be asked again next time.
+  }
+};
+const post = async (body, signal) => {
+  const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal });
+  return { res, out: await res.json().catch(() => null) };
 };
 
 export const kindOf = (file) =>
@@ -72,6 +89,16 @@ async function encode(file, kind) {
 }
 
 const fieldsOf = (result) => result.groups.flatMap((g) => g.fields);
+// The specifications the document is linked to, as the service matched them.
+const specsOf = (result) => {
+  const spec = fieldsOf(result).find((f) => f.k === 'spec');
+  return spec ? { list: spec.list?.length ? spec.list : [spec.value], conf: spec.conf } : null;
+};
+// "ASTM A240" -> ["ASTM", "A240"]; a name without a standards body stays whole.
+const splitSpec = (s) => {
+  const m = /^(ASTM|ASME|EN|DIN|JIS|ISO|API|AISI|SAE|AS|BS|GB|IS|NACE|AWS|UNS|CSA|GOST|KS)\b[\s/-]*(.+)$/i.exec(s);
+  return m ? [m[1].toUpperCase(), m[2]] : [null, s];
+};
 const toReview = (f) => f.conf != null && f.conf < REVIEW_BELOW;
 const shown = (f) => (f.unit && f.unit !== '%' ? `${f.value} ${f.unit}` : f.unit === '%' ? `${f.value}%` : f.value);
 
@@ -100,9 +127,15 @@ function stageOf(s) {
 
 export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
   const kind = kindOf(file);
-  const [email, setEmail] = useState(readStored);
+  const [email, setEmail] = useState(() => readStored()?.email || '');
   const [emailError, setEmailError] = useState('');
-  const [phase, setPhase] = useState(() => (checkWorkEmail(readStored()).ok ? 'reading' : 'gate'));
+  const [phase, setPhase] = useState(() => (checkWorkEmail(readStored()?.email).ok ? 'reading' : 'gate'));
+  const [code, setCode] = useState('');
+  const [codeError, setCodeError] = useState('');
+  const [ticket, setTicket] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [resendIn, setResendIn] = useState(0);
+  const codeRef = useRef(null);
   const [result, setResult] = useState(null);
   const [failure, setFailure] = useState(null); // { text, retry }
   const [secs, setSecs] = useState(0);
@@ -119,7 +152,7 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
 
   useEffect(() => onPhase?.(phase), [phase, onPhase]);
 
-  const read = async (mail) => {
+  const read = async (mail, pass) => {
     request.current?.abort();
     const ctrl = new AbortController();
     request.current = ctrl;
@@ -132,15 +165,11 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
     };
     try {
       const { base64, filename } = await encode(file, kind);
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: mail, filename, base64 }),
-        signal: ctrl.signal,
-      });
-      const out = await res.json().catch(() => null);
+      const { res, out } = await post({ email: mail, pass, filename, base64 }, ctrl.signal);
       if (ctrl.signal.aborted) return;
       if (out?.field === 'email') {
+        // A pass the server no longer takes (or none): confirm the email again.
+        if (out.needCode) forget();
         setEmailError(out.error);
         setPhase('gate');
         return;
@@ -165,8 +194,8 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
 
   // Start at once when the email is already known; abort on unmount or a new file.
   useEffect(() => {
-    const known = checkWorkEmail(readStored());
-    if (known.ok) read(known.email);
+    const saved = readStored();
+    if (checkWorkEmail(saved?.email).ok) read(saved.email, saved.pass);
     return () => request.current?.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [file]);
@@ -180,8 +209,50 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
     return () => clearInterval(id);
   }, [phase]);
 
+  // The wait before another code can be sent.
+  useEffect(() => {
+    if (resendIn <= 0) return undefined;
+    const id = setTimeout(() => setResendIn((s) => s - 1), 1000);
+    return () => clearTimeout(id);
+  }, [resendIn]);
+
+  useEffect(() => {
+    if (phase === 'code') codeRef.current?.focus();
+  }, [phase]);
+
+  // Ask the server to email a code. It answers verify: false when codes
+  // aren't switched on, and then the email alone is enough.
+  const askCode = async (mail) => {
+    setBusy(true);
+    try {
+      const { res, out } = await post({ action: 'code', email: mail });
+      if (out?.ok && out.verify === false) {
+        store(mail, '');
+        read(mail, '');
+        return;
+      }
+      if (!res.ok || !out?.ok) {
+        if (phase === 'code') setCodeError(out?.error || 'We couldn’t send the code just now. Try again in a minute.');
+        else setEmailError(out?.error || 'We couldn’t send the code just now. Try again in a minute.');
+        return;
+      }
+      setTicket(out.ticket);
+      setCode('');
+      setCodeError('');
+      setResendIn(RESEND_S);
+      setPhase('code');
+    } catch {
+      const text = 'We couldn’t reach the server. Check your connection and try again.';
+      if (phase === 'code') setCodeError(text);
+      else setEmailError(text);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const submit = (e) => {
     e.preventDefault();
+    if (busy) return;
     const who = checkWorkEmail(email);
     if (!who.ok) {
       setEmailError(who.error);
@@ -190,22 +261,80 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
     }
     setEmailError('');
     setEmail(who.email);
-    try {
-      localStorage.setItem(EMAIL_KEY, JSON.stringify({ email: who.email, at: Date.now() }));
-    } catch {
-      // No storage: they'll be asked again next time.
+    askCode(who.email);
+  };
+
+  const confirm = async (e) => {
+    e.preventDefault();
+    if (busy) return;
+    const digits = code.replace(/\D/g, '');
+    if (digits.length !== 6) {
+      setCodeError('Enter the 6-digit code from the email.');
+      codeRef.current?.focus();
+      return;
     }
-    read(who.email);
+    setBusy(true);
+    try {
+      const { out } = await post({ action: 'verify', email, code: digits, ticket });
+      if (!out?.ok) {
+        setCodeError(out?.error || 'That code isn’t right. Check the email and try again.');
+        if (out?.expired) setResendIn(0);
+        codeRef.current?.focus();
+        return;
+      }
+      store(email, out.pass);
+      read(email, out.pass);
+    } catch {
+      setCodeError('We couldn’t reach the server. Check your connection and try again.');
+    } finally {
+      setBusy(false);
+    }
   };
 
   const fileMeta = `Your ${demo.short} · ${kind === 'pdf' ? 'PDF' : 'Image'}`;
+
+  if (phase === 'code') {
+    return (
+      <form className="md-gate" onSubmit={confirm} noValidate>
+        <span className="md-gate-ic"><Icon name="mail" /></span>
+        <h4>Check your email</h4>
+        <p>We sent a 6-digit code to <b>{email}</b>. Enter it and Star reads <b>{file.name}</b>.</p>
+        <label className="md-gate-l" htmlFor="md-gate-code">Verification code</label>
+        <div className="md-gate-row">
+          <input
+            ref={codeRef}
+            id="md-gate-code"
+            className="md-gate-code"
+            type="text"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            maxLength={6}
+            placeholder="000000"
+            value={code}
+            aria-invalid={codeError ? 'true' : undefined}
+            aria-describedby={codeError ? 'md-gate-err' : 'md-gate-hint'}
+            onChange={(e) => { setCode(e.target.value.replace(/\D/g, '').slice(0, 6)); setCodeError(''); }}
+          />
+          <button type="submit" className="btn btn-primary" disabled={busy}>Verify and read</button>
+        </div>
+        {codeError && <p className="md-gate-err" id="md-gate-err" role="alert">{codeError}</p>}
+        <p className="md-gate-note" id="md-gate-hint"><Icon name="clock" />The code expires in 10 minutes. Check spam if it isn’t in your inbox.</p>
+        <div className="md-gate-links">
+          <button type="button" className="md-gate-alt" disabled={busy || resendIn > 0} onClick={() => askCode(email)}>
+            {resendIn > 0 ? `Send a new code in ${resendIn}s` : 'Send a new code'}
+          </button>
+          <button type="button" className="md-gate-alt" onClick={() => { setPhase('gate'); setCodeError(''); setTicket(''); }}>Use a different email</button>
+        </div>
+      </form>
+    );
+  }
 
   if (phase === 'gate') {
     return (
       <form className="md-gate" onSubmit={submit} noValidate>
         <span className="md-gate-ic"><Icon name="doc" /></span>
         <h4>Read your {demo.short} live</h4>
-        <p>Enter your work email and Star reads <b>{file.name}</b> now. Personal addresses such as Gmail or Outlook aren’t accepted.</p>
+        <p>Enter your work email and we’ll send a code to confirm it. Then Star reads <b>{file.name}</b>. Personal addresses such as Gmail or Outlook aren’t accepted.</p>
         <label className="md-gate-l" htmlFor="md-gate-email">Work email</label>
         <div className="md-gate-row">
           <input
@@ -219,7 +348,7 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
             aria-describedby={emailError ? 'md-gate-err' : undefined}
             onChange={(e) => { setEmail(e.target.value); setEmailError(''); }}
           />
-          <button type="submit" className="btn btn-primary">Read my {demo.short}</button>
+          <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? 'Sending…' : 'Email me a code'}</button>
         </div>
         {emailError && <p className="md-gate-err" id="md-gate-err" role="alert">{emailError}</p>}
         <p className="md-gate-note"><Icon name="shield" />Your file is used only for this reading.</p>
@@ -232,6 +361,7 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
   const failed = phase === 'failed';
   const fields = result ? fieldsOf(result) : [];
   const review = fields.filter(toReview);
+  const specs = done ? specsOf(result) : null;
   const status = done ? `Done · ${fields.length} fields read` : failed ? 'Not read' : stageOf(secs);
   const bar = done ? 100 : failed ? 0 : Math.min(94, (secs / 50) * 100);
 
@@ -263,6 +393,22 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
         </span>
         <span className="md-run-bar" aria-hidden="true"><i style={{ width: `${bar}%` }} /></span>
       </div>
+      {specs && (
+        <div className="md-linked">
+          <span className="md-linked-l"><Icon name="shield" />Linked to</span>
+          <ul aria-label="Specifications this document is linked to">
+            {specs.list.map((sp) => {
+              const [body, rest] = splitSpec(sp);
+              return (
+                <li key={sp}>
+                  <a href="#standards">{body && <small>{body}</small>}<b>{rest}</b></a>
+                </li>
+              );
+            })}
+          </ul>
+          {specs.conf != null && <span className="md-linked-c">{specs.conf}% match</span>}
+        </div>
+      )}
       <p className="md-sr" aria-live="polite">
         {done ? `Done. ${fields.length} fields read from ${file.name}.` : failed ? failure?.text : 'Reading your file.'}
       </p>
@@ -323,7 +469,7 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
 
       <div className="md-again">
         {failed && failure?.retry && (
-          <button type="button" onClick={() => read(checkWorkEmail(email).email)}>
+          <button type="button" onClick={() => read(checkWorkEmail(email).email, readStored()?.pass || '')}>
             <Icon name="play" />Try again
           </button>
         )}

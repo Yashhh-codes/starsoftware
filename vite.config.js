@@ -102,8 +102,8 @@ function mtrExtractPlugin(env) {
       } catch {
         return send(400, { ok: false, error: 'Bad request.' });
       }
-      const { handleMtrExtract } = await import('./server/mtrExtract.js');
-      const out = await handleMtrExtract({ body, ip: req.socket?.remoteAddress, env });
+      const { handleMtrApi } = await import('./server/mtrApi.js');
+      const out = await handleMtrApi({ body, ip: req.socket?.remoteAddress, env });
       send(out.status, out.body);
     });
   };

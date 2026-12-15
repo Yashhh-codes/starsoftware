@@ -204,6 +204,12 @@
 .cert-page .md-gate-note { display: flex; align-items: center; gap: 7px; margin-top: 12px; font-size: 13px; color: var(--rh-secondary); }
 .cert-page .md-gate-note svg { width: 14px; height: 14px; flex: none; }
 .cert-page .md-gate-alt { align-self: flex-start; margin-top: 14px; min-height: 40px; padding: 0; font: inherit; font-size: 14px; font-weight: 700; color: var(--rh-primary); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cert-page .md-gate-alt:disabled { color: var(--rh-secondary); text-decoration: none; cursor: default; }
+.cert-page .md-gate-links { display: flex; flex-wrap: wrap; column-gap: 22px; margin-top: 4px; }
+.cert-page .md-gate-links .md-gate-alt { margin-top: 10px; }
+.cert-page .md-gate-row input.md-gate-code { font-size: 22px; font-weight: 700; letter-spacing: 0.3em; font-variant-numeric: tabular-nums; }
+.cert-page .md-gate-row input.md-gate-code::placeholder { color: #c1c7d0; }
+.cert-page .md-gate-row .btn:disabled { opacity: 0.7; cursor: default; }
 .cert-page .md-run.is-failed .md-run-st { color: #b42318; }
 .cert-page .md-fail { display: flex; align-items: flex-start; gap: 12px; margin-top: 16px; padding: 14px 16px; border-radius: var(--rh-radius-lg); background: var(--hp-warn-bg); }
 .cert-page .md-fail > span { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #ffffff; background: var(--hp-warn); }
@@ -217,6 +223,19 @@
 @keyframes md-own-scan { from { transform: translateY(0); } to { transform: translateY(357px); } }
 .cert-page .md-own-slow { margin-top: 10px; font-size: 13px; color: var(--rh-secondary); }
 .cert-page .md-result--live .md-fields { align-self: start; }
+/* A live value can be long (several specs, a mill's full name): it wraps, and the label keeps its width. */
+.cert-page .md-result--live .md-f { grid-template-columns: minmax(min-content, 1fr) minmax(0, max-content) 52px; }
+.cert-page .md-result--live .md-f b { overflow-wrap: anywhere; }
+.cert-page .md-linked { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; padding: 12px 14px; border: 1px solid rgba(99, 91, 255, 0.28); border-radius: var(--rh-radius-md); background: var(--rh-primary-fixed); animation: md-pop 0.35s var(--hp-ease); }
+.cert-page .md-linked-l { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 700; color: var(--rh-on-surface); }
+.cert-page .md-linked-l svg { width: 16px; height: 16px; color: var(--rh-primary); }
+.cert-page .md-linked ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cert-page .md-linked a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: var(--rh-radius-full); font-size: 14px; color: var(--rh-on-surface); background: #ffffff; border: 1px solid rgba(99, 91, 255, 0.35); text-decoration: none; transition: border-color 0.2s, box-shadow 0.2s; }
+.cert-page .md-linked a:hover { border-color: var(--rh-primary); box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.14); }
+.cert-page .md-linked a:focus-visible { outline: 2px solid var(--rh-primary); outline-offset: 2px; }
+.cert-page .md-linked a small { font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--rh-primary); }
+.cert-page .md-linked a b { font-weight: 700; }
+.cert-page .md-linked-c { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--rh-secondary); }
 .cert-page .md-result--live .md-own-view { align-self: start; height: 460px; }
 .cert-page .md-result--live .md-own-view object, .cert-page .md-result--live .md-own-view img { height: 100%; min-height: 0; }
 @media (max-width: 720px) {
@@ -227,7 +246,7 @@
   .cert-page .md-own-view { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cert-page .md-own-beam, .cert-page .md-gate { animation: none; }
+  .cert-page .md-own-beam, .cert-page .md-gate, .cert-page .md-linked { animation: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cert-page .md-run, .cert-page .md-paper, .cert-page .md-f.is-in, .cert-page .md-f.is-in > b, .cert-page .md-f.is-in > i, .cert-page .md-skel, .cert-page .md-chip-wait, .cert-page .md-spin { animation: none; }
