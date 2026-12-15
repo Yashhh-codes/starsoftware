@@ -27,7 +27,6 @@ function Stub({ x, i, done, here, onPick }) {
       <button
         type="button"
         className={`px-tray-stub${done ? ' is-done' : ''}`}
-        aria-label={x.title}
         tabIndex={here ? 0 : -1}
         onClick={() => onPick(i)}
       >
@@ -80,7 +79,7 @@ export default function PxTray({ s, band = false }) {
                 key={x.title}
                 type="button"
                 className={`${i < at ? 'is-done' : ''}${i === at ? ' is-open' : ''}`}
-                aria-label={x.title}
+                aria-label={`${i + 1} ${x.title}`}
                 aria-pressed={i === at}
                 onClick={() => pick(i)}
               >

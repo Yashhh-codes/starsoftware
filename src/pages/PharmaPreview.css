@@ -965,3 +965,7 @@
   .cert-page.ind-x.px-x td.is-star .px-tb-mark { transition: none; }
   .cert-page.ind-x.px-x .px-tb-wrap.is-on .px-tb-beam { animation: none; }
 }
+
+/* FAQ: the question count on the tab at full strength, so it passes contrast
+   (the shared style dims it to 4.48:1) */
+.cert-page.ind-x.px-x .rx-faqs .rx-faq-tab-count { opacity: 1; }
