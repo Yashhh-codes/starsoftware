@@ -1532,10 +1532,6 @@
    ],
    "figures": [
     {
-     "n": "$2,980",
-     "label": "Average order at Reliance"
-    },
-    {
      "n": "~4,000",
      "label": "Orders every business day at Ryerson"
     },
@@ -1985,15 +1981,15 @@
     "items": [
      {
       "n": "$2,980",
-      "text": "Average order at Reliance, with about 40% of orders delivered within 24 hours. There's no time for an order to sit in an inbox.<sup><a href=\"#src1\">[1]</a></sup>"
+      "text": "Average order at a leading U.S. service center, with about 40% of orders delivered within 24 hours. There's no time for an order to sit in an inbox."
      },
      {
       "n": "~4,000",
-      "text": "Orders every business day at Ryerson, about 1 million a year. Each one is a manual touch you pay for.<sup><a href=\"#src2\">[2]</a></sup>"
+      "text": "Orders every business day at Ryerson, about 1 million a year. Each one is a manual touch you pay for.<sup><a href=\"#src1\">[1]</a></sup>"
      },
      {
       "n": "100×",
-      "text": "The size of one unit mix-up. $48.50 per cwt read as per pound turns a $5,820 line into $582,000.<sup><a href=\"#src3\">[3]</a></sup>"
+      "text": "The size of one unit mix-up. $48.50 per cwt read as per pound turns a $5,820 line into $582,000.<sup><a href=\"#src2\">[2]</a></sup>"
      }
     ]
    },
@@ -2854,16 +2850,11 @@
      "items": [
       {
        "id": "src1",
-       "href": "https://s203.q4cdn.com/302780351/files/doc_downloads/factsheets/2025/08/RS-Fact-Sheet_Q2-2025-v3.pdf",
-       "text": "Reliance, Inc. fact sheet, Q2 2025: average order size and 24-hour delivery"
-      },
-      {
-       "id": "src2",
        "href": "https://www.sec.gov/Archives/edgar/data/1481582/000119312526062397/ryi-20251231.htm",
        "text": "Ryerson Holding Corp. Form 10-K, FY2025: about 1 million orders a year (4,000/day assumes 250 business days)"
       },
       {
-       "id": "src3",
+       "id": "src2",
        "href": "https://linesight-ai.com/blog/ai-order-entry-for-metal-service-centers",
        "text": "LineSight, AI order entry for metal service centers: cwt vs lb example"
       }
