@@ -1047,3 +1047,7 @@
   .cert-page.ind-x.cx-x td.is-star .cx-tb-mark { transform: none; opacity: 1; }
   .cert-page.ind-x.cx-x .cx-tb.is-on td.is-star .cx-tb-mark { animation: none; }
 }
+
+/* FAQ: the question count on the tab at full strength, so it passes contrast
+   (the shared style dims it to 4.48:1) */
+.cert-page.ind-x.cx-x .rx-faqs .rx-faq-tab-count { opacity: 1; }
