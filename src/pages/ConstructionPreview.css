@@ -585,6 +585,12 @@
 .cert-page.ind-x.cx-x .cx-bt-tab { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 58px; padding: 10px 12px; overflow: hidden; border: 0; border-radius: 12px; font: inherit; text-align: left; color: inherit; background: transparent; cursor: pointer; transition: background-color 0.25s, box-shadow 0.25s; }
 .cert-page.ind-x.cx-x .cx-bt-tab:hover { background: #f2f4f7; }
 .cert-page.ind-x.cx-x .cx-bt-tab.is-on { background: #ffffff; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 0 0 1px #e4e7ec; }
+/* desktop rail: the five bots spread down the full panel height, icons joined by one line (bid day to final retainage) */
+@media (min-width: 901px) {
+  .cert-page.ind-x.cx-x .cx-bt-rail { position: relative; justify-content: space-between; padding: 18px 14px; }
+  .cert-page.ind-x.cx-x .cx-bt-rail::before { content: ''; position: absolute; left: 42.5px; top: 54px; bottom: 54px; width: 1px; background: #d0d5dd; }
+  .cert-page.ind-x.cx-x .cx-bt-tab { z-index: 1; }
+}
 .cert-page.ind-x.cx-x .cx-bt-tab:focus-visible { outline: 2px solid var(--rh-primary); outline-offset: 1px; }
 .cert-page.ind-x.cx-x .cx-bt-tab-ic { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #e4e7ec; border-radius: 9px; color: #475467; background: #ffffff; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
 .cert-page.ind-x.cx-x .cx-bt-tab-ic svg { width: 17px; height: 17px; }
