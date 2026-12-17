@@ -23,13 +23,49 @@ import { OLD_SITE_SEO } from './oldSiteSeo.js';
 export const SITE_URL = 'https://starsoftware.co';
 export const DEFAULT_IMAGE = '/og/home.jpg';
 
-// Who the company is, for search engines (structured data on the homepage).
+// Who the company is, for search engines and AI tools (structured data on the
+// homepage). Every detail is one the site itself shows: the homepage's
+// description, the footer's phone, email and social profiles, the contact
+// page's two offices.
 export const ORGANIZATION = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${SITE_URL}/#organization`,
   name: 'Star Software',
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/apple-touch-icon.png`,
+  description:
+    'Turn complex documents into trusted, ERP-ready data. AI agents verify documents, detect discrepancies and trigger the right action across your workflows and ERP.',
+  email: 'info@starsoftware.co',
+  telephone: '+1-254-326-1661',
+  sameAs: ['https://www.linkedin.com/company/starsoftware-official/', 'https://www.youtube.com/@StarSoftware-AI'],
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      telephone: '+1-254-326-1661',
+      email: 'info@starsoftware.co',
+      url: `${SITE_URL}/contact/`,
+    },
+  ],
+  address: [
+    {
+      '@type': 'PostalAddress',
+      streetAddress: '35, Sector A, Govindpura Industrial Area',
+      addressLocality: 'Bhopal',
+      addressRegion: 'Madhya Pradesh',
+      postalCode: '462023',
+      addressCountry: 'IN',
+    },
+    {
+      '@type': 'PostalAddress',
+      streetAddress: '4333 St. Catherine West, Suite 201',
+      addressLocality: 'Montreal',
+      addressRegion: 'Quebec',
+      postalCode: 'H3Z 1P9',
+      addressCountry: 'CA',
+    },
+  ],
 };
 
 const PAGES = {

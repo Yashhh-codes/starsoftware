@@ -23,6 +23,8 @@ import { pathToFileURL } from 'node:url';
 import { JSDOM } from 'jsdom';
 import { PUBLIC_PAGES } from '../src/data/publicPages.js';
 import { metaFor, SITE_URL, DEFAULT_IMAGE, ORGANIZATION } from '../src/data/pageMeta.js';
+import { STORIES } from '../src/data/customerStories.js';
+import { storyPath } from '../src/data/sitePaths.js';
 
 // The article and FAQ code splits HTML with the browser's DOMParser; the
 // build has no browser, so jsdom provides the same parser.
@@ -97,6 +99,34 @@ const escapeHtml = (value) =>
 const PRERENDER_STYLE =
   '<style>.prerendered{animation:prerendered-show 0s 4s both}@keyframes prerendered-show{from{visibility:hidden}to{visibility:visible}}</style>';
 
+const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+
+// Customer stories, by their page address. Their dates: the revamped case
+// study copy went live on Oct 26, 2026 (commit 8cd24b2) and was last edited
+// on Dec 3, 2026 (commit b329fee). Change STORY_MODIFIED when a story's text
+// changes.
+const STORY_AT = new Map(STORIES.map((s) => [storyPath(s.slug), s]));
+const STORY_PUBLISHED = '2026-10-26';
+const STORY_MODIFIED = '2026-12-03';
+const PUBLISHER = { '@type': 'Organization', '@id': ORGANIZATION['@id'], name: ORGANIZATION.name, url: ORGANIZATION.url, logo: { '@type': 'ImageObject', url: ORGANIZATION.logo } };
+
+function storyArticle(story, url, img) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: story.title.length > 110 ? `${story.title.slice(0, 107).replace(/\s+\S*$/, '')}…` : story.title,
+    name: story.title,
+    description: story.summary,
+    image: [story.image ? new URL(story.image, SITE_URL).href : img],
+    datePublished: STORY_PUBLISHED,
+    dateModified: STORY_MODIFIED,
+    author: PUBLISHER,
+    publisher: PUBLISHER,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    about: { '@type': 'Organization', name: story.company },
+  };
+}
+
 function headTags(path, { title, description, ogTitle, ogDescription, image }, pages) {
   const url = `${SITE_URL}${path}`;
   const img = new URL(image || DEFAULT_IMAGE, SITE_URL).href;
@@ -116,9 +146,10 @@ function headTags(path, { title, description, ogTitle, ogDescription, image }, p
     tags.push('<meta property="og:image:width" content="1200" />', '<meta property="og:image:height" content="630" />');
   }
   // Who the company is, for search engines: on the homepage only.
-  if (path === '/') {
-    tags.push(`<script type="application/ld+json">${JSON.stringify(ORGANIZATION).replace(/</g, '\\u003c')}</script>`);
-  }
+  if (path === '/') tags.push(jsonLd(ORGANIZATION));
+  // A customer story is an article: its headline, summary, picture and dates.
+  const story = STORY_AT.get(path);
+  if (story) tags.push(jsonLd(storyArticle(story, url, img)));
   tags.push(PRERENDER_STYLE, ...pageLinks(pages));
   return tags;
 }

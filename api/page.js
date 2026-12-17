@@ -105,14 +105,89 @@ function cleanBody(html) {
 
 // Yoast's structured data, with any WordPress-host addresses moved to the
 // public site (when WordPress runs on its own subdomain).
+// A TechArticle node is also typed Article: tools that look for an Article
+// (Google's article results, site auditors) don't count TechArticle alone.
+function withArticleType(schema) {
+  const graph = schema?.['@graph'];
+  if (!Array.isArray(graph)) return schema;
+  return {
+    ...schema,
+    '@graph': graph.map((node) => {
+      const types = [].concat(node?.['@type'] || []);
+      return types.includes('TechArticle') && !types.includes('Article') ? { ...node, '@type': ['Article', ...types] } : node;
+    }),
+  };
+}
+
 function schemaOf(yoast) {
   if (!yoast?.schema) return '';
-  const json = JSON.stringify(yoast.schema)
+  const json = JSON.stringify(withArticleType(yoast.schema))
     .split(`${WP_ORIGIN}/`)
     .join(`${SITE}/`)
     .replace(new RegExp(`${escapeRe(SITE)}/wp-content/`, 'g'), `${WP_ORIGIN}/wp-content/`)
     .replace(/</g, '\\u003c');
   return `<script type="application/ld+json">${json}</script>`;
+}
+
+// Yoast's @graph node types, e.g. Article, WebPage, FAQPage.
+function schemaTypes(yoast) {
+  const types = new Set();
+  for (const node of yoast?.schema?.['@graph'] || []) {
+    for (const type of [].concat(node?.['@type'] || [])) types.add(type);
+  }
+  return types;
+}
+
+const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+
+const PUBLISHER = {
+  '@type': 'Organization',
+  '@id': `${SITE}/#organization`,
+  name: 'Star Software',
+  url: `${SITE}/`,
+  logo: { '@type': 'ImageObject', url: `${SITE}/apple-touch-icon.png` },
+};
+
+// A post whose Yoast data has no article node at all: one built from the
+// post itself, so search engines and AI tools read its headline, picture
+// and dates. (None today; a safeguard for posts Yoast hasn't described.)
+function articleSchema(post, canonical, title, description, image) {
+  if (['Article', 'BlogPosting', 'NewsArticle', 'TechArticle'].some((t) => schemaTypes(post.yoast_head_json).has(t))) return '';
+  const writer = post.yoast_head_json?.twitter_misc?.['Written by'];
+  return jsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title.length > 110 ? `${title.slice(0, 107).replace(/\s+\S*$/, '')}…` : title,
+    description,
+    ...(image?.url ? { image: [image.url] } : {}),
+    datePublished: `${post.date_gmt}Z`,
+    dateModified: `${post.modified_gmt}Z`,
+    author: writer && !/\badmin\b/i.test(writer) ? { '@type': 'Person', name: writer } : PUBLISHER,
+    publisher: PUBLISHER,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+  });
+}
+
+// An FAQ post ("faq" or "frequently asked questions" in its address or
+// title) whose Yoast data has no FAQPage: one built from its own question
+// headings (an h2 or h3 ending in "?") and the text under each, up to the
+// next heading or rule. Only with three or more questions.
+function faqSchema(post, title) {
+  if (schemaTypes(post.yoast_head_json).has('FAQPage')) return '';
+  if (!/\bfaqs?\b|frequently[- ]asked[- ]questions/i.test(`${post.slug} ${title}`)) return '';
+  const html = String(post.content?.rendered ?? '');
+  const heads = [...html.matchAll(/<h([23])\b[^>]*>([\s\S]*?)<\/h\1>/gi)];
+  const items = [];
+  heads.forEach((m, i) => {
+    const question = textOf(m[2]).replace(/^\d+[.)]\s*/, '');
+    if (!question.endsWith('?')) return;
+    const start = m.index + m[0].length;
+    const next = html.slice(start).search(/<h[1-6]\b|<hr\b/i);
+    const answer = textOf(html.slice(start, next === -1 ? undefined : start + next));
+    if (answer) items.push({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } });
+  });
+  if (items.length < 3) return '';
+  return jsonLd({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items });
 }
 
 function headTags(post, canonical) {
@@ -137,7 +212,9 @@ function headTags(post, canonical) {
     if (image.width) tags.push(`<meta property="og:image:width" content="${escapeHtml(image.width)}" />`);
     if (image.height) tags.push(`<meta property="og:image:height" content="${escapeHtml(image.height)}" />`);
   }
-  return { title, html: tags.join('\n    ') + '\n    ' + schemaOf(yoast) };
+  const headline = textOf(post.title?.rendered);
+  const extra = [schemaOf(yoast), articleSchema(post, canonical, headline, description, image), faqSchema(post, headline)].filter(Boolean);
+  return { title, html: tags.join('\n    ') + '\n    ' + extra.join('\n    ') };
 }
 
 // What a crawler (or a visitor before the app loads) sees inside #root. It's
