@@ -1,10 +1,10 @@
 import { CF7_API_URL, CF7_VERSION, WP_ARMOUR_FIELDS } from '../data/leadForms';
-import { submitContactRequest, submitDemoRequest, submitSampleRequest } from './hubspot';
+import { submitContactRequest, submitDemoRequest } from './hubspot';
 import { onLiveSite } from './tracking';
 
 // Sends the site's forms. Every form calls sendLead with one of the Contact
-// Form 7 forms in src/data/leadForms.js; demo requests, contact messages and
-// sample requests also go to HubSpot.
+// Form 7 forms in src/data/leadForms.js; demo requests and contact messages
+// also go to HubSpot.
 //
 // Only the live domain sends anything. On the demo address, local builds and
 // previews, forms run in test mode: they behave as if sent (so every screen
@@ -115,11 +115,10 @@ async function sendToCf7(form, values) {
 // message, position, file), plus:
 // - label: what the team sees as the form's name ("Book a demo");
 // - details: other answers, as [label, value] pairs, added to the message;
-// - hubspot: 'demo', 'contact' or 'sample' to send it to that HubSpot form
-//   as well (a sample also needs `doctype`, its automation type).
+// - hubspot: 'demo' or 'contact' to send it to that HubSpot form as well.
 // Resolves { sent, test }: sent is true when Contact Form 7 or HubSpot took
 // it. Never rejects.
-export async function sendLead(form, { label, details = [], hubspot, doctype, ...values }) {
+export async function sendLead(form, { label, details = [], hubspot, ...values }) {
   if (!onLiveSite()) {
     console.info(`[test mode] "${label}" was not sent. It would go to Contact Form 7 form ${form.id}${hubspot ? ` and HubSpot (${hubspot})` : ''}.`);
     window.dispatchEvent(new CustomEvent(TEST_MODE_EVENT));
@@ -132,17 +131,9 @@ export async function sendLead(form, { label, details = [], hubspot, doctype, ..
   if ('page' in form.fields) cf7Values.page = window.location.href;
 
   const lead = { name: values.name, email: values.email, phone: values.phone, company: values.company, message: values.message };
-  // A sample's HubSpot message: the visitor's remarks, then the other
-  // answers (automation type, the document's name), as WordPress gets them.
-  const sample = () => submitSampleRequest({
-    ...lead,
-    doctype,
-    message: [values.message?.trim(), ...details.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)].filter(Boolean).join('\n'),
-  });
-  const toHubspot = { demo: () => submitDemoRequest(lead), contact: () => submitContactRequest(lead), sample }[hubspot];
   const [cf7, hs] = await Promise.allSettled([
     sendToCf7(form, cf7Values),
-    toHubspot ? toHubspot() : Promise.resolve({ sent: false }),
+    hubspot === 'demo' ? submitDemoRequest(lead) : hubspot === 'contact' ? submitContactRequest(lead) : Promise.resolve({ sent: false }),
   ]);
   if (cf7.status === 'rejected') console.warn(`"${label}" could not be sent to WordPress.`, cf7.reason);
   if (hs.status === 'rejected') console.warn(`"${label}" could not be sent to HubSpot.`, hs.reason);

@@ -75,8 +75,6 @@ function SampleForm() {
       email: values.email.trim(),
       message: values.remarks.trim(),
       label: 'Send a sample document (COA page)',
-      hubspot: 'sample',
-      doctype: values.doctype,
       details: [
         ['Automation type', values.doctype],
         ['Document', `${file.name} (the visitor was asked to email it to ${d.mail})`],

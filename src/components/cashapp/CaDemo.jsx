@@ -43,8 +43,6 @@ export default function CaDemo({ demo }) {
       email: values.email.trim(),
       company: values.company.trim(),
       label: 'Cash application: send a sample remittance',
-      hubspot: 'sample',
-      doctype: 'Other',
       details: [
         ...demo.fields.filter((f) => f.type === 'select').map((f) => [f.label, values[f.name]]),
         ['Sample file', file ? `${file.name} (not attached: ask the visitor for it)` : ''],

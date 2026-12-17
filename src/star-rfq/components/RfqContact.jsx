@@ -64,8 +64,6 @@ export function SampleForm({ contact }) {
       email: values.email.trim(),
       message: values.remarks.trim(),
       label: 'Send a sample document (RFQ page)',
-      hubspot: 'sample',
-      doctype: values.doctype,
       details: [
         ['Automation type', values.doctype],
         ['Document', `${file.name} (the visitor was asked to email it to ${contact.mail})`],

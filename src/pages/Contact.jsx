@@ -14,9 +14,9 @@ import { usePageMeta } from '../utils/pageMeta';
 
 // "Talk to us" (/contact, the old site's address): a contact form with no
 // document upload (client, Nov 17); sending a sample stays on the homepage
-// form. Messages go to the team's "Talk to our team" form in WordPress and
-// to their HubSpot contact form (CONTACT_FORM_ID in src/data/demo.js); see
-// src/utils/leads.js. If both fail, the visitor is
+// form. Messages go to the team's "Talk to our team" form in WordPress, and
+// to their HubSpot contact form once it has an ID (CONTACT_FORM_ID in
+// src/data/demo.js); see src/utils/leads.js. If both fail, the visitor is
 // offered the message as an email instead.
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const OFFICES = [
