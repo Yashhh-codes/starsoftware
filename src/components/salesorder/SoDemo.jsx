@@ -66,6 +66,8 @@ function SampleForm({ demo }) {
       email: values.email.trim(),
       message: values.remarks.trim(),
       label: 'Send sample POs (sales order automation page)',
+      hubspot: 'sample',
+      doctype: values.doctype,
       details: [
         ['Automation type', values.doctype],
         ['Document', `${file.name} (the visitor was asked to email it to ${demo.mail})`],

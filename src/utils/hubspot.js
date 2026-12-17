@@ -1,4 +1,4 @@
-import { CONTACT_FORM_ID, HUBSPOT_FORM_ID, HUBSPOT_PORTAL_ID, HUBSPOT_SENDS_PHONE } from '../data/demo';
+import { CONTACT_FORM_ID, HUBSPOT_FORM_ID, HUBSPOT_PORTAL_ID, HUBSPOT_SENDS_PHONE, SAMPLE_FORM_ID, SAMPLE_TYPES } from '../data/demo';
 
 const TIMEOUT_MS = 8000;
 
@@ -59,4 +59,14 @@ export function submitContactRequest({ name, email, phone, company, message }) {
     contact('company', company),
     contact('message', message),
   ]);
+}
+
+// A "Send a sample" request. The automation type must be one of the HubSpot
+// form's choices; any other (a page's own type, such as sales orders) goes
+// as "Other", and the message still names it.
+export function submitSampleRequest({ name, email, message, doctype }) {
+  const fields = [...nameFields(name), contact('email', email)];
+  if (message) fields.push(contact('message', message));
+  if (doctype) fields.push(contact('document_automation', SAMPLE_TYPES.includes(doctype) ? doctype : 'Other'));
+  return submitForm(SAMPLE_FORM_ID, fields);
 }

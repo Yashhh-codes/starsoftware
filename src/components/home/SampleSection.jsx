@@ -76,6 +76,8 @@ export function SampleForm({ doctype = '', file: initialFile = null }) {
       email: values.email.trim(),
       message: values.remarks.trim(),
       label: 'Send a sample document',
+      hubspot: 'sample',
+      doctype: values.doctype,
       details: [
         ['Automation type', values.doctype],
         ['Document', `${file.name} (the visitor was asked to email it to ${CONTACT_EMAIL})`],
