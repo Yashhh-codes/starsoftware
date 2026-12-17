@@ -9,7 +9,7 @@ import PxCycle from '../components/pharma/PxCycle';
 import PxEvidence from '../components/pharma/PxEvidence';
 import PxTray from '../components/pharma/PxTray';
 import PxStack from '../components/pharma/PxStack';
-import PxDeck from '../components/pharma/PxDeck';
+import PxLine from '../components/pharma/PxLine';
 import PxBridge from '../components/pharma/PxBridge';
 import PxCost from '../components/pharma/PxCost';
 import PxProof from '../components/pharma/PxProof';
@@ -42,7 +42,7 @@ const SECTIONS = {
   ladder: PxReview,
   stats: PxEvidence,
   pains: PxTray,
-  bots: PxDeck,
+  bots: PxLine,
   steps: PxBridge,
   roi: PxCost,
   proof: PxProof,
