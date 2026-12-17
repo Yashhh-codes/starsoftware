@@ -1057,3 +1057,9 @@
 /* FAQ: the question count on the tab at full strength, so it passes contrast
    (the shared style dims it to 4.48:1) */
 .cert-page.ind-x.cx-x .rx-faqs .rx-faq-tab-count { opacity: 1; }
+
+/* 320px phones: the hook's and estimator's buttons keep their one-line label inside the card */
+@media (max-width: 359px) {
+  .cert-page.ind-x.cx-x .cx-hook-txt .btn,
+  .cert-page.ind-x.cx-x .cx-ct-foot .btn { gap: 6px; padding-left: 16px; padding-right: 16px; }
+}
