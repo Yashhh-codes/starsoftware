@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import Icon from '../home/Icon';
 import { CONTACT_EMAIL } from '../../data/demo';
-import { CF7_TALK_TO_US } from '../../data/leadForms';
-import { sendLead } from '../../utils/leads';
-import { trackLead } from '../../utils/tracking';
+import { sendSample } from '../../utils/sampleUpload';
+import { SampleReceived } from '../forms/FormEnd';
 
 // The closing: send a sample remittance. The invitation sits over a
 // meeting photo beside the Star team's form (name, email, company, ERP,
-// document type and a drop zone for the sample). The answers go to the
-// team's WordPress form (src/utils/leads.js); that form takes no files, so
-// the sample's name goes with them and the team asks for the file.
+// document type and a drop zone for the sample). The sample is saved to the
+// team's HubSpot and the answers go to WordPress and HubSpot
+// (src/utils/sampleUpload.js); when the file can't be saved, its name goes
+// with the answers and the team asks the visitor for it.
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 export default function CaDemo({ demo }) {
@@ -38,22 +38,23 @@ export default function CaDemo({ demo }) {
     }
     setError('');
     setSending(true);
-    const { sent: reached } = await sendLead(CF7_TALK_TO_US, {
+    const { done } = await sendSample({
+      file,
+      notSaved: 'not attached: ask the visitor for it',
+      track: 'cash_application',
       name: values.name.trim(),
       email: values.email.trim(),
       company: values.company.trim(),
       label: 'Cash application: send a sample remittance',
-      details: [
-        ...demo.fields.filter((f) => f.type === 'select').map((f) => [f.label, values[f.name]]),
-        ['Sample file', file ? `${file.name} (not attached: ask the visitor for it)` : ''],
-      ],
+      doctype: 'Other',
+      details: demo.fields.filter((f) => f.type === 'select').map((f) => [f.label, values[f.name]]),
     });
+    const { sent: reached } = await done;
     setSending(false);
     if (!reached) {
       setError(`Your request couldn’t be sent. Please email ${CONTACT_EMAIL} instead.`);
       return;
     }
-    trackLead('cash_application');
     setSent(true);
   };
 
@@ -78,10 +79,8 @@ export default function CaDemo({ demo }) {
         </div>
 
         {sent ? (
-          <div className="ca-form ca-form-done" role="status" id="demo-form">
-            <span><Icon name="check" /></span>
-            <h3>Request received</h3>
-            <p>We&rsquo;ll email <b>{values.email.trim()}</b> to set up your walkthrough.</p>
+          <div className="ca-form is-received" id="demo-form">
+            <SampleReceived file={file} email={values.email.trim()} />
           </div>
         ) : (
           <form className="ca-form" id="demo-form" onSubmit={submit} noValidate>

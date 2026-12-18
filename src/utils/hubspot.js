@@ -1,4 +1,4 @@
-import { CONTACT_FORM_ID, HUBSPOT_FORM_ID, HUBSPOT_PORTAL_ID, HUBSPOT_SENDS_PHONE } from '../data/demo';
+import { CONTACT_FORM_ID, HUBSPOT_FORM_ID, HUBSPOT_PORTAL_ID, HUBSPOT_SENDS_PHONE, SAMPLE_FORM_ID, SAMPLE_TYPES } from '../data/demo';
 
 const TIMEOUT_MS = 8000;
 
@@ -30,7 +30,7 @@ async function submitForm(formId, fields) {
       body: JSON.stringify({ fields, context }),
       signal: controller.signal,
     });
-    if (!response.ok) throw new Error(`HubSpot answered ${response.status}`);
+    if (!response.ok) throw Object.assign(new Error(`HubSpot answered ${response.status}`), { status: response.status });
     return { sent: true };
   } finally {
     clearTimeout(timer);
@@ -42,11 +42,19 @@ const nameFields = (name) => {
   return [contact('firstname', first), ...(last ? [contact('lastname', last)] : [])];
 };
 
-// A demo request: name, email and (once the HubSpot form has the field, see
-// HUBSPOT_SENDS_PHONE) the phone number.
-export function submitDemoRequest({ name, email, phone }) {
-  const fields = [...nameFields(name), contact('email', email)];
+// Company and ERP, when the visitor gave them (both forms have the fields,
+// not required: erp is the team's own "ERP" contact property).
+const extras = ({ company, erp }) => [
+  ...(company ? [contact('company', company)] : []),
+  ...(erp ? [contact('erp', erp)] : []),
+];
+
+// A demo request: name, email, (once the HubSpot form has the field, see
+// HUBSPOT_SENDS_PHONE) the phone number, company, ERP and message.
+export function submitDemoRequest({ name, email, phone, company, erp, message }) {
+  const fields = [...nameFields(name), contact('email', email), ...extras({ company, erp })];
   if (HUBSPOT_SENDS_PHONE && phone) fields.push(contact('phone', phone));
+  if (message) fields.push(contact('message', message));
   return submitForm(HUBSPOT_FORM_ID, fields);
 }
 
@@ -59,4 +67,23 @@ export function submitContactRequest({ name, email, phone, company, message }) {
     contact('company', company),
     contact('message', message),
   ]);
+}
+
+// A "Send a sample" request. The automation type must be one of the HubSpot
+// form's choices; any other (a page's own type, such as sales orders) goes
+// as "Other", and the message still names it. `file`, once the sample was
+// saved to HubSpot (src/utils/sampleUpload.js), fills the form's file field
+// (sample_document); if HubSpot won't take it there, the request goes again
+// without it, and the message still says where the file is.
+export async function submitSampleRequest({ name, email, company, erp, message, doctype, file }) {
+  const fields = [...nameFields(name), contact('email', email), ...extras({ company, erp })];
+  if (message) fields.push(contact('message', message));
+  if (doctype) fields.push(contact('document_automation', SAMPLE_TYPES.includes(doctype) ? doctype : 'Other'));
+  if (!file?.url) return submitForm(SAMPLE_FORM_ID, fields);
+  try {
+    return await submitForm(SAMPLE_FORM_ID, [...fields, contact('sample_document', file.url)]);
+  } catch (error) {
+    if (error.status !== 400) throw error;
+    return submitForm(SAMPLE_FORM_ID, fields);
+  }
 }

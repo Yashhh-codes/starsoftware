@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Check, Clock, Mail, MessageSquareText, Phone, Video } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { CONTACT_URL, DEMO_PATH, LEAD_STORAGE_KEY, SCHEDULER_URL } from '../data/demo';
+import { CONTACT_URL, DEMO_PATH, LEAD_STORAGE_KEY, SAMPLE_URL, SCHEDULER_URL } from '../data/demo';
+import FormEnd from '../components/forms/FormEnd';
 import { splitName } from '../utils/hubspot';
 import '../components/demo/demo.css';
 
@@ -61,10 +62,44 @@ function useSchedulerHeight() {
   return height;
 }
 
+// Calls onBooked once a time is booked in the scheduler: Calendly sends
+// "calendly.event_scheduled", HubSpot meetings meetingBookSucceeded.
+function useBooked(onBooked) {
+  useEffect(() => {
+    const onMessage = ({ origin, data }) => {
+      if (origin === 'https://calendly.com' && data?.event === 'calendly.event_scheduled') onBooked();
+      if (origin.startsWith('https://') && origin.endsWith('.hubspot.com') && data?.meetingBookSucceeded) onBooked();
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [onBooked]);
+}
+
+// The end of the demo flow, once a time is booked.
+function Booked({ lead, firstName }) {
+  return (
+    <div className="dm-booked">
+      <FormEnd
+        level={1}
+        kicker="Demo booked"
+        title={firstName ? `You’re booked, ${firstName}.` : 'Your demo is booked.'}
+        text={lead?.email
+          ? <>Your calendar invite is on its way to <b>{lead.email}</b>, with the video link inside.</>
+          : 'Your calendar invite is on its way, with the video link inside.'}
+        facts={[['Duration', '15 minutes'], ['Where', 'Video call, link in your invite']]}
+        steps={['Details received', 'Time booked', 'Calendar invite lands in your inbox']}
+        done={2}
+        actions={[['Send a sample', SAMPLE_URL, true], ['Browse resources', '/resources/']]}
+      />
+    </div>
+  );
+}
+
 // Step two with a calendar: a summary of the request beside the scheduler.
-function Scheduler({ lead, firstName }) {
+function Scheduler({ lead, firstName, onBooked }) {
   const src = useMemo(() => schedulerSrc(lead), [lead]);
   const height = useSchedulerHeight();
+  useBooked(onBooked);
   return (
     <div className="dm-book">
       <aside className="dm-summary">
@@ -162,19 +197,15 @@ function Confirmation({ lead, firstName }) {
 
   if (lead.sent) {
     return (
-      <div className="dm-confirm">
-        <span className="dm-confirm-icon is-done" aria-hidden="true">
-          <Check size={26} strokeWidth={2.5} />
-        </span>
-        <h1 className="dm-page-title">Thanks, {firstName}. We&rsquo;ve got your request.</h1>
-        <p className="dm-page-text">
-          Our team will be in touch at <strong>{lead.email}</strong> to arrange a time for your demo.
-        </p>
-        <div className="dm-confirm-actions">
-          <Link className="dm-btn dm-btn--ghost" to="/resources">
-            Browse resources while you wait
-          </Link>
-        </div>
+      <div className="dm-booked">
+        <FormEnd
+          level={1}
+          kicker="Request received"
+          title={`Thanks, ${firstName}. We’ve got your request.`}
+          text={<>Our team will be in touch at <b>{lead.email}</b> to arrange a time for your demo.</>}
+          steps={['Details received', 'We email you to arrange a time', 'Your demo on a video call']}
+          actions={[['Send a sample', SAMPLE_URL, true], ['Browse resources', '/resources/']]}
+        />
       </div>
     );
   }
@@ -205,6 +236,8 @@ export default function DemoThankYou() {
   const lead = useMemo(() => readLead(state), [state]);
   const first = lead ? splitName(lead.name).first : '';
   const firstName = first.charAt(0).toUpperCase() + first.slice(1);
+  const [booked, setBooked] = useState(false);
+  const onBooked = useCallback(() => setBooked(true), []);
 
   useEffect(() => {
     const previous = document.title;
@@ -219,11 +252,18 @@ export default function DemoThankYou() {
     };
   }, []);
 
+  useEffect(() => {
+    if (booked) document.title = 'Demo booked | Star Software';
+  }, [booked]);
+
   return (
     <div className="dm-page">
       <Navbar variant="solid" />
-      <main className={`dm-page-main dm-thanks${SCHEDULER_URL ? ' dm-thanks--book' : ' dm-thanks--note'}`}>
-        {SCHEDULER_URL ? <Scheduler lead={lead} firstName={firstName} /> : <Confirmation lead={lead} firstName={firstName} />}
+      <main className={`dm-page-main dm-thanks${SCHEDULER_URL && !booked ? ' dm-thanks--book' : ' dm-thanks--note'}`}>
+        {booked && <Booked lead={lead} firstName={firstName} />}
+        {!booked && (SCHEDULER_URL
+          ? <Scheduler lead={lead} firstName={firstName} onBooked={onBooked} />
+          : <Confirmation lead={lead} firstName={firstName} />)}
       </main>
       <Footer />
     </div>

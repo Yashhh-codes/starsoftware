@@ -110,8 +110,38 @@ function mtrExtractPlugin(env) {
   return { name: 'mtr-extract-api', configureServer: route, configurePreviewServer: route };
 }
 
+// POST /api/sample-upload in dev and preview, the same handler the Vercel
+// function in api/ runs; the HubSpot token from .env.local (server-side only).
+function sampleUploadPlugin(env) {
+  const route = (server) => {
+    server.middlewares.use('/api/sample-upload', async (req, res) => {
+      const send = (status, body) => {
+        res.statusCode = status;
+        res.setHeader('Content-Type', 'application/json');
+        res.setHeader('Cache-Control', 'no-store');
+        res.end(JSON.stringify(body));
+      };
+      if (req.method !== 'POST') return send(405, { ok: false, error: 'POST only.' });
+      const { handleSampleUpload, readBody } = await import('./server/sampleUpload.js');
+      const bytes = await readBody(req);
+      if (!bytes) return send(413, { ok: false, error: 'That file is too large.' });
+      const out = await handleSampleUpload({
+        bytes,
+        name: req.headers['x-file-name'],
+        email: req.headers['x-lead-email'],
+        ip: req.socket?.remoteAddress,
+        origin: req.headers.origin,
+        host: req.headers.host,
+        env,
+      });
+      send(out.status, out.body);
+    });
+  };
+  return { name: 'sample-upload-api', configureServer: route, configurePreviewServer: route };
+}
+
 export default defineConfig(({ mode, isSsrBuild }) => ({
-  plugins: [react(), videoServerPlugin(), mtrExtractPlugin(loadEnv(mode, process.cwd(), 'MTR_'))],
+  plugins: [react(), videoServerPlugin(), mtrExtractPlugin(loadEnv(mode, process.cwd(), 'MTR_')), sampleUploadPlugin(loadEnv(mode, process.cwd(), 'HUBSPOT_'))],
   // The browser build writes dist/.vite/manifest.json (which files each page
   // needs); scripts/prerender.mjs reads it to link a page's own code and
   // styles in its HTML, then deletes it.

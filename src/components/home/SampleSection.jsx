@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import Icon from './Icon';
 import { CONTACT_EMAIL, DEMO_PATH } from '../../data/demo';
-import { CF7_TALK_TO_US } from '../../data/leadForms';
-import { sendLead } from '../../utils/leads';
-import { trackLead } from '../../utils/tracking';
+import { sendSample } from '../../utils/sampleUpload';
+import { SampleReceived } from '../forms/FormEnd';
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -13,11 +12,12 @@ const FIELDS = [
 ];
 const DOC_TYPES = ['Mill test report (MTR)', 'Certificate of analysis (COA)', 'Invoice', 'RFQ or drawing', 'Other'];
 
-// The site has no file-upload service yet, so sending hands the request to
-// the visitor's email app: details written out, addressed to the Star team,
-// for them to attach the file and send (the Star team's approach on their
-// version of the site). The details also go to the team's WordPress form
-// (src/utils/leads.js), so the lead isn't lost if the email is never sent.
+// Sending saves the file to the Star team's HubSpot and sends the details
+// to WordPress and HubSpot (src/utils/sampleUpload.js). When the file can't
+// be saved (uploads not set up, over 4 MB, a failure), the request goes to
+// the visitor's email app instead: details written out, addressed to the
+// Star team, for them to attach the file and send; the details still reach
+// the team's forms, so the lead isn't lost if the email is never sent.
 function sampleMail(values, file) {
   const subject = `Sample document: ${values.doctype}`;
   const lines = [
@@ -38,12 +38,14 @@ export function SampleForm({ doctype = '', file: initialFile = null }) {
   const [invalid, setInvalid] = useState({});
   const [error, setError] = useState('');
   const [dragging, setDragging] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState(''); // 'uploaded' or 'mail', once sent
+  const [sending, setSending] = useState(false);
 
   const update = (event) => setValues((v) => ({ ...v, [event.target.name]: event.target.value }));
 
-  const submit = (event) => {
+  const submit = async (event) => {
     event.preventDefault();
+    if (sending) return;
     const bad = {};
     const missing = [];
     FIELDS.forEach((f) => {
@@ -68,24 +70,33 @@ export function SampleForm({ doctype = '', file: initialFile = null }) {
       return;
     }
     setError('');
-    // The details reach the team now, even if the visitor never sends the
-    // email with the file (not awaited: the email app has to open while the
-    // click still counts as the visitor's).
-    sendLead(CF7_TALK_TO_US, {
+    setSending(true);
+    const { uploaded } = await sendSample({
+      file,
+      mailTo: CONTACT_EMAIL,
       name: values.name.trim(),
       email: values.email.trim(),
       message: values.remarks.trim(),
       label: 'Send a sample document',
-      details: [
-        ['Automation type', values.doctype],
-        ['Document', `${file.name} (the visitor was asked to email it to ${CONTACT_EMAIL})`],
-      ],
-    }).then(({ sent: reached, test }) => {
-      if (reached && !test) trackLead('sample');
+      doctype: values.doctype,
+      details: [['Automation type', values.doctype]],
     });
+    setSending(false);
+    if (uploaded) {
+      setSent('uploaded');
+      return;
+    }
     window.location.href = sampleMail(values, file);
-    setSent(true);
+    setSent('mail');
   };
+
+  if (sent === 'uploaded') {
+    return (
+      <div className="sample-form is-received">
+        <SampleReceived file={file} email={values.email.trim()} type={values.doctype} />
+      </div>
+    );
+  }
 
   if (sent) {
     return (
@@ -148,7 +159,7 @@ export function SampleForm({ doctype = '', file: initialFile = null }) {
         <span className="drop-s">PDF, PNG, JPG or TIFF, up to 10 MB</span>
       </label>
       <p className="f-error" role="alert">{error}</p>
-      <button className="btn btn-primary btn-block" type="submit">Send sample</button>
+      <button className="btn btn-primary btn-block" type="submit" disabled={sending}>{sending ? 'Sending…' : 'Send sample'}</button>
       <p className="f-note">
         <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" strokeWidth="1.3" /></svg>
         Your file is used only to prepare your walkthrough.

@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Icon } from '../../components/mtr-campaign/icons';
-import { CF7_TALK_TO_US } from '../../data/leadForms';
-import { sendLead } from '../../utils/leads';
-import { trackLead } from '../../utils/tracking';
+import { sendSample } from '../../utils/sampleUpload';
+import { SampleReceived } from '../../components/forms/FormEnd';
 
 const MAX_BYTES = 10 * 1024 * 1024;
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -23,11 +22,14 @@ export function SampleForm({ contact }) {
   const [error, setError] = useState('');
   const [dragging, setDragging] = useState(false);
   const [opened, setOpened] = useState(''); // the email link, once sent
+  const [uploaded, setUploaded] = useState(false);
+  const [sending, setSending] = useState(false);
 
   const onChange = (event) => setValues((v) => ({ ...v, [event.target.name]: event.target.value }));
 
-  const onSubmit = (event) => {
+  const onSubmit = async (event) => {
     event.preventDefault();
+    if (sending) return;
     const bad = {};
     const missing = [];
     FIELDS.forEach((field) => {
@@ -57,24 +59,37 @@ export function SampleForm({ contact }) {
     if (values.remarks.trim()) lines.push(`Remarks: ${values.remarks.trim()}`);
     lines.push('', `Attached: ${file.name}`);
     const body = lines.join('\n');
-    // The details also reach the team's WordPress form, in case the email is
-    // never sent (not awaited, so the email app opens on this click).
-    sendLead(CF7_TALK_TO_US, {
+    // The file goes to HubSpot (src/utils/sampleUpload.js); when it can't,
+    // the visitor's email app opens instead. The details reach the team's
+    // forms either way.
+    setSending(true);
+    const sent = await sendSample({
+      file,
+      mailTo: contact.mail,
       name: values.name.trim(),
       email: values.email.trim(),
       message: values.remarks.trim(),
       label: 'Send a sample document (RFQ page)',
-      details: [
-        ['Automation type', values.doctype],
-        ['Document', `${file.name} (the visitor was asked to email it to ${contact.mail})`],
-      ],
-    }).then(({ sent, test }) => {
-      if (sent && !test) trackLead('sample');
+      doctype: values.doctype,
+      details: [['Automation type', values.doctype]],
     });
+    setSending(false);
+    if (sent.uploaded) {
+      setUploaded(true);
+      return;
+    }
     const href = `mailto:${contact.mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.location.href = href;
     setOpened(href);
   };
+
+  if (uploaded) {
+    return (
+      <div className="sample-form is-received">
+        <SampleReceived file={file} email={values.email.trim()} type={values.doctype} />
+      </div>
+    );
+  }
 
   if (opened) {
     return (
@@ -168,8 +183,8 @@ export function SampleForm({ contact }) {
       <p className="f-error" role="alert">
         {error}
       </p>
-      <button className="btn btn-primary btn-block" type="submit">
-        Send sample
+      <button className="btn btn-primary btn-block" type="submit" disabled={sending}>
+        {sending ? 'Sending…' : 'Send sample'}
       </button>
       <p className="f-note">Your file is used only to prepare your walkthrough.</p>
     </form>

@@ -717,6 +717,37 @@ html.dm-locked {
   place-items: center;
 }
 
+/* The end screen (src/components/forms/FormEnd.jsx) as a card of its own:
+   once a time is booked, or the request is in when there's no calendar. */
+.dm-booked {
+  position: relative;
+  width: min(100%, 680px);
+  padding: 44px 44px 40px;
+  border: 1px solid var(--dm-line);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(16, 24, 40, 0.04),
+    0 24px 48px -24px rgba(10, 20, 48, 0.18);
+  overflow: hidden;
+}
+
+/* The brand line along the top, as on the site's form cards. */
+.dm-booked::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, #4f46e5, var(--dm-blue) 55%, #12b76a);
+}
+
+@media (max-width: 560px) {
+  .dm-booked {
+    padding: 32px 20px 28px;
+    border-radius: 16px;
+  }
+}
+
 .dm-confirm {
   max-width: 560px;
   text-align: center;

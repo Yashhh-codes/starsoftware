@@ -7,6 +7,9 @@
   "functions": {
     "api/mtr-extract.js": {
       "maxDuration": 120
+    },
+    "api/sample-upload.js": {
+      "maxDuration": 60
     }
   },
   "redirects": [

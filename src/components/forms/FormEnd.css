@@ -1,0 +1,361 @@
+/* The screen a form turns into once sent (FormEnd.jsx). It sits inside each
+   page's own form card, so it sets its own type and colours and adapts to
+   the card's width (container query), not the screen's. */
+
+.fe {
+  --fe-ink: #0a101d;
+  --fe-muted: #475467;
+  --fe-line: #e4e7ec;
+  --fe-blue: #0055ff;
+  --fe-green: #12b76a;
+  --fe-green-ink: #067647;
+  container-type: inline-size;
+  scroll-margin-top: calc(var(--nav-height, 72px) + 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  color: var(--fe-ink);
+  font-family: var(--font-sans, 'Hanken Grotesk', system-ui, sans-serif);
+  animation: fe-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.fe .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* The check: a ring that closes, then the tick drawn in. */
+.fe .fe-badge {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: rgba(18, 183, 106, 0.1);
+  box-shadow: 0 0 0 6px rgba(18, 183, 106, 0.05);
+}
+
+.fe .fe-badge svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fe .fe-ring {
+  stroke: var(--fe-green);
+  stroke-width: 2.5;
+  stroke-dasharray: 151;
+  stroke-dashoffset: 151;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: fe-draw 0.6s 0.1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.fe .fe-tick {
+  stroke: var(--fe-green);
+  stroke-width: 3.5;
+  stroke-dasharray: 34;
+  stroke-dashoffset: 34;
+  animation: fe-draw 0.35s 0.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.fe .fe-kick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: var(--fe-green-ink);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fe .fe-kick::before {
+  content: '';
+  width: 18px;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.fe .fe-title {
+  margin: 0;
+  color: var(--fe-ink);
+  font-family: var(--font-display, inherit);
+  font-size: clamp(22px, 6.4cqi, 30px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  outline: none;
+}
+
+.fe .fe-text {
+  max-width: 46ch;
+  margin: 10px 0 0;
+  color: var(--fe-muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.fe .fe-text b,
+.fe .fe-text strong {
+  color: var(--fe-ink);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* The receipt: what was received, as label and value rows. */
+.fe .fe-facts {
+  display: grid;
+  width: 100%;
+  margin: 22px 0 0;
+  border: 1px solid var(--fe-line);
+  border-radius: 12px;
+  background: #f9fafb;
+}
+
+.fe .fe-facts > div {
+  display: grid;
+  grid-template-columns: minmax(90px, 30%) 1fr;
+  gap: 12px;
+  padding: 11px 16px;
+}
+
+.fe .fe-facts > div + div {
+  border-top: 1px solid var(--fe-line);
+}
+
+.fe .fe-facts dt {
+  color: #667085;
+  font-size: 13.5px;
+}
+
+.fe .fe-facts dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--fe-ink);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* What happens next: three steps, a track across on wide cards, a list
+   down on narrow ones. */
+.fe .fe-next {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.fe .fe-next-label {
+  margin: 0 0 12px;
+  color: #667085;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fe .fe-steps {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fe .fe-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding-bottom: 16px;
+  color: var(--fe-muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.fe .fe-steps li:last-child {
+  padding-bottom: 0;
+}
+
+/* The line joining the dots. */
+.fe .fe-steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 28px;
+  bottom: 2px;
+  left: 12.25px;
+  width: 1.5px;
+  background: var(--fe-line);
+}
+
+.fe .fe-steps li.is-done:not(:last-child)::after {
+  background: var(--fe-green);
+}
+
+.fe .fe-dot {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1.5px solid #d0d5dd;
+  border-radius: 50%;
+  background: #fff;
+  color: #667085;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.fe .fe-step {
+  padding-top: 2px;
+}
+
+.fe .fe-steps li.is-done {
+  color: var(--fe-ink);
+}
+
+.fe .fe-steps li.is-done .fe-dot {
+  border-color: var(--fe-green);
+  background: var(--fe-green);
+  color: #fff;
+}
+
+.fe .fe-steps li.is-on {
+  color: var(--fe-ink);
+  font-weight: 600;
+}
+
+.fe .fe-steps li.is-on .fe-dot {
+  border-color: var(--fe-blue);
+  color: var(--fe-blue);
+  box-shadow: 0 0 0 4px rgba(0, 85, 255, 0.1);
+}
+
+@container (min-width: 520px) {
+  .fe .fe-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .fe .fe-steps li {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-bottom: 0;
+  }
+
+  .fe .fe-steps li:not(:last-child)::after {
+    top: 12.25px;
+    bottom: auto;
+    left: 34px;
+    right: -6px;
+    width: auto;
+    height: 1.5px;
+  }
+
+  .fe .fe-step {
+    padding-top: 0;
+  }
+}
+
+.fe .fe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.fe .fe-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  text-align: center;
+  border: 1px solid #d0d5dd;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--fe-ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.fe .fe-btn:hover {
+  border-color: var(--fe-ink);
+}
+
+.fe .fe-btn.is-primary {
+  border-color: var(--fe-blue);
+  background: var(--fe-blue);
+  color: #fff;
+}
+
+.fe .fe-btn.is-primary:hover {
+  box-shadow: 0 12px 24px -12px rgba(0, 85, 255, 0.7);
+}
+
+.fe .fe-btn.is-primary svg {
+  transition: transform 0.2s;
+}
+
+.fe .fe-btn.is-primary:hover svg {
+  transform: translateX(3px);
+}
+
+.fe .fe-btn:focus-visible {
+  outline: 2px solid var(--fe-blue);
+  outline-offset: 3px;
+}
+
+@container (max-width: 380px) {
+  .fe .fe-btn {
+    flex: 1 1 100%;
+  }
+}
+
+@keyframes fe-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes fe-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fe {
+    animation: none;
+  }
+
+  .fe .fe-ring,
+  .fe .fe-tick {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* A sample card's own heading ("Send your POs") gives way to the end
+   screen, which has its own. */
+.so-try-card:has(> .is-received) > .so-try-card-h,
+.rqc-card:has(> .is-received) > .rqc-card-h {
+  display: none;
+}

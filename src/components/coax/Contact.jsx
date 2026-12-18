@@ -2,9 +2,8 @@ import { useEffect, useState } from 'react';
 import { Mail, Upload } from 'lucide-react';
 import { BOOKING_URL } from '../../data/coaLanding';
 import { C_CONTACT } from '../../data/coaX';
-import { CF7_TALK_TO_US } from '../../data/leadForms';
-import { sendLead } from '../../utils/leads';
-import { trackLead } from '../../utils/tracking';
+import { sendSample } from '../../utils/sampleUpload';
+import { SampleReceived } from '../forms/FormEnd';
 
 // The extraction demo above (Try.jsx) hands over a file the visitor drops
 // there, so the form starts with it.
@@ -17,11 +16,12 @@ const FIELDS = [
   { name: 'email', label: 'Work email', autoComplete: 'email', type: 'email', placeholder: 'jane@company.com' },
 ];
 
-// The sample form. The site has no file-upload service, so sending opens the
-// visitor's email app addressed to the team with the details filled in, and
-// says to attach the file there, rather than claiming it was sent. The
-// details also reach the team's WordPress form (src/utils/leads.js), so the
-// lead isn't lost if the email is never sent.
+// The sample form. Sending saves the file to the Star team's HubSpot and
+// sends the details to WordPress and HubSpot (src/utils/sampleUpload.js).
+// When the file can't be saved, it opens the visitor's email app addressed
+// to the team with the details filled in, and says to attach the file
+// there, rather than claiming it was sent; the details still reach the
+// team's forms, so the lead isn't lost if the email is never sent.
 function SampleForm() {
   const d = C_CONTACT;
   const [values, setValues] = useState({ name: '', email: '', remarks: '', doctype: d.doctype });
@@ -30,6 +30,8 @@ function SampleForm() {
   const [error, setError] = useState('');
   const [dragging, setDragging] = useState(false);
   const [opened, setOpened] = useState(''); // the email link, once sent
+  const [uploaded, setUploaded] = useState(false);
+  const [sending, setSending] = useState(false);
 
   useEffect(() => {
     const take = (event) => setFile(event.detail);
@@ -39,8 +41,9 @@ function SampleForm() {
 
   const onChange = (e) => setValues((v) => ({ ...v, [e.target.name]: e.target.value }));
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
+    if (sending) return;
     const bad = {};
     const missing = [];
     FIELDS.forEach((f) => {
@@ -68,24 +71,34 @@ function SampleForm() {
     const lines = [`Name: ${values.name.trim()}`, `Work email: ${values.email.trim()}`, `Automation type: ${values.doctype}`];
     if (values.remarks.trim()) lines.push(`Remarks: ${values.remarks.trim()}`);
     lines.push('', `Attached: ${file.name}`);
-    // Not awaited: the email app has to open while the click still counts as
-    // the visitor's.
-    sendLead(CF7_TALK_TO_US, {
+    setSending(true);
+    const sent = await sendSample({
+      file,
+      mailTo: d.mail,
       name: values.name.trim(),
       email: values.email.trim(),
       message: values.remarks.trim(),
       label: 'Send a sample document (COA page)',
-      details: [
-        ['Automation type', values.doctype],
-        ['Document', `${file.name} (the visitor was asked to email it to ${d.mail})`],
-      ],
-    }).then(({ sent, test }) => {
-      if (sent && !test) trackLead('sample');
+      doctype: values.doctype,
+      details: [['Automation type', values.doctype]],
     });
+    setSending(false);
+    if (sent.uploaded) {
+      setUploaded(true);
+      return;
+    }
     const href = `mailto:${d.mail}?subject=${encodeURIComponent(`Sample for a walkthrough: ${values.doctype}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
     window.location.href = href;
     setOpened(href);
   };
+
+  if (uploaded) {
+    return (
+      <div className="cxq-form is-received">
+        <SampleReceived file={file} email={values.email.trim()} type={values.doctype} />
+      </div>
+    );
+  }
 
   if (opened) {
     return (
@@ -177,8 +190,8 @@ function SampleForm() {
       <p className="cxq-error" role="alert">
         {error}
       </p>
-      <button className="cxq-submit" type="submit">
-        Send sample
+      <button className="cxq-submit" type="submit" disabled={sending}>
+        {sending ? 'Sending…' : 'Send sample'}
       </button>
       <p className="cxq-note">
         <svg viewBox="0 0 16 16" aria-hidden="true">

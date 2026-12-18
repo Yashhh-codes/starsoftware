@@ -11,12 +11,20 @@ import { trackLead } from '../utils/tracking';
 import '../components/demo/demo.css';
 import './Contact.css';
 import { usePageMeta } from '../utils/pageMeta';
+import FormEnd from '../components/forms/FormEnd';
+import { splitName } from '../utils/hubspot';
+
+// "Jane" from "jane cooper", for the thank-you line.
+const firstNameOf = (name) => {
+  const { first } = splitName(name || '');
+  return first.charAt(0).toUpperCase() + first.slice(1);
+};
 
 // "Talk to us" (/contact, the old site's address): a contact form with no
 // document upload (client, Nov 17); sending a sample stays on the homepage
-// form. Messages go to the team's "Talk to our team" form in WordPress, and
-// to their HubSpot contact form once it has an ID (CONTACT_FORM_ID in
-// src/data/demo.js); see src/utils/leads.js. If both fail, the visitor is
+// form. Messages go to the team's "Talk to our team" form in WordPress and
+// to their HubSpot contact form (CONTACT_FORM_ID in src/data/demo.js); see
+// src/utils/leads.js. If both fail, the visitor is
 // offered the message as an email instead.
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const OFFICES = [
@@ -152,14 +160,16 @@ export default function Contact() {
 
           <section className="ct-card" aria-label="Contact form">
             {done ? (
-              <div className="ct-done" role="status">
+              <div className={`ct-done${done === 'sent' ? ' is-sent' : ''}`} role={done === 'failed' ? 'status' : undefined}>
                 {done === 'sent' && (
-                  <>
-                    <h2>Thanks, your message is with us</h2>
-                    <p>
-                      Our team will reply to <b>{lead.email}</b>.
-                    </p>
-                  </>
+                  <FormEnd
+                    kicker="Message sent"
+                    title={`Thanks, ${firstNameOf(lead.name)}. Your message is with us.`}
+                    text="Here is what we received. Our team will reply by email."
+                    facts={[['Email', lead.email], ...(lead.company ? [['Company', lead.company]] : []), ...(lead.phone ? [['Phone', lead.phone]] : [])]}
+                    steps={['Message received', 'Our team reads it and replies by email', 'A call, if you would like one']}
+                    actions={[['Book a demo', DEMO_PATH, true], ['Send a sample', SAMPLE_URL]]}
+                  />
                 )}
                 {done === 'failed' && (
                   <>

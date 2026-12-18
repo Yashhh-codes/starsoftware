@@ -1,10 +1,10 @@
 import { CF7_API_URL, CF7_VERSION, WP_ARMOUR_FIELDS } from '../data/leadForms';
-import { submitContactRequest, submitDemoRequest } from './hubspot';
+import { submitContactRequest, submitDemoRequest, submitSampleRequest } from './hubspot';
 import { onLiveSite } from './tracking';
 
 // Sends the site's forms. Every form calls sendLead with one of the Contact
-// Form 7 forms in src/data/leadForms.js; demo requests and contact messages
-// also go to HubSpot.
+// Form 7 forms in src/data/leadForms.js; demo requests, contact messages and
+// sample requests also go to HubSpot.
 //
 // Only the live domain sends anything. On the demo address, local builds and
 // previews, forms run in test mode: they behave as if sent (so every screen
@@ -115,10 +115,12 @@ async function sendToCf7(form, values) {
 // message, position, file), plus:
 // - label: what the team sees as the form's name ("Book a demo");
 // - details: other answers, as [label, value] pairs, added to the message;
-// - hubspot: 'demo' or 'contact' to send it to that HubSpot form as well.
+// - hubspot: 'demo', 'contact' or 'sample' to send it to that HubSpot form
+//   as well (a sample also needs `doctype`, its automation type, and has
+//   `sampleFile` once its document was saved to HubSpot: sampleUpload.js).
 // Resolves { sent, test }: sent is true when Contact Form 7 or HubSpot took
 // it. Never rejects.
-export async function sendLead(form, { label, details = [], hubspot, ...values }) {
+export async function sendLead(form, { label, details = [], hubspot, doctype, sampleFile, ...values }) {
   if (!onLiveSite()) {
     console.info(`[test mode] "${label}" was not sent. It would go to Contact Form 7 form ${form.id}${hubspot ? ` and HubSpot (${hubspot})` : ''}.`);
     window.dispatchEvent(new CustomEvent(TEST_MODE_EVENT));
@@ -131,9 +133,18 @@ export async function sendLead(form, { label, details = [], hubspot, ...values }
   if ('page' in form.fields) cf7Values.page = window.location.href;
 
   const lead = { name: values.name, email: values.email, phone: values.phone, company: values.company, message: values.message };
+  // HubSpot's ERP field takes the form's ERP answer ("ERP", "Your ERP").
+  const erp = values.erp || details.find(([k, v]) => v && /\berp\b/i.test(k))?.[1] || '';
+  // The HubSpot message (demo and sample): the visitor's own message, then
+  // the form's other answers (volumes, automation type, the document's
+  // name), as WordPress gets them.
+  const message = [values.message?.trim(), ...details.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)].filter(Boolean).join('\n');
+  const demo = () => submitDemoRequest({ ...lead, erp, message });
+  const sample = () => submitSampleRequest({ ...lead, erp, doctype, file: sampleFile, message });
+  const toHubspot = { demo, contact: () => submitContactRequest(lead), sample }[hubspot];
   const [cf7, hs] = await Promise.allSettled([
     sendToCf7(form, cf7Values),
-    hubspot === 'demo' ? submitDemoRequest(lead) : hubspot === 'contact' ? submitContactRequest(lead) : Promise.resolve({ sent: false }),
+    toHubspot ? toHubspot() : Promise.resolve({ sent: false }),
   ]);
   if (cf7.status === 'rejected') console.warn(`"${label}" could not be sent to WordPress.`, cf7.reason);
   if (hs.status === 'rejected') console.warn(`"${label}" could not be sent to HubSpot.`, hs.reason);

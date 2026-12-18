@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import Icon from '../home/Icon';
-import { CF7_TALK_TO_US } from '../../data/leadForms';
-import { sendLead } from '../../utils/leads';
-import { trackLead } from '../../utils/tracking';
+import { sendSample } from '../../utils/sampleUpload';
 import { ctaHref } from './SoHero';
+import { SampleReceived } from '../forms/FormEnd';
 
 // The closing, laid out like the RFQ page's "Try it on your RFQ": the offer,
 // its three steps and a link to a live demo on the left; on the right, the
@@ -27,11 +26,14 @@ function SampleForm({ demo }) {
   const [error, setError] = useState('');
   const [dragging, setDragging] = useState(false);
   const [opened, setOpened] = useState(''); // the email link, once sent
+  const [uploaded, setUploaded] = useState(false);
+  const [sending, setSending] = useState(false);
 
   const onChange = (event) => setValues((v) => ({ ...v, [event.target.name]: event.target.value }));
 
-  const onSubmit = (event) => {
+  const onSubmit = async (event) => {
     event.preventDefault();
+    if (sending) return;
     const bad = {};
     const missing = [];
     FIELDS.forEach((field) => {
@@ -60,23 +62,36 @@ function SampleForm({ demo }) {
     const lines = [`Name: ${values.name.trim()}`, `Work email: ${values.email.trim()}`, `Automation type: ${values.doctype}`];
     if (values.remarks.trim()) lines.push(`Remarks: ${values.remarks.trim()}`);
     lines.push('', `Attached: ${file.name}`);
-    // Not awaited, so the email app opens on this click.
-    sendLead(CF7_TALK_TO_US, {
+    // The PO goes to HubSpot (src/utils/sampleUpload.js); when it can't,
+    // the visitor's email app opens instead.
+    setSending(true);
+    const sent = await sendSample({
+      file,
+      mailTo: demo.mail,
       name: values.name.trim(),
       email: values.email.trim(),
       message: values.remarks.trim(),
       label: 'Send sample POs (sales order automation page)',
-      details: [
-        ['Automation type', values.doctype],
-        ['Document', `${file.name} (the visitor was asked to email it to ${demo.mail})`],
-      ],
-    }).then(({ sent, test }) => {
-      if (sent && !test) trackLead('sample');
+      doctype: values.doctype,
+      details: [['Automation type', values.doctype]],
     });
+    setSending(false);
+    if (sent.uploaded) {
+      setUploaded(true);
+      return;
+    }
     const href = `mailto:${demo.mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
     window.location.href = href;
     setOpened(href);
   };
+
+  if (uploaded) {
+    return (
+      <div className="so-sf is-received">
+        <SampleReceived file={file} email={values.email.trim()} type={values.doctype} />
+      </div>
+    );
+  }
 
   if (opened) {
     return (
@@ -149,7 +164,7 @@ function SampleForm({ demo }) {
         <span className="so-sf-drop-s">{demo.formats}</span>
       </label>
       <p className="so-sf-err" role="alert">{error}</p>
-      <button className="so-sf-btn" type="submit">{demo.submit}</button>
+      <button className="so-sf-btn" type="submit" disabled={sending}>{sending ? 'Sending…' : demo.submit}</button>
       <p className="so-sf-note">{demo.note}</p>
     </form>
   );
