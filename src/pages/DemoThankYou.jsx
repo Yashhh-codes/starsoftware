@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, Check, Clock, Mail, MessageSquareText, Phone, Video } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { CONTACT_URL, DEMO_PATH, LEAD_STORAGE_KEY, SAMPLE_URL, SCHEDULER_URL } from '../data/demo';
+import { CONTACT_URL, DEMO_PATH, LEAD_STORAGE_KEY, SCHEDULER_URL } from '../data/demo';
 import FormEnd from '../components/forms/FormEnd';
 import { splitName } from '../utils/hubspot';
 import '../components/demo/demo.css';
@@ -89,7 +89,6 @@ function Booked({ lead, firstName }) {
         facts={[['Duration', '15 minutes'], ['Where', 'Video call, link in your invite']]}
         steps={['Details received', 'Time booked', 'Calendar invite lands in your inbox']}
         done={2}
-        actions={[['Send a sample', SAMPLE_URL, true], ['Browse resources', '/resources/']]}
       />
     </div>
   );
@@ -204,7 +203,6 @@ function Confirmation({ lead, firstName }) {
           title={`Thanks, ${firstName}. We’ve got your request.`}
           text={<>Our team will be in touch at <b>{lead.email}</b> to arrange a time for your demo.</>}
           steps={['Details received', 'We email you to arrange a time', 'Your demo on a video call']}
-          actions={[['Send a sample', SAMPLE_URL, true], ['Browse resources', '/resources/']]}
         />
       </div>
     );

@@ -49,21 +49,30 @@ async function uploadSample(file, email) {
 // document (optional on some forms); `mailTo` is the address the email
 // fallback goes to (`notSaved` replaces that note for forms with no email
 // fallback); `track` names the lead for analytics.
+// `moreFiles`, for forms that take several, are saved too (up to five in
+// all); the HubSpot form's file field gets the first one saved.
 // Resolves { uploaded, done }: uploaded says the file was saved (or test
 // mode); done is sendLead's promise ({ sent, test }), for forms that wait.
-export async function sendSample({ file, mailTo, notSaved, track = 'sample', ...lead }) {
-  const upload = file ? await uploadSample(file, lead.email) : { ok: false };
-  let where = '';
-  if (file && upload.ok) where = upload.file ? `${file.name} (saved in HubSpot: Files > Website samples, https://app-na2.hubspot.com/file-preview/245515479/file/${upload.file.id}/)` : `${file.name} (test mode: not uploaded)`;
-  else if (file) where = `${file.name} (${notSaved || `the visitor was asked to email it to ${mailTo}`})`;
+export async function sendSample({ file, moreFiles = [], mailTo, notSaved, track = 'sample', ...lead }) {
+  const files = [file, ...moreFiles].filter(Boolean).slice(0, 5);
+  const uploads = [];
+  for (const f of files) uploads.push(await uploadSample(f, lead.email)); // one at a time: the server limits uploads per visitor
+  const where = files.map((f, i) => {
+    const upload = uploads[i];
+    if (upload.ok) return upload.file ? `${f.name} (saved in HubSpot: Files > Website samples, https://app-na2.hubspot.com/file-preview/245515479/file/${upload.file.id}/)` : `${f.name} (test mode: not uploaded)`;
+    return `${f.name} (${notSaved || `the visitor was asked to email it to ${mailTo}`})`;
+  });
   const done = sendLead(CF7_TALK_TO_US, {
     ...lead,
-    hubspot: 'sample',
-    sampleFile: upload.file || null,
-    details: [...(lead.details || []), ...(where ? [['Document', where]] : [])],
+    // No document at all (the cash application form makes it optional, and
+    // its "Request a demo" buttons lead there): a demo request, to the
+    // HubSpot demo form.
+    hubspot: files.length ? 'sample' : 'demo',
+    sampleFile: uploads.find((u) => u.ok && u.file)?.file || null,
+    details: [...(lead.details || []), ...where.map((w, i) => [i ? `Document ${i + 1}` : 'Document', w])],
   }).then((result) => {
     if (result.sent && !result.test) trackLead(track);
     return result;
   });
-  return { uploaded: Boolean(file && upload.ok), done };
+  return { uploaded: Boolean(file && uploads[0].ok), done };
 }

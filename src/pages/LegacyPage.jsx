@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -8,6 +9,8 @@ import { PageFaq } from '../components/faq/Faq';
 import { LEAD_STORAGE_KEY, THANK_YOU_PATH } from '../data/demo';
 import { CF7_TALK_TO_US } from '../data/leadForms';
 import { sendLead } from '../utils/leads';
+import { sendSample } from '../utils/sampleUpload';
+import { SampleReceived } from '../components/forms/FormEnd';
 import { trackLead } from '../utils/tracking';
 import { idleFade } from '../utils/idleFade';
 import './LegacyPage.css';
@@ -150,6 +153,9 @@ function readLead(form) {
 // that has a slot for them in its markup (data-page-crumbs, where its own
 // breadcrumb was). The archived /old/ pages have none. center: the hero is
 // set in the middle of the page.
+// The automation type each page's sample form sends to HubSpot.
+const SAMPLE_TYPE = { 'ap-automation': 'Invoice' };
+
 const TRAIL = {
   'ap-automation': TRAILS.products('AP Automation'),
   'procurement-automation-2026': TRAILS.products('Procurement Automation'),
@@ -213,8 +219,41 @@ export default function LegacyPage({ slug, title, rootClass = `lp-page lp-${slug
     if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
     if (!leadForm) return undo;
 
-    // The page's form: checked as the page would, then the site's demo flow.
-    // Caught before the page's own script, which only showed a message.
+    // A "Send sample" form (one with a file field, as on the AP and AR
+    // pages): the files go to HubSpot as on every sample form, and the form
+    // turns into the "sample received" screen where it was.
+    const ends = [];
+    const sendSampleForm = async (form, lead) => {
+      const picked = [...(form.querySelector('input[type="file"]')?.files || [])];
+      const { uploaded, done } = await sendSample({
+        file: picked[0],
+        moreFiles: picked.slice(1),
+        notSaved: 'not attached: ask the visitor for it',
+        name: lead.name,
+        email: lead.email,
+        company: lead.company,
+        label: `Send a sample (${window.location.pathname})`,
+        doctype: SAMPLE_TYPE[slug] || 'Other',
+        details: lead.details.filter(([label]) => label !== 'Sample file'),
+      });
+      const { sent } = await done;
+      if (!sent) {
+        const toast = form.querySelector('[aria-live]');
+        if (toast) toast.textContent = 'Your request couldn’t be sent. Please email info@starsoftware.co instead.';
+        form.querySelector('[type="submit"]')?.removeAttribute('disabled');
+        return;
+      }
+      const slot = document.createElement('div');
+      slot.className = 'lp-sample-end';
+      form.replaceWith(slot);
+      const end = createRoot(slot);
+      end.render(<SampleReceived file={picked[0]} files={picked} email={lead.email} type={SAMPLE_TYPE[slug]} saved={uploaded} />);
+      ends.push(end);
+    };
+
+    // The page's form: checked as the page would, then the site's demo flow
+    // (or the sample flow above, for a sample form). Caught before the
+    // page's own script, which only showed a message.
     const onSubmit = async (event) => {
       const form = event.target.closest('form');
       if (!form) return;
@@ -227,6 +266,10 @@ export default function LegacyPage({ slug, title, rootClass = `lp-page lp-${slug
       }
       const button = form.querySelector('[type="submit"]');
       if (button) button.disabled = true;
+      if (form.querySelector('input[type="file"]')) {
+        await sendSampleForm(form, lead);
+        return;
+      }
       const { sent } = await sendLead(CF7_TALK_TO_US, { ...lead, label: `Book a demo (${window.location.pathname})`, hubspot: 'demo' });
       if (sent) trackLead('book_a_demo');
       const record = { name: lead.name, email: lead.email, sent };
@@ -241,6 +284,7 @@ export default function LegacyPage({ slug, title, rootClass = `lp-page lp-${slug
     return () => {
       undo();
       root.removeEventListener('submit', onSubmit, true);
+      ends.forEach((end) => setTimeout(() => end.unmount()));
     };
   }, [page, slug, leadForm, navigate]);
 

@@ -87,7 +87,20 @@ export default function FormEnd({ kicker, title, text, level = 2, facts = [], st
 // "Send a sample", once the document is saved: the same screen on every
 // page's sample form. `file` is the visitor's document (some forms make it
 // optional), `email` where the team replies, `type` the automation type.
-export function SampleReceived({ file, email, type, level = 3 }) {
+export function SampleReceived({ file, files = file ? [file] : [], email, type, saved = true, level = 3 }) {
+  // The request went, but the file couldn't be saved (too large, or a
+  // failure): the team has its name and asks the visitor for it.
+  if (file && !saved) {
+    return (
+      <FormEnd
+        kicker="Request received"
+        title="Thanks. Your request is with us."
+        level={level}
+        text={<>We couldn&rsquo;t attach {files.length > 1 ? 'your files' : <b>{file.name}</b>}. We&rsquo;ll email you at <b>{email}</b> to collect {files.length > 1 ? 'them' : 'it'} and book your walkthrough.</>}
+        steps={['Request received', 'We email you for your document', 'We walk you through the results']}
+      />
+    );
+  }
   return (
     <FormEnd
       kicker={file ? 'Sample received' : 'Request received'}
@@ -95,13 +108,12 @@ export function SampleReceived({ file, email, type, level = 3 }) {
       level={level}
       text={<>We&rsquo;ll email you at <b>{email}</b> to book your walkthrough.</>}
       facts={[
-        ...(file ? [['Document', file.name]] : []),
+        ...(files.length ? [[files.length > 1 ? 'Documents' : 'Document', files.map((f) => f.name).join(', ')]] : []),
         ...(type && type !== 'Other' ? [['Automation', type]] : []),
       ]}
       steps={file
         ? ['Sample received', 'Star’s AI reads your document', 'We walk you through the results']
         : ['Request received', 'We email you to set a time', 'We walk you through Star on your documents']}
-      actions={[['Browse resources', '/resources/']]}
     />
   );
 }

@@ -168,7 +168,6 @@ export default function Contact() {
                     text="Here is what we received. Our team will reply by email."
                     facts={[['Email', lead.email], ...(lead.company ? [['Company', lead.company]] : []), ...(lead.phone ? [['Phone', lead.phone]] : [])]}
                     steps={['Message received', 'Our team reads it and replies by email', 'A call, if you would like one']}
-                    actions={[['Book a demo', DEMO_PATH, true], ['Send a sample', SAMPLE_URL]]}
                   />
                 )}
                 {done === 'failed' && (

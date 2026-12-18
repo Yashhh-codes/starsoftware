@@ -33,3 +33,18 @@
   letter-spacing: inherit;
   text-wrap: inherit;
 }
+
+/* The "sample received" screen in place of an AP or AR page's sample form
+   (LegacyPage.jsx): the same white card the form was. */
+.lp-sample-end.lp-sample-end {
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid var(--line, #e3e8f2);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 13px 27px -5px rgba(50, 50, 93, 0.25), 0 8px 16px -8px rgba(0, 0, 0, 0.3);
+}
+
+/* Clear the page's own sticky section bar too when it scrolls into view. */
+.lp-sample-end .fe {
+  scroll-margin-top: calc(var(--nav-height, 72px) + 124px);
+}
