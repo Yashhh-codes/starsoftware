@@ -9,6 +9,12 @@
 // localhost, preview deployments) runs with no tracking at all.
 export const LIVE_HOSTS = ['starsoftware.co', 'www.starsoftware.co'];
 
+// Where the forms really send (to WordPress and HubSpot): the live site and
+// the Vercel preview, so submissions can be checked there before a release
+// (user, Dec 18). Tracking stays live-only (LIVE_HOSTS); localhost and
+// other preview addresses stay in test mode.
+export const FORM_HOSTS = [...LIVE_HOSTS, 'starsoftware.vercel.app'];
+
 // Google Analytics 4.
 export const GA4_ID = 'G-E64MTQX7FF';
 

@@ -1,14 +1,15 @@
 import { CF7_API_URL, CF7_VERSION, WP_ARMOUR_FIELDS } from '../data/leadForms';
 import { submitContactRequest, submitDemoRequest, submitSampleRequest } from './hubspot';
-import { onLiveSite } from './tracking';
+import { formsLive } from './tracking';
 
 // Sends the site's forms. Every form calls sendLead with one of the Contact
 // Form 7 forms in src/data/leadForms.js; demo requests, contact messages and
 // sample requests also go to HubSpot.
 //
-// Only the live domain sends anything. On the demo address, local builds and
-// previews, forms run in test mode: they behave as if sent (so every screen
-// can be seen) but nothing leaves the browser, and a note says so.
+// Only the live domain and the Vercel preview send (FORM_HOSTS in
+// src/data/tracking.js). On local builds and other previews, forms run in
+// test mode: they behave as if sent (so every screen can be seen) but
+// nothing leaves the browser, and a note says so.
 
 const TIMEOUT_MS = 20000;
 const SOURCE_KEY = 'star-lead-source';
@@ -121,7 +122,7 @@ async function sendToCf7(form, values) {
 // Resolves { sent, test }: sent is true when Contact Form 7 or HubSpot took
 // it. Never rejects.
 export async function sendLead(form, { label, details = [], hubspot, doctype, sampleFile, ...values }) {
-  if (!onLiveSite()) {
+  if (!formsLive()) {
     console.info(`[test mode] "${label}" was not sent. It would go to Contact Form 7 form ${form.id}${hubspot ? ` and HubSpot (${hubspot})` : ''}.`);
     window.dispatchEvent(new CustomEvent(TEST_MODE_EVENT));
     return { sent: true, test: true };

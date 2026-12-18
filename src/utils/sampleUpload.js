@@ -1,6 +1,6 @@
 import { CF7_TALK_TO_US } from '../data/leadForms';
 import { sendLead } from './leads';
-import { onLiveSite, trackLead } from './tracking';
+import { formsLive, trackLead } from './tracking';
 
 // The "Send a sample" forms' sending. The file goes first to the site's own
 // server (/api/sample-upload, server/sampleUpload.js), which saves it to the
@@ -9,8 +9,9 @@ import { onLiveSite, trackLead } from './tracking';
 // can't be saved (uploads not set up yet, too large, a failure), the form
 // falls back to the visitor's email app, as it did before uploads.
 //
-// Off the live domain nothing is uploaded: as with the leads themselves, the
-// form behaves as if it went (test mode).
+// Where forms are in test mode (not the live site or the Vercel preview)
+// nothing is uploaded: as with the leads themselves, the form behaves as if
+// it went.
 
 const UPLOAD_URL = '/api/sample-upload/'; // trailing slash: the site adds one to every address
 export const UPLOAD_MAX_BYTES = 4 * 1024 * 1024; // matches server/sampleUpload.js
@@ -19,7 +20,7 @@ const TIMEOUT_MS = 45_000;
 // Resolves { ok: true, file } once saved (file null in test mode), or
 // { ok: false }. Never rejects.
 async function uploadSample(file, email) {
-  if (!onLiveSite()) return { ok: true, test: true, file: null };
+  if (!formsLive()) return { ok: true, test: true, file: null };
   if (!file || file.size > UPLOAD_MAX_BYTES) return { ok: false };
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);

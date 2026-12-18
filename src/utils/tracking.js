@@ -5,6 +5,7 @@ import {
   GOOGLE_ADS_ID,
   GOOGLE_ADS_LEAD_CONVERSION,
   LINKEDIN_PARTNER_ID,
+  FORM_HOSTS,
   LIVE_HOSTS,
   META_PIXEL_ID,
   RB2B_KEY,
@@ -31,6 +32,9 @@ import { OPT_IN_COUNTRIES, getRegion } from './region';
 // True on the live domain only (src/data/tracking.js LIVE_HOSTS); the
 // forms use the same check (src/utils/leads.js).
 export const onLiveSite = () => typeof window !== 'undefined' && LIVE_HOSTS.includes(window.location.hostname);
+
+// True where the forms really send (src/data/tracking.js FORM_HOSTS).
+export const formsLive = () => typeof window !== 'undefined' && FORM_HOSTS.includes(window.location.hostname);
 
 function addScript(src) {
   const script = document.createElement('script');
