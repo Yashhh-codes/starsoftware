@@ -54,7 +54,7 @@ async function uploadSample(file, email) {
 export async function sendSample({ file, mailTo, notSaved, track = 'sample', ...lead }) {
   const upload = file ? await uploadSample(file, lead.email) : { ok: false };
   let where = '';
-  if (file && upload.ok) where = upload.file ? `${file.name} (saved in HubSpot: Files > Website samples, file ID ${upload.file.id})` : `${file.name} (test mode: not uploaded)`;
+  if (file && upload.ok) where = upload.file ? `${file.name} (saved in HubSpot: Files > Website samples, https://app-na2.hubspot.com/file-preview/245515479/file/${upload.file.id}/)` : `${file.name} (test mode: not uploaded)`;
   else if (file) where = `${file.name} (${notSaved || `the visitor was asked to email it to ${mailTo}`})`;
   const done = sendLead(CF7_TALK_TO_US, {
     ...lead,

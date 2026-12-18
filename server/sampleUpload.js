@@ -72,6 +72,24 @@ function sameSite(origin, host) {
   }
 }
 
+// A temporary public download link for a private file, or '' if HubSpot
+// won't give one (the form then goes without the file; the message still
+// links it).
+async function signedUrl(id, token) {
+  try {
+    const res = await fetch(`${HUBSPOT_FILES_URL}/${id}/signed-url?expirationSeconds=3600`, {
+      headers: { Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(10_000),
+    });
+    const out = await res.json().catch(() => ({}));
+    if (res.ok && out.url) return out.url;
+    console.warn(`[sample-upload] signed link: HubSpot answered ${res.status}: ${out.message || 'no message'}`);
+  } catch (error) {
+    console.warn(`[sample-upload] signed link: ${error.message}`);
+  }
+  return '';
+}
+
 export async function handleSampleUpload({ bytes, name, email, ip, origin, host, env }) {
   const token = env.HUBSPOT_FILES_TOKEN;
   if (!token) return { status: 503, body: { ok: false, error: 'Uploads are not set up.' } };
@@ -99,7 +117,12 @@ export async function handleSampleUpload({ bytes, name, email, ip, origin, host,
       console.warn(`[sample-upload] HubSpot answered ${res.status}: ${out.message || 'no message'}`);
       return { status: 502, body: { ok: false, error: 'The file could not be saved.' } };
     }
-    return { status: 200, body: { ok: true, file: { id: String(out.id), name: out.name, url: out.url || '' } } };
+    // The file is private, so its own address only opens for a signed-in
+    // user: given that, the form's file field stored HubSpot's login page.
+    // The form gets a signed download link instead (good for an hour, time
+    // for HubSpot to copy the real file onto the submission).
+    const url = await signedUrl(out.id, token);
+    return { status: 200, body: { ok: true, file: { id: String(out.id), name: out.name, url } } };
   } catch (error) {
     console.warn(`[sample-upload] ${error.name === 'AbortError' ? 'HubSpot timed out' : error.message}`);
     return { status: 504, body: { ok: false, error: 'The file could not be saved.' } };
