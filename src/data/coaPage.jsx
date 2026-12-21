@@ -243,7 +243,7 @@ export const compliance = {
   risk: ['One unchecked certificate can lead to', 'batch rejection, delays, rework, supplier disputes or recalls.'],
   disclaimer: 'Star supports compliance workflows. It does not by itself certify regulatory compliance.',
   items: [
-    { name: 'Pharmaceuticals', page: ['Explore pharmaceutical manufacturing', '/industries/pharmaceutical-manufacturing'], photo: '/home/img/cert/coa-pharma.webp', icon: <><rect x="3.5" y="8.5" width="17" height="7" rx="3.5" transform="rotate(-45 12 12)" {...S} /><path d="M9.5 9.5l5 5" {...S} /></>, title: 'COA compliance for pharmaceuticals', text: 'Support FDA compliance with automated COA verification for APIs, excipients and finished products.',
+    { name: 'Pharmaceuticals', page: ['Explore pharmaceutical manufacturing', '/industries/pharmaceutical-manufacturing/'], photo: '/home/img/cert/coa-pharma.webp', icon: <><rect x="3.5" y="8.5" width="17" height="7" rx="3.5" transform="rotate(-45 12 12)" {...S} /><path d="M9.5 9.5l5 5" {...S} /></>, title: 'COA compliance for pharmaceuticals', text: 'Support FDA compliance with automated COA verification for APIs, excipients and finished products.',
       coa: { product: 'Sterile API', batch: 'A2403017', supplier: 'Global Pharma Co.', rows: [
         ['Appearance', 'Clear, colorless solution', 'Conforms'], ['Assay (HPLC)', '98.0 to 102.0%', '99.4%'], ['Related substances', '≤ 0.5%', '0.2%'], ['pH', '6.0 to 7.5', '6.8'], ['Endotoxins', '≤ 0.25 EU/mL', '0.03 EU/mL'],
       ] },
@@ -302,7 +302,7 @@ export const resources = {
 const p = (text) => `<p>${text}</p>`;
 export const faq = {
   heading: 'Questions about COA automation',
-  links: [['All COA FAQs', '/resources?faq=coa#faqs']],
+  links: [['All COA FAQs', '/resources/?faq=coa#faqs']],
   items: [
     { id: 'coa-1', question: 'What is certificate of analysis (COA) automation?',
       html: p('COA automation uses AI, OCR and intelligent document processing to automatically extract, validate and digitize information from certificates of analysis, reducing manual effort and improving quality control.') },

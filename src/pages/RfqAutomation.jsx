@@ -36,7 +36,7 @@ function Hero() {
 // The Star team's RFQ FAQs (starFaqs.js).
 const faq = {
   heading: 'Questions about RFQ to quote automation',
-  links: [['All RFQ FAQs', '/resources?faq=rfq#faqs']],
+  links: [['All RFQ FAQs', '/resources/?faq=rfq#faqs']],
   items: RFQ_FAQS,
 };
 

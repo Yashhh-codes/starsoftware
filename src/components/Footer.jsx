@@ -16,32 +16,32 @@ const COLUMNS = [
   {
     heading: 'Agents',
     links: [
-      { label: 'MTR verification', to: '/mtr-automation-material-test-certificate-automation' },
-      { label: 'COA verification', to: '/coa-automation' },
-      { label: 'RFQ to quote', to: '/rfq-to-quote' },
-      { label: 'Accounts payable', to: '/ap-automation' },
-      { label: 'Cash application', to: '/cash-application' },
-      { label: 'Supplier onboarding', to: '/supplier-onboarding-automation' },
-      { label: 'Procurement', to: '/procurement-automation' },
-      { label: 'AR automation', to: '/ar-automation' },
+      { label: 'MTR verification', to: '/mtr-automation-material-test-certificate-automation/' },
+      { label: 'COA verification', to: '/coa-automation/' },
+      { label: 'RFQ to quote', to: '/rfq-to-quote/' },
+      { label: 'Accounts payable', to: '/ap-automation/' },
+      { label: 'Cash application', to: '/cash-application/' },
+      { label: 'Supplier onboarding', to: '/supplier-onboarding-automation/' },
+      { label: 'Procurement', to: '/procurement-automation/' },
+      { label: 'AR automation', to: '/ar-automation/' },
     ],
   },
   {
     heading: 'Resources',
     links: [
-      { label: 'Customer stories', to: '/resources#stories' },
-      { label: 'Blog', to: '/resources#library' },
-      { label: 'QA checklists', to: '/resources#qa-center' },
-      { label: 'FAQs', to: '/resources#faqs' },
+      { label: 'Customer stories', to: '/resources/#stories' },
+      { label: 'Blog', to: '/resources/#library' },
+      { label: 'QA checklists', to: '/resources/#qa-center' },
+      { label: 'FAQs', to: '/resources/#faqs' },
     ],
   },
   {
     heading: 'Company',
     links: [
-      { label: 'About us', to: '/about-us' },
-      { label: 'How we work', to: '/about-us' },
-      { label: 'Career', to: '/career' },
-      { label: 'Contact', to: '/contact' },
+      { label: 'About us', to: '/about-us/' },
+      { label: 'How we work', to: '/about-us/' },
+      { label: 'Career', to: '/career/' },
+      { label: 'Contact', to: '/contact/' },
     ],
   },
 ];
@@ -159,7 +159,7 @@ export default function Footer() {
         <div className="ft-bottom">
           <p>© 2012–{new Date().getFullYear()} Star Software. All rights reserved.</p>
           <span className="ft-legal">
-            <Link to="/privacy-policy">Privacy policy</Link>
+            <Link to="/privacy-policy/">Privacy policy</Link>
             <button type="button" className="ft-cookies" onClick={openCookieSettings}>
               Cookie settings
             </button>

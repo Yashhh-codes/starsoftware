@@ -172,7 +172,7 @@ export default function App() {
               faq={{
                 label: 'Procurement Automation',
                 lede: 'The questions procurement, quality and finance teams ask most often, including the ones they ask AI assistants.',
-                links: [['Browse all FAQs in Resources', '/resources#faqs']],
+                links: [['Browse all FAQs in Resources', '/resources/#faqs']],
               }}
               leadForm
             />
@@ -190,7 +190,7 @@ export default function App() {
               faq={{
                 label: 'Supplier onboarding',
                 lede: 'Answers to the questions procurement and finance teams ask most, including the ones they ask AI assistants.',
-                links: [['Browse all FAQs in Resources', '/resources#faqs']],
+                links: [['Browse all FAQs in Resources', '/resources/#faqs']],
               }}
               leadForm
             />
@@ -209,7 +209,7 @@ export default function App() {
               faq={{
                 label: 'AR automation',
                 lede: 'Answers to the questions finance and operations teams ask search engines and AI assistants such as ChatGPT, Claude, Grok and Perplexity.',
-                links: [['Browse all FAQs in Resources', '/resources?faq=invoice#faqs']],
+                links: [['Browse all FAQs in Resources', '/resources/?faq=invoice#faqs']],
               }}
               leadForm
             />
@@ -247,7 +247,7 @@ export default function App() {
               faq={{
                 label: 'AP automation',
                 lede: 'Common questions about AP automation, answered by the Star Software team.',
-                links: [['Browse all FAQs in Resources', '/resources?faq=invoice#faqs']],
+                links: [['Browse all FAQs in Resources', '/resources/?faq=invoice#faqs']],
               }}
               leadForm
             />

@@ -1045,7 +1045,7 @@ export default function ExtractionDemo({ cta }) {
                   <ArrowRight size={16} aria-hidden="true" />
                 </button>
                 <p className="xd-gate-note">
-                  Business email only. See our <a href="/privacy-policy">privacy policy</a>.
+                  Business email only. See our <a href="/privacy-policy/">privacy policy</a>.
                 </p>
               </form>
             )}

@@ -10,7 +10,7 @@ export default function RfqFaq({ faq }) {
       topicLabel="RFQ to quote"
       heading={faq.heading}
       lede="How Star's AI agents read RFQ packages, find the risks and help your team build the quote."
-      moreHref="/resources#faqs"
+      moreHref="/resources/#faqs"
     />
   );
 }

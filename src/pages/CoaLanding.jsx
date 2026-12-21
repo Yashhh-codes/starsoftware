@@ -54,7 +54,7 @@ const SECTIONS = [
 const seen = new Set();
 const faq = {
   heading: FAQS.title,
-  links: [['All COA FAQs', '/resources?faq=coa#faqs']],
+  links: [['All COA FAQs', '/resources/?faq=coa#faqs']],
   items: [...textFaqs(FAQS.items, 'coa-page', { q: 'q', a: 'a' }), ...regFaq, ...C.faq.items, ...COA_FAQS].filter((item) => {
     const key = item.question.trim().toLowerCase();
     if (seen.has(key)) return false;

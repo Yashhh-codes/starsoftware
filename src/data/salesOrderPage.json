@@ -236,7 +236,7 @@
     "heading": "Every email in the orders inbox, sorted before your first coffee",
     "checks": [
       "Order status replies from ERP and carrier tracking",
-      "RFQs handed to the <a href=\"/rfq-to-quote\">RFQ to quote bot</a>",
+      "RFQs handed to the <a href=\"/rfq-to-quote/\">RFQ to quote bot</a>",
       "Invoice disputes to AR, complaints and returns to quality",
       "Nothing sits unread in a shared mailbox"
     ],
@@ -260,7 +260,7 @@
       ["doc", "Order desk", "New POs are read, checked and created as sales orders. Reps see only the exceptions."],
       ["layers", "Change orders", "Revisions are matched to the open order and compared line by line."],
       ["check", "Answered automatically", "Order status replies from ERP and carrier tracking, sent in minutes."],
-      ["route", "Quote bot", "RFQs handed to the <a href=\"/rfq-to-quote\">RFQ to quote bot</a>, drawings and all."],
+      ["route", "Quote bot", "RFQs handed to the <a href=\"/rfq-to-quote/\">RFQ to quote bot</a>, drawings and all."],
       ["list", "Accounts receivable", "Invoice disputes go to AR with the invoice number picked out."],
       ["alert", "Quality", "Complaints and returns go to quality with the customer's photos."]
     ],

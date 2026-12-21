@@ -179,6 +179,51 @@
       "permanent": true
     },
     {
+      "source": "/automation-blogs-articles-news/:path*/",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/feed/",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/comments/feed/",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/:slug/feed/",
+      "destination": "/:slug/",
+      "permanent": true
+    },
+    {
+      "source": "/our-faqs/",
+      "destination": "/resources/#faqs",
+      "permanent": true
+    },
+    {
+      "source": "/our-faqs/:path*/",
+      "destination": "/resources/#faqs",
+      "permanent": true
+    },
+    {
+      "source": "/:year(\\d{4})/",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/:year(\\d{4})/:path*/",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/:slug/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
       "source": "/linkedin-carousel/",
       "destination": "/resources/",
       "permanent": true

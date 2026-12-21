@@ -6,7 +6,7 @@ import '../css/PageFaqScope.css';
 // under one topic, "Show all" for the rest, and the help card linking to
 // the full FAQ in the resources section. Its own wrapper carries the
 // design tokens, so it looks the same on any page.
-export default function PageFaq({ items, topicLabel, lede, heading, moreHref = '/resources#faqs', sectionId = 'faq', className = '' }) {
+export default function PageFaq({ items, topicLabel, lede, heading, moreHref = '/resources/#faqs', sectionId = 'faq', className = '' }) {
   return (
     // The id ranks the FAQ's own styles above the page's (PageFaqScope.css).
     <div id="page-faq-scope" className={`page-faq ${className}`}>

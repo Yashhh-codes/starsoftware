@@ -197,11 +197,11 @@ export const industries = {
     { name: 'Steel and metals', icon: <><circle cx="12" cy="12" r="8.5" {...S} /><circle cx="12" cy="12" r="5.2" {...S} /><circle cx="12" cy="12" r="2" {...S} /></>, photo: '/home/img/mtr/ind-steel.webp', title: 'MTR automation for steel service centers',
       text: 'Process certificates from many mills and suppliers while keeping material traceability and quality records intact.',
       wins: ['Faster certificate processing', 'Less manual data entry', 'Better heat traceability', 'Faster material release'],
-      link: ['Explore steel and metals', '/industries/metal-service-centers'] },
+      link: ['Explore steel and metals', '/industries/metal-service-centers/'] },
     { name: 'Manufacturing', icon: <><circle cx="12" cy="12" r="3.2" {...S} /><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8" {...S} /></>, photo: '/home/img/mtr/ind-manufacturing.webp', title: 'Incoming material verification',
       text: 'Extract and validate supplier certificates before material enters your quality workflow.',
       wins: ['Faster receiving inspection', 'Less transcription', 'Consistent validation', 'Audit-ready records'],
-      link: ['Explore manufacturing', '/industries/steel-metal-manufacturing'] },
+      link: ['Explore manufacturing', '/industries/steel-metal-manufacturing/'] },
     { name: 'Automotive', icon: <><path d="M3.5 15.5v-3.2l2-4.8h13l2 4.8v3.2z M3.5 12.3h17" {...S} /><circle cx="7.5" cy="17" r="1.8" {...S} /><circle cx="16.5" cy="17" r="1.8" {...S} /></>, photo: '/home/img/mtr/ind-automotive.webp', title: 'Supplier material certification',
       text: 'Standardise how material certificates are processed across your supplier quality workflows.',
       wins: ['Supplier quality control', 'Faster verification', 'Better traceability', 'Less manual work'] },
@@ -214,7 +214,7 @@ export const industries = {
     { name: 'Construction', icon: <path d="M4 21V9l6-4v16M10 21h10V11l-5-3M4 21h17M14 13h2M14 16.5h2M6.5 12h1M6.5 15.5h1" {...S} />, photo: '/home/img/mtr/ind-construction.webp', title: 'Simpler material certificate checks',
       text: 'Turn supplier certificates into structured, searchable records for every project.',
       wins: ['Faster verification', 'Consistent documents', 'Less manual entry', 'Better project records'],
-      link: ['Explore construction', '/industries/construction'] },
+      link: ['Explore construction', '/industries/construction/'] },
   ],
 };
 
@@ -247,7 +247,7 @@ export const resources = {
 export const faq = {
   heading: 'Questions about MTR automation',
   links: [
-    ['All MTR FAQs', '/resources?faq=mtr#faqs'],
+    ['All MTR FAQs', '/resources/?faq=mtr#faqs'],
   ],
   items: ['faq-44', 'faq-39', 'faq-38', 'faq-36', 'faq-42'].map((id) => FAQS.find((f) => f.id === id)).filter(Boolean),
 };

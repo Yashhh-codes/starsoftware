@@ -109,7 +109,7 @@
     "areas": [
       {
         "id": "uc-ap", "tab": "Accounts payable",
-        "intro": "Accounts payable automation is where most CFOs start: high volume, easy to measure, and every invoice that posts on arrival improves accruals and discount capture. See the full <a href=\"/ap-automation\">AP automation</a> page.",
+        "intro": "Accounts payable automation is where most CFOs start: high volume, easy to measure, and every invoice that posts on arrival improves accruals and discount capture. See the full <a href=\"/ap-automation/\">AP automation</a> page.",
         "cases": [
           { "lvl": "Simple", "title": "Touchless PO invoice posting", "problem": "Clerks key every PO invoice, look up the PO and receipt, then enter the voucher.", "does": "Reads the invoice, runs the 3-way match against PO and receipt, and creates the voucher in INVEX, STRATIX, SAP or NetSuite.", "mini": "INV 88214 ↔ PO 22052 ↔ RC 7713<br><span class=\"g\">✓ qty ✓ price ✓ vendor</span> → voucher VR-40918", "num": "100 invoices in 67 seconds · 94% less data entry" },
           { "lvl": "Simple", "title": "Early-payment discount capture", "problem": "Discount terms sit on the PDF; by the time the invoice is approved, the 10-day window has passed.", "does": "Extracts terms (e.g. 2/10 net 30), sends discount date and amount into the ERP voucher and pushes the approval to the front of the queue.", "mini": "Terms 2/10 N30 · $60,730.00<br>Discount <span class=\"g\">$1,214.60</span> by 14-Nov → pay run Thu", "num": "2/10 net 30 ≈ 37% annualised return on cash" },
@@ -121,7 +121,7 @@
       },
       {
         "id": "uc-ar", "tab": "Cash application & AR",
-        "intro": "Cash application is the fastest way to improve DSO without touching a single customer: apply what has already arrived. See the <a href=\"/ar-automation\">AR automation</a> and <a href=\"/cash-application\">cash application</a> pages.",
+        "intro": "Cash application is the fastest way to improve DSO without touching a single customer: apply what has already arrived. See the <a href=\"/ar-automation/\">AR automation</a> and <a href=\"/cash-application/\">cash application</a> pages.",
         "cases": [
           { "lvl": "Simple", "title": "Lockbox and bank-file cash application", "problem": "Someone downloads the bank file every morning and matches deposits to invoices line by line.", "does": "Loads BAI2, MT940, lockbox and Excel payment batches automatically, matches each payment to open invoices and posts the receipt and GL entry.", "mini": "Batch 101 · 267 payments · $3,691,032.28<br><span class=\"g\">251 applied</span> · <span class=\"y\">16 to review</span>", "num": "Most cash applied the day it lands" },
           { "lvl": "Simple", "title": "Remittance captured from every channel", "problem": "Remittances arrive by email, customer portal, EDI 820 and paper. Some land in the AP inbox by mistake.", "does": "Classifies every incoming document, moves customer remittances to AR, reads invoice numbers, amounts and discounts taken and links them to the payment.", "mini": "DOC 45933 in AP inbox → <span class=\"g\">remittance</span><br>→ re-routed to AR · 4 invoices · $86,210.55", "num": "No remittance lost between teams" },
@@ -324,7 +324,7 @@
   },
   "related": {
     "kicker": "Related pages",
-    "items": [["AP automation", "/ap-automation"], ["AR automation", "/ar-automation"], ["Cash application", "/cash-application"], ["Procurement automation", "/procurement-automation"], ["Quality & compliance team", "/quality-compliance-automation"]]
+    "items": [["AP automation", "/ap-automation/"], ["AR automation", "/ar-automation/"], ["Cash application", "/cash-application/"], ["Procurement automation", "/procurement-automation/"], ["Quality & compliance team", "/quality-compliance-automation/"]]
   },
   "demo": {
     "heading": "Bring 50 invoices and one bank file. We'll show you the numbers.",

@@ -21,7 +21,7 @@ const INDUSTRIES = [
     icon: <><circle cx="12" cy="12" r="8.5" {...S} /><circle cx="12" cy="12" r="5.2" {...S} /><circle cx="12" cy="12" r="2" {...S} /></>,
     text: 'Mill certificates checked against ASTM and ASME, heat numbers traced to inventory, and metal invoices matched to purchase orders.',
     tags: ['MTRs and MTCs', 'COAs', 'Metal invoices', 'Bills of lading', 'Packing slips'],
-    link: ['Explore steel and metals', '/industries/metal-service-centers'],
+    link: ['Explore steel and metals', '/industries/metal-service-centers/'],
   },
   {
     name: 'Pharma and chemicals',
@@ -36,7 +36,7 @@ const INDUSTRIES = [
     icon: <path d="M9.5 3h5M10.5 3v6l-5 8.6A2 2 0 007.2 21h9.6a2 2 0 001.7-3.4l-5-8.6V3M7.6 15h8.8" {...S} />,
     text: 'Certificates of analysis checked against your specification, the pharmacopeial grade and the latest specification revision before a batch is released.',
     tags: ['COAs', 'Specifications', 'Supplier qualification', 'Batch records'],
-    link: ['Explore pharma and chemicals', '/industries/pharmaceutical-manufacturing'],
+    link: ['Explore pharma and chemicals', '/industries/pharmaceutical-manufacturing/'],
   },
   {
     name: 'Manufacturing',
@@ -51,7 +51,7 @@ const INDUSTRIES = [
     icon: <><circle cx="12" cy="12" r="3.2" {...S} /><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8" {...S} /></>,
     text: 'Engineering documents, invoices, quality records and supplier data read and validated before they reach your ERP or QMS.',
     tags: ['Quality records', 'Supplier certificates', 'Invoices', 'Drawings and RFQs'],
-    link: ['Explore manufacturing', '/industries/steel-metal-manufacturing'],
+    link: ['Explore manufacturing', '/industries/steel-metal-manufacturing/'],
   },
   {
     name: 'Construction',
@@ -66,7 +66,7 @@ const INDUSTRIES = [
     icon: <path d="M4 21V9l6-4v16M10 21h10V11l-5-3M4 21h17M14 13h2M14 16.5h2M6.5 12h1M6.5 15.5h1" {...S} />,
     text: 'Mill certificates for structural steel, procurement documents and project paperwork checked and filed against each job.',
     tags: ['Mill certificates', 'Delivery tickets', 'Invoices', 'Submittals'],
-    link: ['Explore construction', '/industries/construction'],
+    link: ['Explore construction', '/industries/construction/'],
   },
   {
     name: 'Healthcare',

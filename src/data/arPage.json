@@ -453,7 +453,7 @@
     },
     "more": [
      "Read the steel service center guide →",
-     "/ar-automation"
+     "/ar-automation/"
     ],
     "side": [
      [
@@ -529,7 +529,7 @@
     },
     "more": [
      "Read the metals manufacturing guide →",
-     "/ar-automation"
+     "/ar-automation/"
     ],
     "side": [
      [
@@ -605,7 +605,7 @@
     },
     "more": [
      "Read the pharmaceutical manufacturing guide →",
-     "/ar-automation"
+     "/ar-automation/"
     ],
     "side": [
      [
@@ -681,7 +681,7 @@
     },
     "more": [
      "Read the wholesale distribution guide →",
-     "/ar-automation"
+     "/ar-automation/"
     ],
     "side": [
      [
@@ -738,7 +738,7 @@
     "faq": null,
     "more": [
      "Read the PVF guide →",
-     "/ar-automation"
+     "/ar-automation/"
     ],
     "side": [
      [
@@ -795,7 +795,7 @@
     "faq": null,
     "more": [
      "Read the manufacturing guide →",
-     "/ar-automation"
+     "/ar-automation/"
     ],
     "side": [
      [
@@ -891,21 +891,21 @@
     "Accounts payable",
     "Captures supplier invoices, matches them to POs and receipts, and flags price and quantity exceptions before approval.",
     "AP automation →",
-    "/ap-automation"
+    "/ap-automation/"
    ],
    [
     "Compliance",
     "MTR verification",
     "Reads mill test reports, checks chemistry and mechanical properties against your spec and blocks non-conforming heats.",
     "MTR verification →",
-    "/mtr-automation-material-test-certificate-automation"
+    "/mtr-automation-material-test-certificate-automation/"
    ],
    [
     "Compliance",
     "COA verification",
     "Checks certificates of analysis against your specification limits instead of trusting the supplier's pass/fail.",
     "COA verification →",
-    "/coa-automation"
+    "/coa-automation/"
    ],
    [
     "Operations",
@@ -919,14 +919,14 @@
     "RFQ to quote",
     "Reads RFQs and drawings, matches items to your catalogue and drafts the quote for review.",
     "RFQ to quote →",
-    "/rfq-to-quote"
+    "/rfq-to-quote/"
    ],
    [
     "Operations",
     "Supplier onboarding",
     "Collects and verifies supplier documents — tax forms, certificates, bank details — before the vendor is activated.",
     "Supplier onboarding →",
-    "/supplier-onboarding-automation"
+    "/supplier-onboarding-automation/"
    ]
   ]
  },
@@ -1019,7 +1019,7 @@
   ],
   "casesLink": [
    "See all case studies →",
-   "/resources"
+   "/resources/"
   ]
  },
  "governance": {

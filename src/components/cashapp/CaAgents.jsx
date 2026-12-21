@@ -73,7 +73,7 @@ export default function CaAgents({ agents, anim }) {
           </div>
           <ul className="ca-dir-list" {...gt.panel} key={gt.on}>
             {group.cards.map((c) => {
-              const here = c.link[1] === '/cash-application';
+              const here = c.link[1] === '/cash-application/';
               return (
                 <li key={c.title} className={here ? 'is-here' : undefined}>
                   <h4>{c.title}</h4>

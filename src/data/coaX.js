@@ -184,7 +184,7 @@ export const C_REGS = {
         { code: '21 CFR 211.194', title: 'Complete and reliable laboratory evidence', zone: 'tests', req: 'Laboratory records must contain complete data from required testing, including sample identification, applicable methods, results and supporting information.', how: 'Extracts certificate test values, material identifiers and lot information into structured, searchable records, helping connect supplier-provided evidence with internal quality workflows.', link: ['Verify FDA requirement: 21 CFR 211.194', 'https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-J/section-211.194'] },
         { code: '21 CFR Part 11', title: 'Electronic records and electronic signatures', zone: 'product', req: 'When required records are kept electronically, the system needs controls such as validation, secure time-stamped audit trails and controls over electronic signatures.', how: 'Records each extraction, check and reviewer decision in a time-stamped audit trail, supporting the controls your validated quality system relies on.', note: 'Part 11 compliance depends on how the system is validated, configured and used within your quality system.', link: ['Verify FDA requirement: 21 CFR Part 11', 'https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11'] },
       ],
-      href: '/industries/pharmaceutical-manufacturing',
+      href: '/industries/pharmaceutical-manufacturing/',
     },
     {
       name: 'Food and beverage',

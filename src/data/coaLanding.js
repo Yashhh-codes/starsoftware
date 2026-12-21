@@ -126,7 +126,7 @@ export const FAQS = {
   eyebrow: 'FAQ',
   topic: 'COA automation',
   lede: 'How Star Software verifies certificates of analysis against your specifications.',
-  more: '/resources#faqs',
+  more: '/resources/#faqs',
   title: 'Common Questions on COA Automation',
   items: [
     {

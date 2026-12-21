@@ -107,6 +107,9 @@ function cleanBody(html) {
 // public site (when WordPress runs on its own subdomain).
 // A TechArticle node is also typed Article: tools that look for an Article
 // (Google's article results, site auditors) don't count TechArticle alone.
+// The WebSite node loses Yoast's site-search action (potentialAction
+// SearchAction): the site has no search box, and Google crawled the
+// addresses built from its {search_term_string} template as pages.
 function withArticleType(schema) {
   const graph = schema?.['@graph'];
   if (!Array.isArray(graph)) return schema;
@@ -114,6 +117,11 @@ function withArticleType(schema) {
     ...schema,
     '@graph': graph.map((node) => {
       const types = [].concat(node?.['@type'] || []);
+      if (types.includes('WebSite') && node.potentialAction) {
+        const actions = [].concat(node.potentialAction).filter((a) => ![].concat(a?.['@type'] || []).includes('SearchAction'));
+        const { potentialAction, ...rest } = node;
+        return actions.length ? { ...rest, potentialAction: actions } : rest;
+      }
       return types.includes('TechArticle') && !types.includes('Article') ? { ...node, '@type': ['Article', ...types] } : node;
     }),
   };

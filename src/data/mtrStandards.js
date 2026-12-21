@@ -15,9 +15,9 @@ export const complianceIntro = {
 // as its points and its segment's headline (Nov 17 client request: less
 // text); the full wording below is kept as the Star team's source copy.
 export const sectors = [
-  { sector: 'Steel service centers', standards: 'ASTM A6/A6M, ASTM A370, ISO 9001, EN 10204', helps: 'Incoming certificate verification, grade checking, heat traceability', segment: 0, page: ['Explore metal service centers', '/industries/metal-service-centers'] },
-  { sector: 'Steel mills / manufacturers', standards: 'ASTM A6/A6M, A20/A20M, A480/A480M, applicable product specifications', helps: 'Chemical and mechanical results, test completeness, certification', segment: 1, page: ['Explore steel and metal manufacturing', '/industries/steel-metal-manufacturing'] },
-  { sector: 'Structural fabricators', standards: 'AISC 207, AWS D1.1, ASTM A6/A6M', helps: 'Heat/MTR traceability, base-material checks, fabrication quality evidence', segment: 2, page: ['Explore metal fabrication', '/industries/metal-fabrication'] },
+  { sector: 'Steel service centers', standards: 'ASTM A6/A6M, ASTM A370, ISO 9001, EN 10204', helps: 'Incoming certificate verification, grade checking, heat traceability', segment: 0, page: ['Explore metal service centers', '/industries/metal-service-centers/'] },
+  { sector: 'Steel mills / manufacturers', standards: 'ASTM A6/A6M, A20/A20M, A480/A480M, applicable product specifications', helps: 'Chemical and mechanical results, test completeness, certification', segment: 1, page: ['Explore steel and metal manufacturing', '/industries/steel-metal-manufacturing/'] },
+  { sector: 'Structural fabricators', standards: 'AISC 207, AWS D1.1, ASTM A6/A6M', helps: 'Heat/MTR traceability, base-material checks, fabrication quality evidence', segment: 2, page: ['Explore metal fabrication', '/industries/metal-fabrication/'] },
   { sector: 'Pressure-vessel and energy suppliers', standards: 'ASTM A20/A20M, ASME material specifications, API 5L where applicable', helps: 'Material specification matching, required tests, documentation and traceability', segment: 1 },
 ];
 

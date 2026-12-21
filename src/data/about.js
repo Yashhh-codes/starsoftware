@@ -104,8 +104,8 @@ export const SOLUTIONS = {
       text: 'Connect mill test reports and certificates of analysis with purchase orders, customer specifications, inspection reports and applicable quality requirements. Validate critical values, identify missing evidence and surface discrepancies to support informed quality decisions.',
       photo: 'steel',
       links: [
-        { label: 'MTR automation', to: '/mtr-automation-material-test-certificate-automation' },
-        { label: 'COA automation', to: '/coa-automation' },
+        { label: 'MTR automation', to: '/mtr-automation-material-test-certificate-automation/' },
+        { label: 'COA automation', to: '/coa-automation/' },
       ],
     },
     {

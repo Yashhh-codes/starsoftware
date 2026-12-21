@@ -57,7 +57,7 @@ export default function StoryDetail() {
             Story not found
           </h1>
           <p className="rh-hero-copy">This story may have moved.</p>
-          <Link to="/resources#stories" className="rh-featured-link" style={{ justifyContent: 'center', marginTop: '1.5rem' }}>
+          <Link to="/resources/#stories" className="rh-featured-link" style={{ justifyContent: 'center', marginTop: '1.5rem' }}>
             <ArrowLeft size={18} />
             <span>All customer stories</span>
           </Link>
@@ -73,7 +73,7 @@ export default function StoryDetail() {
 
       <article className="rh-article-layout">
         <header className="rh-article-header">
-          <Breadcrumb trail={[['Resources', '/resources'], [story.title]]} className="rh-article-crumbs" />
+          <Breadcrumb trail={[['Resources', '/resources/'], [story.title]]} className="rh-article-crumbs" />
           <span className="rh-article-category">
             {kindLabel(story.kind)} &middot; {story.label || STORY_TOPICS[story.topic]}
           </span>

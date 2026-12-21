@@ -290,8 +290,8 @@
     "kicker": "Supporting documents",
     "heading": "Read the details",
     "items": [
-      ["PDF", "MTR automation profile", "Challenges, benchmarks (2–3 hrs per MTR, 7 days per 100) and the $1.50 per MTR cost model.", "MTR processing →", "/mtr-automation-material-test-certificate-automation"],
-      ["PDF", "COA automation profile", "3-way matching, 96.7% accuracy, 100+ COAs in 67 seconds, 310% three-year ROI.", "COA automation →", "/coa-automation"],
+      ["PDF", "MTR automation profile", "Challenges, benchmarks (2–3 hrs per MTR, 7 days per 100) and the $1.50 per MTR cost model.", "MTR processing →", "/mtr-automation-material-test-certificate-automation/"],
+      ["PDF", "COA automation profile", "3-way matching, 96.7% accuracy, 100+ COAs in 67 seconds, 310% three-year ROI.", "COA automation →", "/coa-automation/"],
       ["PDF", "Part 11 controls checklist", "How audit trail, access control, e-signature and archive map to 21 CFR Part 11. Available on request.", "Request the checklist →", "#demo"]
     ],
     "note": "Industry context: McKinsey reports that automating document tasks cuts manual effort by 30–50%. Gartner expects 60% of organizations to have adopted AI document automation by 2026."
@@ -360,10 +360,10 @@
     "cta": "Book a demo",
     "relatedLabel": "Related:",
     "related": [
-      ["MTR verification", "/mtr-automation-material-test-certificate-automation"],
-      ["COA verification", "/coa-automation"],
-      ["Supplier onboarding", "/supplier-onboarding-automation"],
-      ["Supply chain automation", "https://starsoftware.co/supply-chain-automation/"]
+      ["MTR verification", "/mtr-automation-material-test-certificate-automation/"],
+      ["COA verification", "/coa-automation/"],
+      ["Supplier onboarding", "/supplier-onboarding-automation/"],
+      ["Supply chain automation", "/operations-manufacturing-automation/"]
     ]
   }
 }

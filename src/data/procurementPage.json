@@ -25,7 +25,7 @@
   "deepDive": [
    "Deep dive",
    "Supplier onboarding automation: documents, checks and workflows",
-   "/supplier-onboarding-automation"
+   "/supplier-onboarding-automation/"
   ],
   "steps": [
    "Input",
@@ -689,7 +689,7 @@
     "links": [
      [
       "Supplier onboarding automation: documents, checks and workflows →",
-      "/supplier-onboarding-automation"
+      "/supplier-onboarding-automation/"
      ]
     ],
     "scene": {
@@ -812,15 +812,15 @@
     "links": [
      [
       "Test certificate verification →",
-      "/mtr-automation-material-test-certificate-automation"
+      "/mtr-automation-material-test-certificate-automation/"
      ],
      [
       "COA verification →",
-      "/coa-automation"
+      "/coa-automation/"
      ],
      [
       "Quality assurance resources →",
-      "/resources#qa-center"
+      "/resources/#qa-center"
      ]
     ],
     "scene": {
@@ -1148,7 +1148,7 @@
     "links": [
      [
       "Accounts payable automation →",
-      "/ap-automation"
+      "/ap-automation/"
      ],
      [
       "Nucor Skyline invoice automation story →",
@@ -1732,7 +1732,7 @@
     "id": "pr-11",
     "topic": "Workflows",
     "question": "How do I automate supplier onboarding?",
-    "html": "<p>Star's onboarding agent collects the W-9 or W-8, bank letter, insurance and quality certificates, verifies tax ID, sanctions status and bank ownership, checks for duplicates, routes approvals and creates the vendor in your ERP. See the <a href=\"/supplier-onboarding-automation\">supplier onboarding automation page</a> for the full set of workflows.</p>"
+    "html": "<p>Star's onboarding agent collects the W-9 or W-8, bank letter, insurance and quality certificates, verifies tax ID, sanctions status and bank ownership, checks for duplicates, routes approvals and creates the vendor in your ERP. See the <a href=\"/supplier-onboarding-automation/\">supplier onboarding automation page</a> for the full set of workflows.</p>"
    },
    {
     "id": "pr-12",

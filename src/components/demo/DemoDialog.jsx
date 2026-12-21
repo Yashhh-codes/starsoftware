@@ -10,6 +10,10 @@ import './demo.css';
 // on one opens the form here, over the page the visitor is on; a click with
 // a modifier (new tab, new window) follows the link to the form's own page.
 // Mounted once, in App.
+// An address without its trailing slash, so /book-a-demo and /book-a-demo/
+// (the live site adds the slash) count as the same page.
+const bare = (path) => path.replace(/\/+$/, '');
+
 export default function DemoDialog() {
   const dialogRef = useRef(null);
   const [open, setOpen] = useState(false);
@@ -23,9 +27,9 @@ export default function DemoDialog() {
       const link = event.target.closest?.('a[href]');
       if (!link || (link.target && link.target !== '_self')) return;
       const url = new URL(link.href, window.location.href);
-      if (url.origin !== window.location.origin || url.pathname !== DEMO_PATH) return;
+      if (url.origin !== window.location.origin || bare(url.pathname) !== bare(DEMO_PATH)) return;
       // On the form's own page there's nothing to open.
-      if (window.location.pathname === DEMO_PATH) return;
+      if (bare(window.location.pathname) === bare(DEMO_PATH)) return;
       event.preventDefault();
       setOpen(true);
     };

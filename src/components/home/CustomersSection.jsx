@@ -74,25 +74,25 @@ const INDUSTRIES = [
     name: 'Steel and metals',
     text: 'MTRs and COAs checked against ASTM and ASME, heat numbers traced to inventory.',
     img: '/home/img/photos/car-steel.webp',
-    href: '/industries/metal-service-centers',
+    href: '/industries/metal-service-centers/',
   },
   {
     name: 'Pharma and chemicals',
     text: "Lab results checked against your specification, not just the supplier's limits.",
     img: '/home/img/photos/car-pharma.webp',
-    href: '/industries/pharmaceutical-manufacturing',
+    href: '/industries/pharmaceutical-manufacturing/',
   },
   {
     name: 'Manufacturing',
     text: 'Certificates, drawings and supplier invoices flowing straight into quality and ERP.',
     img: '/home/img/photos/car-manufacturing.webp',
-    href: '/industries/steel-metal-manufacturing',
+    href: '/industries/steel-metal-manufacturing/',
   },
   {
     name: 'Construction',
     text: 'Mill certificates and submittals verified before material reaches the site.',
     img: '/home/img/photos/car-construction.webp',
-    href: '/industries/construction',
+    href: '/industries/construction/',
   },
   {
     name: 'Financial services',
@@ -400,7 +400,7 @@ export default function CustomersSection() {
         <div className="split">
           <div>
             <h3 className="h-sm">Automate certificates across every mill and supplier</h3>
-            <Link className="btn btn-primary" to="/resources#stories">
+            <Link className="btn btn-primary" to="/resources/#stories">
               See all customer stories<Icon name="arr" />
             </Link>
           </div>

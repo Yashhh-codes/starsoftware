@@ -196,7 +196,7 @@ export default function AgentsBento() {
             icon={<><path d="M5 3.5h9l4.5 4.5v12.5H5z" fill="currentColor" fillOpacity={0.16} /><path d="M5 3.5h9l4.5 4.5v12.5H5z M14 3.5V8h4.5" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" /><path d="M8 9h3.5M8 12h6" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" /><circle cx="14.5" cy="16.2" r="2.4" fill="#fff" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" /><path d="M13.3 18.3l-.7 2.7 1.9-.9 1.9.9-.7-2.7" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" /></>}
             title="Mill test reports (MTR)"
             text="Chemistry, mechanical properties, heat numbers and grades verified against ASTM, ASME, API and EN, plus the requirements on your customer's PO."
-            link={{ href: '/mtr-automation-material-test-certificate-automation', label: 'Explore MTR verification' }}
+            link={{ href: '/mtr-automation-material-test-certificate-automation/', label: 'Explore MTR verification' }}
           >
             <MtrFlow />
           </VideoTile>
@@ -205,7 +205,7 @@ export default function AgentsBento() {
             icon={<><path d="M7.2 14.5h9.6l1.9 3.3a1.6 1.6 0 0 1-1.4 2.4H6.7a1.6 1.6 0 0 1-1.4-2.4z" fill="currentColor" fillOpacity={0.16} /><path d="M9.5 3.5h5M10.5 3.5v5.3l-5.2 9a1.6 1.6 0 0 0 1.4 2.4h10.6a1.6 1.6 0 0 0 1.4-2.4l-5.2-9V3.5" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" /><path d="M7.4 14.5h9.2" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" /><circle cx="11" cy="17.3" r=".6" fill="currentColor" /><circle cx="13.6" cy="16.6" r=".45" fill="currentColor" /></>}
             title="Certificates of analysis (COA)"
             text="A COA can say pass and still fail your requirements. Star checks every result against your specification, not just the supplier's."
-            link={{ href: '/coa-automation', label: 'Explore COA verification' }}
+            link={{ href: '/coa-automation/', label: 'Explore COA verification' }}
           >
             <CoaCheck />
           </VideoTile>
@@ -215,7 +215,7 @@ export default function AgentsBento() {
             icon={<><path d="M5.5 3.5h13v17l-2.2-1.4-2.1 1.4-2.2-1.4-2.1 1.4-2.2-1.4-2.2 1.4z" fill="currentColor" fillOpacity={0.16} /><path d="M5.5 3.5h13v17l-2.2-1.4-2.1 1.4-2.2-1.4-2.1 1.4-2.2-1.4-2.2 1.4z" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" /><path d="M8.5 8h4M8.5 11h7" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" /><path d="M9.2 14.6l1.6 1.6 3.4-3.6" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" /></>}
             title="Accounts payable"
             text="Invoices matched, coded and checked before anyone on your team opens them."
-            link={{ href: '/ap-automation', label: 'Explore AP automation' }}
+            link={{ href: '/ap-automation/', label: 'Explore AP automation' }}
           >
             <ApHero />
           </Agent>
@@ -226,7 +226,7 @@ export default function AgentsBento() {
             title="Cash application"
             text="Deposits and remittances matched to open invoices, so cash posts the day it lands."
             stat={<><b>Almost 90%</b> of receivables work automated</>}
-            link={{ href: '/cash-application', label: 'Explore cash application' }}
+            link={{ href: '/cash-application/', label: 'Explore cash application' }}
           >
             <CashIllustration />
           </Agent>
@@ -237,7 +237,7 @@ export default function AgentsBento() {
             title="Supplier onboarding"
             text="Supplier documents collected, checked and filed, without the chase emails."
             stat={<><b>Over 50%</b> less time spent on manual review</>}
-            link={{ href: '/supplier-onboarding-automation', label: 'Explore supplier onboarding' }}
+            link={{ href: '/supplier-onboarding-automation/', label: 'Explore supplier onboarding' }}
           >
             <OnboardingIllustration />
           </Agent>
@@ -248,7 +248,7 @@ export default function AgentsBento() {
             title="RFQ to quote"
             text="Every drawing and datasheet in the RFQ read, the bill of materials built and priced with your rules, while competitors are still re-keying."
             stat={<><b>42 minutes</b> to quote, down from 3 days</>}
-            link={{ href: '/rfq-to-quote', label: 'Explore RFQ to quote' }}
+            link={{ href: '/rfq-to-quote/', label: 'Explore RFQ to quote' }}
           >
             <RfqWin />
           </Agent>

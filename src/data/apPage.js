@@ -240,7 +240,7 @@ export const industries = {
       title: 'AP automation for the metals and steel industry',
       text: 'Accounts payable automation for steel service centers, mills, metal distributors and fabricators. The AP agent reads mill and supplier invoices priced per ton, CWT or pound, matches invoiced weight to scale tickets and receiving, applies index-linked contract pricing and surcharges, and holds payment until the test certificate (MTR or COA) linked to the heat or lot is on file.',
       points: ['Weight and quantity tolerances per product group', 'Index-linked and surcharge clauses checked against the supply agreement', 'Certificate gate: no certificate, no payment', 'Posts to STRATIX, eSTELPLAN, Invex, SAP and NetSuite'],
-      link: ['AP automation for steel and metals', '/industries/metal-service-centers'],
+      link: ['AP automation for steel and metals', '/industries/metal-service-centers/'],
       photo: '/ap/img/ap-ind-steel.webp',
     },
     {
@@ -249,7 +249,7 @@ export const industries = {
       title: 'AP automation for manufacturing',
       text: 'Accounts payable automation for discrete and process manufacturers with high volumes of PO-backed supplier invoices. The AP agent matches every line to the purchase order and goods receipt, codes materials, tooling, MRO and freight to the right accounts and cost centers, splits plant costs, and routes only variances to the buyer who owns the PO.',
       points: ['Three-way matching at line level, including partial and multi-PO deliveries', 'Plant and department cost splits from the PO', 'Non-PO MRO and services invoices routed by vendor history', 'Posts to SAP S/4HANA, Dynamics 365, Epicor, Infor and NetSuite'],
-      link: ['AP automation for manufacturers', '/industries/steel-metal-manufacturing'],
+      link: ['AP automation for manufacturers', '/industries/steel-metal-manufacturing/'],
       photo: '/ap/img/ap-ind-mfg.webp',
     },
     {
@@ -258,7 +258,7 @@ export const industries = {
       title: 'AP automation for wholesale distribution',
       text: 'Accounts payable automation for wholesalers and distributors handling thousands of supplier invoices a month across branches. The AP agent captures invoices from supplier portals, EDI and email, reconciles them against receiving by branch, applies rebates, credits and promotional pricing, and keeps early-payment discounts from slipping past the window.',
       points: ['Branch-level receiving and multi-location approval routing', 'Credit notes, rebates and promotional price checks', 'Early-payment discount capture at volume', 'Posts to NetSuite, Dynamics 365, Sage Intacct, QuickBooks and Oracle'],
-      link: ['AP automation for distributors', '/industries/wholesale-distribution'],
+      link: ['AP automation for distributors', '/industries/wholesale-distribution/'],
       photo: '/ap/img/ap-ind-dist.webp',
     },
   ],

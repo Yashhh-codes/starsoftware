@@ -62,7 +62,7 @@ const INDUSTRIES = C.industries.items.map((x, i) => ({
   text: `${x.title}. ${x.text}`,
   tags: DOCS_BY_INDUSTRY[x.name],
   doc: INDUSTRY_DOCS[x.name] || MTR_DOCS[x.name],
-  link: x.link || ['Talk to us about your certificates', '/contact'],
+  link: x.link || ['Talk to us about your certificates', '/contact/'],
 }));
 
 const CHAPTERS = [

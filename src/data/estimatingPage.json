@@ -257,10 +257,10 @@
     "items": ["Your own RFQs, POs and drawings", "Match rate and accuracy report", "Baseline vs. Star time per quote", "ERP and CRM integration plan", "24/7 support from day one"],
     "relatedLabel": "Related:",
     "related": [
-      ["Sales order automation", "/sales-order-automation"],
-      ["RFQ to quote", "/rfq-to-quote"],
-      ["Quality & compliance", "/quality-compliance-automation"],
-      ["Procurement automation", "/procurement-automation"]
+      ["Sales order automation", "/sales-order-automation/"],
+      ["RFQ to quote", "/rfq-to-quote/"],
+      ["Quality & compliance", "/quality-compliance-automation/"],
+      ["Procurement automation", "/procurement-automation/"]
     ]
   }
 }

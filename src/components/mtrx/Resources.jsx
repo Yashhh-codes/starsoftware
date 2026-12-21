@@ -100,7 +100,7 @@ export default function Resources({ data = X_RESOURCES, covers }) {
     <section id="resources" className="mx-sec mxr" aria-labelledby="mxr-title">
       <div className="mt-wrap">
         <SecHead id="mxr-title" label="Resources" title={data.title || 'Real documents,'} accent={data.titleEnd || 'real results.'} lead={data.sub}>
-          <a className="mxr-all" href="/resources">
+          <a className="mxr-all" href="/resources/">
             All resources
             <ArrowRight size={16} aria-hidden="true" />
           </a>

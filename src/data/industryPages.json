@@ -1476,17 +1476,17 @@
     "relTitle": "Explore other industries",
     "rel": [
      {
-      "href": "/industries/construction",
+      "href": "/industries/construction/",
       "title": "Construction",
       "text": "Bid packages, pay apps and compliance"
      },
      {
-      "href": "/industries/metal-service-centers",
+      "href": "/industries/metal-service-centers/",
       "title": "Metal service centers",
       "text": "Orders, quotes, mill certs and surcharges"
      },
      {
-      "href": "/industries/steel-metal-manufacturing",
+      "href": "/industries/steel-metal-manufacturing/",
       "title": "Metal & steel manufacturing",
       "text": "MTRs, melt-and-pour proof and distributor orders"
      }
@@ -2830,17 +2830,17 @@
     "relTitle": "Explore other industries",
     "rel": [
      {
-      "href": "/industries/metal-fabrication",
+      "href": "/industries/metal-fabrication/",
       "title": "Metal fabrication",
       "text": "RFQs, data books and outside processing"
      },
      {
-      "href": "/industries/steel-metal-manufacturing",
+      "href": "/industries/steel-metal-manufacturing/",
       "title": "Metal & steel manufacturing",
       "text": "MTRs, melt-and-pour proof and distributor orders"
      },
      {
-      "href": "/ar-automation",
+      "href": "/ar-automation/",
       "title": "AR automation",
       "text": "Cash application, collections and deductions"
      }
@@ -4161,17 +4161,17 @@
     "relTitle": "Explore other industries",
     "rel": [
      {
-      "href": "/industries/metal-service-centers",
+      "href": "/industries/metal-service-centers/",
       "title": "Metal service centers",
       "text": "Orders, quotes, mill certs and surcharges"
      },
      {
-      "href": "/industries/metal-fabrication",
+      "href": "/industries/metal-fabrication/",
       "title": "Metal fabrication",
       "text": "RFQs, data books and outside processing"
      },
      {
-      "href": "/ar-automation",
+      "href": "/ar-automation/",
       "title": "AR automation",
       "text": "Cash application, collections and deductions"
      }
@@ -5690,12 +5690,12 @@
       "text": "COAs, traceability and deductions"
      },
      {
-      "href": "/industries/wholesale-distribution",
+      "href": "/industries/wholesale-distribution/",
       "title": "Wholesale distribution",
       "text": "Orders, SPA claims and cash"
      },
      {
-      "href": "/industries/steel-metal-manufacturing",
+      "href": "/industries/steel-metal-manufacturing/",
       "title": "Metal & steel manufacturing",
       "text": "MTRs, melt-and-pour proof and distributor orders"
      }
@@ -7210,17 +7210,17 @@
     "relTitle": "Explore other industries",
     "rel": [
      {
-      "href": "/industries/metal-fabrication",
+      "href": "/industries/metal-fabrication/",
       "title": "Metal fabrication",
       "text": "RFQs, data books and outside processing"
      },
      {
-      "href": "/industries/metal-service-centers",
+      "href": "/industries/metal-service-centers/",
       "title": "Metal service centers",
       "text": "Orders, quotes, mill certs and surcharges"
      },
      {
-      "href": "/industries/steel-metal-manufacturing",
+      "href": "/industries/steel-metal-manufacturing/",
       "title": "Metal & steel manufacturing",
       "text": "MTRs, melt-and-pour proof and distributor orders"
      }
@@ -8660,7 +8660,7 @@
     "relTitle": "Explore other industries",
     "rel": [
      {
-      "href": "/industries/metal-service-centers",
+      "href": "/industries/metal-service-centers/",
       "title": "Metal service centers",
       "text": "Orders, quotes, mill certs and surcharges"
      },
@@ -8670,7 +8670,7 @@
       "text": "COAs, traceability and deductions"
      },
      {
-      "href": "/industries/construction",
+      "href": "/industries/construction/",
       "title": "Construction",
       "text": "Bid packages, pay apps and compliance"
      }

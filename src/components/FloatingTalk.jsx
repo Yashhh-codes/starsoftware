@@ -11,12 +11,13 @@ import './FloatingTalk.css';
 // On phones it is a small round button that shows only while the visitor
 // scrolls back up, so it never sits over text being read (Yash, Dec 4: it
 // covered headings).
-const HIDDEN_ON = ['/contact'];
+const HIDDEN_ON = ['/contact/'];
 const PHONE = '(max-width: 640px)';
 
 export default function FloatingTalk() {
   const { pathname } = useLocation();
-  const hiddenHere = HIDDEN_ON.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  const here = pathname.replace(/\/+$/, '');
+  const hiddenHere = HIDDEN_ON.map((p) => p.replace(/\/+$/, '')).some((p) => here === p || here.startsWith(`${p}/`));
   const [show, setShow] = useState(false);
   const lastY = useRef(0);
   const goingUp = useRef(false);
@@ -56,7 +57,7 @@ export default function FloatingTalk() {
 
   return (
     <div className={`ftalk${show ? ' is-on' : ''}`}>
-      <Link className="ftalk-btn" to="/contact">
+      <Link className="ftalk-btn" to="/contact/">
         <MessageCircle size={18} strokeWidth={2.2} aria-hidden="true" />
         <span className="ftalk-label">Talk to us</span>
       </Link>

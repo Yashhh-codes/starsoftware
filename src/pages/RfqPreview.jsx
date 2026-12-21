@@ -20,7 +20,7 @@ const RfqCoverage = lazy(() => import('../components/certs/RfqCoverage'));
 
 const faq = {
   heading: 'Questions about RFQ to quote automation',
-  links: [['All RFQ FAQs', '/resources?faq=rfq#faqs']],
+  links: [['All RFQ FAQs', '/resources/?faq=rfq#faqs']],
   items: RFQ_FAQS,
 };
 

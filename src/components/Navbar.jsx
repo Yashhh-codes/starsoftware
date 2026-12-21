@@ -5,6 +5,9 @@ import { RESOURCE_LINKS } from '../data/resourceNav';
 import { DEMO_PATH } from '../data/demo';
 import './Navbar.css';
 
+// The same page, with or without the trailing slash the live site adds.
+const samePage = (a, b) => Boolean(a && b) && a.replace(/\/+$/, '') === b.replace(/\/+$/, '');
+
 // Lets the pointer cross the gap between trigger and panel without closing it.
 const HOVER_CLOSE_DELAY_MS = 140;
 // Gap between the main panel and a sub-panel; mirrors the CSS 0.5rem.
@@ -30,42 +33,42 @@ function ResourceLink({ to, children, ...props }) {
 // Products: the product pages. Solutions: the industry and By-Team pages,
 // in two groups (Robin, Nov 19). A group is { heading, links }.
 const PRODUCT_LINKS = [
-  { label: 'MTR Automation', to: '/mtr-automation-material-test-certificate-automation' },
-  { label: 'COA Automation', to: '/coa-automation' },
-  { label: 'RFQ to Quote', to: '/rfq-to-quote' },
-  { label: 'AP Automation', to: '/ap-automation' },
-  { label: 'AR Automation', to: '/ar-automation' },
-  { label: 'Cash Application', to: '/cash-application' },
-  { label: 'Procurement Automation', to: '/procurement-automation' },
-  { label: 'Supplier Onboarding Automation', to: '/supplier-onboarding-automation' },
-  { label: 'Sales Order Automation', to: '/sales-order-automation' },
+  { label: 'MTR Automation', to: '/mtr-automation-material-test-certificate-automation/' },
+  { label: 'COA Automation', to: '/coa-automation/' },
+  { label: 'RFQ to Quote', to: '/rfq-to-quote/' },
+  { label: 'AP Automation', to: '/ap-automation/' },
+  { label: 'AR Automation', to: '/ar-automation/' },
+  { label: 'Cash Application', to: '/cash-application/' },
+  { label: 'Procurement Automation', to: '/procurement-automation/' },
+  { label: 'Supplier Onboarding Automation', to: '/supplier-onboarding-automation/' },
+  { label: 'Sales Order Automation', to: '/sales-order-automation/' },
 ];
 const SOLUTION_GROUPS = [
   {
     heading: 'Solutions by industry',
     links: [
-      { label: 'Metal Fabrication', to: '/industries/metal-fabrication' },
-      { label: 'Metal Service Centers', to: '/industries/metal-service-centers' },
-      { label: 'Steel & Metal Manufacturing', to: '/industries/steel-metal-manufacturing' },
-      { label: 'Pharmaceutical Manufacturing', to: '/industries/pharmaceutical-manufacturing' },
-      { label: 'Construction', to: '/industries/construction' },
-      { label: 'Wholesale Distribution', to: '/industries/wholesale-distribution' },
+      { label: 'Metal Fabrication', to: '/industries/metal-fabrication/' },
+      { label: 'Metal Service Centers', to: '/industries/metal-service-centers/' },
+      { label: 'Steel & Metal Manufacturing', to: '/industries/steel-metal-manufacturing/' },
+      { label: 'Pharmaceutical Manufacturing', to: '/industries/pharmaceutical-manufacturing/' },
+      { label: 'Construction', to: '/industries/construction/' },
+      { label: 'Wholesale Distribution', to: '/industries/wholesale-distribution/' },
     ],
   },
   {
     heading: 'Solutions by team',
     links: [
-      { label: 'CFO & Finance', to: '/cfo-finance-automation' },
-      { label: 'Operations & Manufacturing', to: '/operations-manufacturing-automation' },
-      { label: 'Quality & Compliance', to: '/quality-compliance-automation' },
-      { label: 'Sales & Estimating', to: '/sales-estimating-automation' },
-      { label: 'Procurement & Supplier Management', to: '/procurement-supplier-management' },
+      { label: 'CFO & Finance', to: '/cfo-finance-automation/' },
+      { label: 'Operations & Manufacturing', to: '/operations-manufacturing-automation/' },
+      { label: 'Quality & Compliance', to: '/quality-compliance-automation/' },
+      { label: 'Sales & Estimating', to: '/sales-estimating-automation/' },
+      { label: 'Procurement & Supplier Management', to: '/procurement-supplier-management/' },
     ],
   },
 ];
 const COMPANY_LINKS = [
-  { label: 'About us', to: '/about-us' },
-  { label: 'Career', to: '/career' },
+  { label: 'About us', to: '/about-us/' },
+  { label: 'Career', to: '/career/' },
 ];
 
 // A top-level menu (Products, Solutions, Company): opens on hover, focus or
@@ -144,7 +147,7 @@ function NavMenu({ label, href, id, links, groups, pathname }) {
 function MenuLink({ item, pathname }) {
   return (
     <li className="nav-dropdown-item">
-      <Link to={item.to} className="nav-dropdown-link" aria-current={pathname === item.to ? 'page' : undefined}>
+      <Link to={item.to} className="nav-dropdown-link" aria-current={samePage(pathname, item.to) ? 'page' : undefined}>
         {item.label}
       </Link>
     </li>
@@ -260,7 +263,7 @@ export default function Navbar({ variant = 'transparent' }) {
   const navLinks = [
     { label: 'Solutions', href: '/#industries', id: 'solutions', groups: SOLUTION_GROUPS },
     { label: 'Products', href: '/#solutions', id: 'products', links: PRODUCT_LINKS },
-    { label: 'Company', href: '/about-us', id: 'company', links: COMPANY_LINKS },
+    { label: 'Company', href: '/about-us/', id: 'company', links: COMPANY_LINKS },
   ];
 
   const resourcesActive = location.pathname.startsWith('/resources');
@@ -285,7 +288,7 @@ export default function Navbar({ variant = 'transparent' }) {
           <ul className="nav-list">
             {navLinks.map((item) => {
               if (item.links || item.groups) return <NavMenu key={item.label} {...item} pathname={location.pathname} />;
-              const current = Boolean(item.to) && location.pathname === item.to;
+              const current = Boolean(item.to) && samePage(location.pathname, item.to);
               return (
                 <li key={item.label} className="nav-item">
                   {item.to ? (
@@ -315,7 +318,7 @@ export default function Navbar({ variant = 'transparent' }) {
                   Arrow Down from the keyboard) opens the menu. */}
               <Link
                 ref={triggerRef}
-                to="/resources"
+                to="/resources/"
                 className={`nav-link nav-dropdown-trigger${resourcesActive ? ' nav-link--active' : ''}`}
                 aria-expanded={resourcesOpen}
                 aria-controls="nav-resources-panel"
@@ -396,7 +399,7 @@ export default function Navbar({ variant = 'transparent' }) {
 
         {/* Right: Actions */}
         <div className="navbar-actions">
-          <a href="/contact" className="action-talk">
+          <a href="/contact/" className="action-talk">
             Talk to us
           </a>
           <a href={DEMO_PATH} className="action-cta-demo">
@@ -445,7 +448,7 @@ export default function Navbar({ variant = 'transparent' }) {
                   <Link
                     to={item.to}
                     className="mobile-nav-link"
-                    aria-current={location.pathname === item.to ? 'page' : undefined}
+                    aria-current={samePage(location.pathname, item.to) ? 'page' : undefined}
                     onClick={() => setMobileMenuOpen(false)}
                   >
                     {item.label}
@@ -463,7 +466,7 @@ export default function Navbar({ variant = 'transparent' }) {
             )))}
             <li className="mobile-nav-group">
               <Link
-                to="/resources"
+                to="/resources/"
                 className="mobile-nav-group-label"
                 onClick={() => setMobileMenuOpen(false)}
               >
@@ -501,7 +504,7 @@ export default function Navbar({ variant = 'transparent' }) {
             <li className="mobile-nav-divider" />
             <li>
               <a
-                href="/contact"
+                href="/contact/"
                 className="mobile-nav-link"
                 onClick={() => setMobileMenuOpen(false)}
               >

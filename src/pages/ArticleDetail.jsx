@@ -195,7 +195,7 @@ export default function ArticleDetail() {
         <Navbar variant="solid" />
         <div className="rh-article-layout" aria-busy="true" aria-label="Loading article">
           <header className="rh-article-header">
-            <Breadcrumb trail={[['Resources', '/resources']]} className="rh-article-crumbs" />
+            <Breadcrumb trail={[['Resources', '/resources/']]} className="rh-article-crumbs" />
             <span className="rh-skeleton rh-skeleton-line rh-skeleton-line--kicker" aria-hidden="true" />
             <span className="rh-skeleton rh-article-skeleton-title" aria-hidden="true" />
             <span className="rh-skeleton rh-article-skeleton-title rh-article-skeleton-title--short" aria-hidden="true" />
@@ -224,7 +224,7 @@ export default function ArticleDetail() {
             Resource not found
           </h1>
           <p className="rh-hero-copy">This guide may have moved or been retired.</p>
-          <Link to="/resources" className="rh-featured-link" style={{ justifyContent: 'center', marginTop: '1.5rem' }}>
+          <Link to="/resources/" className="rh-featured-link" style={{ justifyContent: 'center', marginTop: '1.5rem' }}>
             <ArrowLeft size={18} />
             <span>Back to Resource Hub</span>
           </Link>
@@ -285,7 +285,7 @@ export default function ArticleDetail() {
       <div style={{ position: 'relative', zIndex: 1 }}>
         <article className="rh-article-layout">
         <header className="rh-article-header">
-          <Breadcrumb trail={[['Resources', '/resources'], [article.title]]} className="rh-article-crumbs" />
+          <Breadcrumb trail={[['Resources', '/resources/'], [article.title]]} className="rh-article-crumbs" />
           <span className="rh-article-category">{article.categoryLabel}</span>
           <h1 className="rh-article-h1">{article.title}</h1>
           <div className="rh-article-meta">
@@ -339,7 +339,7 @@ export default function ArticleDetail() {
               : (
                 <p className="rh-article-note">
                   This guide is being expanded with the full write-up. In the meantime, reach out via{' '}
-                  <a href="/contact">Talk to us</a> if you'd like to discuss {article.categoryLabel.toLowerCase()}{' '}
+                  <a href="/contact/">Talk to us</a> if you'd like to discuss {article.categoryLabel.toLowerCase()}{' '}
                   for your team.
                 </p>
               )}
@@ -355,7 +355,7 @@ export default function ArticleDetail() {
                   Keep reading
                 </h2>
                 <Link
-                  to={`/resources?type=guide&category=${article.category}#library`}
+                  to={`/resources/?type=guide&category=${article.category}#library`}
                   className="rh-keep-more"
                 >
                   More on {article.categoryLabel} <ArrowRight size={16} aria-hidden="true" />
@@ -383,7 +383,7 @@ export default function ArticleDetail() {
               <a className="rh-btn-primary" href={DEMO_PATH}>
                 Get a Demo <ArrowRight size={16} aria-hidden="true" />
               </a>
-              <Link className="rh-btn-secondary" to="/resources">
+              <Link className="rh-btn-secondary" to="/resources/">
                 Explore resources
               </Link>
             </div>

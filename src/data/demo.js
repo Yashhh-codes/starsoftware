@@ -5,7 +5,7 @@
 // is set below), then goes to THANK_YOU_PATH: the
 // scheduler below to book a slot when there is one, otherwise a note that
 // the team will be in touch.
-export const DEMO_PATH = '/book-a-demo';
+export const DEMO_PATH = '/book-a-demo/';
 export const THANK_YOU_PATH = '/book-a-demo/thank-you';
 
 // HubSpot's form submission API needs only the account's Hub ID (portal ID)
@@ -49,7 +49,7 @@ export const SCHEDULER_URL = 'https://calendly.com/robinstar/15min';
 
 // The "Talk to us" contact form (also the way through when a demo request
 // couldn't be passed on). It keeps the old site's /contact address.
-export const CONTACT_URL = '/contact';
+export const CONTACT_URL = '/contact/';
 
 // The "Send a sample" form at the foot of the homepage, for "Send us …" calls
 // to action.

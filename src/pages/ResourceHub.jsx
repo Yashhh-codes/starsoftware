@@ -342,7 +342,7 @@ export default function ResourceHub() {
                         jumps to the Comparison sheets section (clearing any
                         filter on the way) after the three biggest topics. */}
                     {index === 2 && (isLoading || shelves.comparisons.length > 0) && (
-                      <Link to="/resources#comparisons" className="rh-topic-link rh-topic-link--format">
+                      <Link to="/resources/#comparisons" className="rh-topic-link rh-topic-link--format">
                         Comparisons
                         <span className="rh-topic-link-count">{isLoading ? '…' : shelves.comparisons.length}</span>
                       </Link>

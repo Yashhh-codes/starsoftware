@@ -6,7 +6,7 @@
   ],
   [
    "AR Automation",
-   "/ar-automation"
+   "/ar-automation/"
   ],
   [
    "Cash Application",
@@ -55,7 +55,7 @@
     "#demo"
    ]
   ],
-  "part": "Part of <a href=\"/ar-automation\">Star AR Automation</a> — works alone or with payment requests, collections and the customer portal."
+  "part": "Part of <a href=\"/ar-automation/\">Star AR Automation</a> — works alone or with payment requests, collections and the customer portal."
  },
  "trust": {
   "label": "Trusted by finance, purchasing and quality teams at",
@@ -419,7 +419,7 @@
     "text": "Reads remittances, matches payments to invoices, codes short pays and posts receipts to the ERP.",
     "link": [
      "Cash application →",
-     "/cash-application"
+     "/cash-application/"
     ]
    },
    {
@@ -428,7 +428,7 @@
     "text": "Sends pay-now links with invoices and statements; customers pay or set up autopay without a login.",
     "link": [
      "Payment requests →",
-     "/ar-automation#payment-request"
+     "/ar-automation/#payment-request"
     ]
    },
    {
@@ -437,7 +437,7 @@
     "text": "Runs reminder cadences that stop on payment, logs promises and routes deductions to the right owner.",
     "link": [
      "Collections →",
-     "/ar-automation#collections"
+     "/ar-automation/#collections"
     ]
    },
    {
@@ -446,7 +446,7 @@
     "text": "Captures supplier invoices, matches them to POs and receipts, and flags price and quantity exceptions before approval.",
     "link": [
      "AP automation →",
-     "/ap-automation"
+     "/ap-automation/"
     ]
    },
    {
@@ -455,7 +455,7 @@
     "text": "Reads mill test reports, checks chemistry and mechanical properties against your spec and blocks non-conforming heats.",
     "link": [
      "MTR verification →",
-     "/mtr-automation-material-test-certificate-automation"
+     "/mtr-automation-material-test-certificate-automation/"
     ]
    },
    {
@@ -464,7 +464,7 @@
     "text": "Checks certificates of analysis against your specification limits instead of trusting the supplier's pass/fail.",
     "link": [
      "COA verification →",
-     "/coa-automation"
+     "/coa-automation/"
     ]
    },
    {
@@ -482,7 +482,7 @@
     "text": "Reads RFQs and drawings, matches items to your catalogue and drafts the quote for review.",
     "link": [
      "RFQ to quote →",
-     "/rfq-to-quote"
+     "/rfq-to-quote/"
     ]
    },
    {
@@ -491,7 +491,7 @@
     "text": "Collects and verifies supplier documents — tax forms, certificates, bank details — before the vendor is activated.",
     "link": [
      "Supplier onboarding →",
-     "/supplier-onboarding-automation"
+     "/supplier-onboarding-automation/"
     ]
    }
   ]
@@ -553,7 +553,7 @@
     "text": "Service centers sell coil, sheet, plate and bar priced per CWT or per piece, invoice on theoretical or actual scale weight, and add surcharges and processing charges for slitting, cut-to-length and toll processing. Customers pay through lockbox, ACH CTX and emailed remittances that often leave out invoice numbers. Star matches each payment to the Stratix, eSTELPLAN or INVEX open item, recognizes weight, surcharge and drop or remnant differences, codes them before posting and releases credit holds the same day.",
     "link": [
      "Accounts receivable automation for service centers →",
-     "/ar-automation#ind-steel-service-centers"
+     "/ar-automation/#ind-steel-service-centers"
     ]
    },
    {
@@ -561,7 +561,7 @@
     "text": "Steel mills, foundries, forging shops and fabricators receive fewer, larger payments — wires and EDI 820 files covering dozens of invoices across plants and entities, net of retainage, progress-billing holdbacks and price-escalation adjustments. Star splits each payment by plant and entity, applies retainage and rebates per contract, reads lockbox images instead of paying per-item keying fees and posts to SAP, Epicor, Infor or Dynamics 365 in one batch.",
     "link": [
      "Accounts receivable automation for manufacturers →",
-     "/ar-automation#ind-steel-metal-manufacturing"
+     "/ar-automation/#ind-steel-metal-manufacturing"
     ]
    },
    {
@@ -569,7 +569,7 @@
     "text": "Payments from McKesson, Cencora and Cardinal Health arrive net of chargebacks, rebates, GPO fees and returns. Star connects each remittance to the EDI 844 chargeback and EDI 849 response data, validates every deduction against WAC and contract price, applies valid lines, disputes invalid ones and posts the net receipt with NDC and lot traceability — closing the gross-to-net leakage that generic cash application tools miss.",
     "link": [
      "Accounts receivable automation for pharma →",
-     "/ar-automation#ind-pharma-manufacturing"
+     "/ar-automation/#ind-pharma-manufacturing"
     ]
    },
    {
@@ -577,7 +577,7 @@
     "text": "Industrial and MRO, electrical, HVAC, building-materials and food distributors handle thousands of small payments from contractor and job accounts, counter sales and large customers paying through AP portals. Star posts portal, autopay and payment-request payments automatically, reads lockbox and emailed remittances for the rest, codes rebate, return, freight and pricing deductions and keeps Epicor Prophet 21, Eclipse, Infor CloudSuite Distribution or NetSuite current.",
     "link": [
      "Accounts receivable automation for distributors →",
-     "/ar-automation#ind-wholesale-distribution"
+     "/ar-automation/#ind-wholesale-distribution"
     ]
    }
   ],
@@ -586,13 +586,13 @@
     "title": "Pipes, valves & fittings",
     "text": "Line-level matching on multi-release project orders with certificates attached.",
     "more": "See how →",
-    "href": "/ar-automation#ind-pipe-valves-fittings"
+    "href": "/ar-automation/#ind-pipe-valves-fittings"
    },
    {
     "title": "General manufacturing",
     "text": "EDI, portal and PDF remittances normalized into one queue and posted to your ERP.",
     "more": "See how →",
-    "href": "/ar-automation#ind-general-manufacturing"
+    "href": "/ar-automation/#ind-general-manufacturing"
    }
   ]
  },

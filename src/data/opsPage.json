@@ -178,7 +178,7 @@
       ["06 · SHIP", "BOL, packing list, certs", "Release to carrier, ASN to customer"]
     ],
     "alert": ["!! · ALERT", "Bad heat found", "Every tag, order and shipment flagged at once"],
-    "note": "Quality checks on certificates are covered in depth on the <a href=\"/quality-compliance-automation\">Quality &amp; Compliance automation</a> page; the full inbound-outbound flow is on <a href=\"https://starsoftware.co/supply-chain-automation/\">Supply chain automation</a>."
+    "note": "Quality checks on certificates are covered in depth on the <a href=\"/quality-compliance-automation/\">Quality &amp; Compliance automation</a> page; the full inbound-outbound flow is on <a href=\"/operations-manufacturing-automation/\">Supply chain automation</a>."
   },
   "industries": {
     "kicker": "By industry",
@@ -302,10 +302,10 @@
     "cta": "Book an operations demo",
     "relatedLabel": "Related:",
     "related": [
-      ["Quality & Compliance", "/quality-compliance-automation"],
-      ["Supply chain", "https://starsoftware.co/supply-chain-automation/"],
-      ["Sales & order processing", "/sales-order-automation"],
-      ["Procurement", "/procurement-automation"]
+      ["Quality & Compliance", "/quality-compliance-automation/"],
+      ["Supply chain", "/operations-manufacturing-automation/"],
+      ["Sales & order processing", "/sales-order-automation/"],
+      ["Procurement", "/procurement-automation/"]
     ]
   }
 }

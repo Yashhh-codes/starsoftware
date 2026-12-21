@@ -2,7 +2,7 @@
  "hero": {
   "crumb": [
    "Procurement automation",
-   "/procurement-automation",
+   "/procurement-automation/",
    "Supplier onboarding"
   ],
   "title": "AI Supplier Onboarding Automation",
@@ -1023,25 +1023,25 @@
     "title": "Supplier quotes",
     "text": "Compare bids across price, lead time, grade and terms.",
     "more": "Learn more →",
-    "href": "/procurement-automation#supplier-quotes"
+    "href": "/procurement-automation/#supplier-quotes"
    },
    {
     "title": "Purchase orders",
     "text": "Create POs and check every order confirmation.",
     "more": "Learn more →",
-    "href": "/procurement-automation#purchase-orders"
+    "href": "/procurement-automation/#purchase-orders"
    },
    {
     "title": "Quality & compliance",
     "text": "Verify test certificates, COAs and certificates of conformance.",
     "more": "Learn more →",
-    "href": "/procurement-automation#compliance"
+    "href": "/procurement-automation/#compliance"
    },
    {
     "title": "Invoice matching",
     "text": "Three-way match supplier invoices against POs and receipts.",
     "more": "Learn more →",
-    "href": "/procurement-automation#invoice-matching"
+    "href": "/procurement-automation/#invoice-matching"
    }
   ]
  },
