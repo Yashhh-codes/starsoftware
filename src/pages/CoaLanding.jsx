@@ -85,7 +85,7 @@ export default function CoaLanding() {
           <CxAgents />
           <CxInteg />
           <Resources data={C_RESOURCES} covers={[0, 'paper', 'clock', 'flow']} />
-          <PageFaq faq={faq} label="COA automation" lede={FAQS.lede} allInHtml schema />
+          <PageFaq faq={faq} label="COA automation" lede={FAQS.lede} />
           <CxContact />
         </main>
       </HeadStyle.Provider>

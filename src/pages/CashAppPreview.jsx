@@ -41,7 +41,7 @@ export default function CashAppPreview() {
       <CaIntegrations integrations={P.integrations} />
       <CaGlossary glossary={P.glossary} />
       {/* allInHtml: the questions behind "Show all" are in the page's HTML too */}
-      <PageFaq faq={P.faq} topics={P.faq.topics} label="cash application" allInHtml schema />
+      <PageFaq faq={P.faq} topics={P.faq.topics} label="cash application" allInHtml />
       <CaDemo demo={P.demo} />
     </CertPage>
   );

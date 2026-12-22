@@ -102,7 +102,7 @@ export default function MtrAutomation() {
       </section>
       <CertResources resources={C.resources} />
       <IndustriesSection items={INDUSTRIES} heading={C.industries.heading} id="industries" />
-      <PageFaq faq={faq} label="MTR automation" allInHtml schema />
+      <PageFaq faq={faq} label="MTR automation" />
       <SampleSection {...C.cta} />
     </CertPage>
   );

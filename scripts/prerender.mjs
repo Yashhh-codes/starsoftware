@@ -127,67 +127,7 @@ function storyArticle(story, url, img) {
   };
 }
 
-// The product pages (the navbar's Products menu), each described as software
-// for search engines and AI answer engines: its name from the menu, its own
-// title, description and share picture, published by the company (the same
-// Organization the homepage describes). No price or rating: the site states
-// neither.
-const PRODUCTS = {
-  '/mtr-automation-material-test-certificate-automation/': 'MTR Automation',
-  '/coa-automation/': 'COA Automation',
-  '/rfq-to-quote/': 'RFQ to Quote',
-  '/ap-automation/': 'AP Automation',
-  '/ar-automation/': 'AR Automation',
-  '/cash-application/': 'Cash Application',
-  '/procurement-automation/': 'Procurement Automation',
-  '/supplier-onboarding-automation/': 'Supplier Onboarding Automation',
-  '/sales-order-automation/': 'Sales Order Automation',
-};
-
-function productSchema(path, url, img, { title, description }) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    '@id': `${url}#software`,
-    name: `Star Software ${PRODUCTS[path]}`,
-    alternateName: title.replace(/\s*\|\s*Star Software\s*$/, ''),
-    description,
-    url,
-    image: img,
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
-    publisher: { '@id': ORGANIZATION['@id'] },
-    provider: { '@id': ORGANIZATION['@id'] },
-  };
-}
-
-// FAQPage data for a product page whose FAQ is a list of <details> (the
-// pages that keep the Star team's own HTML): every question in the page's
-// FAQ section (#faq) with its full answer as text. Pages on the shared FAQ
-// component write theirs while rendering (src/components/faq/FaqSchema.jsx).
-function detailsFaq(body) {
-  const { document } = new JSDOM(body).window;
-  const section = document.getElementById('faq');
-  if (!section) return null;
-  const seen = new Set();
-  const mainEntity = [];
-  for (const details of section.querySelectorAll('details')) {
-    const summary = details.querySelector(':scope > summary');
-    if (!summary) continue;
-    const name = summary.textContent.replace(/\s+/g, ' ').trim();
-    const answer = details.cloneNode(true);
-    answer.querySelector(':scope > summary').remove();
-    answer.querySelectorAll('br').forEach((br) => br.replaceWith(' '));
-    answer.querySelectorAll('p, li, div, h1, h2, h3, h4, tr').forEach((el) => el.append(' '));
-    const text = answer.textContent.replace(/\s+/g, ' ').trim();
-    if (!name.endsWith('?') || !text || seen.has(name)) continue;
-    seen.add(name);
-    mainEntity.push({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } });
-  }
-  return mainEntity.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity } : null;
-}
-
-function headTags(path, { title, description, ogTitle, ogDescription, image }, pages, body) {
+function headTags(path, { title, description, ogTitle, ogDescription, image }, pages) {
   const url = `${SITE_URL}${path}`;
   const img = new URL(image || DEFAULT_IMAGE, SITE_URL).href;
   const tags = [
@@ -205,16 +145,8 @@ function headTags(path, { title, description, ogTitle, ogDescription, image }, p
   if (img.startsWith(`${SITE_URL}/og/`)) {
     tags.push('<meta property="og:image:width" content="1200" />', '<meta property="og:image:height" content="630" />');
   }
-  // Who the company is, for search engines: on the homepage and on every
-  // product page (which names it as the software's publisher).
-  if (path === '/' || PRODUCTS[path]) tags.push(jsonLd(ORGANIZATION));
-  if (PRODUCTS[path]) {
-    tags.push(jsonLd(productSchema(path, url, img, { title, description })));
-    if (!body.includes('"@type":"FAQPage"')) {
-      const faq = detailsFaq(body);
-      if (faq) tags.push(jsonLd(faq));
-    }
-  }
+  // Who the company is, for search engines: on the homepage only.
+  if (path === '/') tags.push(jsonLd(ORGANIZATION));
   // A customer story is an article: its headline, summary, picture and dates.
   const story = STORY_AT.get(path);
   if (story) tags.push(jsonLd(storyArticle(story, url, img)));
@@ -244,7 +176,7 @@ try {
     const { html: body, pages } = await renderPage(path);
     const html = shell
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(entry.title)}</title>`)
-      .replace('</head>', `  ${headTags(path, entry, pages, body).join('\n    ')}\n  </head>`)
+      .replace('</head>', `  ${headTags(path, entry, pages).join('\n    ')}\n  </head>`)
       .replace('<div id="root"></div>', `<div id="root"><div class="prerendered">${body}</div></div>`);
     const file = join(DIST, path, 'index.html');
     mkdirSync(dirname(file), { recursive: true });

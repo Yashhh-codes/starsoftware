@@ -2,7 +2,6 @@ import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, ChevronDown, MessageCircleQuestion, X } from 'lucide-react';
 import { CONTACT_URL } from '../../data/demo';
-import FaqSchema from './FaqSchema';
 import '../ArticleBlocks.css';
 import './Faq.css';
 
@@ -256,9 +255,7 @@ function SmartLink({ href, className, children }) {
 // with its own spacing and width, for pages other than Resources. allInHtml
 // (off unless a page asks): the build also writes every question and answer
 // not shown at first into the page's HTML file, hidden, so crawlers and AI
-// tools read them all; in the browser nothing changes. schema (off unless a
-// page asks): the built page also gets FAQPage structured data for every
-// question (FaqSchema.jsx).
+// tools read them all; in the browser nothing changes.
 export default function Faq({
   groups,
   allTab = false,
@@ -274,7 +271,6 @@ export default function Faq({
   page = false,
   className = '',
   allInHtml = false,
-  schema = false,
 }) {
   const baseId = useId();
   const tabsRef = useRef(null);
@@ -397,7 +393,6 @@ export default function Faq({
             <ChevronDown size={16} aria-hidden="true" className={expanded ? 'rx-chevron--up' : undefined} />
           </button>
         )}
-        {schema && <FaqSchema items={[...new Set(tabs.flatMap((t) => t.items))]} />}
         {allInHtml && import.meta.env.SSR && (
           <div hidden>
             {[...new Set(tabs.flatMap((t) => t.items))].filter((faq) => !shown.includes(faq)).map((faq) => (
@@ -434,7 +429,7 @@ const asTopic = (label) => label[0].toUpperCase() + label.slice(1);
 // pairs (first match wins); questions that match none go to the last
 // topic. Without topics, every question sits under the one topic `label`.
 // label also names the subject in the default line under the heading.
-export function PageFaq({ faq, topics, label, lede, sectionId = 'faq', helpHref, className, allInHtml = false, schema = false }) {
+export function PageFaq({ faq, topics, label, lede, sectionId = 'faq', helpHref, className, allInHtml = false }) {
   const groups = useMemo(() => {
     if (!topics) return [{ id: 't0', label: asTopic(label), items: faq.items }];
     const named = topics.map((t, i) => ({ id: `t${i}`, label: Array.isArray(t) ? t[0] : t, items: [] }));
@@ -457,7 +452,6 @@ export function PageFaq({ faq, topics, label, lede, sectionId = 'faq', helpHref,
       helpHref={helpHref}
       className={className}
       allInHtml={allInHtml}
-      schema={schema}
     />
   );
 }
