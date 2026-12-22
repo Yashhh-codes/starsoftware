@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Head } from './parts';
+import { Head, useAutoCycle } from './parts';
 import { useInView, usePrefersReducedMotion } from '../../hooks/useHomeMotion';
 import { SERVER } from '../salesorder/ssr';
 
@@ -42,17 +42,6 @@ function Logo({ name }) {
 const READS = ['Open items', 'Customers', 'Terms'];
 const WRITES = ['Receipts', 'Applications', 'Credit memos', 'Notes'];
 
-function useCycle(count, ms, active) {
-  const reduce = usePrefersReducedMotion();
-  const [at, setAt] = useState(0);
-  const [held, setHeld] = useState(false);
-  useEffect(() => {
-    if (reduce || held || !active) return undefined;
-    const t = setInterval(() => setAt((a) => (a + 1) % count), ms);
-    return () => clearInterval(t);
-  }, [reduce, held, active, count, ms]);
-  return [at, (i) => { setHeld(true); setAt(i); }];
-}
 
 // The results count up from zero when they come on screen ("80%+" runs
 // 0 -> 80 and keeps its "%+"); the build and reduced motion show the figure.
@@ -89,14 +78,15 @@ const Arrow = ({ up }) => (
 
 export default function CaIntegrations({ integrations }) {
   const ref = useRef(null);
-  const onScreen = useInView(ref, { threshold: 0.25 });
   const statsRef = useRef(null);
   const statsSeen = useInView(statsRef, { threshold: 0.4, once: true });
   const reduce = usePrefersReducedMotion();
   const entered = useInView(ref, { threshold: 0.15, once: true });
   const seen = SERVER || reduce || entered;
   const systems = integrations.systems;
-  const [at, pick] = useCycle(systems.length, 2400, onScreen);
+  // the ERP end takes each system in turn (pausing while the pointer rests
+  // on the wall; a picked system stays twice as long)
+  const { at, pick, hold } = useAutoCycle(ref, systems.length, 2400, { threshold: 0.25 });
   const cur = systems[at];
 
   return (
@@ -124,7 +114,7 @@ export default function CaIntegrations({ integrations }) {
               <small>System of record</small>
             </div>
           </figure>
-          <ul className="ca-sy-wall" aria-label={integrations.label}>
+          <ul className="ca-sy-wall" aria-label={integrations.label} {...hold}>
             {systems.map((s, i) => (
               <li key={s} style={{ '--i': i }}>
                 <button type="button" aria-pressed={i === at} onClick={() => pick(i)} className={LOGO[s] ? undefined : 'is-word'}>

@@ -1,14 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Icon from '../home/Icon';
-import { Head } from './parts';
-import { useInView, usePrefersReducedMotion } from '../../hooks/useHomeMotion';
+import { Head, useAutoCycle } from './parts';
 
 // The glossary as a lexicon: all the terms drift past in two rows running
 // opposite ways (they stop under the pointer or keyboard, and stand still
 // for reduced motion); the chosen term is defined large on an index card
 // beneath, its initial set as a watermark and its place shown (07 / 22).
-// While nobody has picked one, the card turns to the next term every few
-// seconds, a bar running along its foot. Every definition is in the page
+// The card turns to the next term every few seconds, a bar running along
+// its foot; it waits while the pointer rests on the terms, and a picked
+// term stays twice as long. Every definition is in the page
 // as one dictionary list, the cards stacked in one place so the height
 // never jumps. Each term keeps the Star team's anchor (#term-dso and so
 // on), and opening the page at one selects it.
@@ -19,31 +19,19 @@ export default function CaGlossary({ glossary }) {
   const items = glossary.items;
   const n = items.length;
   const ref = useRef(null);
-  const reduce = usePrefersReducedMotion();
-  const onScreen = useInView(ref, { threshold: 0.3 });
-  const [at, setAt] = useState(0);
-  const [held, setHeld] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const auto = !reduce && !held && !paused && onScreen;
-
-  useEffect(() => {
-    if (!auto) return undefined;
-    const t = setTimeout(() => setAt((a) => (a + 1) % n), TURN);
-    return () => clearTimeout(t);
-  }, [auto, at, n]);
+  const { at, pick, run, wait, seq, hold } = useAutoCycle(ref, n, TURN);
 
   useEffect(() => {
     const select = () => {
       const id = decodeURIComponent(window.location.hash.slice(1));
       const i = items.findIndex(([x]) => x === id);
-      if (i >= 0) { setAt(i); setHeld(true); }
+      if (i >= 0) pick(i);
     };
     select();
     window.addEventListener('hashchange', select);
     return () => window.removeEventListener('hashchange', select);
-  }, [items]);
+  }, [items]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const pick = (i) => { setAt((i + n) % n); setHeld(true); };
   const half = Math.ceil(n / 2);
   const rows = [items.slice(0, half).map((x, j) => [x, j]), items.slice(half).map((x, j) => [x, j + half])];
 
@@ -51,8 +39,8 @@ export default function CaGlossary({ glossary }) {
     <section className="sec ca-gloss" id="glossary">
       <div className="wrap">
         <Head kicker={glossary.kicker} heading={glossary.heading} lede={glossary.lede} />
-        <div className="ca-lx" ref={ref} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-          <div className="ca-lx-rows">
+        <div className="ca-lx" ref={ref}>
+          <div className="ca-lx-rows" {...hold}>
             {rows.map((row, r) => (
               <div key={r} className={`ca-lx-row${r ? ' is-rev' : ''}`}>
                 <div className="ca-lx-track">
@@ -92,7 +80,7 @@ export default function CaGlossary({ glossary }) {
               <button type="button" aria-label="Previous term" onClick={() => pick(at - 1)}><Icon name="left" /></button>
               <button type="button" aria-label="Next term" onClick={() => pick(at + 1)}><Icon name="right" /></button>
             </div>
-            <span className={`ca-lx-bar${auto ? ' is-run' : ''}`} key={`${at}-${auto}`} style={{ '--t': `${TURN}ms` }} aria-hidden="true" />
+            <span className={`ca-lx-bar${run ? ' is-run' : ''}`} key={`${seq}-${run}`} style={{ '--t': `${wait}ms` }} aria-hidden="true" />
           </div>
         </div>
       </div>

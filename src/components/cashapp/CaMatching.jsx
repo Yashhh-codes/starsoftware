@@ -1,6 +1,6 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Icon from '../home/Icon';
-import { Head } from './parts';
+import { Head, useAutoCycle } from './parts';
 
 // Matching scenarios: a matching board. The five messy payments sit in a
 // list on the left; the chosen one is drawn on the right as a diagram, the
@@ -109,17 +109,20 @@ function Board({ scene, cfg, on }) {
 }
 
 export default function CaMatching({ matching, anims }) {
-  const [at, setAt] = useState(0);
+  const ref = useRef(null);
   const tabs = useRef([]);
   const count = matching.tabs.length;
+  // The scenarios move on by themselves while on screen (pausing while the
+  // pointer rests on the list; a picked one stays twice as long).
+  const { at, pick, hold } = useAutoCycle(ref, count, 7600, { threshold: 0.25 });
+  const choose = (n) => pick(n);
 
-  // On phones the list scrolls sideways: keep the chosen tab in view.
-  const choose = (n) => {
-    setAt(n);
-    const el = tabs.current[n];
+  // On phones the list scrolls sideways: keep the current tab in view.
+  useEffect(() => {
+    const el = tabs.current[at];
     const list = el?.parentElement;
     if (el && list && list.scrollWidth > list.clientWidth) list.scrollTo({ left: el.offsetLeft - 16, behavior: 'smooth' });
-  };
+  }, [at]);
 
   const key = (e) => {
     const to = { ArrowDown: at + 1, ArrowRight: at + 1, ArrowUp: at - 1, ArrowLeft: at - 1, Home: 0, End: count - 1 }[e.key];
@@ -134,8 +137,8 @@ export default function CaMatching({ matching, anims }) {
     <section className="sec ca-match" id="matching">
       <div className="wrap">
         <Head kicker={matching.kicker} heading={matching.heading} lede={matching.lede} />
-        <div className="ca-mb">
-          <div className="ca-mb-list" role="tablist" aria-label={matching.label} aria-orientation="vertical" onKeyDown={key}>
+        <div className="ca-mb" ref={ref}>
+          <div className="ca-mb-list" role="tablist" aria-label={matching.label} aria-orientation="vertical" onKeyDown={key} {...hold}>
             {matching.tabs.map((t, i) => (
               <button
                 key={t.id}

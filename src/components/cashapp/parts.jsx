@@ -1,4 +1,5 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useInView, usePrefersReducedMotion } from '../../hooks/useHomeMotion';
 import useLoop from '../coa/useLoop';
 import keepInPlace from '../../utils/keepInPlace';
 
@@ -32,6 +33,28 @@ export function useTabs(count, id, start = 0) {
   });
   const panel = { id: `${id}-p`, role: 'tabpanel', 'aria-labelledby': `${id}-t${on}`, style: { '--at': on } };
   return { on, setOn, tab, panel };
+}
+
+// A set of tabs that moves on by itself while it is on screen. It pauses
+// only while the pointer rests on the tabs themselves (spread `hold` on
+// them), never because the pointer is somewhere else in the section;
+// picking a tab shows that one for twice as long, then the cycle carries
+// on from it. Reduced motion: it never moves by itself. `wait` is the time
+// the current item stays, for a progress bar.
+export function useAutoCycle(ref, count, ms, { threshold = 0.3 } = {}) {
+  const reduce = usePrefersReducedMotion();
+  const onScreen = useInView(ref, { threshold });
+  const [state, setState] = useState({ at: 0, wait: ms, seq: 0 });
+  const [over, setOver] = useState(false);
+  const run = onScreen && !reduce && !over && count > 1;
+  useEffect(() => {
+    if (!run) return undefined;
+    const t = setTimeout(() => setState((v) => ({ at: (v.at + 1) % count, wait: ms, seq: v.seq + 1 })), state.wait);
+    return () => clearTimeout(t);
+  }, [run, state, count, ms]);
+  const pick = (i) => setState((v) => ({ at: ((i % count) + count) % count, wait: ms * 2, seq: v.seq + 1 }));
+  const hold = { onMouseEnter: () => setOver(true), onMouseLeave: () => setOver(false) };
+  return { at: state.at, pick, run, wait: state.wait, seq: state.seq, hold };
 }
 
 // The button that opens the rest of a long list or paragraph. The hidden

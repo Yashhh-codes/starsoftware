@@ -1,35 +1,23 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import Icon from '../home/Icon';
-import { Head, Html, LiveLog } from './parts';
-import { useInView, usePrefersReducedMotion } from '../../hooks/useHomeMotion';
+import { Head, Html, LiveLog, useAutoCycle } from './parts';
 
 // How it works: one remittance moving down a processing line. Six stations
 // sit on a track and a remittance token rides to the station in play; under
 // the line, that station's words beside the Star team's live panel for it.
-// The line moves on by itself while on screen until someone picks a
-// station. Every station's words and live panel are in the page (the
+// The line moves on by itself while on screen; it pauses only while the
+// pointer rests on the stations, and a picked station stays twice as long
+// before the line carries on. Every station's words and live panel are in the page (the
 // panels share one grid cell, the hidden ones out of sight), so the height
 // never jumps; phones show the words without the live panel.
 const MARKS = ['upload', 'doc', 'route', 'alert', 'layers', 'pulse'];
 const DWELL = 8200;
 
 export default function CaSteps({ how, anims }) {
-  const [at, setAt] = useState(0);
-  const [auto, setAuto] = useState(true);
-  const [paused, setPaused] = useState(false);
   const ref = useRef(null);
   const tabs = useRef([]);
-  const reduce = usePrefersReducedMotion();
-  const onScreen = useInView(ref, { threshold: 0.35 });
   const count = how.steps.length;
-
-  useEffect(() => {
-    if (!auto || paused || reduce || !onScreen) return undefined;
-    const t = setTimeout(() => setAt((v) => (v + 1) % count), DWELL);
-    return () => clearTimeout(t);
-  }, [at, auto, paused, reduce, onScreen, count]);
-
-  const pick = (i) => { setAuto(false); setAt(i); };
+  const { at, pick, hold } = useAutoCycle(ref, count, DWELL, { threshold: 0.2 });
   const key = (e) => {
     const to = { ArrowRight: at + 1, ArrowDown: at + 1, ArrowLeft: at - 1, ArrowUp: at - 1, Home: 0, End: count - 1 }[e.key];
     if (to === undefined) return;
@@ -41,7 +29,7 @@ export default function CaSteps({ how, anims }) {
 
   return (
     <section className="sec ca-steps" id="how-it-works">
-      <div className="wrap" ref={ref} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div className="wrap" ref={ref}>
         <Head kicker={how.kicker} heading={how.heading} lede={how.lede} />
 
         <div className="ca-line" style={{ '--at': at, '--n': count }}>
@@ -49,7 +37,7 @@ export default function CaSteps({ how, anims }) {
           <span className="ca-line-token" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M6 3.5h8.5L18 7v13.5H6z M14.5 3.5V7H18 M8.8 11h6.4M8.8 14h6.4M8.8 17h4" /></svg>
           </span>
-          <div className="ca-line-stations" role="tablist" aria-label={how.label} onKeyDown={key}>
+          <div className="ca-line-stations" role="tablist" aria-label={how.label} onKeyDown={key} {...hold}>
             {how.steps.map((s, i) => (
               <button
                 key={s.id}
