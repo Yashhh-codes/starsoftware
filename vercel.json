@@ -452,6 +452,11 @@
       "source": "/how-to-make-a-smooth-transition-to-remote-development-team/",
       "destination": "/resources/",
       "permanent": true
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/contact/",
+      "permanent": true
     }
   ],
   "rewrites": [

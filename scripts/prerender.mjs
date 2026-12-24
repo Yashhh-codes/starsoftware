@@ -25,6 +25,14 @@ import { PUBLIC_PAGES } from '../src/data/publicPages.js';
 import { metaFor, SITE_URL, DEFAULT_IMAGE, ORGANIZATION } from '../src/data/pageMeta.js';
 import { STORIES } from '../src/data/customerStories.js';
 import { storyPath } from '../src/data/sitePaths.js';
+import { REDIRECTS } from '../src/data/redirectMap.js';
+import { redirectsFromVercel } from './redirect-map.mjs';
+
+// src/data/redirectMap.js (vercel.json's redirects, for the blog link fix in
+// src/utils/finalLink.js) must match vercel.json.
+if (JSON.stringify(redirectsFromVercel()) !== JSON.stringify(REDIRECTS)) {
+  throw new Error('prerender: src/data/redirectMap.js is out of date with vercel.json. Run: node scripts/redirect-map.mjs');
+}
 
 // The article and FAQ code splits HTML with the browser's DOMParser; the
 // build has no browser, so jsdom provides the same parser.

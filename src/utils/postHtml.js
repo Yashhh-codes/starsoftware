@@ -2,6 +2,8 @@
 // sanitiser (the HTML is rendered with dangerouslySetInnerHTML) and a split
 // into { id, title, html } sections at the post's top heading level.
 
+import { finalHref } from './finalLink.js';
+
 const KEEP = new Set([
   'p', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'strong', 'em', 'a', 'img',
   'table', 'thead', 'tbody', 'tr', 'th', 'td', 'br', 'blockquote', 'figure',
@@ -88,6 +90,9 @@ function cleanNode(node, doc) {
     el.setAttribute('loading', 'lazy');
   }
   if (tag === 'a' && el.getAttribute('href')) {
+    // A link to one of this site's pages goes straight to its final address,
+    // not through a redirect (src/utils/finalLink.js).
+    el.setAttribute('href', finalHref(el.getAttribute('href')));
     const href = el.getAttribute('href');
     const cta = ctaPath(href);
     if (cta) {
