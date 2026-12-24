@@ -377,6 +377,81 @@
       "source": "/preview/:slug/",
       "destination": "/:slug/",
       "permanent": false
+    },
+    {
+      "source": "/faq_type/mtr-automation-faq/",
+      "destination": "/resources/?faq=mtr#faqs",
+      "permanent": true
+    },
+    {
+      "source": "/so-po-automation/",
+      "destination": "/sales-order-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/payment-automation/",
+      "destination": "/ap-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/vendor-payment-automation/",
+      "destination": "/ap-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/our-process/",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/document-management/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/rpa/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/bi/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/stratix-estelplan/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/5-benefits-of-automating-accounts-payable/",
+      "destination": "/ap-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/how-accounts-payable-automation-helps-reduce-payment-frauds-in-businesses/",
+      "destination": "/ap-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/automation-in-metal-industry-using-ai-based-ocr-technology/",
+      "destination": "/mtr-automation-material-test-certificate-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/benefits-of-ocr-for-metal-industry-automation/",
+      "destination": "/mtr-automation-material-test-certificate-automation/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-based-ocr-for-automation/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-make-a-smooth-transition-to-remote-development-team/",
+      "destination": "/resources/",
+      "permanent": true
     }
   ],
   "rewrites": [

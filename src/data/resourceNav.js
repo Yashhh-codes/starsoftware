@@ -26,7 +26,7 @@ export const RESOURCE_LINKS = [
       { label: 'COA Automation', to: '/resources/?faq=coa#faqs' },
       { label: 'RFQ to Quote', to: '/resources/?faq=rfq#faqs' },
       { label: 'Transcript Processing', to: '/resources/?faq=transcript#faqs' },
-      { label: 'MTR Automation Insights', to: 'https://starsoftware.co/mtr-automaton-insights/' },
+      { label: 'MTR Automation Insights', to: '/resources/?category=mtr' },
     ],
   },
   { label: 'Case Studies & Success Stories', to: '/resources/#stories' },
