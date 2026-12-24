@@ -1,4 +1,5 @@
 import React from 'react';
+import { splitAfter } from '../../utils/splitAfter';
 
 // Headlines with their key phrase set apart, the copy unchanged: as a
 // token (an inline chip with an icon, like a field in the product) or in
@@ -20,7 +21,7 @@ export function Token({ icon: Icon, tone = 'violet', scan = false, children }) {
 // sentence stays whole on a line where it fits (mt-sentence).
 export function Marked({ text, marks, sentences = false }) {
   if (sentences) {
-    return text.split(/(?<=[.?!])\s+/).map((sentence, i) => (
+    return splitAfter(text, /([.?!])\s+/).map((sentence, i) => (
       <React.Fragment key={i}>
         {i > 0 && ' '}
         <span className="mt-sentence">

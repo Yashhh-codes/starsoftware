@@ -145,7 +145,15 @@ export default defineConfig(({ mode, isSsrBuild }) => ({
   // The browser build writes dist/.vite/manifest.json (which files each page
   // needs); scripts/prerender.mjs reads it to link a page's own code and
   // styles in its HTML, then deletes it.
-  build: { manifest: !isSsrBuild },
+  // target: the code is written for older browsers too (Safari 12, Chrome
+  // 70, Firefox 68, Edge 79 and later), so they can run it instead of
+  // stopping on newer syntax; src/utils/compat.js fills in missing browser
+  // features. cssTarget keeps the CSS as it was.
+  build: {
+    manifest: !isSsrBuild,
+    target: ['es2019', 'chrome70', 'edge79', 'firefox68', 'safari12'],
+    cssTarget: ['chrome87', 'edge88', 'firefox78', 'safari14'],
+  },
   server: {
     port: 3000,
     open: false,

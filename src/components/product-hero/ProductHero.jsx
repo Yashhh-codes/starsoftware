@@ -3,6 +3,7 @@ import Icon from '../home/Icon';
 import Breadcrumb, { PageKicker } from '../Breadcrumb';
 import useLoop from '../coa/useLoop';
 import './ProductHero.css';
+import { splitAfter } from '../../utils/splitAfter';
 
 // The one hero for the product and team pages, built to match the Star
 // team's procurement hero (client, Nov 20: one family across the site): a
@@ -28,7 +29,7 @@ const LEAD_ALL = 56;
 export function splitLead(text) {
   if (typeof text !== 'string') return [text, null];
   if (text.split(/\s+/).length <= LEAD_ALL) return [text, null];
-  const parts = text.split(/(?<=[.!?])\s+(?=[A-Z“"(])/);
+  const parts = splitAfter(text, /([.!?])\s+(?=[A-Z“"(])/);
   let words = 0;
   let i = 0;
   while (i < parts.length) {

@@ -35,6 +35,7 @@
 // input is left untouched.
 
 import { buildRollingNumber } from './rollingNumber';
+import { splitAfter } from './splitAfter';
 
 const MAX_STATS = 3;
 const MIN_STATS = 2;
@@ -139,7 +140,7 @@ function clean(text) {
 
 function sentencesOf(text) {
   // Not after initials such as "U.S." mid-sentence.
-  return clean(text).split(/(?<=[a-z0-9)”"%][.!?])\s+(?=[A-Z“"])/);
+  return splitAfter(clean(text), /([a-z0-9)”"%][.!?])\s+(?=[A-Z“"])/);
 }
 
 // Elements that end a line of text: line breaks, blocks, and the titles

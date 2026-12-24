@@ -1632,3 +1632,20 @@ main {
     transition: none;
   }
 }
+
+/* The app's safety net (src/components/AppSafetyNet.jsx): the ready-made
+   page shown straight away (it is otherwise hidden for its first seconds
+   while the app loads), or a short message when there is none. */
+.app-fallback .prerendered,
+.app-fallback .ssr-post { animation: none !important; visibility: visible !important; }
+/* Text and pictures that wait for an entrance animation would stay
+   invisible without the app, so they show as they are. */
+.app-fallback :is(h1, h2, h3, h4, h5, p, li, dt, dd, blockquote, figcaption, img, a, button, td, th) { opacity: 1 !important; }
+.app-fallback--message { max-width: 560px; margin: 120px auto; padding: 0 20px; font: 17px/1.6 system-ui, sans-serif; color: #071c32; text-align: center; }
+.app-fallback--message button { padding: 8px 16px; border: 0; border-radius: 8px; font: inherit; font-weight: 600; color: #ffffff; background: #493ee5; cursor: pointer; }
+.app-fallback--message a { color: #493ee5; font-weight: 600; }
+
+/* <dialog> in browsers without it (Safari before 15.4; src/utils/compat.js):
+   hidden until opened, then a centred panel over a dimmed page. */
+dialog:not([open]) { display: none; }
+dialog.dialog-fallback { position: fixed; top: 50%; left: 50%; z-index: 10000; max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); overflow: auto; margin: 0; transform: translate(-50%, -50%); box-shadow: 0 0 0 100vmax rgba(7, 28, 50, 0.55); }
