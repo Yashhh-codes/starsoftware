@@ -68,4 +68,5 @@ export const REDIRECTS = {
   "/ai-based-ocr-for-automation/": "/",
   "/how-to-make-a-smooth-transition-to-remote-development-team/": "/resources/",
   "/contact-us/": "/contact/",
+  "/mtr-automation-1/": "/mtr-automation-material-test-certificate-automation/",
 };

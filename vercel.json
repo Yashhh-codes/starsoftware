@@ -457,6 +457,11 @@
       "source": "/contact-us/",
       "destination": "/contact/",
       "permanent": true
+    },
+    {
+      "source": "/mtr-automation-1/",
+      "destination": "/mtr-automation-material-test-certificate-automation/",
+      "permanent": true
     }
   ],
   "rewrites": [
