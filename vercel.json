@@ -462,6 +462,21 @@
       "source": "/mtr-automation-1/",
       "destination": "/mtr-automation-material-test-certificate-automation/",
       "permanent": true
+    },
+    {
+      "source": "/resource/",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/features/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/thank-you/",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "rewrites": [
