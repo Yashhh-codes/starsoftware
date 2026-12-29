@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Icon from '../home/Icon';
+import { usePrefersReducedMotion } from '../../hooks/useHomeMotion';
 import { MAX_FILE_BYTES, checkWorkEmail } from '../../../server/mtrExtract.js';
 
 // The visitor's own MTR, read for real. Used by CertDemo on the MTR page
@@ -19,6 +20,7 @@ const RESEND_S = 30; // wait before another code can be sent
 const IMG_EDGE = 2400; // longest side an image is sent at
 const SLOW_S = 45; // a read usually takes 30 to 60 seconds
 const REVIEW_BELOW = 80; // confidence (%) under which a value goes to review
+const STEPS = ['Upload the file', 'Read the document', 'Find the fields', 'Structure the record'];
 
 class UserError extends Error {}
 
@@ -89,18 +91,12 @@ async function encode(file, kind) {
 }
 
 const fieldsOf = (result) => result.groups.flatMap((g) => g.fields);
-// The specifications the document is linked to, as the service matched them.
-const specsOf = (result) => {
-  const spec = fieldsOf(result).find((f) => f.k === 'spec');
-  return spec ? { list: spec.list?.length ? spec.list : [spec.value], conf: spec.conf } : null;
-};
 // "ASTM A240" -> ["ASTM", "A240"]; a name without a standards body stays whole.
 const splitSpec = (s) => {
   const m = /^(ASTM|ASME|EN|DIN|JIS|ISO|API|AISI|SAE|AS|BS|GB|IS|NACE|AWS|UNS|CSA|GOST|KS)\b[\s/-]*(.+)$/i.exec(s);
   return m ? [m[1].toUpperCase(), m[2]] : [null, s];
 };
 const toReview = (f) => f.conf != null && f.conf < REVIEW_BELOW;
-const shown = (f) => (f.unit && f.unit !== '%' ? `${f.value} ${f.unit}` : f.unit === '%' ? `${f.value}%` : f.value);
 
 // The record as the JSON an ERP or quality system would take in.
 function recordOf(name, result) {
@@ -115,6 +111,8 @@ function recordOf(name, result) {
   }
   if (result.pages) record.pages = result.pages;
   record.for_review = fieldsOf(result).filter(toReview).map((f) => f.label);
+  if (result.tables?.length) record.tables = result.tables.map((t) => ({ columns: t.cols.map((c) => c.label), rows: t.rows.map((r) => r.map((c) => c.value)) }));
+  if (result.text?.length) record.text = result.text.map((l) => l.text);
   return JSON.stringify(record, null, 2);
 }
 
@@ -139,7 +137,8 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
   const [result, setResult] = useState(null);
   const [failure, setFailure] = useState(null); // { text, retry }
   const [secs, setSecs] = useState(0);
-  const [view, setView] = useState('fields');
+  const [view, setView] = useState('record');
+  const [copied, setCopied] = useState(false);
   const [url, setUrl] = useState('');
   const request = useRef(null);
   const emailRef = useRef(null);
@@ -184,7 +183,7 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
         return;
       }
       setResult(out);
-      setView('fields');
+      setView('record');
       setPhase('done');
     } catch (err) {
       if (err?.name === 'AbortError') return;
@@ -361,98 +360,114 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
   const failed = phase === 'failed';
   const fields = result ? fieldsOf(result) : [];
   const review = fields.filter(toReview);
-  const specs = done ? specsOf(result) : null;
-  const status = done ? `Done · ${fields.length} fields read` : failed ? 'Not read' : stageOf(secs);
+  const scored = fields.filter((f) => f.conf != null);
+  const avg = scored.length ? Math.round(scored.reduce((n, f) => n + f.conf, 0) / scored.length) : null;
+  const status = done ? (review.length ? `${review.length} to review` : 'Ready') : failed ? 'Not read' : stageOf(secs);
   const bar = done ? 100 : failed ? 0 : Math.min(94, (secs / 50) * 100);
+  const step = done ? STEPS.length : secs < 3 ? 0 : secs < 12 ? 1 : 2;
+  const json = done ? recordOf(file.name, result) : '';
+  const meta = done
+    ? [`${fields.length} fields`, result.seconds ? `${result.seconds} s` : null, result.pages ? `${result.pages} ${result.pages === 1 ? 'page' : 'pages'}` : null].filter(Boolean).join(' · ')
+    : failed
+      ? 'Not read'
+      : `${secs.toFixed(0)} s`;
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(json);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1600);
+    } catch {
+      // No clipboard (refused, or an insecure page): nothing to do.
+    }
+  };
+  const download = () => {
+    const href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+    const a = document.createElement('a');
+    a.href = href;
+    a.download = `${file.name.replace(/\.[^.]+$/, '')}-star.json`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+  };
+
+  const docView = (reading) => (
+    <div className={`lr-doc${reading ? ' is-reading' : ''}`}>
+      {url && (kind === 'image'
+        ? <img src={url} alt={`Your file, ${file.name}`} />
+        : (
+          <object data={`${url}#toolbar=0&navpanes=0&view=FitH`} type="application/pdf" aria-label={`Your file, ${file.name}`}>
+            <span className="lr-doc-fb"><Icon name="doc" /><b>{file.name}</b><a href={url} target="_blank" rel="noopener noreferrer">Open the file</a></span>
+          </object>
+        ))}
+      {reading && <i className="md-own-beam" aria-hidden="true" />}
+    </div>
+  );
 
   return (
     <>
       <div className="md-right-h">
         <div>
-          <b>Extracted fields</b>
-          <span>{done ? `${fields.length} fields · ${result.seconds ? `${result.seconds} s` : 'read live'}` : failed ? 'Not read' : `${secs.toFixed(0)} s`}</span>
+          <b>{done ? 'Extraction result' : 'Extracted fields'}</b>
+          <span>{meta}</span>
         </div>
         {done && (
-          <div className="md-view" role="group" aria-label="Result view">
-            {['fields', 'json'].map((v) => (
-              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{v === 'json' ? 'JSON' : 'Fields'}</button>
+          <div className="md-view lr-tabs" role="group" aria-label="Result view">
+            {[['record', 'Record'], ['source', 'Text & tables'], ['doc', 'Document'], ['json', 'JSON']].map(([v, label]) => (
+              <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{label}</button>
             ))}
           </div>
         )}
       </div>
 
-      <div className={`md-run${done ? ' is-done' : ''}${failed ? ' is-failed' : ''}`}>
+      <div className={`md-run${done ? ' is-done' : ''}${done && review.length ? ' is-review' : ''}${failed ? ' is-failed' : ''}`}>
         <span className="md-run-doc"><Icon name="doc" /></span>
         <div className="md-run-txt">
           <b>{file.name}</b>
-          <small>{fileMeta}</small>
+          <small>{done ? `Read live by Star${result.classification ? ` · ${result.classification}` : ''}` : fileMeta}</small>
         </div>
         <span className="md-run-st">
-          {done ? <Icon name="check" /> : failed ? <Icon name="alert" /> : <i className="md-spin" aria-hidden="true" />}
+          {done ? <Icon name={review.length ? 'alert' : 'check'} /> : failed ? <Icon name="alert" /> : <i className="md-spin" aria-hidden="true" />}
           {status}
         </span>
         <span className="md-run-bar" aria-hidden="true"><i style={{ width: `${bar}%` }} /></span>
       </div>
-      {specs && (
-        <div className="md-linked">
-          <span className="md-linked-l"><Icon name="shield" />Linked to</span>
-          <ul aria-label="Specifications this document is linked to">
-            {specs.list.map((sp) => {
-              const [body, rest] = splitSpec(sp);
-              return (
-                <li key={sp}>
-                  <a href="#standards">{body && <small>{body}</small>}<b>{rest}</b></a>
-                </li>
-              );
-            })}
-          </ul>
-          {specs.conf != null && <span className="md-linked-c">{specs.conf}% match</span>}
-        </div>
-      )}
       <p className="md-sr" aria-live="polite">
         {done ? `Done. ${fields.length} fields read from ${file.name}.` : failed ? failure?.text : 'Reading your file.'}
       </p>
 
-      {failed ? (
+      {failed && (
         <div className="md-fail" role="alert">
           <span><Icon name="alert" /></span>
           <p>{failure?.text}</p>
         </div>
-      ) : (
-        <div className="md-result md-result--live">
-          <div className="md-own-view" aria-hidden="true">
-            {url && (kind === 'image'
-              ? <img src={url} alt="" />
-              : <object data={`${url}#toolbar=0&navpanes=0&view=FitH`} type="application/pdf" tabIndex={-1}><span className="md-own-pdf"><Icon name="doc" />{file.name}</span></object>)}
-            {!done && <i className="md-own-beam" />}
+      )}
+
+      {!done && !failed && (
+        <div className="lr-wait">
+          {docView(true)}
+          <ol className="lr-steps" aria-label="Progress">
+            {STEPS.map((label, i) => (
+              <li key={label} className={i < step ? 'is-done' : i === step ? 'is-on' : undefined}>
+                <span aria-hidden="true">{i < step ? <Icon name="check" /> : i === step ? <i className="md-spin" /> : null}</span>
+                {label}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+
+      {done && view === 'record' && <Record result={result} fields={fields} review={review} avg={avg} />}
+      {done && view === 'source' && <Source result={result} />}
+      {done && view === 'doc' && docView(false)}
+      {done && view === 'json' && (
+        <div className="lr-json">
+          <div className="lr-json-bar">
+            <span>{file.name.replace(/\.[^.]+$/, '')}-star.json</span>
+            <button type="button" onClick={copy}><Icon name={copied ? 'check' : 'copy'} />{copied ? 'Copied' : 'Copy'}</button>
           </div>
-          {done && view === 'json' ? (
-            <pre className="md-json" tabIndex={0}>{recordOf(file.name, result)}</pre>
-          ) : (
-            <div className="md-fields">
-              {done
-                ? result.groups.map((g) => (
-                  <div className="md-g" key={g.title}>
-                    <p className="md-g-h">{g.title}</p>
-                    {g.fields.map((f) => (
-                      <div key={f.k} className={`md-f is-in${toReview(f) ? ' is-review' : ''}`}>
-                        <span>{f.label}</span>
-                        <b>{shown(f)}</b>
-                        <i>{toReview(f) ? 'Review' : f.conf != null ? `${f.conf}%` : 'Read'}</i>
-                      </div>
-                    ))}
-                  </div>
-                ))
-                : ['Certificate', 'Chemical composition', 'Mechanical properties'].map((t) => (
-                  <div className="md-g" key={t}>
-                    <p className="md-g-h">{t}</p>
-                    {[0, 1, 2].map((n) => (
-                      <div key={n} className="md-f is-wait"><span><i className="md-skel" /></span><b><i className="md-skel" /></b><em className="md-chip-wait" /></div>
-                    ))}
-                  </div>
-                ))}
-            </div>
-          )}
+          <pre className="md-json" tabIndex={0} aria-label="The record as JSON">{json}</pre>
         </div>
       )}
 
@@ -460,14 +475,23 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
         <div className={`md-verdict is-${review.length ? 'review' : 'ok'} is-in`}>
           <span><Icon name={review.length ? 'alert' : 'check'} /></span>
           <div>
-            <b>{review.length ? `${review.length} ${review.length === 1 ? 'field' : 'fields'} to review` : 'Every field read'}</b>
-            <small>{review.length ? `Values read with under ${REVIEW_BELOW}% confidence go to a person to check.` : `Each value came back with ${REVIEW_BELOW}% confidence or more.`}</small>
+            <b>{review.length ? `${review.length} ${review.length === 1 ? 'field goes' : 'fields go'} to review` : 'Every field read'}</b>
+            <small>
+              {review.length
+                ? `${review.map((f) => f.label).join(', ')} read with under ${REVIEW_BELOW}% confidence, so a person checks ${review.length === 1 ? 'it' : 'them'} before release.`
+                : `Each scored value came back with ${REVIEW_BELOW}% confidence or more.`}
+            </small>
           </div>
         </div>
       )}
       {!done && !failed && secs >= SLOW_S && <p className="md-own-slow">Most {demo.short}s take 30 to 60 seconds to read.</p>}
 
       <div className="md-again">
+        {done && (
+          <button type="button" className="is-main" onClick={download}>
+            <Icon name="download" />Download JSON
+          </button>
+        )}
         {failed && failure?.retry && (
           <button type="button" onClick={() => read(checkWorkEmail(email).email, readStored()?.pass || '')}>
             <Icon name="play" />Try again
@@ -475,7 +499,7 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
         )}
         {(done || failed) && (
           <button type="button" onClick={onAnother}>
-            <Icon name="upload" />Read another {demo.short}
+            <Icon name="doc" />Read another {demo.short}
           </button>
         )}
         <button type="button" onClick={onSend}>
@@ -483,5 +507,217 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
         </button>
       </div>
     </>
+  );
+}
+
+// A value's confidence: a thin meter with the score, "Review" under the
+// threshold, or nothing where the service gives no score.
+function Conf({ f, bar = false }) {
+  if (f.conf == null) return null;
+  const flag = toReview(f);
+  return (
+    <span className={`lr-conf${flag ? ' is-review' : ''}`}>
+      {bar && <i aria-hidden="true"><i style={{ '--c': f.conf / 100 }} /></i>}
+      {flag ? `Review · ${f.conf}%` : `${f.conf}%`}
+    </span>
+  );
+}
+
+// A number counting up to its value when the record appears.
+function Count({ to }) {
+  const reduce = usePrefersReducedMotion();
+  const [n, setN] = useState(reduce ? to : 0);
+  useEffect(() => {
+    if (reduce || !to) {
+      setN(to);
+      return undefined;
+    }
+    let frame;
+    const begin = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - begin) / 700);
+      setN(Math.round(to * (1 - (1 - t) ** 3)));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [to, reduce]);
+  return n;
+}
+
+const TOP = ['heat', 'grade'];
+const symOf = (f) => f.path?.[f.path.length - 1] || f.label;
+const nameOf = (f) => f.label.replace(/\s*\([^)]*\)\s*$/, '');
+const KIND_BY_TITLE = { Certificate: 'cert', 'Chemical composition': 'chem', 'Mechanical properties': 'mech' };
+const kindOfGroup = (g) => g.kind || KIND_BY_TITLE[g.title] || 'more';
+const withUnit = (f) => (f.unit ? (f.unit === '%' ? `${f.value}%` : `${f.value} ${f.unit}`) : f.value);
+
+// The record: the headline numbers, the material's identity, the chemistry
+// as element tiles, the mechanical results, then every other group the
+// service returned.
+function Record({ result, fields, review, avg }) {
+  const cert = result.groups.filter((g) => kindOfGroup(g) === 'cert').flatMap((g) => g.fields);
+  const top = TOP.map((k) => cert.find((f) => f.k === k)).filter(Boolean);
+  const spec = cert.find((f) => f.k === 'spec');
+  const rest = cert.filter((f) => !TOP.includes(f.k) && f.k !== 'spec');
+  let n = 0;
+  const card = () => ({ style: { '--i': n++ } });
+
+  return (
+    <div className="lr">
+      <dl className="lr-kpis" {...card()}>
+        <div><dt>Fields extracted</dt><dd><Count to={fields.length} /></dd></div>
+        <div><dt>Avg. confidence</dt><dd>{avg == null ? '–' : <><Count to={avg} /><small>%</small></>}</dd></div>
+        <div className={review.length ? 'is-warn' : 'is-ok'}><dt>For review</dt><dd><Count to={review.length} /></dd></div>
+        <div><dt>Read time</dt><dd>{result.seconds ? <><Count to={result.seconds} /><small> s</small></> : '–'}</dd></div>
+      </dl>
+
+      {cert.length > 0 && (
+        <section className="lr-card" {...card()}>
+          <h5 className="lr-h">Material identity<small>{cert.length} {cert.length === 1 ? 'field' : 'fields'}</small></h5>
+          {(top.length > 0 || spec) && (
+            <div className="lr-id">
+              {top.map((f) => (
+                <div key={f.k} className={`lr-id-main${toReview(f) ? ' is-review' : ''}`}>
+                  <span>{f.label}</span>
+                  <b className={f.k === 'heat' ? 'is-mono' : undefined}>{f.value}</b>
+                  <Conf f={f} />
+                </div>
+              ))}
+              {spec && (
+                <div className={`lr-id-main lr-id-spec${toReview(spec) ? ' is-review' : ''}`}>
+                  <span>{spec.label}</span>
+                  <ul aria-label="Specifications this document is linked to">
+                    {(spec.list?.length ? spec.list : [spec.value]).map((sp) => {
+                      const [body, code] = splitSpec(sp);
+                      return <li key={sp}><a href="#standards">{body && <small>{body}</small>}{code}</a></li>;
+                    })}
+                  </ul>
+                  <Conf f={spec} />
+                </div>
+              )}
+            </div>
+          )}
+          {rest.length > 0 && <FieldGrid fields={rest} />}
+        </section>
+      )}
+
+      {result.groups.map((g) => {
+        const kind = kindOfGroup(g);
+        if (kind === 'cert' || !g.fields.length) return null;
+        if (kind === 'chem') {
+          const unit = g.fields[0].unit;
+          return (
+            <section key={g.title} className="lr-card" {...card()}>
+              <h5 className="lr-h">{g.title}<small>{g.fields.length} elements · {unit === '%' || !unit ? 'wt %' : unit}</small></h5>
+              <ul className="lr-chem">
+                {g.fields.map((f, i) => (
+                  <li key={f.k} className={toReview(f) ? 'is-review' : undefined} style={{ '--j': i }} title={f.label}>
+                    <span className="lr-el">{symOf(f)}</span>
+                    <b>{f.value}{f.unit && f.unit !== '%' && <small> {f.unit}</small>}</b>
+                    <span className="lr-el-name">{nameOf(f)}</span>
+                    {f.limit && <span className="lr-limit">Spec {f.limit}</span>}
+                    {f.conf != null ? <Conf f={f} bar /> : <span className="lr-conf is-na">No score</span>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        }
+        if (kind === 'mech') {
+          return (
+            <section key={g.title} className="lr-card" {...card()}>
+              <h5 className="lr-h">{g.title}<small>{g.fields.length} {g.fields.length === 1 ? 'result' : 'results'}</small></h5>
+              <ul className="lr-mech">
+                {g.fields.map((f) => (
+                  <li key={f.k} className={toReview(f) ? 'is-review' : undefined}>
+                    <span>{f.label}</span>
+                    <b>{f.value}{f.unit && <small>{f.unit === '%' ? '%' : ` ${f.unit}`}</small>}</b>
+                    {(f.limit || f.conf != null) && (
+                      <span className="lr-mech-foot">
+                        {f.limit && <span className="lr-limit">Spec {f.limit}</span>}
+                        <Conf f={f} />
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          );
+        }
+        return (
+          <section key={g.title} className="lr-card" {...card()}>
+            <h5 className="lr-h">{g.title}<small>{g.fields.length} {g.fields.length === 1 ? 'field' : 'fields'}</small></h5>
+            <FieldGrid fields={g.fields} />
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+function FieldGrid({ fields }) {
+  return (
+    <dl className="lr-grid">
+      {fields.map((f) => (
+        <div key={f.k} className={toReview(f) ? 'is-review' : undefined}>
+          <dt>{f.label}<Conf f={f} /></dt>
+          <dd>{withUnit(f)}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+// The tables exactly as the service read them, and the page's text line by
+// line, so nothing it returned is out of sight.
+function Source({ result }) {
+  const tables = result.tables || [];
+  const text = result.text || [];
+  const pages = new Set(text.map((l) => l.page)).size > 1;
+  return (
+    <div className="lr">
+      {tables.map((t, i) => (
+        <section key={i} className="lr-card" style={{ '--i': i }}>
+          <h5 className="lr-h">
+            {t.kind === 'chem' ? 'Chemistry table' : t.kind === 'mech' ? 'Mechanical table' : `Table ${i + 1}`}
+            <small>{t.cols.length} columns · {t.rows.length} {t.rows.length === 1 ? 'row' : 'rows'}</small>
+          </h5>
+          <div className="lr-table-wrap" tabIndex={0}>
+            <table className="lr-table">
+              <thead>
+                <tr>{t.cols.map((c, ci) => <th key={ci} scope="col">{c.label || `Column ${ci + 1}`}</th>)}</tr>
+              </thead>
+              <tbody>
+                {t.rows.map((r, ri) => (
+                  <tr key={ri}>
+                    {r.map((cell, ci) => (
+                      <td key={ci} className={cell.conf != null && cell.conf < REVIEW_BELOW ? 'is-review' : undefined}>
+                        {cell.value || '—'}
+                        {cell.conf != null && <small>{cell.conf}%</small>}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+      {text.length > 0 && (
+        <section className="lr-card" style={{ '--i': tables.length }}>
+          <h5 className="lr-h">Text read from the document<small>{text.length} lines</small></h5>
+          <ol className="lr-text">
+            {text.map((l, i) => (
+              <li key={i} className={l.conf != null && l.conf < REVIEW_BELOW ? 'is-review' : undefined}>
+                <span>{pages ? `p${l.page} · ` : ''}{l.text}</span>
+                {l.conf != null && <small>{l.conf}%</small>}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+      {!tables.length && !text.length && <p className="lr-none">The service sent no tables or page text for this file.</p>}
+    </div>
   );
 }

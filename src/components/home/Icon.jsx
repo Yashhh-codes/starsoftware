@@ -26,6 +26,8 @@ const SYMBOLS = {
   clock: ['0 0 20 20', <><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M10 6v4.2l2.8 1.8" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></>],
   pulse: ['0 0 20 20', <path d="M2 10.5h3.5l2-5 3.5 9 2-4.5H18" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />],
   upload: ['0 0 20 20', <path d="M10 13V4M6 7.5l4-4 4 4M4 13.5v2.5h12v-2.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />],
+  download: ['0 0 20 20', <path d="M10 3.5v9M6 8.5l4 4 4-4M4 13.5v2.5h12v-2.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />],
+  copy: ['0 0 20 20', <><rect x="7" y="7" width="10" height="10" rx="2" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M13 4.5V4a1 1 0 00-1-1H4a1 1 0 00-1 1v8a1 1 0 001 1h.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /></>],
 };
 
 export function IconSprite() {

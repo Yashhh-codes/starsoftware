@@ -171,28 +171,136 @@ function bestOf(summary) {
   return best;
 }
 
+// A mill certificate's own type (EN 10204 2.2, 3.1, 3.2), as opposed to the
+// material's specification.
+const CERT_TYPE = /^EN\s?10204\b/i;
+const unitOf = (u) => {
+  const s = clean(u);
+  if (!s) return undefined;
+  if (/^ksi$/i.test(s)) return 'ksi';
+  if (/^mpa$/i.test(s)) return 'MPa';
+  return s;
+};
+// OCR often reads "lb" as "Ib".
+const tidyText = (v) => clean(v).replace(/\bIbs?\b/g, (m) => m.replace('I', 'l'));
+// A reading can run on into the next label on the line ("6 pcs Weight: 35,280
+// lb"): it's cut there, since that next value is read on its own.
+const ownPart = (v) => tidyText(v).split(/\s+(?=[A-Z][A-Za-z.]*(?:\s[A-Za-z.]+){0,2}\s?:\s)/)[0];
+const norm = (v) => clean(v).toLowerCase().replace(/[^a-z0-9.]+/g, ' ').trim();
+const slugOf = (v) => clean(v).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+// "PROD_SPECIFICATION" -> "Product specification".
+const WORDS = { PROD: 'product', STND: 'standard', STD: 'standard', NO: 'number', DESC: 'description', QTY: 'quantity', WGT: 'weight', PCS: 'pieces', CERT: 'certificate', DOC: 'document', ASTM: 'ASTM', EN: 'EN', PO: 'PO', ID: 'ID' };
+const labelOf = (type) => {
+  const s = clean(type).split('_').filter(Boolean).map((w) => WORDS[w.toUpperCase()] || w.toLowerCase()).join(' ');
+  return s ? s[0].toUpperCase() + s.slice(1) : 'Other';
+};
+// A limit from a min and a max ("0" or empty means none).
+const limitOf = (min, max) => {
+  const lo = num(min) ? tidyNum(min) : null;
+  const hi = num(max) ? tidyNum(max) : null;
+  return lo && hi ? `${lo}–${hi}` : hi ? `≤ ${hi}` : lo ? `≥ ${lo}` : undefined;
+};
+// Position, ids and other bookkeeping the service sends with each value.
+const SKIP_KEY = /(^|_)(cell_id|identifier|id)$|^(left|top|width|height|geometry|polygon|confidence|source)$/i;
+
+// The tables as the service read them, every row, with each cell's reading
+// confidence.
+function tablesOf(raw) {
+  return raw.map((t, i) => {
+    const heads = (t.header_cell?.length ? t.header_cell : t.full_header_cell || []).slice().sort((a, b) => a.col_position - b.col_position);
+    const cols = heads.map((h) => ({ col: h.col_position, label: clean(h.value_text || h.header_blob), type: clean(h.column_typ).toUpperCase(), unit: unitOf(h.column_unit) }));
+    const byRow = new Map();
+    for (const c of t.row_cell || []) {
+      if (!byRow.has(c.row_position)) byRow.set(c.row_position, new Map());
+      const conf = c.text_confidence == null ? null : pct(c.text_confidence > 1 ? c.text_confidence / 100 : c.text_confidence);
+      byRow.get(c.row_position).set(c.col_position, { value: tidyText(c.value_text), conf });
+    }
+    const colIds = cols.length ? cols.map((c) => c.col) : [...new Set((t.row_cell || []).map((c) => c.col_position))].sort((a, b) => a - b);
+    const rows = [...byRow.keys()].sort((a, b) => a - b).map((r) => colIds.map((c) => byRow.get(r).get(c) || { value: '', conf: null }));
+    const kind = cols.some((c) => c.type === 'CHEMICAL_ELEMENT') ? 'chem' : cols.some((c) => c.type.startsWith('MECH_')) ? 'mech' : 'other';
+    return { id: heads[0]?.table_identifier || (t.row_cell || [])[0]?.table_identifier || `t${i}`, kind, cols, rows };
+  }).filter((t) => t.rows.length);
+}
+
+// Any other record the service returns (impact tests, heat treatment, COA
+// results): each named value, without the bookkeeping.
+function looseFields(list, prefix, kprefix) {
+  const out = [];
+  list.forEach((obj, i) => {
+    if (!obj || typeof obj !== 'object') return;
+    for (const [key, v] of Object.entries(obj)) {
+      if (SKIP_KEY.test(key) || v == null || typeof v === 'object') continue;
+      const value = tidyText(v);
+      if (!value) continue;
+      out.push({ k: `${kprefix}-${i}-${key}`, label: `${labelOf(key)}${list.length > 1 ? ` (${i + 1})` : ''}`, value, conf: null, path: [prefix, String(i + 1), key] });
+    }
+  });
+  return out;
+}
+
 export function shape(raw, filename) {
   const pages = Array.isArray(raw?.data) ? raw.data : [];
-  const summary = pages.flatMap((p) => p?.expenseData?.summary_info || []);
-  const props = pages.flatMap((p) => p?.expenseData?.property || []);
+  const ex = (key) => pages.flatMap((p) => (Array.isArray(p?.expenseData?.[key]) ? p.expenseData[key] : []));
+  const summary = ex('summary_info');
+  const props = ex('property');
+  const tables = tablesOf(ex('table_info'));
   const best = bestOf(summary);
-  const first = props[0] || {};
+  const shown = []; // every value put on screen, so a reading is listed once
+  const used = new Set(); // summary readings already placed
+  const take = (type) => {
+    for (const s of summary) if (s.type === type) used.add(s);
+    return best[type];
+  };
+  const cellConf = (type, value) => {
+    for (const t of tables) {
+      const ci = t.cols.findIndex((c) => c.type === type || norm(c.label).split(' ')[0] === norm(type));
+      if (ci < 0) continue;
+      const hit = t.rows.map((r) => r[ci]).find((c) => c && tidyNum(c.value) === tidyNum(value));
+      if (hit) return hit.conf;
+    }
+    return null;
+  };
+
+  // The heats: the service can split one heat over several property blocks
+  // (one with the chemistry, another with the chemistry and the mechanicals),
+  // and a certificate can carry several heats. Blocks are joined per heat.
+  const heats = new Map();
+  for (const p of props) {
+    const h = clean(p.heat_no) || '—';
+    if (!heats.has(h)) heats.set(h, []);
+    heats.get(h).push(p);
+  }
+  const heatList = [...heats.keys()];
+  const many = heatList.filter((h) => h !== '—').length > 1;
+  const allOf = (blocks, key) => blocks.flatMap((p) => (Array.isArray(p[key]) ? p[key] : []));
 
   // Certificate
   const cert = [];
+  const add = (f) => {
+    cert.push(f);
+    shown.push(norm(f.value));
+  };
   for (const [type, k, label, path] of CERT) {
-    let hit = best[type];
-    if (!hit && type === 'HEAT_NO' && first.heat_no) hit = { value: clean(first.heat_no), conf: null };
-    if (!hit && type === 'GRADE' && first.prod_grd?.length) hit = { value: clean(first.prod_grd[0]), conf: null };
-    if (hit) cert.push({ k, label, value: hit.value, conf: hit.conf, path: [path] });
+    let hit = take(type);
+    if (!hit && type === 'HEAT_NO' && heatList[0] && heatList[0] !== '—') hit = { value: many ? heatList.join(', ') : heatList[0], conf: null };
+    if (!hit && type === 'GRADE') {
+      const g = [...new Set(props.flatMap((p) => p.prod_grd || []).map(clean).filter(Boolean))].join(', ');
+      if (g) hit = { value: g, conf: null };
+      else {
+        // Read from the specification line ("ASTM A516/A516M-17 Grade 70").
+        const line = summary.find((s) => /PROD_SPECIFICATION|OTHER/.test(s.type) && /\bGr(?:ade|\.)\s*[A-Z0-9]/i.test(s.valueText || ''));
+        const m = line && /\bGr(?:ade|\.)\s*([A-Z0-9][A-Z0-9.\-/]*)/i.exec(line.valueText);
+        if (m) hit = { value: m[1], conf: null };
+      }
+    }
+    if (hit) add({ k, label, value: ownPart(hit.value), conf: hit.conf, path: [path] });
   }
-  const specs = [
-    ...new Set(
-      [...summary.filter((s) => s.type === 'DOC_STANDARD' && s.source === 'STANDARD_MATCHING').map((s) => clean(s.valueText)), ...(first.spec_stand || []).map(clean)].filter(
-        (s) => /^(ASTM|ASME|AMS|EN|NACE|API|ISO|JIS|DIN|AISI|SAE)\s?[A-Z]{0,2}\s?\d/i.test(s) && s.length <= 18
-      )
-    ),
-  ];
+
+  const standards = [
+    ...summary.filter((s) => s.type === 'DOC_STANDARD' && s.source === 'STANDARD_MATCHING').map((s) => clean(s.valueText)),
+    ...props.flatMap((p) => p.spec_stand || []).map(clean),
+  ].filter((s) => /^(ASTM|ASME|AMS|EN|NACE|API|ISO|JIS|DIN|AISI|SAE)\s?[A-Z]{0,2}\s?\d/i.test(s) && s.length <= 18);
+  const specs = [...new Set(standards.filter((s) => !CERT_TYPE.test(s)))];
   const BODY = ['ASTM', 'ASME', 'EN', 'AMS', 'NACE', 'API', 'ISO'];
   const bodyRank = (x) => {
     const i = BODY.indexOf(x.split(/\s/)[0].toUpperCase());
@@ -200,7 +308,7 @@ export function shape(raw, filename) {
   };
   specs.sort((a, b) => bodyRank(a) - bodyRank(b));
   if (specs.length) {
-    const sc = summary.filter((s) => /STND|STD|DOC_STANDARD/.test(s.type)).map((s) => pct(s.boundaryBox?.confidence) ?? 0);
+    const sc = summary.filter((s) => /STND|STD/.test(s.type) && !CERT_TYPE.test(clean(s.valueText))).map((s) => pct(s.boundaryBox?.confidence) ?? 0);
     cert.splice(1, 0, {
       k: 'spec',
       label: 'Specifications',
@@ -209,79 +317,162 @@ export function shape(raw, filename) {
       path: ['specifications'],
       list: specs,
     });
+    shown.push(...specs.map(norm));
+  }
+  // The certificate's type: the most specific reading (3.1 over a bare EN 10204).
+  const types = standards.filter((s) => CERT_TYPE.test(s)).sort((a, b) => b.length - a.length);
+  if (types.length) {
+    const tc = summary.filter((s) => CERT_TYPE.test(clean(s.valueText))).map((s) => pct(s.boundaryBox?.confidence) ?? 0);
+    add({ k: 'ctype', label: 'Certificate type', value: types[0].replace(/\)+$/, ''), conf: tc.length ? Math.max(...tc) : null, path: ['certificate_type'] });
+  }
+  // The product and the shipment, where the certificate states them.
+  const product = summary.find((s) => /^product/i.test(clean(s.labelText)) && clean(s.valueText));
+  if (product) {
+    used.add(product);
+    const value = ownPart(product.valueText);
+    if (value) add({ k: 'product', label: 'Product', value, conf: pct(product.boundaryBox?.confidence), path: ['product'] });
+  }
+  const ptype = [...new Set(props.flatMap((p) => p.prod_typ || []).map(clean).filter(Boolean))].join(', ');
+  if (ptype && !shown.includes(norm(ptype))) add({ k: 'ptype', label: 'Product type', value: ptype, conf: null, path: ['product_type'] });
+  for (const [type, k, label] of [['SIZE', 'size', 'Size'], ['QUANTITY', 'qty', 'Quantity'], ['WEIGHT', 'weight', 'Weight']]) {
+    const hit = take(type);
+    if (hit) add({ k, label, value: ownPart(hit.value), conf: hit.conf, path: [slugOf(label)] });
   }
 
-  // Chemistry: the property table, with the confidence of the matching
-  // summary reading where there is one.
+  // Chemistry and mechanicals, per heat, with the spec limits where the
+  // certificate gives them, and the confidence of the matching summary reading
+  // or else of the table cell the value came from.
   const chemConf = {};
   for (const s of summary.filter((x) => x.type === 'CHEMICAL_ELEMENT')) {
+    used.add(s);
     const el = clean(s.labelText).split(/[\s%(]/)[0].toUpperCase();
     const c = pct(s.boundaryBox?.confidence);
     if (el && c != null && (chemConf[el] == null || c > chemConf[el])) chemConf[el] = c;
   }
-  const seenEl = new Set();
-  const chem = [];
-  for (const c of first.chem_arr || []) {
-    const el = clean(c.chm_nm).toUpperCase();
-    if (!el || seenEl.has(el) || !clean(c.chm_val)) continue;
-    seenEl.add(el);
-    const sym = el.length > 1 ? el[0] + el.slice(1).toLowerCase() : el;
-    chem.push({
-      k: `chem-${el}`,
-      label: ELEMENTS[el] ? `${ELEMENTS[el]} (${sym})` : sym,
-      value: tidyNum(c.chm_val),
-      unit: clean(c.chm_unit) || '%',
-      conf: chemConf[el] ?? null,
-      path: ['chemistry_pct', sym],
-      num: num(c.chm_val),
-    });
-  }
-  chem.sort((a, b) => {
-    const ia = ORDER.indexOf(a.path[1].toUpperCase());
-    const ib = ORDER.indexOf(b.path[1].toUpperCase());
-    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-  });
-
-  // Mechanical
-  const seenM = new Set();
-  const mech = [];
-  for (const m of first.mech_arr || []) {
-    const key = clean(m.parameter).toUpperCase();
-    const [label, slug] = MECH[key] || [clean(m.parameter).replace(/^MECH_/, '').replace(/_/g, ' ').toLowerCase().replace(/^./, (x) => x.toUpperCase()), clean(m.parameter).replace(/^MECH_/, '').toLowerCase()];
-    const id = `${slug}-${clean(m.dir)}`;
-    if (!clean(m.result) || seenM.has(id)) continue;
-    seenM.add(id);
-    const unit = clean(m.uom);
-    mech.push({
-      k: `mech-${id}`,
-      label: m.dir && m.dir !== 'L' ? `${label} (${m.dir})` : label,
-      value: tidyNum(m.result),
-      unit: unit ? unit.toLowerCase() === 'ksi' ? 'ksi' : unit : undefined,
-      conf: null,
-      path: ['mechanical', unit ? `${slug}_${unit === '%' ? 'pct' : unit.toLowerCase().replace(/[^a-z]/g, '')}` : slug],
-      num: num(m.result),
-    });
-  }
-
+  const groups = [{ kind: 'cert', title: 'Certificate', fields: cert }];
   const mechOrder = Object.values(MECH).map(([, slug]) => slug);
-  const rank = (f) => {
-    const i = mechOrder.indexOf(f.k.replace(/^mech-/, '').replace(/-[^-]*$/, ''));
-    return i < 0 ? 99 : i;
-  };
-  mech.sort((a, b) => rank(a) - rank(b));
+  for (const h of heatList) {
+    const blocks = heats.get(h);
+    const suffix = many ? ` · Heat ${h}` : '';
+    const base = many ? ['heats', h] : [];
+    const kh = many ? `${slugOf(h)}-` : '';
 
-  const groups = [
-    { title: 'Certificate', fields: cert },
-    { title: 'Chemical composition', fields: chem },
-    { title: 'Mechanical properties', fields: mech },
-  ].filter((g) => g.fields.length);
+    const seenEl = new Set();
+    const chem = [];
+    for (const c of allOf(blocks, 'chem_arr')) {
+      const el = clean(c.chm_nm).toUpperCase();
+      if (!el || !clean(c.chm_val) || seenEl.has(el)) continue;
+      seenEl.add(el);
+      const sym = el.length > 1 ? el[0] + el.slice(1).toLowerCase() : el;
+      chem.push({
+        k: `chem-${kh}${el}`,
+        label: ELEMENTS[el] ? `${ELEMENTS[el]} (${sym})` : sym,
+        value: tidyNum(c.chm_val),
+        unit: clean(c.chm_unit) || '%',
+        limit: limitOf(c.chm_min, c.chm_max),
+        conf: chemConf[el] ?? cellConf(el, c.chm_val),
+        path: [...base, 'chemistry_pct', sym],
+        num: num(c.chm_val),
+      });
+    }
+    chem.sort((a, b) => {
+      const ia = ORDER.indexOf(a.path[a.path.length - 1].toUpperCase());
+      const ib = ORDER.indexOf(b.path[b.path.length - 1].toUpperCase());
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    if (chem.length) groups.push({ kind: 'chem', title: `Chemical composition${suffix}`, heat: many ? h : undefined, fields: chem });
+
+    const seenM = new Set();
+    const mech = [];
+    for (const m of allOf(blocks, 'mech_arr')) {
+      const key = clean(m.parameter).toUpperCase();
+      const [label, slug] = MECH[key] || [labelOf(clean(m.parameter).replace(/^MECH_/, '')), slugOf(clean(m.parameter).replace(/^MECH_/, ''))];
+      const coil = clean(m.coil_no);
+      const id = `${slug}-${clean(m.dir)}-${coil}-${tidyNum(m.result)}`;
+      if (!clean(m.result) || seenM.has(id)) continue;
+      seenM.add(id);
+      const unit = unitOf(m.uom);
+      mech.push({
+        k: `mech-${kh}${slugOf(id)}`,
+        label: `${label}${m.dir && m.dir !== 'L' ? ` (${m.dir})` : ''}${coil ? ` · coil ${coil}` : ''}`,
+        value: tidyNum(m.result),
+        unit,
+        limit: limitOf(m.min_val, m.max_val),
+        conf: cellConf(key, m.result),
+        path: [...base, 'mechanical', `${slug}${unit ? `_${unit === '%' ? 'pct' : unit.toLowerCase().replace(/[^a-z]/g, '')}` : ''}${coil ? `_${slugOf(coil)}` : ''}`],
+        num: num(m.result),
+        rank: mechOrder.indexOf(slug) < 0 ? 99 : mechOrder.indexOf(slug),
+      });
+    }
+    mech.sort((a, b) => a.rank - b.rank);
+    mech.forEach((f) => delete f.rank);
+    if (mech.length) groups.push({ kind: 'mech', title: `Mechanical properties${suffix}`, heat: many ? h : undefined, fields: mech });
+
+    const impact = looseFields(allOf(blocks, 'impact_arr'), many ? `impact_${slugOf(h)}` : 'impact', `imp-${kh}`);
+    if (impact.length) groups.push({ kind: 'more', title: `Impact tests${suffix}`, fields: impact });
+    const ht = looseFields(allOf(blocks, 'ht_treat_arr'), many ? `heat_treatment_${slugOf(h)}` : 'heat_treatment', `ht-${kh}`);
+    if (ht.length) groups.push({ kind: 'more', title: `Heat treatment${suffix}`, fields: ht });
+  }
+
+  // Columns of a mechanical table the service doesn't name (a Charpy impact
+  // test, a hardness), every row, under their own heading.
+  const mechGroup = groups.find((g) => g.kind === 'mech');
+  for (const t of tables.filter((x) => x.kind === 'mech')) {
+    t.cols.forEach((c, ci) => {
+      if (c.type.startsWith('MECH_') || c.type === 'CHEMICAL_ELEMENT' || !c.label) return;
+      const [, name, unit] = /^(.*?)\s*\(([^)]+)\)\s*$/.exec(c.label) || [null, c.label, c.unit];
+      const fields = t.rows.map((r, ri) => ({ cell: r[ci], ri })).filter(({ cell }) => cell?.value).map(({ cell, ri }) => ({
+        k: `mech-col-${slugOf(c.label)}-${ri}`,
+        label: `${name}${t.rows.length > 1 ? ` (row ${ri + 1})` : ''}`,
+        value: cell.value,
+        unit,
+        conf: cell.conf,
+        path: ['mechanical', `${slugOf(c.label)}${t.rows.length > 1 ? `_${ri + 1}` : ''}`],
+        num: num(cell.value),
+      }));
+      if (!fields.length) return;
+      if (mechGroup) mechGroup.fields.push(...fields);
+      else groups.push({ kind: 'mech', title: 'Mechanical properties', fields });
+    });
+  }
+
+  // Shipment: pieces and weights per heat and coil.
+  const ship = looseFields(ex('pre_rcpt_itm_info'), 'shipment', 'ship');
+  const coils = ex('coil_agnst_heat').filter((c) => clean(c.coil_no));
+  ship.push(...looseFields(coils, 'coils', 'coil'));
+  if (ship.length) groups.push({ kind: 'more', title: 'Shipment', fields: ship });
+  for (const [key, title] of [['prodVal_agnst_heat', 'Product values'], ['coa_result', 'COA results']]) {
+    const f = looseFields(ex(key), slugOf(title), slugOf(key));
+    if (f.length) groups.push({ kind: 'more', title, fields: f });
+  }
+
+  // Every other reading the service made, unless its value is already on
+  // screen (whole, or inside a longer value).
+  const other = [];
+  const seenOther = new Set();
+  for (const s of summary) {
+    if (used.has(s) || s.type === 'CHEMICAL_ELEMENT') continue;
+    const value = ownPart(s.valueText);
+    const n = norm(value);
+    if (!n || seenOther.has(`${s.type}|${n}`) || shown.some((v) => v.includes(n))) continue;
+    seenOther.add(`${s.type}|${n}`);
+    const label = s.type === 'OTHER' && clean(s.labelText) ? clean(s.labelText).replace(/:$/, '') : labelOf(s.type);
+    const twin = summary.filter((x) => x.type === s.type && norm(ownPart(x.valueText)) === n).map((x) => pct(x.boundaryBox?.confidence) ?? 0);
+    other.push({ k: `other-${slugOf(s.type)}-${other.length}`, label, value, conf: twin.length ? Math.max(...twin) : null, path: ['other', slugOf(label)] });
+  }
+  if (other.length) groups.push({ kind: 'more', title: 'Other fields read', fields: other });
+
+  // The page's text, line by line, as read.
+  const text = pages.flatMap((p) => (p?.expenseData?.textract_info || []).filter((b) => b.BlockType === 'LINE' && clean(b.Text)).map((b) => ({ text: clean(b.Text), conf: b.Confidence == null ? null : Math.round(b.Confidence), page: p.page || 1 })));
 
   return {
     filename,
     pages: pages.length,
     classification: pages[0]?.document_classification || null,
     seconds: Math.round(Number(raw?.duration_seconds) || 0),
-    groups,
+    groups: groups.filter((g) => g.fields.length),
+    tables: tables.map(({ kind, cols, rows }) => ({ kind, cols: cols.map(({ label, type, unit }) => ({ label, type, unit })), rows })),
+    text,
   };
 }
 

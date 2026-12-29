@@ -44,14 +44,18 @@ function message({ from, name, to, subject, text, html }) {
   ].join('\r\n');
 }
 
+// A setting as typed into a dashboard: spaces, line breaks and quotes
+// around it removed (a stray one breaks the SMTP commands).
+const setting = (value) => String(value || '').trim().replace(/^(["'])(.*)\1$/s, '$2').trim();
+
 export function mailReady(env) {
-  return Boolean(env.MTR_MAIL_USER && env.MTR_MAIL_PASS);
+  return Boolean(setting(env.MTR_MAIL_USER) && setting(env.MTR_MAIL_PASS));
 }
 
 export function sendMail(env, { to, subject, text, html }) {
-  const user = env.MTR_MAIL_USER;
-  const pass = String(env.MTR_MAIL_PASS || '').replace(/\s+/g, '');
-  const from = env.MTR_MAIL_FROM || user;
+  const user = setting(env.MTR_MAIL_USER);
+  const pass = setting(env.MTR_MAIL_PASS).replace(/\s+/g, '');
+  const from = setting(env.MTR_MAIL_FROM) || user;
   const name = env.MTR_MAIL_NAME || 'Star Software';
   const host = env.MTR_MAIL_HOST || 'smtp.gmail.com';
   const port = Number(env.MTR_MAIL_PORT) || 465;
