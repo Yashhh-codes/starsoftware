@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { storyPath } from '../data/sitePaths';
 import { ArrowRight, Building2, ChevronDown } from 'lucide-react';
 import { STORIES } from '../data/customerStories';
+import { finalSrc } from '../utils/finalLink';
 import { SectionHead } from './ResourceSections';
 import './ResourceExtras.css';
 
@@ -31,7 +32,7 @@ export function StoryCard({ story }) {
   return (
     <article className="rx-story">
       <Link to={storyPath(story.slug)} className="rx-story-media" tabIndex={-1} aria-hidden="true">
-        {story.image ? <img src={story.image} alt="" loading="lazy" /> : <Building2 size={40} />}
+        {story.image ? <img src={finalSrc(story.image)} alt="" loading="lazy" /> : <Building2 size={40} />}
         <span className="rx-story-kind rx-story-kind--success-story">Customer story</span>
       </Link>
       <div className="rx-story-body">

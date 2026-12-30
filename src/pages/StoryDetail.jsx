@@ -7,6 +7,7 @@ import Footer from '../components/Footer';
 import { ArticleAside, InlineToc, useArticleHeadings } from '../components/ArticleToc';
 import { StoryCard, STORY_TOPICS, kindLabel } from '../components/StoriesSection';
 import { STORIES } from '../data/customerStories';
+import { finalSrc } from '../utils/finalLink';
 import { splitSections } from '../utils/postHtml';
 import { enhanceArticleSections, withMarkup } from '../utils/enhanceArticle';
 import RollingNumber, { useRollingNumbers } from '../components/RollingNumber';
@@ -100,7 +101,7 @@ export default function StoryDetail() {
               ))}
             </div>
           )}
-          {story.image && <img className="rx-story-hero" src={story.image} alt="" />}
+          {story.image && <img className="rx-story-hero" src={finalSrc(story.image)} alt="" />}
 
           <InlineToc headings={headings} />
 

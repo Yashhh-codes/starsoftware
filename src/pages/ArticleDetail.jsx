@@ -18,6 +18,7 @@ import './ResourceHub.css';
 import '../components/ArticleBlocks.css';
 import './ResourceResponsive.css';
 import { usePageMeta } from '../utils/pageMeta';
+import { finalSrc, finalSrcset } from '../utils/finalLink';
 
 function ArticleSharing({ articleTitle, articleUrl }) {
   const [copied, setCopied] = useState(false);
@@ -303,8 +304,8 @@ export default function ArticleDetail() {
             // it's decorative for screen readers.
             <figure className="rh-article-cover">
               <img
-                src={cover.src}
-                srcSet={cover.srcset || undefined}
+                src={finalSrc(cover.src)}
+                srcSet={finalSrcset(cover.srcset) || undefined}
                 sizes="(max-width: 860px) 100vw, (max-width: 1599px) 768px, (max-width: 2099px) 920px, 1200px"
                 alt=""
                 width={cover.width || undefined}

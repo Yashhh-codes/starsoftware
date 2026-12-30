@@ -17,6 +17,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { formatResourceDate } from '../data/resourcesData';
+import { finalSrc } from '../utils/finalLink';
 import './ResourceSections.css';
 
 // The curated shelves above the full library on the Resources page. Each one
@@ -46,7 +47,7 @@ function Thumb({ article, className }) {
   return (
     <div className={`rs-thumb ${className || ''}`}>
       {article.image ? (
-        <img src={article.image} alt="" loading="lazy" />
+        <img src={finalSrc(article.image)} alt="" loading="lazy" />
       ) : (
         <Icon size={40} strokeWidth={1.5} aria-hidden="true" />
       )}

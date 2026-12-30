@@ -2,7 +2,7 @@
 // sanitiser (the HTML is rendered with dangerouslySetInnerHTML) and a split
 // into { id, title, html } sections at the post's top heading level.
 
-import { finalHref } from './finalLink.js';
+import { finalHref, finalSrc, finalSrcset } from './finalLink.js';
 
 const KEEP = new Set([
   'p', 'h2', 'h3', 'h4', 'h5', 'ul', 'ol', 'li', 'strong', 'em', 'a', 'img',
@@ -82,6 +82,10 @@ function cleanNode(node, doc) {
     let value = raw;
     if (attr === 'href' || attr === 'src') value = safeUrl(raw);
     if (attr === 'srcset') value = safeSrcset(raw);
+    // Images on the old starsoftware.co/wp-content address load from where
+    // they live (cms.starsoftware.co), without a redirect.
+    if (value && attr === 'src') value = finalSrc(value);
+    if (value && attr === 'srcset') value = finalSrcset(value);
     if (attr === 'width' || attr === 'height') value = /^\d+$/.test(raw) ? raw : null;
     if (value != null) el.setAttribute(attr, value);
   }

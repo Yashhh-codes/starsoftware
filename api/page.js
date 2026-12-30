@@ -25,7 +25,7 @@
 //   https://starsoftware.co).
 
 import { APP_SEGMENTS } from '../src/data/publicPages.js';
-import { finalHref } from '../src/utils/finalLink.js';
+import { finalHref, finalSrc, finalSrcset } from '../src/utils/finalLink.js';
 
 const WP_API = (process.env.WP_API_URL || 'https://cms.starsoftware.co/wp-json/wp/v2').replace(/\/$/, '');
 const WP_ORIGIN = new URL(WP_API).origin;
@@ -96,7 +96,9 @@ const textOf = (html) => decodeEntities(String(html ?? '').replace(/<[^>]*>/g, '
 // styles, embeds or inline event handlers. Links to the WordPress host are
 // pointed at the public site, and links to this site's own pages straight at
 // their final address (src/utils/finalLink.js), so none goes through a
-// redirect. Exported so it can be tested on real posts.
+// redirect; images in the post on the old starsoftware.co/wp-content address
+// load from cms.starsoftware.co directly. Exported so it can be tested on real
+// posts.
 export function cleanBody(html) {
   return String(html ?? '')
     .replace(/<(script|style|noscript|iframe|object|embed|form)\b[\s\S]*?<\/\1\s*>/gi, '')
@@ -104,7 +106,9 @@ export function cleanBody(html) {
     .replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
     .replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1="#"')
     .replace(new RegExp(`href=(["'])${escapeRe(WP_ORIGIN)}/(?!wp-content/)`, 'g'), `href=$1${SITE}/`)
-    .replace(/\bhref=(["'])([^"']*)\1/gi, (match, quote, href) => `href=${quote}${finalHref(href)}${quote}`);
+    .replace(/\bhref=(["'])([^"']*)\1/gi, (match, quote, href) => `href=${quote}${finalHref(href)}${quote}`)
+    .replace(/\b(src|data-src)=(["'])([^"']*)\2/gi, (match, attr, quote, src) => `${attr}=${quote}${finalSrc(src)}${quote}`)
+    .replace(/\b(srcset|data-srcset)=(["'])([^"']*)\2/gi, (match, attr, quote, set) => `${attr}=${quote}${finalSrcset(set)}${quote}`);
 }
 
 // Yoast's structured data, with any WordPress-host addresses moved to the

@@ -4,6 +4,7 @@ import { articlePath } from '../data/sitePaths';
 import { ArrowRight, Layers } from 'lucide-react';
 import { TOPIC_ICONS } from './ResourceSections';
 import { formatResourceDate } from '../data/resourcesData';
+import { finalSrc } from '../utils/finalLink';
 
 // An article card: artwork, topic kicker, title, summary, date and read
 // time. Used by the hub's library and an article's "Keep reading" row.
@@ -15,7 +16,7 @@ export default function ArticleCard({ article }) {
           of it and the frame matches its 16:10 shape. */}
       <div className="rh-card-media">
         {article.image ? (
-          <img src={article.image} alt="" className="rh-card-image" loading="lazy" />
+          <img src={finalSrc(article.image)} alt="" className="rh-card-image" loading="lazy" />
         ) : (
           <MediaIcon size={56} strokeWidth={1.5} className="rh-card-media-icon" />
         )}

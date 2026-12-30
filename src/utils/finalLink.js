@@ -52,3 +52,39 @@ export function finalHref(href) {
   const out = `${path}${query}${hash}`;
   return origin ? `${SITE}${out}` : out;
 }
+
+// An image on this site's old WordPress address (starsoftware.co/wp-content/…,
+// which redirects to cms.starsoftware.co) pointed straight at where it lives,
+// so the browser and crawlers fetch it without a redirect. Any other address
+// comes back as it was.
+// Used only where an image is shown on the page, never for share images or
+// other page metadata.
+const CMS = 'https://cms.starsoftware.co';
+const OLD_UPLOADS = /^(?:https?:)?\/\/(?:(?:www|cms)\.)?starsoftware\.co(\/wp-content\/\S*)$/i;
+
+// Images far too heavy to show as they are, each with the same photo saved
+// small in the media library (checked side by side).
+const LIGHTER = {
+  // UPM case study photo: 7.8 MB JPEG → 73 KB WebP.
+  '/wp-content/uploads/2023/11/revenue-operations-concept.jpg':
+    '/wp-content/uploads/2024/12/revenue-operations-concept_56_11zon-1536x1022.webp',
+};
+
+export function finalSrc(src) {
+  if (typeof src !== 'string') return src;
+  const match = src.trim().match(OLD_UPLOADS);
+  if (!match) return src;
+  return `${CMS}${LIGHTER[match[1]] || match[1]}`;
+}
+
+// The same for every candidate in a srcset ("url 300w, url 768w").
+export function finalSrcset(srcset) {
+  if (typeof srcset !== 'string') return srcset;
+  return srcset
+    .split(',')
+    .map((candidate) => {
+      const [url, ...descriptor] = candidate.trim().split(/\s+/);
+      return [finalSrc(url), ...descriptor].join(' ');
+    })
+    .join(', ');
+}
