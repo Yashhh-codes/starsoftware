@@ -111,7 +111,13 @@ function recordOf(name, result) {
   }
   if (result.pages) record.pages = result.pages;
   record.for_review = fieldsOf(result).filter(toReview).map((f) => f.label);
-  if (result.tables?.length) record.tables = result.tables.map((t) => ({ columns: t.cols.map((c) => c.label), rows: t.rows.map((r) => r.map((c) => c.value)) }));
+  if (result.tables?.length) {
+    record.tables = result.tables.map((t) => ({
+      columns: t.cols.map((c) => (c.alt?.length ? `${c.label} (also read as ${c.alt.join(', ')})` : c.label)),
+      ...(t.units?.some(Boolean) ? { units: t.units } : {}),
+      rows: t.rows.map((r) => r.map((c) => c.value)),
+    }));
+  }
   if (result.text?.length) record.text = result.text.map((l) => l.text);
   return JSON.stringify(record, null, 2);
 }
@@ -478,7 +484,7 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
             <b>{review.length ? `${review.length} ${review.length === 1 ? 'field goes' : 'fields go'} to review` : 'Every field read'}</b>
             <small>
               {review.length
-                ? `${review.map((f) => f.label).join(', ')} read with under ${REVIEW_BELOW}% confidence, so a person checks ${review.length === 1 ? 'it' : 'them'} before release.`
+                ? `${review.length > 5 ? `${review.slice(0, 4).map((f) => f.label).join(', ')} and ${review.length - 4} more` : review.map((f) => f.label).join(', ')} read with under ${REVIEW_BELOW}% confidence, so a person checks ${review.length === 1 ? 'it' : 'them'} before release. Each is marked in amber above.`
                 : `Each scored value came back with ${REVIEW_BELOW}% confidence or more.`}
             </small>
           </div>
@@ -545,20 +551,23 @@ function Count({ to }) {
   return n;
 }
 
-const TOP = ['heat', 'grade'];
-const symOf = (f) => f.path?.[f.path.length - 1] || f.label;
+const TOP = ['heat', 'grade', 'ctype'];
+const symOf = (f) => (f.path?.[f.path.length - 1] || f.label).replace(/_\d+$/, '');
 const nameOf = (f) => f.label.replace(/\s*\([^)]*\)\s*$/, '');
 const KIND_BY_TITLE = { Certificate: 'cert', 'Chemical composition': 'chem', 'Mechanical properties': 'mech' };
 const kindOfGroup = (g) => g.kind || KIND_BY_TITLE[g.title] || 'more';
 const withUnit = (f) => (f.unit ? (f.unit === '%' ? `${f.value}%` : `${f.value} ${f.unit}`) : f.value);
+const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-// The record: the headline numbers, the material's identity, the chemistry
-// as element tiles, the mechanical results, then every other group the
-// service returned.
+// The record: the headline numbers, then each part of the certificate in a
+// form that suits it: the identity, the standards as a register, the
+// chemistry as element tiles, the mechanical results, the item tables, the
+// parties with their addresses, the tests and remarks, and the remaining
+// readings as compact lists.
 function Record({ result, fields, review, avg }) {
   const cert = result.groups.filter((g) => kindOfGroup(g) === 'cert').flatMap((g) => g.fields);
   const top = TOP.map((k) => cert.find((f) => f.k === k)).filter(Boolean);
-  const spec = cert.find((f) => f.k === 'spec');
+  const spec = cert.find((f) => f.k === 'spec'); // older results kept the specs with the certificate
   const rest = cert.filter((f) => !TOP.includes(f.k) && f.k !== 'spec');
   let n = 0;
   const card = () => ({ style: { '--i': n++ } });
@@ -574,42 +583,48 @@ function Record({ result, fields, review, avg }) {
 
       {cert.length > 0 && (
         <section className="lr-card" {...card()}>
-          <h5 className="lr-h">Material identity<small>{cert.length} {cert.length === 1 ? 'field' : 'fields'}</small></h5>
-          {(top.length > 0 || spec) && (
+          <h5 className="lr-h">Material identity<small>{count(cert.length, 'field', 'fields')}</small></h5>
+          {top.length > 0 && (
             <div className="lr-id">
               {top.map((f) => (
                 <div key={f.k} className={`lr-id-main${toReview(f) ? ' is-review' : ''}`}>
                   <span>{f.label}</span>
-                  <b className={f.k === 'heat' ? 'is-mono' : undefined}>{f.value}</b>
+                  {f.list ? (
+                    <ul className="lr-grades">
+                      {f.list.map((g, i) => <li key={g} className={i === 0 ? 'is-first' : undefined}>{g}</li>)}
+                    </ul>
+                  ) : (
+                    <b className={f.k === 'heat' ? 'is-mono' : undefined}>{f.value}</b>
+                  )}
                   <Conf f={f} />
                 </div>
               ))}
-              {spec && (
-                <div className={`lr-id-main lr-id-spec${toReview(spec) ? ' is-review' : ''}`}>
-                  <span>{spec.label}</span>
-                  <ul aria-label="Specifications this document is linked to">
-                    {(spec.list?.length ? spec.list : [spec.value]).map((sp) => {
-                      const [body, code] = splitSpec(sp);
-                      return <li key={sp}><a href="#standards">{body && <small>{body}</small>}{code}</a></li>;
-                    })}
-                  </ul>
-                  <Conf f={spec} />
-                </div>
-              )}
             </div>
           )}
+          {spec && <Standards fields={(spec.list || [spec.value]).map((v) => ({ k: v, label: v, value: v, conf: spec.conf }))} />}
           {rest.length > 0 && <FieldGrid fields={rest} />}
         </section>
       )}
 
       {result.groups.map((g) => {
         const kind = kindOfGroup(g);
-        if (kind === 'cert' || !g.fields.length) return null;
+        if (kind === 'cert' || (!g.fields.length && !g.tables?.length)) return null;
+        const head = (meta) => <h5 className="lr-h">{g.title}<small>{meta}</small></h5>;
+
+        if (kind === 'specs') {
+          const low = g.fields.filter(toReview).length;
+          return (
+            <section key={g.title} className="lr-card" {...card()}>
+              {head(`${count(g.fields.length, 'standard', 'standards')}${low ? ` · ${low} for review` : ''}`)}
+              <Standards fields={g.fields} />
+            </section>
+          );
+        }
         if (kind === 'chem') {
           const unit = g.fields[0].unit;
           return (
             <section key={g.title} className="lr-card" {...card()}>
-              <h5 className="lr-h">{g.title}<small>{g.fields.length} elements · {unit === '%' || !unit ? 'wt %' : unit}</small></h5>
+              {head(`${count(g.fields.length, 'element', 'elements')} · ${unit === '%' || !unit ? 'wt %' : unit}`)}
               <ul className="lr-chem">
                 {g.fields.map((f, i) => (
                   <li key={f.k} className={toReview(f) ? 'is-review' : undefined} style={{ '--j': i }} title={f.label}>
@@ -627,7 +642,7 @@ function Record({ result, fields, review, avg }) {
         if (kind === 'mech') {
           return (
             <section key={g.title} className="lr-card" {...card()}>
-              <h5 className="lr-h">{g.title}<small>{g.fields.length} {g.fields.length === 1 ? 'result' : 'results'}</small></h5>
+              {head(`${count(g.fields.length, 'result', 'results')}${g.items?.length ? ` · ${g.items.length === 1 ? `item ${g.items[0]}` : `${g.items.length} items`}` : ''}`)}
               <ul className="lr-mech">
                 {g.fields.map((f) => (
                   <li key={f.k} className={toReview(f) ? 'is-review' : undefined}>
@@ -645,9 +660,84 @@ function Record({ result, fields, review, avg }) {
             </section>
           );
         }
+        if (kind === 'items') {
+          return (
+            <section key={g.title} className="lr-card" {...card()}>
+              {head(count(g.tables.reduce((s, t) => s + t.rows.length, 0), 'row', 'rows'))}
+              {g.tables.map((t, i) => <DataTable key={i} table={t} />)}
+            </section>
+          );
+        }
+        if (kind === 'parties') {
+          const refs = g.fields.filter((f) => !f.block);
+          const blocks = g.fields.filter((f) => f.block);
+          return (
+            <section key={g.title} className="lr-card" {...card()}>
+              {head(count(g.fields.length, 'field', 'fields'))}
+              {refs.length > 0 && <FieldGrid fields={refs} />}
+              {blocks.length > 0 && (
+                <ul className="lr-addr">
+                  {blocks.map((f) => (
+                    <li key={f.k} className={toReview(f) ? 'is-review' : undefined}>
+                      <span className="lr-addr-h">{f.label}<Conf f={f} /></span>
+                      <address>{f.value}</address>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          );
+        }
+        if (kind === 'tests') {
+          const plain = g.fields.filter((f) => !f.block && !f.country);
+          const notes = g.fields.filter((f) => f.block);
+          const countries = g.fields.filter((f) => f.country);
+          return (
+            <section key={g.title} className="lr-card" {...card()}>
+              {head(count(g.fields.length, 'field', 'fields'))}
+              {plain.length > 0 && <FieldGrid fields={plain} />}
+              {notes.map((f) => (
+                <div key={f.k} className={`lr-note${toReview(f) ? ' is-review' : ''}`}>
+                  <span className="lr-addr-h">{f.label}<Conf f={f} /></span>
+                  <p>{f.value}</p>
+                </div>
+              ))}
+              {countries.length > 0 && (
+                <div className="lr-ctry">
+                  <span className="lr-addr-h">Countries named on the certificate</span>
+                  <ul>
+                    {countries.map((f) => (
+                      <li key={f.k} className={toReview(f) ? 'is-review' : undefined}>
+                        {f.value}<Conf f={f} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </section>
+          );
+        }
+        if (kind === 'other' || kind === 'unclear') {
+          return (
+            <section key={g.title} className={`lr-card${kind === 'unclear' ? ' is-quiet' : ''}`} {...card()}>
+              {head(kind === 'unclear' ? `${count(g.fields.length, 'reading', 'readings')} under 50% confidence` : count(g.fields.length, 'reading', 'readings'))}
+              <table className="lr-kv">
+                <tbody>
+                  {g.fields.map((f) => (
+                    <tr key={f.k} className={toReview(f) ? 'is-review' : undefined}>
+                      <th scope="row">{f.label}</th>
+                      <td>{withUnit(f)}</td>
+                      <td className="lr-kv-c">{f.conf != null ? `${f.conf}%` : ''}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          );
+        }
         return (
           <section key={g.title} className="lr-card" {...card()}>
-            <h5 className="lr-h">{g.title}<small>{g.fields.length} {g.fields.length === 1 ? 'field' : 'fields'}</small></h5>
+            {head(count(g.fields.length, 'field', 'fields'))}
             <FieldGrid fields={g.fields} />
           </section>
         );
@@ -656,16 +746,67 @@ function Record({ result, fields, review, avg }) {
   );
 }
 
+// The standards as a register: body, number, revision and class, each with
+// its confidence; those under the threshold are marked.
+function Standards({ fields }) {
+  return (
+    <ul className="lr-std">
+      {fields.map((f) => {
+        const [body, code] = f.body ? [f.body, f.code] : splitSpec(f.label);
+        return (
+          <li key={f.k} className={toReview(f) ? 'is-review' : undefined}>
+            <a href="#standards" title={f.conf != null ? `${f.value} · ${f.conf}% confidence` : f.value}>
+              {body && <small>{body}</small>}
+              <b>{code}</b>
+              {f.rev && <span className="lr-std-rev">/{f.rev}</span>}
+              {f.extra && <span className="lr-std-x">{f.extra}</span>}
+            </a>
+            {f.conf != null && <i>{f.conf}%</i>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 function FieldGrid({ fields }) {
   return (
     <dl className="lr-grid">
       {fields.map((f) => (
-        <div key={f.k} className={toReview(f) ? 'is-review' : undefined}>
+        <div key={f.k} className={`${toReview(f) ? 'is-review' : ''}${f.block ? ' is-block' : ''}`.trim() || undefined}>
           <dt>{f.label}<Conf f={f} /></dt>
           <dd>{withUnit(f)}</dd>
         </div>
       ))}
     </dl>
+  );
+}
+
+// A table as the service read it: the headings, a row of units if there is
+// one, and each cell with its confidence.
+function DataTable({ table: t, scores = false }) {
+  const units = t.units?.some(Boolean) ? t.units : t.cols.some((c) => c.unit) ? t.cols.map((c) => c.unit || '') : null;
+  return (
+    <div className="lr-table-wrap" tabIndex={0}>
+      <table className="lr-table">
+        <thead>
+          <tr>{t.cols.map((c, ci) => <th key={ci} scope="col">{c.label || `Column ${ci + 1}`}{c.alt?.length > 0 && <small className="lr-th-alt">also read as {c.alt.join(', ')}</small>}</th>)}</tr>
+          {units && <tr className="lr-table-u">{units.map((u, ci) => <th key={ci} scope="col">{u}</th>)}</tr>}
+        </thead>
+        <tbody>
+          {t.rows.map((r, ri) => (
+            <tr key={ri}>
+              {r.map((cell, ci) => (
+                <td key={ci} className={cell.conf != null && cell.conf < REVIEW_BELOW ? 'is-review' : undefined}>
+                  {cell.value || '—'}
+                  {scores && cell.conf != null && cell.value && <small>{cell.conf}%</small>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -675,42 +816,22 @@ function Source({ result }) {
   const tables = result.tables || [];
   const text = result.text || [];
   const pages = new Set(text.map((l) => l.page)).size > 1;
+  const name = (t, i) => (t.kind === 'chem' ? 'Chemistry table' : t.kind === 'mech' ? 'Mechanical table' : t.kind === 'items' ? 'Item table' : `Table ${i + 1}`);
   return (
     <div className="lr">
       {tables.map((t, i) => (
         <section key={i} className="lr-card" style={{ '--i': i }}>
-          <h5 className="lr-h">
-            {t.kind === 'chem' ? 'Chemistry table' : t.kind === 'mech' ? 'Mechanical table' : `Table ${i + 1}`}
-            <small>{t.cols.length} columns · {t.rows.length} {t.rows.length === 1 ? 'row' : 'rows'}</small>
-          </h5>
-          <div className="lr-table-wrap" tabIndex={0}>
-            <table className="lr-table">
-              <thead>
-                <tr>{t.cols.map((c, ci) => <th key={ci} scope="col">{c.label || `Column ${ci + 1}`}</th>)}</tr>
-              </thead>
-              <tbody>
-                {t.rows.map((r, ri) => (
-                  <tr key={ri}>
-                    {r.map((cell, ci) => (
-                      <td key={ci} className={cell.conf != null && cell.conf < REVIEW_BELOW ? 'is-review' : undefined}>
-                        {cell.value || '—'}
-                        {cell.conf != null && <small>{cell.conf}%</small>}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <h5 className="lr-h">{name(t, i)}<small>{t.cols.length} columns · {count(t.rows.length, 'row', 'rows')}</small></h5>
+          <DataTable table={t} scores />
         </section>
       ))}
       {text.length > 0 && (
         <section className="lr-card" style={{ '--i': tables.length }}>
-          <h5 className="lr-h">Text read from the document<small>{text.length} lines</small></h5>
+          <h5 className="lr-h">Text read from the document<small>{text.length} lines{pages ? ` · ${new Set(text.map((l) => l.page)).size} pages` : ''}</small></h5>
           <ol className="lr-text">
             {text.map((l, i) => (
               <li key={i} className={l.conf != null && l.conf < REVIEW_BELOW ? 'is-review' : undefined}>
-                <span>{pages ? `p${l.page} · ` : ''}{l.text}</span>
+                <span>{pages ? <em>p{l.page}</em> : null}{l.text}</span>
                 {l.conf != null && <small>{l.conf}%</small>}
               </li>
             ))}
