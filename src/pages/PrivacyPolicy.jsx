@@ -25,11 +25,15 @@ const WORDS = JSON.stringify(PRIVACY).split(/\s+/).length;
 const READ_MIN = Math.max(1, Math.round(WORDS / 230));
 
 
-// Email addresses and web addresses in the policy's text become links.
+// Email addresses and web addresses in the policy's text become links. The
+// platform.starsoftware.co subdomain the policy names no longer has pages of
+// its own (it redirects to the main site), so it stays plain text: a link
+// to it would only be a chain of redirects.
 const LINK = /(info@starsoftware\.co|https?:\/\/[^\s,)]+[^\s,.)])/g;
+const NOT_LINKED = /^https?:\/\/platform\.starsoftware\.co(?:\/|$)/i;
 function Rich({ text }) {
   return text.split(LINK).map((part, i) => {
-    if (i % 2 === 0) return <Fragment key={i}>{part}</Fragment>;
+    if (i % 2 === 0 || NOT_LINKED.test(part)) return <Fragment key={i}>{part}</Fragment>;
     const mail = part.includes('@');
     return (
       <a key={i} href={mail ? `mailto:${part}` : part} {...(mail ? {} : { target: '_blank', rel: 'noreferrer' })}>
