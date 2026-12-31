@@ -94,6 +94,7 @@ export default function CertDemo({ demo }) {
   const [view, setView] = useState('fields');
   const [dragging, setDragging] = useState(false);
   const rightRef = useRef(null);
+  const [contentsSlot, setContentsSlot] = useState(null); // where LiveRead lists its record's sections
   const onScreen = useInView(rightRef, { threshold: 0.3, once: true });
 
   const sample = demo.samples[pick];
@@ -242,6 +243,7 @@ export default function CertDemo({ demo }) {
           ) : (
             demo.note && <p className="md-note">{demo.note}</p>
           )}
+          {own && <div className="lr-toc-slot" ref={setContentsSlot} />}
         </div>
 
         <div className="md-right" ref={rightRef}>
@@ -250,6 +252,7 @@ export default function CertDemo({ demo }) {
               key={`${own.name}-${own.size}-${own.lastModified}`}
               demo={demo}
               file={own}
+              contentsSlot={contentsSlot}
               onPhase={setOwnPhase}
               onSend={() => { setUpload({ name: own.name, type: own.type, size: own.size, file: own }); setOwn(null); }}
               onAnother={() => fileRef.current?.click()}

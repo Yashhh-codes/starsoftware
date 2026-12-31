@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Icon from '../home/Icon';
 import { usePrefersReducedMotion } from '../../hooks/useHomeMotion';
 import { MAX_FILE_BYTES, checkWorkEmail } from '../../../server/mtrExtract.js';
@@ -12,6 +13,9 @@ import { MAX_FILE_BYTES, checkWorkEmail } from '../../../server/mtrExtract.js';
 // results, each with its confidence where the service gives one. They are
 // shown the way the samples are. If the reading isn't available or fails,
 // the visitor can still send the file to the team (onSend).
+//
+// A finished record is a list of sections that open and close. Its contents
+// list is drawn in the demo's left column (contentsSlot, from CertDemo).
 
 const API_URL = '/api/mtr-extract/'; // trailing slash: the site adds one to every address
 const EMAIL_KEY = 'star-mtr-work-email';
@@ -19,6 +23,7 @@ const EMAIL_DAYS = 30; // a confirmed work email is remembered for a month, then
 const RESEND_S = 30; // wait before another code can be sent
 const IMG_EDGE = 2400; // longest side an image is sent at
 const SLOW_S = 45; // a read usually takes 30 to 60 seconds
+const TOP_GAP = 84; // room for the floating section bar (matches .lr-toc's top in CertPages.css)
 const REVIEW_BELOW = 80; // confidence (%) under which a value goes to review
 const STEPS = ['Upload the file', 'Read the document', 'Find the fields', 'Structure the record'];
 
@@ -129,7 +134,7 @@ function stageOf(s) {
   return 'Still reading…';
 }
 
-export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
+export default function LiveRead({ demo, file, contentsSlot, onSend, onAnother, onPhase }) {
   const kind = kindOf(file);
   const [email, setEmail] = useState(() => readStored()?.email || '');
   const [emailError, setEmailError] = useState('');
@@ -145,6 +150,10 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
   const [secs, setSecs] = useState(0);
   const [view, setView] = useState('record');
   const [copied, setCopied] = useState(false);
+  const sections = useMemo(() => (result ? sectionsOf(result) : []), [result]);
+  const [open, setOpen] = useState(() => new Set()); // ids of the open sections
+  const [goTo, setGoTo] = useState(null); // { id } of the section to bring into view
+  const reduce = usePrefersReducedMotion();
   const [url, setUrl] = useState('');
   const request = useRef(null);
   const emailRef = useRef(null);
@@ -156,6 +165,24 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
   }, [file]);
 
   useEffect(() => onPhase?.(phase), [phase, onPhase]);
+
+  // A new record opens on what people look for first; the rest stays closed.
+  useEffect(() => setOpen(new Set(sections.filter((s) => s.first).map((s) => s.id))), [sections]);
+
+  // From the contents list: once the section is open, bring it into view and
+  // move the focus to its heading.
+  useEffect(() => {
+    if (!goTo) return;
+    const el = document.getElementById(goTo.id);
+    if (!el) return;
+    // Under the page's floating section bar; near the end of the record, only
+    // as far as keeps the whole contents list in view.
+    const toc = contentsSlot?.querySelector('.lr-toc');
+    let by = el.getBoundingClientRect().top - TOP_GAP;
+    if (toc) by = Math.min(by, contentsSlot.parentElement.getBoundingClientRect().bottom - toc.offsetHeight - TOP_GAP - 28);
+    window.scrollBy({ top: by, behavior: reduce ? 'auto' : 'smooth' });
+    el.querySelector('.lr-toggle')?.focus({ preventScroll: true });
+  }, [goTo, reduce, contentsSlot]);
 
   const read = async (mail, pass) => {
     request.current?.abort();
@@ -378,6 +405,19 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
       ? 'Not read'
       : `${secs.toFixed(0)} s`;
 
+  const toggle = (id) => setOpen((was) => {
+    const now = new Set(was);
+    if (!now.delete(id)) now.add(id);
+    return now;
+  });
+  const visit = (id) => {
+    setView('record');
+    setOpen((was) => new Set(was).add(id));
+    setGoTo({ id });
+  };
+  const allOpen = sections.length > 0 && sections.every((s) => open.has(s.id));
+  const toggleAll = () => setOpen(new Set(allOpen ? [] : sections.map((s) => s.id)));
+
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(json);
@@ -464,7 +504,10 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
         </div>
       )}
 
-      {done && view === 'record' && <Record result={result} fields={fields} review={review} avg={avg} />}
+      {done && contentsSlot && createPortal(<Contents sections={sections} live={view === 'record'} onVisit={visit} />, contentsSlot)}
+      {done && view === 'record' && (
+        <Record result={result} sections={sections} fields={fields} review={review} avg={avg} open={open} onToggle={toggle} allOpen={allOpen} onToggleAll={toggleAll} />
+      )}
       {done && view === 'source' && <Source result={result} />}
       {done && view === 'doc' && docView(false)}
       {done && view === 'json' && (
@@ -484,9 +527,10 @@ export default function LiveRead({ demo, file, onSend, onAnother, onPhase }) {
             <b>{review.length ? `${review.length} ${review.length === 1 ? 'field goes' : 'fields go'} to review` : 'Every field read'}</b>
             <small>
               {review.length
-                ? `${review.length > 5 ? `${review.slice(0, 4).map((f) => f.label).join(', ')} and ${review.length - 4} more` : review.map((f) => f.label).join(', ')} read with under ${REVIEW_BELOW}% confidence, so a person checks ${review.length === 1 ? 'it' : 'them'} before release. Each is marked in amber above.`
+                ? `${review.length > 5 ? `${review.slice(0, 4).map((f) => f.label).join(', ')} and ${review.length - 4} more` : review.map((f) => f.label).join(', ')} read with under ${REVIEW_BELOW}% confidence, so a person checks ${review.length === 1 ? 'it' : 'them'} before release. ${review.length === 1 ? 'It’s' : 'Each is'} marked in amber above.`
                 : `Each scored value came back with ${REVIEW_BELOW}% confidence or more.`}
             </small>
+            {review.length > 0 && <p className="lr-flow">Your workflow will be defined with your requirements.</p>}
           </div>
         </div>
       )}
@@ -559,191 +603,296 @@ const kindOfGroup = (g) => g.kind || KIND_BY_TITLE[g.title] || 'more';
 const withUnit = (f) => (f.unit ? (f.unit === '%' ? `${f.value}%` : `${f.value} ${f.unit}`) : f.value);
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-// The record: the headline numbers, then each part of the certificate in a
-// form that suits it: the identity, the standards as a register, the
-// chemistry as element tiles, the mechanical results, the item tables, the
-// parties with their addresses, the tests and remarks, and the remaining
-// readings as compact lists.
-function Record({ result, fields, review, avg }) {
-  const cert = result.groups.filter((g) => kindOfGroup(g) === 'cert').flatMap((g) => g.fields);
-  const top = TOP.map((k) => cert.find((f) => f.k === k)).filter(Boolean);
-  const spec = cert.find((f) => f.k === 'spec'); // older results kept the specs with the certificate
-  const rest = cert.filter((f) => !TOP.includes(f.k) && f.k !== 'spec');
-  let n = 0;
-  const card = () => ({ style: { '--i': n++ } });
+// The record's sections, in order: each part of the certificate, with a
+// certificate of several heats giving each heat one section (its chemistry,
+// mechanical results and tests together). `first` ones start open.
+const HEAT_TITLE = /^(.*?) · Heat (.+)$/;
+function sectionsOf(result) {
+  const cert = result.groups.filter((g) => kindOfGroup(g) === 'cert');
+  const list = [];
+  if (cert.length) list.push({ title: 'Material identity', kind: 'cert', parts: cert, first: true });
+  for (const g of result.groups) {
+    const kind = kindOfGroup(g);
+    if (kind === 'cert' || (!g.fields.length && !g.tables?.length)) continue;
+    const m = HEAT_TITLE.exec(g.title);
+    if (!m) {
+      list.push({ title: g.title, kind, parts: [g], first: kind === 'chem' || kind === 'mech' });
+      continue;
+    }
+    const at = list.find((s) => s.heat === m[2]);
+    if (at) at.parts.push(g);
+    else list.push({ title: `Heat ${m[2]}`, heat: m[2], kind: 'heat', parts: [g], first: !list.some((s) => s.heat) });
+  }
+  return list.map((s, i) => ({ ...s, id: `mtr-part-${i + 1}`, meta: metaOf(s), low: s.parts.flatMap((g) => g.fields).filter(toReview).length }));
+}
+
+function metaOf({ kind, parts }) {
+  const n = parts.reduce((sum, g) => sum + g.fields.length, 0);
+  const rows = parts.reduce((sum, g) => sum + (g.tables || []).reduce((t, x) => t + x.rows.length, 0), 0);
+  if (kind === 'heat') {
+    const of = (k) => parts.filter((g) => kindOfGroup(g) === k).reduce((sum, g) => sum + g.fields.length, 0);
+    return [of('chem') && count(of('chem'), 'element', 'elements'), of('mech') && count(of('mech'), 'result', 'results')].filter(Boolean).join(' · ') || count(n, 'field', 'fields');
+  }
+  if (kind === 'chem') return count(n, 'element', 'elements');
+  if (kind === 'mech') return count(n, 'result', 'results');
+  if (kind === 'specs') return count(n, 'standard', 'standards');
+  if (rows) return count(rows, 'row', 'rows');
+  if (kind === 'other' || kind === 'unclear') return count(n, 'reading', 'readings');
+  return count(n, 'field', 'fields');
+}
+
+// The contents list beside the record: a click opens that section and brings
+// it into view; the one being read is marked as the page scrolls.
+function Contents({ sections, live, onVisit }) {
+  const [at, setAt] = useState(null);
+  const picked = useRef(null); // the section just clicked stays marked until the visitor scrolls
+  const listRef = useRef(null);
+
+  useEffect(() => {
+    if (!live) {
+      setAt(null);
+      return undefined;
+    }
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let now = picked.current || sections[0]?.id;
+      if (!picked.current) for (const s of sections) {
+        const el = document.getElementById(s.id);
+        if (el && el.getBoundingClientRect().top <= 130) now = s.id;
+      }
+      setAt(now);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const onHand = (e) => { if (!e.target.closest?.('.lr-toc')) picked.current = null; };
+    const HAND = ['wheel', 'touchmove', 'pointerdown', 'keydown'];
+    update();
+    HAND.forEach((t) => window.addEventListener(t, onHand, { passive: true }));
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      HAND.forEach((t) => window.removeEventListener(t, onHand));
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [sections, live]);
+
+  // Keep the marked line in sight when the list itself scrolls.
+  useEffect(() => {
+    const list = listRef.current;
+    const on = list?.querySelector('[aria-current]');
+    if (!on || list.scrollHeight <= list.clientHeight) return;
+    const top = on.offsetTop - list.offsetTop;
+    if (top < list.scrollTop + 8) list.scrollTop = top - 8;
+    else if (top + on.offsetHeight > list.scrollTop + list.clientHeight - 8) list.scrollTop = top + on.offsetHeight - list.clientHeight + 8;
+  }, [at]);
 
   return (
+    <nav className="lr-toc" aria-label="Extracted information">
+      <p className="lr-toc-h">Extracted information<small>{count(sections.length, 'section', 'sections')}</small></p>
+      <ul ref={listRef}>
+        {sections.map((s) => (
+          <li key={s.id}>
+            <button type="button" aria-current={at === s.id ? 'true' : undefined} onClick={() => { picked.current = s.id; setAt(s.id); onVisit(s.id); }}>
+              <span><b>{s.title}</b>{s.low > 0 ? <i>{s.low} to review</i> : <small>{s.meta}</small>}</span>
+              <Icon name="arr" />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+// The record: the headline numbers, then its sections, each opening and
+// closing under its own heading.
+function Record({ result, sections, fields, review, avg, open, onToggle, allOpen, onToggleAll }) {
+  return (
     <div className="lr">
-      <dl className="lr-kpis" {...card()}>
+      <dl className="lr-kpis" style={{ '--i': 0 }}>
         <div><dt>Fields extracted</dt><dd><Count to={fields.length} /></dd></div>
         <div><dt>Avg. confidence</dt><dd>{avg == null ? '–' : <><Count to={avg} /><small>%</small></>}</dd></div>
         <div className={review.length ? 'is-warn' : 'is-ok'}><dt>For review</dt><dd><Count to={review.length} /></dd></div>
         <div><dt>Read time</dt><dd>{result.seconds ? <><Count to={result.seconds} /><small> s</small></> : '–'}</dd></div>
       </dl>
+      <SectionBar n={sections.length} allOpen={allOpen} onToggleAll={onToggleAll} />
+      {sections.map((s, i) => (
+        <Section key={s.id} {...s} i={i + 2} quiet={s.kind === 'unclear'} on={open.has(s.id)} onToggle={() => onToggle(s.id)}>
+          {s.parts.map((g) => (s.kind === 'heat' ? (
+            <div key={g.title} className="lr-part">
+              <h6>{HEAT_TITLE.exec(g.title)?.[1] || g.title}</h6>
+              <Part g={g} />
+            </div>
+          ) : <Part key={g.title} g={g} />))}
+        </Section>
+      ))}
+    </div>
+  );
+}
 
-      {cert.length > 0 && (
-        <section className="lr-card" {...card()}>
-          <h5 className="lr-h">Material identity<small>{count(cert.length, 'field', 'fields')}</small></h5>
-          {top.length > 0 && (
-            <div className="lr-id">
-              {top.map((f) => (
-                <div key={f.k} className={`lr-id-main${toReview(f) ? ' is-review' : ''}`}>
-                  <span>{f.label}</span>
-                  {f.list ? (
-                    <ul className="lr-grades">
-                      {f.list.map((g, i) => <li key={g} className={i === 0 ? 'is-first' : undefined}>{g}</li>)}
+function SectionBar({ n, allOpen, onToggleAll }) {
+  return (
+    <div className="lr-bar" style={{ '--i': 1 }}>
+      <span>{count(n, 'section', 'sections')}</span>
+      <button type="button" onClick={onToggleAll}>{allOpen ? 'Collapse all' : 'Expand all'}</button>
+    </div>
+  );
+}
+
+// A section that opens and closes under its own heading.
+function Section({ id, title, meta, low = 0, quiet = false, i, on, onToggle, children }) {
+  return (
+    <section id={id} className={`lr-card lr-sec${on ? ' is-open' : ''}${quiet ? ' is-quiet' : ''}`} style={{ '--i': Math.min(i, 8) }}>
+      <h5 className="lr-h">
+        <button type="button" className="lr-toggle" aria-expanded={on} aria-controls={`${id}-body`} onClick={onToggle}>
+          <span className="lr-toggle-t">{title}</span>
+          <small>{meta}</small>
+          {low > 0 && <i className="lr-low">{low} to review</i>}
+          <Icon name="arr" />
+        </button>
+      </h5>
+      <div className="lr-sec-b" id={`${id}-body`} hidden={!on}>{children}</div>
+    </section>
+  );
+}
+
+// One part of the record in the form that suits it: the identity, the
+// standards as a register, the chemistry as element tiles, the mechanical
+// results, lists of coils and items as tables, the parties with their
+// addresses, the tests and remarks, and the remaining readings as lists.
+function Part({ g }) {
+  const kind = kindOfGroup(g);
+  if (kind === 'cert') {
+    const top = TOP.map((k) => g.fields.find((f) => f.k === k)).filter(Boolean);
+    const spec = g.fields.find((f) => f.k === 'spec'); // older results kept the specs with the certificate
+    const rest = g.fields.filter((f) => !TOP.includes(f.k) && f.k !== 'spec');
+    return (
+      <>
+        {top.length > 0 && (
+          <div className="lr-id">
+            {top.map((f) => {
+              const list = f.list || (f.k === 'heat' && f.value.includes(', ') ? f.value.split(', ') : null);
+              return (
+                <div key={f.k} className={`lr-id-main${toReview(f) ? ' is-review' : ''}${list && f.k === 'heat' ? ' is-wide' : ''}`}>
+                  <span>{list && f.k === 'heat' ? 'Heat numbers' : f.label}</span>
+                  {list ? (
+                    <ul className={`lr-grades${f.k === 'heat' ? ' is-mono' : ''}`}>
+                      {list.map((x, i) => <li key={x} className={i === 0 && f.k !== 'heat' ? 'is-first' : undefined}>{x}</li>)}
                     </ul>
                   ) : (
                     <b className={f.k === 'heat' ? 'is-mono' : undefined}>{f.value}</b>
                   )}
                   <Conf f={f} />
                 </div>
-              ))}
-            </div>
-          )}
-          {spec && <Standards fields={(spec.list || [spec.value]).map((v) => ({ k: v, label: v, value: v, conf: spec.conf }))} />}
-          {rest.length > 0 && <FieldGrid fields={rest} />}
-        </section>
-      )}
-
-      {result.groups.map((g) => {
-        const kind = kindOfGroup(g);
-        if (kind === 'cert' || (!g.fields.length && !g.tables?.length)) return null;
-        const head = (meta) => <h5 className="lr-h">{g.title}<small>{meta}</small></h5>;
-
-        if (kind === 'specs') {
-          const low = g.fields.filter(toReview).length;
-          return (
-            <section key={g.title} className="lr-card" {...card()}>
-              {head(`${count(g.fields.length, 'standard', 'standards')}${low ? ` · ${low} for review` : ''}`)}
-              <Standards fields={g.fields} />
-            </section>
-          );
-        }
-        if (kind === 'chem') {
-          const unit = g.fields[0].unit;
-          return (
-            <section key={g.title} className="lr-card" {...card()}>
-              {head(`${count(g.fields.length, 'element', 'elements')} · ${unit === '%' || !unit ? 'wt %' : unit}`)}
-              <ul className="lr-chem">
-                {g.fields.map((f, i) => (
-                  <li key={f.k} className={toReview(f) ? 'is-review' : undefined} style={{ '--j': i }} title={f.label}>
-                    <span className="lr-el">{symOf(f)}</span>
-                    <b>{f.value}{f.unit && f.unit !== '%' && <small> {f.unit}</small>}</b>
-                    <span className="lr-el-name">{nameOf(f)}</span>
-                    {f.limit && <span className="lr-limit">Spec {f.limit}</span>}
-                    {f.conf != null ? <Conf f={f} bar /> : <span className="lr-conf is-na">No score</span>}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        }
-        if (kind === 'mech') {
-          return (
-            <section key={g.title} className="lr-card" {...card()}>
-              {head(`${count(g.fields.length, 'result', 'results')}${g.items?.length ? ` · ${g.items.length === 1 ? `item ${g.items[0]}` : `${g.items.length} items`}` : ''}`)}
-              <ul className="lr-mech">
-                {g.fields.map((f) => (
-                  <li key={f.k} className={toReview(f) ? 'is-review' : undefined}>
-                    <span>{f.label}</span>
-                    <b>{f.value}{f.unit && <small>{f.unit === '%' ? '%' : ` ${f.unit}`}</small>}</b>
-                    {(f.limit || f.conf != null) && (
-                      <span className="lr-mech-foot">
-                        {f.limit && <span className="lr-limit">Spec {f.limit}</span>}
-                        <Conf f={f} />
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        }
-        if (kind === 'items') {
-          return (
-            <section key={g.title} className="lr-card" {...card()}>
-              {head(count(g.tables.reduce((s, t) => s + t.rows.length, 0), 'row', 'rows'))}
-              {g.tables.map((t, i) => <DataTable key={i} table={t} />)}
-            </section>
-          );
-        }
-        if (kind === 'parties') {
-          const refs = g.fields.filter((f) => !f.block);
-          const blocks = g.fields.filter((f) => f.block);
-          return (
-            <section key={g.title} className="lr-card" {...card()}>
-              {head(count(g.fields.length, 'field', 'fields'))}
-              {refs.length > 0 && <FieldGrid fields={refs} />}
-              {blocks.length > 0 && (
-                <ul className="lr-addr">
-                  {blocks.map((f) => (
-                    <li key={f.k} className={toReview(f) ? 'is-review' : undefined}>
-                      <span className="lr-addr-h">{f.label}<Conf f={f} /></span>
-                      <address>{f.value}</address>
-                    </li>
-                  ))}
-                </ul>
+              );
+            })}
+          </div>
+        )}
+        {spec && <Standards fields={(spec.list || [spec.value]).map((v) => ({ k: v, label: v, value: v, conf: spec.conf }))} />}
+        {rest.length > 0 && <FieldGrid fields={rest} />}
+      </>
+    );
+  }
+  if (kind === 'specs') return <Standards fields={g.fields} />;
+  if (kind === 'chem') {
+    const unit = g.fields[0].unit;
+    return (
+      <>
+        <p className="lr-unit">Values in {unit === '%' || !unit ? 'weight %' : unit}</p>
+        <ul className="lr-chem">
+          {g.fields.map((f, i) => (
+            <li key={f.k} className={toReview(f) ? 'is-review' : undefined} style={{ '--j': i }} title={f.label}>
+              <span className="lr-el">{symOf(f)}</span>
+              <b>{f.value}{f.unit && f.unit !== '%' && <small> {f.unit}</small>}</b>
+              <span className="lr-el-name">{nameOf(f)}</span>
+              {f.limit && <span className="lr-limit">Spec {f.limit}</span>}
+              {f.conf != null ? <Conf f={f} bar /> : <span className="lr-conf is-na">No score</span>}
+            </li>
+          ))}
+        </ul>
+      </>
+    );
+  }
+  if (kind === 'mech') {
+    return (
+      <>
+        {g.items?.length > 0 && <p className="lr-unit">{g.items.length === 1 ? 'Item' : 'Items'} {g.items.join(', ')}</p>}
+        <ul className="lr-mech">
+          {g.fields.map((f) => (
+            <li key={f.k} className={toReview(f) ? 'is-review' : undefined}>
+              <span>{f.label}</span>
+              <b>{f.value}{f.unit && <small>{f.unit === '%' ? '%' : ` ${f.unit}`}</small>}</b>
+              {(f.limit || f.conf != null) && (
+                <span className="lr-mech-foot">
+                  {f.limit && <span className="lr-limit">Spec {f.limit}</span>}
+                  <Conf f={f} />
+                </span>
               )}
-            </section>
-          );
-        }
-        if (kind === 'tests') {
-          const plain = g.fields.filter((f) => !f.block && !f.country);
-          const notes = g.fields.filter((f) => f.block);
-          const countries = g.fields.filter((f) => f.country);
-          return (
-            <section key={g.title} className="lr-card" {...card()}>
-              {head(count(g.fields.length, 'field', 'fields'))}
-              {plain.length > 0 && <FieldGrid fields={plain} />}
-              {notes.map((f) => (
-                <div key={f.k} className={`lr-note${toReview(f) ? ' is-review' : ''}`}>
-                  <span className="lr-addr-h">{f.label}<Conf f={f} /></span>
-                  <p>{f.value}</p>
-                </div>
+            </li>
+          ))}
+        </ul>
+      </>
+    );
+  }
+  if (g.tables?.length) return g.tables.map((t, i) => <DataTable key={i} table={t} />);
+  if (kind === 'parties' || kind === 'tests') {
+    const plain = g.fields.filter((f) => !f.block && !f.country);
+    const blocks = g.fields.filter((f) => f.block);
+    const countries = g.fields.filter((f) => f.country);
+    return (
+      <>
+        {plain.length > 0 && <FieldGrid fields={plain} />}
+        {kind === 'parties' && blocks.length > 0 && (
+          <ul className="lr-addr">
+            {blocks.map((f) => (
+              <li key={f.k} className={toReview(f) ? 'is-review' : undefined}>
+                <span className="lr-addr-h">{f.label}<Conf f={f} /></span>
+                <address>{f.value}</address>
+              </li>
+            ))}
+          </ul>
+        )}
+        {kind === 'tests' && blocks.map((f) => (
+          <div key={f.k} className={`lr-note${toReview(f) ? ' is-review' : ''}`}>
+            <span className="lr-addr-h">{f.label}<Conf f={f} /></span>
+            <p>{f.value}</p>
+          </div>
+        ))}
+        {countries.length > 0 && (
+          <div className="lr-ctry">
+            <span className="lr-addr-h">Countries named on the certificate</span>
+            <ul>
+              {countries.map((f) => (
+                <li key={f.k} className={toReview(f) ? 'is-review' : undefined}>
+                  {f.value}<Conf f={f} />
+                </li>
               ))}
-              {countries.length > 0 && (
-                <div className="lr-ctry">
-                  <span className="lr-addr-h">Countries named on the certificate</span>
-                  <ul>
-                    {countries.map((f) => (
-                      <li key={f.k} className={toReview(f) ? 'is-review' : undefined}>
-                        {f.value}<Conf f={f} />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </section>
-          );
-        }
-        if (kind === 'other' || kind === 'unclear') {
-          return (
-            <section key={g.title} className={`lr-card${kind === 'unclear' ? ' is-quiet' : ''}`} {...card()}>
-              {head(kind === 'unclear' ? `${count(g.fields.length, 'reading', 'readings')} under 50% confidence` : count(g.fields.length, 'reading', 'readings'))}
-              <table className="lr-kv">
-                <tbody>
-                  {g.fields.map((f) => (
-                    <tr key={f.k} className={toReview(f) ? 'is-review' : undefined}>
-                      <th scope="row">{f.label}</th>
-                      <td>{withUnit(f)}</td>
-                      <td className="lr-kv-c">{f.conf != null ? `${f.conf}%` : ''}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </section>
-          );
-        }
-        return (
-          <section key={g.title} className="lr-card" {...card()}>
-            {head(count(g.fields.length, 'field', 'fields'))}
-            <FieldGrid fields={g.fields} />
-          </section>
-        );
-      })}
-    </div>
-  );
+            </ul>
+          </div>
+        )}
+      </>
+    );
+  }
+  if (kind === 'other' || kind === 'unclear') {
+    return (
+      <>
+        {kind === 'unclear' && <p className="lr-unit">Read with under 50% confidence, or not readable as a standard</p>}
+        <table className="lr-kv">
+          <tbody>
+            {g.fields.map((f) => (
+              <tr key={f.k} className={toReview(f) ? 'is-review' : undefined}>
+                <th scope="row">{f.label}</th>
+                <td>{withUnit(f)}</td>
+                <td className="lr-kv-c">{f.conf != null ? `${f.conf}%` : ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    );
+  }
+  return <FieldGrid fields={g.fields} />;
 }
 
 // The standards as a register: body, number, revision and class, each with
@@ -817,28 +966,43 @@ function Source({ result }) {
   const text = result.text || [];
   const pages = new Set(text.map((l) => l.page)).size > 1;
   const name = (t, i) => (t.kind === 'chem' ? 'Chemistry table' : t.kind === 'mech' ? 'Mechanical table' : t.kind === 'items' ? 'Item table' : `Table ${i + 1}`);
+  const parts = [
+    ...tables.map((t, i) => ({
+      id: `mtr-table-${i + 1}`,
+      title: name(t, i),
+      meta: `${count(t.cols.length, 'column', 'columns')} · ${count(t.rows.length, 'row', 'rows')}`,
+      body: <DataTable table={t} scores />,
+    })),
+    ...(text.length ? [{
+      id: 'mtr-text',
+      title: 'Text read from the document',
+      meta: `${count(text.length, 'line', 'lines')}${pages ? ` · ${new Set(text.map((l) => l.page)).size} pages` : ''}`,
+      body: (
+        <ol className="lr-text">
+          {text.map((l, i) => (
+            <li key={i} className={toReview(l) ? 'is-review' : undefined}>
+              <span>{pages ? <em>p{l.page}</em> : null}{l.text}</span>
+              {l.conf != null && <small>{l.conf}%</small>}
+            </li>
+          ))}
+        </ol>
+      ),
+    }] : []),
+  ];
+  const [open, setOpen] = useState(() => new Set(parts.slice(0, 1).map((p) => p.id))); // the first starts open
+  const allOpen = parts.every((p) => open.has(p.id));
+  const toggle = (id) => setOpen((was) => {
+    const now = new Set(was);
+    if (!now.delete(id)) now.add(id);
+    return now;
+  });
+  if (!parts.length) return <p className="lr-none">The service sent no tables or page text for this file.</p>;
   return (
     <div className="lr">
-      {tables.map((t, i) => (
-        <section key={i} className="lr-card" style={{ '--i': i }}>
-          <h5 className="lr-h">{name(t, i)}<small>{t.cols.length} columns · {count(t.rows.length, 'row', 'rows')}</small></h5>
-          <DataTable table={t} scores />
-        </section>
+      <SectionBar n={parts.length} allOpen={allOpen} onToggleAll={() => setOpen(new Set(allOpen ? [] : parts.map((p) => p.id)))} />
+      {parts.map(({ body, ...p }, i) => (
+        <Section key={p.id} {...p} i={i + 2} on={open.has(p.id)} onToggle={() => toggle(p.id)}>{body}</Section>
       ))}
-      {text.length > 0 && (
-        <section className="lr-card" style={{ '--i': tables.length }}>
-          <h5 className="lr-h">Text read from the document<small>{text.length} lines{pages ? ` · ${new Set(text.map((l) => l.page)).size} pages` : ''}</small></h5>
-          <ol className="lr-text">
-            {text.map((l, i) => (
-              <li key={i} className={l.conf != null && l.conf < REVIEW_BELOW ? 'is-review' : undefined}>
-                <span>{pages ? <em>p{l.page}</em> : null}{l.text}</span>
-                {l.conf != null && <small>{l.conf}%</small>}
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-      {!tables.length && !text.length && <p className="lr-none">The service sent no tables or page text for this file.</p>}
     </div>
   );
 }

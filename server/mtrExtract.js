@@ -185,11 +185,12 @@ const unitOf = (u) => {
 const tidyText = (v) => clean(v).replace(/\bIbs?\b/g, (m) => m.replace('I', 'l'));
 // A reading can run on into the next label on the line ("6 pcs Weight: 35,280
 // lb"): it's cut there, since that next value is read on its own.
-const ownPart = (v) => tidyText(v).split(/\s+(?=[A-Z][A-Za-z.]*(?:\s[A-Za-z.]+){0,2}\s?:\s)/)[0];
+const partsOf = (v) => tidyText(v).split(/\s+(?=[A-Z][A-Za-z.]*(?:\s[A-Za-z.]+){0,2}\s?:\s)/);
+const ownPart = (v) => partsOf(v)[0];
 const norm = (v) => clean(v).toLowerCase().replace(/[^a-z0-9.]+/g, ' ').trim();
 const slugOf = (v) => clean(v).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
 const ACRONYM = new Set(['ASTM', 'ASME', 'AMS', 'NACE', 'ISO', 'IEC', 'EN', 'UNS', 'PO', 'ID', 'DFARS', 'DFAR', 'API', 'AWS', 'SAE', 'AISI', 'RoHS', 'COA', 'MTR', 'HT']);
-const WORDS = { PROD: 'product', STND: 'standard', STD: 'standard', NO: 'no.', NUM: 'no.', DESC: 'description', QTY: 'quantity', WGT: 'weight', PCS: 'pieces', CERT: 'certificate', DOC: 'document', MECH: '', CHEM: 'chemistry' };
+const WORDS = { PROD: 'product', PRD: 'product', INFO: 'description', NM: 'name', STND: 'standard', STD: 'standard', NO: 'no.', NUM: 'no.', DESC: 'description', QTY: 'quantity', WGT: 'weight', PCS: 'pieces', CERT: 'certificate', DOC: 'document', MECH: '', CHEM: 'chemistry' };
 const LABELS = { MECH_GRAIN: 'Grain size', MECH_DFAR: 'DFARS compliant', MILL_ORDER_NO: 'Mill order no.', CUSTOMER_NO: 'Customer no.', PROD_SPECIFICATION: 'Product specification', DOC_STANDARD: 'Document standard', OTHER: 'Other' };
 // "PROD_SPECIFICATION" -> "Product specification"; "REMARKS" -> "Remarks".
 const labelOf = (type) => {
@@ -289,6 +290,20 @@ function looseFields(list, prefix, kprefix) {
   return out;
 }
 
+// The same list as a table (a column per key, a row per entry) once it is long
+// enough to read as one: 24 coils with their weights are rows, not 144 boxes.
+const TABLE_FROM = 3;
+function rowsTable(list) {
+  const rows = list.filter((o) => o && typeof o === 'object');
+  if (rows.length < TABLE_FROM) return null;
+  const text = (o, key) => (o[key] == null || typeof o[key] === 'object' ? '' : tidyText(o[key]));
+  const keys = [...new Set(rows.flatMap((o) => Object.keys(o)))].filter((key) => !SKIP_KEY.test(key) && rows.some((o) => text(o, key)));
+  if (keys.length < 2) return null;
+  // What the row is about first (coil, heat), then its values.
+  keys.sort((a, b) => Number(/coil|heat/i.test(b)) - Number(/coil|heat/i.test(a)));
+  return { cols: keys.map((key) => ({ label: labelOf(key) })), rows: rows.filter((o) => keys.some((key) => text(o, key))).map((o) => keys.map((key) => ({ value: text(o, key) }))) };
+}
+
 // Standards named in a reading: "ASTM A193/20 CL 1", "AMS 5639/J, AMS 5647/K",
 // "ISO/IEC 17025", "AMS-QQS-763/D".
 const STD_RE = /\b(ASTM|ASME|AMS|NACE|EN|ISO(?:\/IEC)?|API|AWS|SAE|AISI|DIN|JIS|BS|MIL|ASNT)[\s-]*([A-Z]{0,4}[\s-]?\d[\dA-Z.-]*)(?:\s*\/\s*([A-Z0-9]{1,6}(?:-\d{2,4})?[a-z]?)(?![\w]))?((?:\s+(?:CL|CLASS|GR|GRADE|TYPE|TP)\.?(?:\s*[A-Z0-9][\w-]*)?)*)/gi;
@@ -323,6 +338,13 @@ export function shape(raw, filename) {
     for (let n = 2; paths.has(p.join('.')); n += 1) p = [...path.slice(0, -1), `${path[path.length - 1]}_${n}`];
     paths.add(p.join('.'));
     return p;
+  };
+  // A group from a list of entries: every value a field, and the list as a
+  // table when it is a long one.
+  const loose = (title, list, prefix, kprefix) => {
+    const fields = looseFields(list, prefix, kprefix).map(field);
+    const table = rowsTable(list);
+    return { kind: 'more', title, fields, tables: table ? [table] : undefined };
   };
   const field = (f) => {
     shown.push(norm(f.value));
@@ -373,6 +395,13 @@ export function shape(raw, filename) {
         const line = summary.find((s) => /PROD_SPECIFICATION|OTHER/.test(s.type) && /\bGr(?:ade|\.)\s*[A-Z0-9]/i.test(s.valueText || ''));
         const m = line && /\bGr(?:ade|\.)\s*([A-Z0-9][A-Z0-9.\-/]*)/i.exec(line.valueText);
         if (m) list.push(m[1]);
+      }
+      if (!list.length) {
+        // A grade column in the certificate's own table.
+        for (const t of tables) {
+          const ci = t.cols.findIndex((c) => /^(steel )?grade$/i.test(clean(c.label)));
+          if (ci >= 0) for (const r of t.rows) if (clean(r[ci]?.value) && !list.includes(clean(r[ci].value))) list.push(clean(r[ci].value));
+        }
       }
       if (list.length) {
         const sorted = [...list.filter((g) => !/^UNS/i.test(g)), ...list.filter((g) => /^UNS/i.test(g))];
@@ -445,7 +474,7 @@ export function shape(raw, filename) {
       const name = `${s.body} ${s.code}`;
       return field({ k: `std-${slugOf(name)}`, label: name, body: s.body, code: s.code, rev: s.rev || undefined, extra: extra || undefined, value: `${name}${s.rev ? `/${s.rev}` : ''}${extra ? ` ${extra}` : ''}`, conf: s.conf, path: ['standards', name] });
     });
-  if (stdFields.length) groups.push({ kind: 'specs', title: 'Specifications and standards', fields: stdFields });
+  if (stdFields.length) groups.push({ kind: 'specs', title: 'Standards and specification ranges', fields: stdFields });
 
   // ---- Chemistry and mechanicals, per heat, with the spec limits where the
   // certificate gives them, and the confidence of the matching summary
@@ -509,23 +538,25 @@ export function shape(raw, filename) {
       const coil = clean(m.coil_no);
       const dup = results.find((r) => r.key === key && r.value === value && clean(r.m.dir) === clean(m.dir));
       if (dup) {
-        if (!dup.coil && coil) dup.coil = coil;
+        // The same result for another coil of the heat: one line, both coils.
+        if (coil && !dup.coils.some((c) => norm(c) === norm(coil))) dup.coils.push(coil);
         continue;
       }
-      results.push({ key, value, coil, m });
+      results.push({ key, value, coils: coil ? [coil] : [], m });
     }
     const mech = [];
-    for (const { key, value, coil, m } of results) {
+    for (const { key, value, coils, m } of results) {
+      const coil = coils.map(properId).join(', ');
       const [label, slug] = MECH[key] || [labelOf(clean(m.parameter).replace(/^MECH_/, '')), slugOf(clean(m.parameter).replace(/^MECH_/, ''))];
       const unit = unitOf(m.uom);
       const col = mechTables.flatMap((t) => t.cols).find((c) => c.type === key);
       const sameTest = results.filter((r) => r.key === key).length > 1;
       mech.push(field({
         k: `mech-${kh}${slugOf(`${slug}-${m.dir}-${coil}-${value}`)}`,
-        label: `${label}${col?.note ? ` (${col.note})` : ''}${m.dir && m.dir !== 'L' ? ` (${m.dir})` : ''}${sameTest && coil ? ` · ${properId(coil)}` : ''}`,
+        label: `${label}${col?.note ? ` (${col.note})` : ''}${m.dir && m.dir !== 'L' ? ` (${m.dir})` : ''}${sameTest && coil ? ` · ${coil}` : ''}`,
         value,
         unit,
-        item: coil ? properId(coil) : undefined,
+        item: coil || undefined,
         limit: limitOf(m.min_val, m.max_val),
         conf: cellConf(key, m.result),
         path: [...base, 'mechanical', `${slug}${unit ? `_${unit === '%' ? 'pct' : unit.toLowerCase().replace(/[^a-z]/g, '')}` : ''}`],
@@ -566,13 +597,14 @@ export function shape(raw, filename) {
     }
     mech.sort((a, b) => a.rank - b.rank);
     mech.forEach((f) => delete f.rank);
-    const items = [...new Set(mech.map((f) => f.item).filter(Boolean))];
+    const items = [...new Set(mech.flatMap((f) => (f.item ? f.item.split(', ') : [])))];
     if (mech.length) groups.push({ kind: 'mech', title: `Mechanical properties${suffix}`, heat: many ? h : undefined, items, fields: mech });
 
-    const impact = looseFields(allOf(blocks, 'impact_arr'), many ? `impact_${slugOf(h)}` : 'impact', `imp-${kh}`);
-    if (impact.length) groups.push({ kind: 'more', title: `Impact tests${suffix}`, fields: impact.map(field) });
-    const ht = looseFields(allOf(blocks, 'ht_treat_arr'), many ? `heat_treatment_${slugOf(h)}` : 'heat_treatment', `ht-${kh}`);
-    if (ht.length) groups.push({ kind: 'more', title: `Heat treatment${suffix}`, fields: ht.map(field) });
+    const own = many ? h : undefined;
+    const impact = loose(`Impact tests${suffix}`, allOf(blocks, 'impact_arr'), many ? `impact_${slugOf(h)}` : 'impact', `imp-${kh}`);
+    if (impact.fields.length) groups.push({ ...impact, heat: own });
+    const ht = loose(`Heat treatment${suffix}`, allOf(blocks, 'ht_treat_arr'), many ? `heat_treatment_${slugOf(h)}` : 'heat_treatment', `ht-${kh}`);
+    if (ht.fields.length) groups.push({ ...ht, heat: own });
   }
 
   // ---- Items: tables of products, sizes and weights, as tables.
@@ -580,12 +612,17 @@ export function shape(raw, filename) {
   if (itemTables.length) groups.push({ kind: 'items', title: 'Product items', fields: [], tables: itemTables.map(({ cols, rows }) => ({ cols: cols.map(({ label, unit }) => ({ label, unit })), rows })) });
 
   // ---- Shipment: pieces and weights per heat and coil.
-  const ship = looseFields(ex('pre_rcpt_itm_info'), 'shipment', 'ship');
-  ship.push(...looseFields(ex('coil_agnst_heat').filter((c) => clean(c.coil_no)), 'coils', 'coil'));
-  if (ship.length) groups.push({ kind: 'more', title: 'Shipment', fields: ship.map(field) });
+  // A coil and heat already in the pieces and weights isn't listed again.
+  const pieces = ex('pre_rcpt_itm_info');
+  const pair = (o) => `${norm(o.coil_no)}|${norm(o.heat_no)}`;
+  const listed = new Set(pieces.map(pair));
+  const ship = loose('Shipment', pieces, 'shipment', 'ship');
+  const coils = loose('Coils', ex('coil_agnst_heat').filter((c) => clean(c.coil_no) && !listed.has(pair(c))), 'coils', 'coil');
+  if (ship.fields.length) groups.push(ship);
+  if (coils.fields.length) groups.push(coils);
   for (const [key, title] of [['prodVal_agnst_heat', 'Product values'], ['coa_result', 'COA results']]) {
-    const f = looseFields(ex(key), slugOf(title), slugOf(key));
-    if (f.length) groups.push({ kind: 'more', title, fields: f.map(field) });
+    const g = loose(title, ex(key), slugOf(title), slugOf(key));
+    if (g.fields.length) groups.push(g);
   }
   // Anything else the service sends, now or later, shown under its own name
   // rather than left out.
@@ -594,19 +631,34 @@ export function shape(raw, filename) {
   for (const key of extraKeys) {
     const vals = pages.map((p) => p.expenseData[key]).filter((v) => v != null && v !== '');
     const list = vals.flatMap((v) => (Array.isArray(v) ? v : [v])).map((v) => (v && typeof v === 'object' ? v : { value: v }));
-    const f = looseFields(list, slugOf(key), `x-${slugOf(key)}`);
-    if (f.length) groups.push({ kind: 'more', title: labelOf(key), fields: f.map(field) });
+    const g = loose(labelOf(key), list, slugOf(key), `x-${slugOf(key)}`);
+    if (g.fields.length) groups.push(g);
   }
   const PROP_KNOWN = new Set(['chem_arr', 'mech_arr', 'impact_arr', 'ht_treat_arr', 'prod_grd', 'prod_typ', 'spec_stand', 'heat_no', 'heat_cell_id']);
-  const propExtra = [];
-  props.forEach((p) => {
+  // Single values (coil, product, thickness) make one entry per block; lists
+  // are kept under their own key.
+  const propRows = [];
+  const propLists = [];
+  for (const p of props) {
+    const row = {};
     for (const [key, v] of Object.entries(p)) {
       if (PROP_KNOWN.has(key) || SKIP_KEY.test(key) || v == null || v === '') continue;
-      const list = (Array.isArray(v) ? v : [v]).map((x) => (x && typeof x === 'object' ? x : { [key]: x }));
-      propExtra.push(...looseFields(list, `property_${slugOf(key)}`, `px-${slugOf(key)}-${propExtra.length}`));
+      if (typeof v !== 'object') row[key] = v;
+      else propLists.push([key, (Array.isArray(v) ? v : [v]).map((x) => (x && typeof x === 'object' ? x : { [key]: x }))]);
     }
+    if (Object.keys(row).length) propRows.push(row);
+  }
+  const details = loose('Product details', propRows, 'product_details', 'px');
+  if (details.fields.length) groups.push(details);
+  propLists.forEach(([key, list], i) => {
+    const g = loose(labelOf(key), list, slugOf(key), `pl-${i}`);
+    const same = groups.find((x) => x.title === g.title && x.kind === 'more');
+    if (!g.fields.length) return;
+    if (same) {
+      same.fields.push(...g.fields);
+      same.tables = undefined;
+    } else groups.push(g);
   });
-  if (propExtra.length) groups.push({ kind: 'more', title: 'Other property data', fields: propExtra.map(field) });
 
   // ---- Every other reading, sorted: parties and references, tests and
   // compliance, countries named, the rest, and unclear fragments. A reading
@@ -624,7 +676,8 @@ export function shape(raw, filename) {
   const placed = []; // [label slug, value] of the readings placed below
   for (const s of rest) {
     let label = s.type === 'OTHER' && clean(s.labelText) ? clean(s.labelText) : labelOf(s.type);
-    let value = ownPart(s.valueText);
+    // An address keeps all it was read with (country, telephone).
+    let value = /ADDRESS/i.test(s.type) ? tidyText(s.valueText) : ownPart(s.valueText);
     // A label read with the start of its value ("REMARKS: COMPLIES").
     const lm = /^([^:]{2,40}):\s*(.+)$/.exec(label);
     if (lm) {
@@ -653,15 +706,27 @@ export function shape(raw, filename) {
       other.push(field({ k: `other-${other.length}`, label, value, conf, block: value.length > 60, path: ['other', slugOf(label)] }));
     }
   }
+  // The page's text, line by line, as read.
+  const text = pages.flatMap((p) => (p?.expenseData?.textract_info || []).filter((b) => b.BlockType === 'LINE' && clean(b.Text)).map((b) => ({ text: clean(b.Text), conf: b.Confidence == null ? null : Math.round(b.Confidence), page: p.page || 1 })));
+  // Last check: a reading that still isn't on screen anywhere, whole (one
+  // shortened above, or a second reading of the same field), is listed here.
+  const onScreen = [...shown, ...tables.flatMap((t) => [...t.cols.map((c) => norm(c.label)), ...t.rows.flat().map((c) => norm(c?.value))]), ...text.map((l) => norm(l.text))].filter(Boolean);
+  for (const s of summary) {
+    const value = tidyText(s.valueText);
+    const n = norm(value);
+    const there = (x) => !x || onScreen.some((v) => v === x || v.includes(x));
+    // "6 pcs Weight: 35,280 lb" is there when both of its parts are.
+    if (there(n) || partsOf(value).every((x) => there(norm(x)) || there(norm(x.replace(/^[^:]{1,40}:\s*/, ''))))) continue;
+    onScreen.push(n);
+    const label = s.type === 'OTHER' && clean(s.labelText) ? clean(s.labelText).replace(/:$/, '') : labelOf(s.type);
+    other.push(field({ k: `other-${other.length}`, label, value, conf: pct(s.boundaryBox?.confidence), block: value.length > 60, path: ['other', slugOf(label)] }));
+  }
   const byBlock = (a, b) => Number(Boolean(a.block)) - Number(Boolean(b.block));
   if (parties.length) groups.push({ kind: 'parties', title: 'Parties and references', fields: parties.sort(byBlock) });
   if (tests.length || countries.length) groups.push({ kind: 'tests', title: 'Tests and compliance', fields: tests.sort(byBlock), countries: countries.length ? countries : undefined });
   if (other.length) groups.push({ kind: 'other', title: 'Other readings', fields: other });
   for (const sp of oddSpecs) unclear.push(field({ k: `unclear-spec-${unclear.length}`, label: 'Specification (as sent)', value: sp, conf: null, path: ['unclear', 'specification_as_sent'] }));
   if (unclear.length) groups.push({ kind: 'unclear', title: 'Low-confidence readings', fields: unclear });
-
-  // The page's text, line by line, as read.
-  const text = pages.flatMap((p) => (p?.expenseData?.textract_info || []).filter((b) => b.BlockType === 'LINE' && clean(b.Text)).map((b) => ({ text: clean(b.Text), conf: b.Confidence == null ? null : Math.round(b.Confidence), page: p.page || 1 })));
 
   // Countries live on the tests group but count as fields of their own.
   for (const g of groups) if (g.countries) g.fields = [...g.fields, ...g.countries.map((c) => ({ ...c, country: true }))];
