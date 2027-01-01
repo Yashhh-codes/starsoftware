@@ -218,8 +218,38 @@ const UNIT_CELL = /^(ksi|mpa|psi|%|hr[bc]|hb|hv|bhn|no\.?|ft[-\s]?lbs?|j|joules?
 const unitLike = (v) => UNIT_CELL.test(clean(v)) || !/\d/.test(clean(v));
 // A column naming the item a row belongs to (a product, coil or heat).
 const ID_COL = /\b(product|coil|heat|lot|piece|item|sample|tag)\s*(id|no\.?|#|number)?\b|^id$/i;
+// A column holding a heat number ("Heat No.", "Material Heat No.").
+const HEAT_COL = /\bheat\s*(identification\s*)?(no\b|number|num\b|id\b|#)|^heat$/i;
 // A result in words, rather than a number.
 const WORD_RESULT = /^(pass(ed)?|fail(ed)?|ok|yes|accept(ed|able)?|satisfactory|conforms?|complies|nil|none|free)$/i;
+
+// A chemistry column can be printed at 10, 100 or 1,000 times its weight %,
+// with the multiplier under the element ("Mn × 100", "P 1/1000", "S 10-3").
+const MULT = (text) => {
+  const s = clean(text);
+  const pow = /10\s*(?:\^|\*\*)?\s*[-−–⁻]\s*([1-4¹²³⁴])(?!\d)/.exec(s);
+  if (pow) return 10 ** ('¹²³⁴'.indexOf(pow[1]) + 1 || Number(pow[1]));
+  const m = /(?:\b1\s*\/|(?<!ma)[x×✕*])\s*(10{1,4})(?![\d.])/i.exec(s) || /^(?:[A-Z][a-z]?\s+)?(10{1,4})$/.exec(s);
+  if (m) return Number(m[1]);
+  const dec = /(?:^|[\sx×✕*])0?\.(0{0,3})1(?!\d)/i.exec(s);
+  return dec && /[x×✕*]/i.test(s) ? 10 ** (dec[1].length + 1) : null;
+};
+// "135" printed at × 100 is 1.35: the point is moved, so no digit changes.
+function unscale(text, scale) {
+  const m = /^(-?)(\d*)\.?(\d*)$/.exec(clean(text));
+  if (!m || !scale) return null;
+  const places = Math.round(Math.log10(scale));
+  const int = m[2].padStart(places + 1, '0');
+  return `${m[1]}${int.slice(0, -places).replace(/^0+(?=\d)/, '')}.${int.slice(-places)}${m[3]}`;
+}
+
+// Words that only ever name a field. A reading made of nothing else ("Customer
+// Name", "Certificate No.", "Year") is a label with an empty box, not a value.
+const LABEL_WORDS = new Set('customer customers purchaser buyer supplier name names certificate cert no nos number date month day year m d y of issue order control job heat lot contract invoice specification product size quantity address tel fax signature country melt'.split(' '));
+const labelOnly = (v) => {
+  const words = clean(v).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().split(' ');
+  return Boolean(words[0]) && words.every((w) => LABEL_WORDS.has(w));
+};
 
 // The tables as the service read them, every row, with each cell's reading
 // confidence; a row of units is kept apart, as the columns' units.
@@ -231,7 +261,11 @@ function tablesOf(raw) {
     const cols = heads.map((h) => {
       const label = clean(h.value_text || h.header_blob);
       const other = [full.get(h.col_position), clean(h.header_blob)].filter((x) => x && norm(x) !== norm(label));
-      return { col: h.col_position, label, type: clean(h.column_typ).toUpperCase(), unit: unitOf(h.column_unit), alt: [...new Set(other)] };
+      const type = clean(h.column_typ).toUpperCase();
+      const scale = type === 'CHEMICAL_ELEMENT' ? [h.header_blob, h.value_text, ...(t.full_header_cell || []).filter((x) => x.col_position === h.col_position).map((x) => x.value_text || x.header_blob)].map(MULT).find(Boolean) : undefined;
+      // Not another reading: the multiplier itself, or the heading repeated.
+      const again = (x) => (scale && MULT(x) === scale) || norm(x).split(norm(label)).join('').trim() === '';
+      return { col: h.col_position, label, type, unit: unitOf(h.column_unit), alt: [...new Set(other)].filter((x) => !again(x)), scale };
     });
     const byRow = new Map();
     for (const c of t.row_cell || []) {
@@ -241,6 +275,12 @@ function tablesOf(raw) {
     }
     const colIds = cols.length ? cols.map((c) => c.col) : [...new Set((t.row_cell || []).map((c) => c.col_position))].sort((a, b) => a - b);
     let rows = [...byRow.keys()].sort((a, b) => a - b).map((r) => colIds.map((c) => byRow.get(r).get(c) || { value: '', conf: null }));
+    // A row of multipliers read as a row of values rather than as headings.
+    const chemAt = cols.map((c, ci) => (c.type === 'CHEMICAL_ELEMENT' ? ci : -1)).filter((ci) => ci >= 0);
+    for (const r of rows) {
+      const cells = chemAt.filter((ci) => r[ci]?.value);
+      if (cells.length >= 3 && rows.length > 1 && cells.every((ci) => MULT(r[ci].value))) for (const ci of cells) cols[ci].scale ??= MULT(r[ci].value);
+    }
     // A row of units under the headings.
     let units = null;
     const filled = (r) => r.filter((c) => c.value);
@@ -321,15 +361,30 @@ function standardsIn(text) {
 
 const PARTY = /ADDRESS|CUSTOMER|SHIP|SOLD|BILL|VENDOR|SUPPLIER|COMPANY|MILL_ORDER|ORDER_NO|CONSIGNEE|PURCHASER/i;
 const TEST = /GRAIN|CORROS|REDUCTION|HEAT[_\s]?TREAT|PRAC|REMARK|EXTRA|COMPL|DFAR|ROHS|IGC|INTERGRAN|MACRO|MICRO|ULTRASON|HARDN|BEND|FLATTEN|HYDRO|PMI|RADIOG|MERCURY|MELT|FERRITE|IMPACT|CHARPY|INCLUSION/i;
+const MONTH = 'jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec';
 const COUNTRY = /^([A-Z]{2})\s?\(([^)]+)\)\.?$/;
 
 export function shape(raw, filename) {
   const pages = Array.isArray(raw?.data) ? raw.data : [];
   const ex = (key) => pages.flatMap((p) => (Array.isArray(p?.expenseData?.[key]) ? p.expenseData[key] : []));
-  const summary = ex('summary_info');
+  const summary = ex('summary_info').filter((s) => !labelOnly(s.valueText));
   const props = ex('property');
   const tables = tablesOf(ex('table_info'));
   const best = bestOf(summary);
+  const lines = pages.flatMap((p, pi) => (p?.expenseData?.textract_info || []).filter((b) => b.BlockType === 'LINE' && clean(b.Text)).map((b) => ({ text: clean(b.Text), conf: b.Confidence == null ? null : Math.round(b.Confidence), box: b.Geometry?.BoundingBox, page: pi })));
+  // The value printed under a label, where the label stands alone on its line
+  // ("Control No." with "67-6928-014" below it, in the same column).
+  const under = (label, want = /\d/) => {
+    for (const l of lines) {
+      if (!l.box || !label.test(l.text)) continue;
+      const below = lines.filter((o) => o.page === l.page && o.box && o.box.Top > l.box.Top && o.box.Top - l.box.Top < l.box.Height * 3.6 && Math.abs(o.box.Left - l.box.Left) < 0.02).sort((a, b) => a.box.Top - b.box.Top);
+      for (const o of below) {
+        if (labelOnly(o.text) || /\b(No|Date)\b\.?/i.test(o.text)) break;
+        if (want.test(o.text)) return { value: o.text, conf: o.conf };
+      }
+    }
+    return null;
+  };
   const shown = []; // every value put on screen, so a reading is listed once
   const used = new Set(); // summary readings already placed
   const paths = new Set();
@@ -359,7 +414,7 @@ export function shape(raw, filename) {
     for (const t of tables) {
       const ci = t.cols.findIndex((c) => c.type === type || norm(c.label).split(' ')[0] === norm(type));
       if (ci < 0) continue;
-      const hit = t.rows.map((r) => r[ci]).find((c) => c && tidyNum(c.value) === tidyNum(value));
+      const hit = t.rows.map((r) => r[ci]).find((c) => c && (tidyNum(c.value) === tidyNum(value) || (num(value) != null && num(c.value) === num(value))));
       if (hit) return hit.conf;
     }
     return null;
@@ -378,11 +433,68 @@ export function shape(raw, filename) {
   const many = heatList.filter((h) => h !== '—').length > 1;
   const allOf = (blocks, key) => blocks.flatMap((p) => (Array.isArray(p[key]) ? p[key] : []));
 
+  // A certificate can print two numbers called a heat: the material's own
+  // ("Material Heat No.") and a maker's number with heat only in its brackets
+  // ("MFG No. (Heat Identification No.)"). When the service returns the maker's
+  // number, the material's leads and the maker's is kept beside it, under the
+  // name the certificate gives it.
+  const heatCols = tables.flatMap((t) => t.cols.flatMap((c, ci) => {
+    if (!HEAT_COL.test(c.label)) return [];
+    const cells = t.rows.map((r) => r[ci]).filter((x) => /\d/.test(x?.value || ''));
+    return cells.length ? [{ label: c.label, own: HEAT_COL.test(c.label.replace(/\([^)]*\)?/g, ' ')), cells }] : [];
+  }));
+  const heatFrom = (hit) => {
+    const has = (c) => c.cells.some((x) => norm(x.value) === norm(hit.value));
+    const maker = heatCols.find((c) => !c.own && has(c));
+    const own = heatCols.filter((c) => c.own);
+    if (!maker || !own.length || own.some(has)) return null;
+    const cells = own.flatMap((c) => c.cells);
+    const confs = cells.map((x) => x.conf).filter((x) => x != null);
+    return { heat: { value: [...new Set(cells.map((x) => clean(x.value)))].join(', '), conf: confs.length ? Math.min(...confs) : null }, maker };
+  };
+
+  // Readings put on screen without the part that isn't theirs: not listed again.
+  const handled = new Set();
+  const trimmed = (type, value) => {
+    for (const s of summary) if (s.type === type && clean(s.valueText) === value) handled.add(s);
+  };
+
   // ---- Certificate
   const cert = [];
   for (const [type, k, label, path] of CERT) {
     let hit = take(type);
     if (!hit && type === 'HEAT_NO' && heatList[0] && heatList[0] !== '—') hit = { value: many ? heatList.join(', ') : heatList[0], conf: null };
+    if (!hit && type === 'HEAT_NO') {
+      const own = heatCols.find((c) => c.own) || heatCols[0];
+      if (own) hit = { value: [...new Set(own.cells.map((x) => clean(x.value)))].join(', '), conf: own.cells[0].conf };
+    }
+    // The certificate's number and type stand together on some certificates.
+    if (hit && type === 'CERTIFICATE_NO') {
+      const value = clean(hit.value.replace(/\s+EN\s?10204\b.*$/i, ''));
+      if (value !== hit.value) trimmed(type, hit.value);
+      hit = { ...hit, value };
+    }
+    if (type === 'DATE') {
+      const no = cert.find((f) => f.k === 'cert')?.value;
+      if (hit && no && hit.value.includes(no) && hit.value !== no) {
+        trimmed(type, hit.value);
+        hit = { ...hit, value: clean(hit.value.replace(no, ' ')) };
+      }
+      // A date read without its month ("1, 2026") is completed from the page.
+      const part = hit && /^(\d{1,2})\s*,\s*(\d{4})$/.exec(hit.value);
+      if (part) {
+        const re = new RegExp(`\\b(?:${MONTH})[a-z]*\\.?\\s*${part[1]}\\s*,\\s*${part[2]}\\b`, 'i');
+        const full = lines.map((l) => ({ m: re.exec(l.text), conf: l.conf })).find((x) => x.m);
+        hit = full ? { value: full.m[0], conf: full.conf } : { ...hit, conf: Math.min(hit.conf ?? 0, 50) };
+      }
+      if (!hit) hit = under(/^date\b/i, new RegExp(`^(?:${MONTH})[a-z]*\\.?\\s*\\d{1,2}\\s*,\\s*\\d{4}$|^\\d{4}[-/.]\\d{1,2}[-/.]\\d{1,2}$|^\\d{1,2}[-/.]\\d{1,2}[-/.]\\d{4}$`, 'i'));
+    }
+    const two = type === 'HEAT_NO' && hit ? heatFrom(hit) : null;
+    if (two) {
+      cert.push(field({ k, label, value: two.heat.value, conf: two.heat.conf, path: [path] }));
+      cert.push(field({ k: 'heatid', label: two.maker.label, value: hit.value, conf: hit.conf, path: [slugOf(two.maker.label)] }));
+      continue;
+    }
     if (type === 'GRADE') {
       // Every grade the service read ("304/304L", "UNS S30400/S30403").
       const fix = (g) => clean(g).replace(/^UNS\s?([A-Z])/i, 'UNS $1');
@@ -401,6 +513,13 @@ export function shape(raw, filename) {
         for (const t of tables) {
           const ci = t.cols.findIndex((c) => /^(steel )?grade$/i.test(clean(c.label)));
           if (ci >= 0) for (const r of t.rows) if (clean(r[ci]?.value) && !list.includes(clean(r[ci].value))) list.push(clean(r[ci].value));
+        }
+      }
+      if (!list.length) {
+        // A stainless grade after its JIS standard ("JIS G 4304 SUS304").
+        for (const s of summary) {
+          const m = /\bJIS\b.*?\b(SUS\s?\d{3}[A-Z0-9]*)/i.exec(clean(s.valueText));
+          if (m && !list.includes(m[1])) list.push(m[1]);
         }
       }
       if (list.length) {
@@ -430,7 +549,13 @@ export function shape(raw, filename) {
   const ptype = [...new Set(props.flatMap((p) => p.prod_typ || []).map(clean).filter(Boolean))].join(', ');
   if (ptype && !shown.includes(norm(ptype))) cert.push(field({ k: 'ptype', label: 'Product type', value: ptype, conf: null, path: ['product_type'] }));
   for (const [type, k, label] of [['SIZE', 'size', 'Size'], ['QUANTITY', 'qty', 'Quantity'], ['WEIGHT', 'weight', 'Weight']]) {
-    const hit = take(type);
+    let hit = take(type);
+    if (hit && type === 'SIZE' && hit.value.length >= 6) {
+      // A size cut inside a word ("E (L) SUS304W" of "45E (L) SUS304W"): the
+      // table has it whole.
+      const cell = tables.flatMap((t) => t.rows.flat()).find((c) => c?.value && c.value.indexOf(hit.value) > 0 && /\w$/.test(c.value.slice(0, c.value.indexOf(hit.value))) && /^\w/.test(hit.value));
+      if (cell) hit = { value: cell.value, conf: cell.conf };
+    }
     if (hit) cert.push(field({ k, label, value: ownPart(hit.value), conf: hit.conf, path: [slugOf(label)] }));
   }
   const groups = [{ kind: 'cert', title: 'Certificate', fields: cert }];
@@ -456,6 +581,11 @@ export function shape(raw, filename) {
     if (!found.length) continue;
     used.add(s);
     found.forEach((x) => addStd(x, pct(s.boundaryBox?.confidence)));
+  }
+  // A standard named only in a specification line ("JIS G 4304 SUS304").
+  for (const s of summary) {
+    if (!/SPECIFICATION|^OTHER$/.test(s.type)) continue;
+    for (const x of standardsIn(s.valueText)) if (x.body === 'JIS' && !std.has(`${x.body} ${x.code}`)) addStd(x, pct(s.boundaryBox?.confidence));
   }
   const oddSpecs = []; // entries the service sent that name no standard we can read
   for (const p of props) {
@@ -496,6 +626,15 @@ export function shape(raw, filename) {
   const itemIds = [...new Set(mechTables.flatMap(idsIn))];
   const properId = (coil) => itemIds.find((i) => norm(i) === norm(coil)) || clean(coil);
 
+  // How the certificate prints an element: the cell's own text, and the
+  // multiplier of its column.
+  const printedAs = (el, value) => {
+    const found = tables.flatMap((t) => t.cols.flatMap((c, ci) => (c.type === 'CHEMICAL_ELEMENT' && /^[A-Za-z]{1,3}/.exec(c.label)?.[0].toUpperCase() === el ? [{ scale: c.scale, cell: t.rows.map((r) => r[ci]?.value).find((v) => v && num(v) === num(value)) }] : [])));
+    const own = found.find((f) => f.cell);
+    const scales = [...new Set(found.map((f) => f.scale))];
+    return { scale: own ? own.scale : scales.length === 1 ? scales[0] : undefined, text: own?.cell || clean(value).replace(/\.0+$/, '') };
+  };
+
   for (const h of heatList) {
     const blocks = heats.get(h);
     const suffix = many ? ` · Heat ${h}` : '';
@@ -509,17 +648,28 @@ export function shape(raw, filename) {
       if (!el || !clean(c.chm_val) || seenEl.has(el)) continue;
       seenEl.add(el);
       const sym = el.length > 1 ? el[0] + el.slice(1).toLowerCase() : el;
+      const at = printedAs(el, c.chm_val);
+      const real = at.scale ? unscale(at.text, at.scale) : null;
+      if (real) shown.push(norm(at.text));
       chem.push(field({
         k: `chem-${kh}${el}`,
         label: ELEMENTS[el] ? `${ELEMENTS[el]} (${sym})` : sym,
-        value: tidyNum(c.chm_val),
+        value: real || tidyNum(c.chm_val),
+        printed: real ? at.text : undefined,
+        scale: real ? at.scale : undefined,
         unit: clean(c.chm_unit) || '%',
-        limit: limitOf(c.chm_min, c.chm_max),
+        limit: real ? limitOf(unscale(c.chm_min, at.scale), unscale(c.chm_max, at.scale)) : limitOf(c.chm_min, c.chm_max),
         conf: chemConf[el] ?? cellConf(el, c.chm_val),
         path: [...base, 'chemistry_pct', sym],
-        num: num(c.chm_val),
+        num: num(real || c.chm_val),
       }));
     }
+    // Weight % can't add up to more than 100, and a multiplier that was read
+    // for some elements only leaves the others as printed: checked by a person.
+    const inPct = chem.filter((f) => f.unit === '%');
+    const over = inPct.reduce((sum, f) => sum + (f.num || 0), 0) > 101;
+    const some = chem.some((f) => f.scale);
+    if (over || some) for (const f of inPct) if (over || !f.scale) f.check = true;
     chem.sort((a, b) => {
       const ia = ORDER.indexOf(a.path[a.path.length - 1].replace(/_\d+$/, '').toUpperCase());
       const ib = ORDER.indexOf(b.path[b.path.length - 1].replace(/_\d+$/, '').toUpperCase());
@@ -669,6 +819,17 @@ export function shape(raw, filename) {
   const countries = [];
   const other = [];
   const unclear = [];
+  // Numbers printed under their own label, which the service joins or files
+  // under something else ("Contact information: 67-6928-014 SK-4").
+  const refs = [[/^control no\.?$/i, 'Control no.'], [/^order no\.?$/i, 'Order no.']].map(([re, label]) => ({ label, hit: under(re) })).filter((r) => r.hit);
+  const joined = refs.map((r) => norm(r.hit.value)).join(' ');
+  for (const s of summary) {
+    const n = norm(s.valueText);
+    if (used.has(s) || !n || !refs.length || !(n === joined || refs.some((r) => norm(r.hit.value) === n))) continue;
+    used.add(s);
+    handled.add(s);
+  }
+  for (const r of refs) if (!shown.includes(norm(r.hit.value))) parties.push(field({ k: `party-${parties.length}`, label: r.label, value: r.hit.value, conf: r.hit.conf, path: ['parties', slugOf(r.label)] }));
   const rest = summary.filter((s) => !used.has(s) && s.type !== 'CHEMICAL_ELEMENT' && clean(s.valueText));
   rest.sort((a, b) => clean(b.valueText).length - clean(a.valueText).length);
   const seen = new Set();
@@ -685,6 +846,27 @@ export function shape(raw, filename) {
       value = `${lm[2]} ${value}`;
     }
     label = label.replace(/:$/, '');
+    // The value's own heading read into it ("Material Standard JIS G 4304").
+    const headed = /^(?:material|inspection|product) (?:standard|specification) (?=(?:ASTM|ASME|JIS|EN|DIN|ISO|AMS)\b)/i.exec(value);
+    if (headed) {
+      value = value.slice(headed[0].length);
+      handled.add(s);
+    }
+    if (/ADDRESS/i.test(s.type)) {
+      // A logo and the name beside it, read as one ("BENKAN KIKOH BENKAN KIKOH
+      // Corporation"); a name alone isn't an address.
+      const twice = /^(\S.{2,}?) (?=\1(?: |$))/.exec(value);
+      if (twice) {
+        value = value.slice(twice[0].length);
+        handled.add(s);
+      }
+      if (!/\d|,/.test(value) && /\b(corporation|corp|inc|ltd|limited|company|co|gmbh|llc)\.?$/i.test(value)) label = 'Company';
+    }
+    // A piece of an address already listed whole ("Gunma: PREF. JAPAN").
+    if (s.type === 'OTHER') {
+      const whole = norm(`${label === labelOf('OTHER') ? '' : label} ${value}`);
+      if (placed.some(([pl, pv]) => /address/.test(pl) && whole.length >= 8 && pv.length > whole.length && pv.includes(whole))) continue;
+    }
     if (label === label.toUpperCase() && /[A-Z]{3}/.test(label)) label = labelOf(label.replace(/\s+/g, '_'));
     const n = norm(value);
     const ls = slugOf(label);
@@ -707,11 +889,12 @@ export function shape(raw, filename) {
     }
   }
   // The page's text, line by line, as read.
-  const text = pages.flatMap((p) => (p?.expenseData?.textract_info || []).filter((b) => b.BlockType === 'LINE' && clean(b.Text)).map((b) => ({ text: clean(b.Text), conf: b.Confidence == null ? null : Math.round(b.Confidence), page: p.page || 1 })));
+  const text = lines.map((l) => ({ text: l.text, conf: l.conf, page: pages[l.page].page || 1 }));
   // Last check: a reading that still isn't on screen anywhere, whole (one
   // shortened above, or a second reading of the same field), is listed here.
   const onScreen = [...shown, ...tables.flatMap((t) => [...t.cols.map((c) => norm(c.label)), ...t.rows.flat().map((c) => norm(c?.value))]), ...text.map((l) => norm(l.text))].filter(Boolean);
   for (const s of summary) {
+    if (handled.has(s)) continue;
     const value = tidyText(s.valueText);
     const n = norm(value);
     const there = (x) => !x || onScreen.some((v) => v === x || v.includes(x));
@@ -737,7 +920,7 @@ export function shape(raw, filename) {
     classification: [...new Set(pages.flatMap((p) => [p?.document_classification, p?.document_sub_classification]).map(clean).filter(Boolean))].join(' · ') || null,
     seconds: Math.round(Number(raw?.duration_seconds) || 0),
     groups: groups.filter((g) => g.fields.length || g.tables?.length),
-    tables: tables.map(({ kind, cols, units, rows }) => ({ kind, cols: cols.map(({ label, type, unit, alt }) => ({ label, type, unit, alt: alt?.length ? alt : undefined })), units, rows })),
+    tables: tables.map(({ kind, cols, units, rows }) => ({ kind, cols: cols.map(({ label, type, unit, alt, scale }) => ({ label, type, unit, alt: alt?.length ? alt : undefined, scale })), units, rows })),
     text,
   };
 }

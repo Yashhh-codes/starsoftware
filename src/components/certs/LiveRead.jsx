@@ -101,7 +101,7 @@ const splitSpec = (s) => {
   const m = /^(ASTM|ASME|EN|DIN|JIS|ISO|API|AISI|SAE|AS|BS|GB|IS|NACE|AWS|UNS|CSA|GOST|KS)\b[\s/-]*(.+)$/i.exec(s);
   return m ? [m[1].toUpperCase(), m[2]] : [null, s];
 };
-const toReview = (f) => f.conf != null && f.conf < REVIEW_BELOW;
+const toReview = (f) => Boolean(f.check) || (f.conf != null && f.conf < REVIEW_BELOW);
 
 // The record as the JSON an ERP or quality system would take in.
 function recordOf(name, result) {
@@ -118,7 +118,7 @@ function recordOf(name, result) {
   record.for_review = fieldsOf(result).filter(toReview).map((f) => f.label);
   if (result.tables?.length) {
     record.tables = result.tables.map((t) => ({
-      columns: t.cols.map((c) => (c.alt?.length ? `${c.label} (also read as ${c.alt.join(', ')})` : c.label)),
+      columns: t.cols.map((c) => `${c.label}${c.scale ? ` (printed × ${c.scale})` : ''}${c.alt?.length ? ` (also read as ${c.alt.join(', ')})` : ''}`),
       ...(t.units?.some(Boolean) ? { units: t.units } : {}),
       rows: t.rows.map((r) => r.map((c) => c.value)),
     }));
@@ -527,7 +527,7 @@ export default function LiveRead({ demo, file, contentsSlot, onSend, onAnother, 
             <b>{review.length ? `${review.length} ${review.length === 1 ? 'field goes' : 'fields go'} to review` : 'Every field read'}</b>
             <small>
               {review.length
-                ? `${review.length > 5 ? `${review.slice(0, 4).map((f) => f.label).join(', ')} and ${review.length - 4} more` : review.map((f) => f.label).join(', ')} read with under ${REVIEW_BELOW}% confidence, so a person checks ${review.length === 1 ? 'it' : 'them'} before release. ${review.length === 1 ? 'It’s' : 'Each is'} marked in amber above.`
+                ? `${review.length > 5 ? `${review.slice(0, 4).map((f) => f.label).join(', ')} and ${review.length - 4} more` : review.map((f) => f.label).join(', ')} ${review.some((f) => f.check) ? 'need checking against the certificate' : `read with under ${REVIEW_BELOW}% confidence`}, so a person checks ${review.length === 1 ? 'it' : 'them'} before release. ${review.length === 1 ? 'It’s' : 'Each is'} marked in amber above.`
                 : `Each scored value came back with ${REVIEW_BELOW}% confidence or more.`}
             </small>
             {review.length > 0 && <p className="lr-flow">Your workflow will be defined with your requirements.</p>}
@@ -799,13 +799,18 @@ function Part({ g }) {
     const unit = g.fields[0].unit;
     return (
       <>
-        <p className="lr-unit">Values in {unit === '%' || !unit ? 'weight %' : unit}</p>
+        <p className="lr-unit">
+          Values in {unit === '%' || !unit ? 'weight %' : unit}
+          {g.fields.some((f) => f.scale) && `. The certificate prints them multiplied by ${[...new Set(g.fields.map((f) => f.scale).filter(Boolean))].sort((a, b) => a - b).map((n) => n.toLocaleString('en-US')).join(' or ')}, so each is converted here.`}
+          {g.fields.some((f) => f.check) && '. Those marked in amber may be printed with a multiplier, so check them against the certificate.'}
+        </p>
         <ul className="lr-chem">
           {g.fields.map((f, i) => (
             <li key={f.k} className={toReview(f) ? 'is-review' : undefined} style={{ '--j': i }} title={f.label}>
               <span className="lr-el">{symOf(f)}</span>
               <b>{f.value}{f.unit && f.unit !== '%' && <small> {f.unit}</small>}</b>
               <span className="lr-el-name">{nameOf(f)}</span>
+              {f.scale && <span className="lr-limit">Printed {f.printed}</span>}
               {f.limit && <span className="lr-limit">Spec {f.limit}</span>}
               {f.conf != null ? <Conf f={f} bar /> : <span className="lr-conf is-na">No score</span>}
             </li>
@@ -939,14 +944,14 @@ function DataTable({ table: t, scores = false }) {
     <div className="lr-table-wrap" tabIndex={0}>
       <table className="lr-table">
         <thead>
-          <tr>{t.cols.map((c, ci) => <th key={ci} scope="col">{c.label || `Column ${ci + 1}`}{c.alt?.length > 0 && <small className="lr-th-alt">also read as {c.alt.join(', ')}</small>}</th>)}</tr>
+          <tr>{t.cols.map((c, ci) => <th key={ci} scope="col">{c.label || `Column ${ci + 1}`}{c.scale && <small className="lr-th-alt">printed × {c.scale.toLocaleString('en-US')}</small>}{c.alt?.length > 0 && <small className="lr-th-alt">also read as {c.alt.join(', ')}</small>}</th>)}</tr>
           {units && <tr className="lr-table-u">{units.map((u, ci) => <th key={ci} scope="col">{u}</th>)}</tr>}
         </thead>
         <tbody>
           {t.rows.map((r, ri) => (
             <tr key={ri}>
               {r.map((cell, ci) => (
-                <td key={ci} className={cell.conf != null && cell.conf < REVIEW_BELOW ? 'is-review' : undefined}>
+                <td key={ci} className={cell.value && cell.conf != null && cell.conf < REVIEW_BELOW ? 'is-review' : undefined}>
                   {cell.value || '—'}
                   {scores && cell.conf != null && cell.value && <small>{cell.conf}%</small>}
                 </td>

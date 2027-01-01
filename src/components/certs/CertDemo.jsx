@@ -195,7 +195,7 @@ export default function CertDemo({ demo }) {
     <div className="md">
       <div className="md-head">
         <h3>{demo.title}</h3>
-        <span className={`md-badge${own && (ownPhase === 'reading' || ownPhase === 'done') ? ' is-live' : ''}`}><i />{own && (ownPhase === 'reading' || ownPhase === 'done') ? 'Live extraction' : 'Demo mode'}</span>
+        <span className={`md-badge${own && ownPhase === 'reading' ? ' is-live' : ''}${own && ownPhase === 'done' ? ' is-done' : ''}`}><i />{own && ownPhase === 'reading' ? 'Live extraction' : own && ownPhase === 'done' ? 'Complete' : 'Demo mode'}</span>
       </div>
       <div className="md-grid">
         <div className="md-left">

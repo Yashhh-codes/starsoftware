@@ -188,6 +188,7 @@
 .cert-page .md-right { scroll-margin-top: 88px; }
 /* Live reading of the visitor's own MTR (CertDemo → LiveRead, demo.live) */
 .cert-page .md-badge.is-live { color: #ffffff; background: var(--hp-ok); }
+.cert-page .md-badge.is-done i { animation: none; }
 .cert-page .md-gate { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 520px; animation: md-pop 0.35s var(--hp-ease); }
 .cert-page .md-gate-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--rh-primary); background: rgba(99, 91, 255, 0.1); }
 .cert-page .md-gate-ic svg { width: 20px; height: 20px; }
