@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <!-- Localhost only: the real chat page's code (public/live-chat/window.js)
+         with a stand-in for HubSpot, so nothing leaves this computer. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; connect-src 'self' ws:" />
+    <title>Live chat test</title>
+    <link rel="stylesheet" href="/live-chat/window.css" />
+  </head>
+  <body>
+    <div id="chat"></div>
+    <script src="/live-chat/window.js" data-loader="/src/dev/live-chat/fake-hubspot.js"></script>
+  </body>
+</html>
